@@ -16,9 +16,15 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 - Frontend: Inertia + React + TypeScript + Tailwind + shadcn/ui.
 - Database: the existing Coolify Postgres schema. Never run `laravel migrate` against it. Never add Go migrations (until task Z-02).
 
+## Shared inputs
+
+- Postgres schema of the PHP app: `tests/Fixtures/schema/pgsql-schema.sql`. A throwaway Postgres with that schema may run at `127.0.0.1:55432` (db `coolify`, user `postgres`, password `pg`). Treat it as read-only unless your task says otherwise.
+- PHP 8.4 is installed (`php`). To produce fixtures with real Laravel code, require `/Users/macuser/Works/opensource/coollabsio/coolify/vendor/autoload.php` from a script you keep in your task's `testdata/` folder.
+- Add a Go dependency only if your task needs it. Several workers run at once; extra deps cause `go.mod` conflicts.
+
 ## While you work
 
-- Write only inside the Go target folder of your task, plus your task's checkbox in `docs/laravel-go-migration-tasks.md`.
+- Write only inside the Go target folder of your task. Do not edit `docs/`: the orchestrator marks tasks done.
 - Do not edit PHP code, PHP tests, `composer.*`, or other tasks' folders. If you need that, write it under "Notes" in your report.
 - No `panic` for normal errors. Return errors. Wrap them with context (`fmt.Errorf("load server %d: %w", id, err)`).
 - Keep tests small. One test that proves the gate beats ten that repeat it.
@@ -32,8 +38,6 @@ gofmt -l .        # must print nothing
 go vet ./...
 go test ./...
 ```
-
-Then mark your task `[x]` in `docs/laravel-go-migration-tasks.md`.
 
 Do **not** commit, push, or create branches. The orchestrator reviews and commits.
 
