@@ -625,10 +625,6 @@ func verifyM12WithPHP(t *testing.T, php, autoload, dsn, appKey string, rows map[
 	}
 }
 
-func stringPointer(value string) *string {
-	return &value
-}
-
 func containsID(ids []int64, id int64) bool {
 	for _, candidate := range ids {
 		if candidate == id {
