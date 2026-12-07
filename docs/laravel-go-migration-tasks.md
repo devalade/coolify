@@ -58,7 +58,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 
 | ID | Models | Needs |
 | --- | --- | --- |
-| [ ] M-01 | `User`, `Team`, `TeamInvitation`, `PersonalAccessToken`, `InstanceSettings` (row id `0` is the instance) | F-03, F-11 |
+| [x] M-01 | `User`, `Team`, `TeamInvitation`, `PersonalAccessToken`, `InstanceSettings` (row id `0` is the instance) | F-03, F-11 |
 | [ ] M-02 | `Project`, `ProjectSetting`, `Environment`, `Tag`, `Star`, `ResourceLink`, `UserChangelogRead` | M-01 |
 | [ ] M-03 | `Server`, `ServerSetting`, `PrivateKey`, `StandaloneDocker`, `SwarmDocker`, `ServerHostScan`, `SslCertificate` | M-01 |
 | [ ] M-04 | `CloudProviderToken`, `CloudInitScript`, `DnsProviderZone`, `ManagedDnsRecord`, `ManagedDnsRecordReference` | M-03 |
@@ -270,7 +270,7 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [ ] X-03 | Secret managers: Doppler, Infisical, Vault | `app/Services/SecretManagers/`, `DopplerService.php`, `InfisicalService.php`, `VaultService.php` | Recorded HTTP fixtures | M-06 |
 | [ ] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
 | [ ] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
-| [ ] X-06 | Development tooling (`scripts/dev` works with the Go container) | `app/Actions/Development/`, `scripts/dev` | `./scripts/dev start` serves Go | F-01 |
+| [x] X-06 | Development tooling (`scripts/dev` works with the Go container) | `app/Actions/Development/`, `scripts/dev` | `./scripts/dev start` serves Go | F-01 |
 
 ---
 
