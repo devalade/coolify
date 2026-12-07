@@ -1,0 +1,112 @@
+[
+    {
+        "name": "heading one",
+        "markdown": "# Release notes\n",
+        "html": "<h1 class=\"text-xl font-bold dark:text-white mb-2\">Release notes</h1>\n"
+    },
+    {
+        "name": "heading two",
+        "markdown": "## Release notes\n",
+        "html": "<h2 class=\"text-lg font-semibold dark:text-white mb-2\">Release notes</h2>\n"
+    },
+    {
+        "name": "heading three",
+        "markdown": "### Release notes\n",
+        "html": "<h3 class=\"text-md font-semibold dark:text-white mb-1\">Release notes</h3>\n"
+    },
+    {
+        "name": "heading four",
+        "markdown": "#### Fixes\n",
+        "html": "<h4>Fixes</h4>\n"
+    },
+    {
+        "name": "paragraph",
+        "markdown": "A plain paragraph.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">A plain paragraph.</p>\n"
+    },
+    {
+        "name": "paragraph with inline formatting",
+        "markdown": "A paragraph with **bold**, *italic* and `code`.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">A paragraph with <strong class=\"font-semibold dark:text-white\">bold</strong>, <em class=\"italic dark:text-neutral-300\">italic</em> and <code class=\"bg-gray-100 dark:bg-coolgray-300 px-1 py-0.5 rounded text-sm\">code</code>.</p>\n"
+    },
+    {
+        "name": "two paragraphs",
+        "markdown": "First paragraph.\n\nSecond paragraph.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">First paragraph.</p>\n<p class=\"mb-2 dark:text-neutral-300\">Second paragraph.</p>\n"
+    },
+    {
+        "name": "soft line break",
+        "markdown": "First line\nsecond line\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">First line\nsecond line</p>\n"
+    },
+    {
+        "name": "unordered list",
+        "markdown": "- one\n- two\n- three\n",
+        "html": "<ul class=\"mb-2 ml-4 list-disc\">\n<li class=\"dark:text-neutral-300\">one</li>\n<li class=\"dark:text-neutral-300\">two</li>\n<li class=\"dark:text-neutral-300\">three</li>\n</ul>\n"
+    },
+    {
+        "name": "ordered list",
+        "markdown": "1. one\n2. two\n",
+        "html": "<ol class=\"mb-2 ml-4 list-decimal\">\n<li class=\"dark:text-neutral-300\">one</li>\n<li class=\"dark:text-neutral-300\">two</li>\n</ol>\n"
+    },
+    {
+        "name": "list with formatting",
+        "markdown": "- **New:** a thing\n- `--flag` support\n",
+        "html": "<ul class=\"mb-2 ml-4 list-disc\">\n<li class=\"dark:text-neutral-300\"><strong class=\"font-semibold dark:text-white\">New:</strong> a thing</li>\n<li class=\"dark:text-neutral-300\"><code class=\"bg-gray-100 dark:bg-coolgray-300 px-1 py-0.5 rounded text-sm\">--flag</code> support</li>\n</ul>\n"
+    },
+    {
+        "name": "fenced code",
+        "markdown": "```\nphp artisan up\n```\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\"><code class=\"bg-gray-100 dark:bg-coolgray-300 px-1 py-0.5 rounded text-sm\">php artisan up\n</code></pre>\n"
+    },
+    {
+        "name": "markdown link",
+        "markdown": "See [the docs](https://coolify.io/docs) now.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">See <a href=\"https://coolify.io/docs\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">the docs</a> now.</p>\n"
+    },
+    {
+        "name": "plain url",
+        "markdown": "Visit https://coolify.io/docs now.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">Visit <a href=\"https://coolify.io/docs\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">https://coolify.io/docs</a> now.</p>\n"
+    },
+    {
+        "name": "plain url with query",
+        "markdown": "Open https://example.test/?a=1&b=2 today.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">Open <a href=\"https://example.test/?a=1&amp;b=2\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">https://example.test/?a=1&amp;b=2</a> today.</p>\n"
+    },
+    {
+        "name": "link followed by plain url",
+        "markdown": "[Docs](https://coolify.io/docs) and https://example.test\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\"><a href=\"https://coolify.io/docs\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">Docs</a> and <a href=\"https://example.test\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">https://example.test</a></p>\n"
+    },
+    {
+        "name": "html characters",
+        "markdown": "Use a < b & c > d, said \"the user\".\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">Use a &lt; b &amp; c &gt; d, said &quot;the user&quot;.</p>\n"
+    },
+    {
+        "name": "heading with code",
+        "markdown": "## Use `laravel new`\n",
+        "html": "<h2 class=\"text-lg font-semibold dark:text-white mb-2\">Use <code class=\"bg-gray-100 dark:bg-coolgray-300 px-1 py-0.5 rounded text-sm\">laravel new</code></h2>\n"
+    },
+    {
+        "name": "unicode text",
+        "markdown": "Am\u00e9liorations et correctifs, c\u00f4t\u00e9 serveur \u2014 pr\u00eat.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">Am\u00e9liorations et correctifs, c\u00f4t\u00e9 serveur \u2014 pr\u00eat.</p>\n"
+    },
+    {
+        "name": "brackets without a link",
+        "markdown": "[important] read [the docs](https://coolify.io/docs) first.\n",
+        "html": "<p class=\"mb-2 dark:text-neutral-300\">[important] read <a href=\"https://coolify.io/docs\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">the docs</a> first.</p>\n"
+    },
+    {
+        "name": "mixed document",
+        "markdown": "## Added\n\n- A new **Dashboard** widget\n- Faster builds, see [docs](https://coolify.io/docs)\n\n```\ncomposer update\n```\n\nThanks to everyone at https://coolify.io.\n",
+        "html": "<h2 class=\"text-lg font-semibold dark:text-white mb-2\">Added</h2>\n<ul class=\"mb-2 ml-4 list-disc\">\n<li class=\"dark:text-neutral-300\">A new <strong class=\"font-semibold dark:text-white\">Dashboard</strong> widget</li>\n<li class=\"dark:text-neutral-300\">Faster builds, see <a href=\"https://coolify.io/docs\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">docs</a></li>\n</ul>\n<p class=\"mb-2 dark:text-neutral-300\"><code class=\"bg-gray-100 dark:bg-coolgray-300 px-1 py-0.5 rounded text-sm\">composer update\n</code></pre>\n<p class=\"mb-2 dark:text-neutral-300\">Thanks to everyone at <a href=\"https://coolify.io.\" class=\"text-blue-500 hover:text-blue-600 underline\" target=\"_blank\" rel=\"noopener\">https://coolify.io.</a></p>\n"
+    },
+    {
+        "name": "empty",
+        "markdown": "",
+        "html": ""
+    }
+]
