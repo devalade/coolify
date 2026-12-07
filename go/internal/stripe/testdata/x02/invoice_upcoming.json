@@ -1,0 +1,16 @@
+{
+  "id": "in_upcoming",
+  "object": "invoice",
+  "status": "draft",
+  "customer": "cus_x02",
+  "subscription": "sub_x02",
+  "subtotal": 4000,
+  "tax": 800,
+  "amount_due": 1200,
+  "total": 4800,
+  "total_tax_amounts": [{"amount": 800, "tax_rate": "txr_x02"}],
+  "lines": {"data": [
+    {"amount": 4000, "proration": false},
+    {"amount": -800, "proration": true}
+  ]}
+}

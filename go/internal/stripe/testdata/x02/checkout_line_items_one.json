@@ -1,0 +1,7 @@
+{
+  "object": "list",
+  "data": [
+    {"id": "li_x02", "object": "item", "quantity": 2, "price": {"id": "price_monthly", "object": "price", "currency": "usd", "recurring": {"interval": "month"}}}
+  ],
+  "has_more": false
+}

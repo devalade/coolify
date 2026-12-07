@@ -1,0 +1,6 @@
+{
+  "id": "re_x02",
+  "object": "refund",
+  "status": "succeeded",
+  "payment_intent": "pi_x02"
+}

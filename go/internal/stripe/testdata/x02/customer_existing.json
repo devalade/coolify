@@ -1,0 +1,6 @@
+{
+  "id": "cus_x02",
+  "object": "customer",
+  "email": "owner@example.com",
+  "metadata": {"team_id": "1"}
+}

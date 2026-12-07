@@ -1,0 +1,12 @@
+{
+  "id": "in_x02",
+  "object": "invoice",
+  "status": "paid",
+  "paid": true,
+  "customer": "cus_x02",
+  "subscription": "sub_x02",
+  "payment_intent": "pi_x02",
+  "amount_paid": 4800,
+  "created": 1790000000,
+  "lines": {"data": [{"amount": 4000, "proration": false}]}
+}

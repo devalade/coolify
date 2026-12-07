@@ -1,0 +1,13 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "sub_x02",
+      "object": "subscription",
+      "status": "past_due",
+      "customer": "cus_x02",
+      "items": {"data": []}
+    }
+  ],
+  "has_more": false
+}

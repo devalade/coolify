@@ -1,0 +1,5 @@
+{
+  "id": "bps_x02",
+  "object": "billing_portal.session",
+  "url": "https://billing.stripe.test/session/bps_x02"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "txr_x02",
+  "object": "tax_rate",
+  "display_name": "VAT",
+  "jurisdiction": "FR",
+  "percentage": 20.0
+}

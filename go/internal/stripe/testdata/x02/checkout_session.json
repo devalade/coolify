@@ -1,0 +1,10 @@
+{
+  "id": "cs_x02",
+  "object": "checkout.session",
+  "mode": "subscription",
+  "status": "open",
+  "url": "https://checkout.stripe.test/cs_x02",
+  "customer": "cus_x02",
+  "expires_at": 1800000000,
+  "after_expiration": {"recovery": {"url": "https://checkout.stripe.test/recover/cs_x02"}}
+}

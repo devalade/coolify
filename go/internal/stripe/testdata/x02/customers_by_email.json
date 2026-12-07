@@ -1,0 +1,5 @@
+{
+  "object": "list",
+  "data": [{"id": "cus_x02", "object": "customer", "email": "owner@example.com"}],
+  "has_more": false
+}

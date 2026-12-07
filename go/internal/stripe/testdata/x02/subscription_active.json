@@ -1,0 +1,13 @@
+{
+  "id": "sub_x02",
+  "object": "subscription",
+  "status": "active",
+  "customer": "cus_x02",
+  "cancel_at_period_end": false,
+  "start_date": 1790000000,
+  "current_period_end": 1792592000,
+  "metadata": {"team_id": "1"},
+  "items": {"data": [
+    {"id": "si_x02", "quantity": 2, "subscription": "sub_x02", "price": {"id": "price_monthly", "currency": "usd", "lookup_key": "dynamic-monthly", "recurring": {"interval": "month"}}}
+  ]}
+}
