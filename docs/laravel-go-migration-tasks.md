@@ -48,7 +48,7 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | [x] F-09 | PHP↔Go job bridge (DB table or internal HTTP, signed) | — | `go/internal/bridge/` + one small PHP class | PHP dispatches, Go job runs once; retries are idempotent | F-02 |
 | [x] F-10 | CI runs `e2e/api` against both stacks | `e2e/playwright.config.ts` | CI workflow | Both runs reported per spec | F-06 |
 | [x] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
-| [ ] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
+| [x] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
 
 ---
 
@@ -61,12 +61,12 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] M-01 | `User`, `Team`, `TeamInvitation`, `PersonalAccessToken`, `InstanceSettings` (row id `0` is the instance) | F-03, F-11 |
 | [x] M-02 | `Project`, `ProjectSetting`, `Environment`, `Tag`, `Star`, `ResourceLink`, `UserChangelogRead` | M-01 |
 | [x] M-03 | `Server`, `ServerSetting`, `PrivateKey`, `StandaloneDocker`, `SwarmDocker`, `ServerHostScan`, `SslCertificate` | M-01 |
-| [ ] M-04 | `CloudProviderToken`, `CloudInitScript`, `DnsProviderZone`, `ManagedDnsRecord`, `ManagedDnsRecordReference` | M-03 |
-| [ ] M-05 | `Application`, `ApplicationSetting`, `ApplicationPreview`, `ApplicationDeploymentQueue` | M-02, M-03 |
+| [x] M-04 | `CloudProviderToken`, `CloudInitScript`, `DnsProviderZone`, `ManagedDnsRecord`, `ManagedDnsRecordReference` | M-03 |
+| [x] M-05 | `Application`, `ApplicationSetting`, `ApplicationPreview`, `ApplicationDeploymentQueue` | M-02, M-03 |
 | [ ] M-06 | `EnvironmentVariable`, `SharedEnvironmentVariable`, `LocalFileVolume`, `LocalPersistentVolume`, `SecretManagerLink` (polymorphic owners) | M-05 |
-| [ ] M-07 | `StandalonePostgresql`, `StandaloneMysql`, `StandaloneMariadb`, `StandaloneMongodb`, `StandaloneRedis` | M-02, M-03 |
+| [x] M-07 | `StandalonePostgresql`, `StandaloneMysql`, `StandaloneMariadb`, `StandaloneMongodb`, `StandaloneRedis` | M-02, M-03 |
 | [ ] M-08 | `StandaloneKeydb`, `StandaloneDragonfly`, `StandaloneClickhouse`, `StandaloneSqlite` | M-07 |
-| [ ] M-09 | `Service`, `ServiceApplication`, `ServiceDatabase` | M-02, M-03 |
+| [x] M-09 | `Service`, `ServiceApplication`, `ServiceDatabase` | M-02, M-03 |
 | [ ] M-10 | `S3Storage`, `ScheduledDatabaseBackup`, `ScheduledDatabaseBackupExecution`, `DatabaseBackupS3Replica`, `ScheduledVolumeBackup`, `ScheduledVolumeBackupExecution`, `VolumeBackupS3Replica` | M-07 |
 | [ ] M-11 | `ScheduledTask`, `ScheduledTaskExecution`, `ScheduledJobState`, `ScheduledJobDelivery`, `DockerCleanupExecution` | M-05 |
 | [x] M-12 | `GithubApp`, `GitlabApp`, `GiteaApp`, `GithubRunnerConfig`, `GithubRunnerExecution` | M-01 |
@@ -82,7 +82,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 
 | ID | Task | PHP sources | Go target | Gate | Needs |
 | --- | --- | --- | --- | --- | --- |
-| [ ] P-01 | SSH: connect, multiplexing, run command, stream output, timeouts | `bootstrap/helpers/remoteProcess.php`, `app/Support/RemoteProcessCommand.php`, `app/Actions/CoolifyTask/` | `go/internal/ssh/` | Runs against `e2e/ssh-target.sh` | M-03 |
+| [x] P-01 | SSH: connect, multiplexing, run command, stream output, timeouts | `bootstrap/helpers/remoteProcess.php`, `app/Support/RemoteProcessCommand.php`, `app/Actions/CoolifyTask/` | `go/internal/ssh/` | Runs against `e2e/ssh-target.sh` | M-03 |
 | [ ] P-02 | SFTP / FTPS / WebDAV filesystems | `app/Support/Sftp*`, `Ftps*`, `WebdavFilesystemAdapter.php`, `AtomicFilesystem.php` | `go/internal/remotefs/` | Read/write/delete test on the SSH target | P-01 |
 | [ ] P-03 | Docker command helpers | `bootstrap/helpers/docker.php`, `app/Services/DockerImageParser.php`, `DockerRegistryLogins.php` | `go/internal/docker/` | Table tests from PHP outputs (fixtures) | P-01 |
 | [x] P-04 | Domains, URLs, FQDN, ports | `bootstrap/helpers/domains.php`, `app/Support/Domain*`, `ValidationPatterns.php` | `go/internal/domains/` | Fixture table tests | — |
@@ -92,9 +92,9 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [ ] P-08 | Every template in `templates/compose` parses | — | — | Parser harness over all templates | P-06 |
 | [ ] P-09 | Environment variable resolution and magic variables | `bootstrap/helpers/shared.php` (env parts), `app/Support/RemoteSecretReferences.php` | `go/internal/envvars/` | Parser fixtures with magic variables | P-06 |
 | [x] P-10 | Mail transports (SMTP presets, Resend) | `app/Support/SmtpPresets.php`, `SmtpTransportFactory.php`, `bootstrap/helpers/email.php` | `go/internal/mail/` | Sends to Mailpit in dev | F-02 |
-| [ ] P-11 | Audit log | `bootstrap/helpers/audit.php`, `AuditEvent` usage | `go/internal/audit/` | Same rows written for 3 sample actions | M-15 |
+| [x] P-11 | Audit log | `bootstrap/helpers/audit.php`, `AuditEvent` usage | `go/internal/audit/` | Same rows written for 3 sample actions | M-15 |
 | [x] P-12 | Version and update helpers | `bootstrap/helpers/versions.php`, `app/Services/CoolifyUpgradeStatus.php`, `ChangelogService.php` | `go/internal/versions/` | Table tests | — |
-| [ ] P-13 | Git provider helpers (GitHub app JWT, GitLab, Gitea APIs) | `bootstrap/helpers/github.php`, `gitlab.php`, `gitea.php`, `app/Auth/GitlabProvider.php` | `go/internal/git/` | Recorded HTTP fixtures | M-12 |
+| [x] P-13 | Git provider helpers (GitHub app JWT, GitLab, Gitea APIs) | `bootstrap/helpers/github.php`, `gitlab.php`, `gitea.php`, `app/Auth/GitlabProvider.php` | `go/internal/git/` | Recorded HTTP fixtures | M-12 |
 | [ ] P-14 | Resource status aggregation | `app/Services/ContainerStatusAggregator.php`, `ResourceStatusRefresher.php`, `RestartCountTracker.php` | `go/internal/status/` | Table tests | M-16 |
 | [ ] P-15 | Backups support (compression, file validation, ClickHouse command, Postgres user) | `app/Support/BackupCompression.php`, `DatabaseBackupFileValidator.php`, `ClickhouseBackupCommand.php`, `PostgresUser.php`, `app/Services/RcloneTransfer.php` | `go/internal/backup/` | Table tests | P-03 |
 
@@ -199,7 +199,7 @@ Gate: for each notification, the rendered message per channel equals the PHP out
 
 | ID | Task | PHP sources | Needs |
 | --- | --- | --- | --- |
-| [ ] N-01 | Channel framework, throttling, per-team settings | `app/Notifications/Channels/`, `Dto/`, `ThrottledNotification`, `bootstrap/helpers/notifications.php` | M-13 |
+| [x] N-01 | Channel framework, throttling, per-team settings | `app/Notifications/Channels/`, `Dto/`, `ThrottledNotification`, `bootstrap/helpers/notifications.php` | M-13 |
 | [ ] N-02 | Email channel + transactional emails | `EmailChannel`, `TransactionalEmailChannel`, `TransactionalEmails/`, `SendVerificationEmailJob` | N-01, P-10 |
 | [ ] N-03 | Discord, Slack | `DiscordChannel`, `SlackChannel`, `SendMessageToDiscordJob`, `SendMessageToSlackJob` | N-01 |
 | [ ] N-04 | Telegram, Pushover, Webhook | channels + `SendMessageTo*Job`, `SendWebhookJob` | N-01 |
@@ -266,7 +266,7 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
 | [ ] X-01 | Cloud providers: Hetzner, DigitalOcean, Vultr, Hostinger | `app/Services/{Hetzner,DigitalOcean,Vultr,Hostinger}Service.php`, `ServerCloudProviderStatusCheckJob`, `ValidateNewCloudServerJob` | Recorded HTTP fixtures | M-04 |
-| [ ] X-02 | Stripe billing | `app/Actions/Stripe/`, `bootstrap/helpers/subscriptions.php`, `Subscription*Job`, `VerifyStripeSubscriptionStatusJob`, `UpdateStripeCustomerEmailJob` | Stripe test-mode fixtures | M-15 |
+| [x] X-02 | Stripe billing | `app/Actions/Stripe/`, `bootstrap/helpers/subscriptions.php`, `Subscription*Job`, `VerifyStripeSubscriptionStatusJob`, `UpdateStripeCustomerEmailJob` | Stripe test-mode fixtures | M-15 |
 | [ ] X-03 | Secret managers: Doppler, Infisical, Vault | `app/Services/SecretManagers/`, `DopplerService.php`, `InfisicalService.php`, `VaultService.php` | Recorded HTTP fixtures | M-06 |
 | [ ] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
 | [ ] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
