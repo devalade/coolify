@@ -1,0 +1,11 @@
+/app
+/bootstrap/ssr
+/node_modules
+/public/build
+/public/hot
+/.vite
+/.git
+/storage/framework
+/storage/logs
+.env
+.env.*

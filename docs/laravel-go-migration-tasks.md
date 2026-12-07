@@ -37,7 +37,7 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 
 | ID | Task | PHP sources | Go target | Gate | Needs |
 | --- | --- | --- | --- | --- | --- |
-| [ ] F-01 | Create the Laravel Go app, Dockerfile, CI build | `docker/`, `docker-compose*.yml` | repo root `go/` | `go build` in CI, image starts, `/up` returns 200 | — |
+| [x] F-01 | Create the Laravel Go app, Dockerfile, CI build | `docker/`, `docker-compose*.yml` | repo root `go/` | `go build` in CI, image starts, `/up` returns 200 | — |
 | [ ] F-02 | Read config from the existing `.env` (DB, Redis, `APP_KEY`, mail, URLs) | `config/*.php` (only keys the app reads) | `go/config/` | Unit test: same `.env` gives same values as `php artisan config:show` | F-01 |
 | [ ] F-03 | Decrypt and encrypt Laravel PHP payloads (`APP_KEY`, AES-256-CBC, `iv`/`value`/`mac`, previous keys) | `app/Casts/EncryptedArrayCast.php`, `ReencryptWithAppKey` command | `go/internal/phpcrypt/` | Fixture file of 20 values encrypted by PHP, decrypted by Go; Go output decrypted by PHP | F-01 |
 | [ ] F-04 | Verify `$2y$` bcrypt password hashes | Fortify config | `go/internal/auth/hash` | Fixture hashes from PHP verify in Go | F-01 |
