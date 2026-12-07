@@ -1,0 +1,150 @@
+{
+    "generated_by": "Illuminate\\Hashing\\BcryptHasher",
+    "php_version": "8.4.20",
+    "cases": [
+        {
+            "name": "bcrypt-12-plain",
+            "password": "correct horse battery staple",
+            "hash": "$2y$12$ttCHLW1vfl0VmGmGhMOW1udqx.fBMHco520ofn51m/P0WMMNvsTGe",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-04-plain",
+            "password": "correct horse battery staple",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-10-plain",
+            "password": "correct horse battery staple",
+            "hash": "$2y$10$7mml44u.mQOHrbgCd5W7COfxZM67eAkOVQAMueglpnTruwyK/61ja",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-04-empty-password",
+            "password": "",
+            "hash": "$2y$04$DDfAKCDHIm.jYNC00awKlOLLkZ7uk92gedEPCpQLFZ7.tvsdOhvv2",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-04-unicode",
+            "password": "pässwörd🔒",
+            "hash": "$2y$04$YmYa2A.2woT4zW0pn5niJ.RCxwgKVQ8k3xuaLQ7xm8XfT.YjSc.Ea",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-04-wrong-password",
+            "password": "Correct horse battery staple",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        },
+        {
+            "name": "bcrypt-04-trailing-space",
+            "password": "correct horse battery staple ",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        },
+        {
+            "name": "bcrypt-04-prefix-of-password",
+            "password": "correct horse",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        },
+        {
+            "name": "bcrypt-legacy-2a",
+            "password": "correct horse battery staple",
+            "hash": "$2a$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-legacy-2b",
+            "password": "correct horse battery staple",
+            "hash": "$2b$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-72-bytes",
+            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "hash": "$2y$04$p/oiooHm6dsoNJQtQpO/nuiTM4dtbNSdVu35HeZ.O/v075f1nRT7O",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-72-bytes-plus-suffix",
+            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaignored",
+            "hash": "$2y$04$9aOSIIpyB0s0qdvtXaPh6.l9r.Qb44k5mXkYh4WVVdO4B3N7SibQW",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-100-bytes",
+            "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "hash": "$2y$04$kxMaUmIVKA3HtMb8agHnrOIZs14wRv8rKhMLoMwUlzaCZdEo/mieO",
+            "php_verify": true
+        },
+        {
+            "name": "bcrypt-100-bytes-first-72",
+            "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "hash": "$2y$04$XQ1uOGDnNCOv4JSog7wXDeL/vjxZ9jZ7OiKebQ2FFHMmHe0H72GQy",
+            "php_verify": true
+        },
+        {
+            "name": "malformed-empty-hash",
+            "password": "correct horse battery staple",
+            "hash": "",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-plain-text",
+            "password": "secret",
+            "hash": "secret",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-no-salt",
+            "password": "correct horse battery staple",
+            "hash": "$2y$04$",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-truncated",
+            "password": "correct horse battery staple",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwB",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-cost-03",
+            "password": "correct horse battery staple",
+            "hash": "$2y$03$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-cost-32",
+            "password": "correct horse battery staple",
+            "hash": "$2y$32$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-uppercase-prefix",
+            "password": "correct horse battery staple",
+            "hash": "$2Y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-trailing-newline",
+            "password": "correct horse battery staple",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da\n",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-trailing-space",
+            "password": "correct horse battery staple",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRs7/uun9ZwBAEEs4mX5da ",
+            "php_verify": false
+        },
+        {
+            "name": "malformed-changed-digest",
+            "password": "correct horse battery staple",
+            "hash": "$2y$04$FsclLw8FjwEerEkUZsYSrO9iTu430TEeRA7/uun9ZwBAEEs4mX5da",
+            "php_verify": false
+        }
+    ]
+}
