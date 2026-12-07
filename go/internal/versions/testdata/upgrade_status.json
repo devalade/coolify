@@ -1,0 +1,321 @@
+{
+    "status": [
+        {
+            "name": "empty",
+            "content": "",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "none",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "whitespace",
+            "content": "  \n",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "none",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "step one",
+            "content": "1|Downloading configuration files|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 1,
+                "message": "Downloading configuration files",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "step five recent",
+            "content": "5|Starting new containers|2026-12-07T11:59:30+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 5,
+                "message": "Starting new containers",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "stale",
+            "content": "3|Pulling Docker images|2026-12-07T11:40:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "none",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "future timestamp",
+            "content": "2|Updating environment|2026-12-07T12:05:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 2,
+                "message": "Updating environment",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "step six target reached",
+            "content": "6|Upgrade complete|2026-12-07T11:59:00+00:00",
+            "running_version": "4.6.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "complete",
+                "step": 6,
+                "message": "Upgrade complete",
+                "running_version": "4.6.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "step six target newer",
+            "content": "6|Upgrade complete|2026-12-07T11:59:00+00:00",
+            "running_version": "4.7.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "complete",
+                "step": 6,
+                "message": "Upgrade complete",
+                "running_version": "4.7.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "step six waiting",
+            "content": "6|Upgrade complete|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 6,
+                "message": "Waiting for Coolify 4.6.0 to come online...",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "step six non-numeric target",
+            "content": "6|Upgrade complete|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "latest",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "complete",
+                "step": 6,
+                "message": "Upgrade complete",
+                "running_version": "4.5.0",
+                "target_version": "latest"
+            }
+        },
+        {
+            "name": "error",
+            "content": "error|Pull failed|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "error",
+                "step": 0,
+                "message": "Pull failed",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "malformed status",
+            "content": "nonsense",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "none",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "invalid timestamp",
+            "content": "1|x|not-a-date",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "none",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "non-numeric step",
+            "content": "abc|Starting|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 0,
+                "message": "Starting",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "prefixed step",
+            "content": "3abc|Pulling|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 3,
+                "message": "Pulling",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "extra separators",
+            "content": "2|Updating|extra|2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "none",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "padded content",
+            "content": "  4|Stopping containers|2026-12-07T11:59:00+00:00  ",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 4,
+                "message": "Stopping containers",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        },
+        {
+            "name": "empty message",
+            "content": "2||2026-12-07T11:59:00+00:00",
+            "running_version": "4.5.0",
+            "target_version": "4.6.0",
+            "now": "2026-12-07T12:00:00+00:00",
+            "stale_minutes": 10,
+            "expected": {
+                "status": "in_progress",
+                "step": 2,
+                "message": "",
+                "running_version": "4.5.0",
+                "target_version": "4.6.0"
+            }
+        }
+    ],
+    "running": [
+        {
+            "content": "1|Downloading|2026-12-07T11:59:00+00:00",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": true
+        },
+        {
+            "content": "5|Starting|2026-12-07T11:45:01+00:00",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": true
+        },
+        {
+            "content": "2|x|2026-12-07T11:44:00+00:00",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": false
+        },
+        {
+            "content": "6|x|2026-12-07T11:59:00+00:00",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": false
+        },
+        {
+            "content": "error|x|2026-12-07T11:59:00+00:00",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": false
+        },
+        {
+            "content": "01|x|2026-12-07T11:59:00+00:00",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": false
+        },
+        {
+            "content": "3|x|nope",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": false
+        },
+        {
+            "content": "3|x",
+            "now": "2026-12-07T12:00:00+00:00",
+            "expected": false
+        }
+    ],
+    "commands": [
+        {
+            "expected": "",
+            "line": "error|Failed|2026-12-07T12:00:00+00:00",
+            "command": "sh -c 'if command -v flock >/dev/null 2>&1; then exec 9>\"$2\"; flock -w 10 9 || exit 1; fi; if [ \"$(cat \"$1\" 2>/dev/null)\" = \"$(printf %s \"$3\" | base64 -d)\" ]; then printf %s \"$4\" | base64 -d > \"$1\"; echo >> \"$1\"; fi' _ '/data/coolify/source/.upgrade-status' '/data/coolify/source/.upgrade-status.lock' '' 'ZXJyb3J8RmFpbGVkfDIwMjYtMTItMDdUMTI6MDA6MDArMDA6MDA='"
+        },
+        {
+            "expected": "1|Downloading|2026-12-07T11:59:00+00:00",
+            "line": "error|Pull failed|2026-12-07T12:00:00+00:00",
+            "command": "sh -c 'if command -v flock >/dev/null 2>&1; then exec 9>\"$2\"; flock -w 10 9 || exit 1; fi; if [ \"$(cat \"$1\" 2>/dev/null)\" = \"$(printf %s \"$3\" | base64 -d)\" ]; then printf %s \"$4\" | base64 -d > \"$1\"; echo >> \"$1\"; fi' _ '/data/coolify/source/.upgrade-status' '/data/coolify/source/.upgrade-status.lock' 'MXxEb3dubG9hZGluZ3wyMDI2LTEyLTA3VDExOjU5OjAwKzAwOjAw' 'ZXJyb3J8UHVsbCBmYWlsZWR8MjAyNi0xMi0wN1QxMjowMDowMCswMDowMA=='"
+        },
+        {
+            "expected": "2|It's updating|2026-12-07T11:59:00+00:00",
+            "line": "error|It's broken|2026-12-07T12:00:00+00:00",
+            "command": "sh -c 'if command -v flock >/dev/null 2>&1; then exec 9>\"$2\"; flock -w 10 9 || exit 1; fi; if [ \"$(cat \"$1\" 2>/dev/null)\" = \"$(printf %s \"$3\" | base64 -d)\" ]; then printf %s \"$4\" | base64 -d > \"$1\"; echo >> \"$1\"; fi' _ '/data/coolify/source/.upgrade-status' '/data/coolify/source/.upgrade-status.lock' 'MnxJdCdzIHVwZGF0aW5nfDIwMjYtMTItMDdUMTE6NTk6MDArMDA6MDA=' 'ZXJyb3J8SXQncyBicm9rZW58MjAyNi0xMi0wN1QxMjowMDowMCswMDowMA=='"
+        }
+    ]
+}
