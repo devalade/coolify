@@ -1,0 +1,300 @@
+{
+    "events": [
+        {
+            "go": "ApplicationConfigurationChanged",
+            "name": "App\\Events\\ApplicationConfigurationChanged",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "ApplicationStatusChanged",
+            "name": "App\\Events\\ApplicationStatusChanged",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "ApplicationStopFailed",
+            "name": "App\\Events\\ApplicationStopFailed",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "payload": "<encrypted>",
+                "socket": null
+            }
+        },
+        {
+            "go": "BackupCreated",
+            "name": "App\\Events\\BackupCreated",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "CloudflareTunnelChanged",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "CloudflareTunnelConfigured",
+            "name": "App\\Events\\CloudflareTunnelConfigured",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "DatabaseImportFinished",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "DatabaseProxyStopped",
+            "name": "App\\Events\\DatabaseProxyStopped",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "DatabaseStatusChanged",
+            "name": "App\\Events\\DatabaseStatusChanged",
+            "channels": [
+                "private-user.42"
+            ],
+            "payload": {
+                "userId": 42,
+                "socket": null
+            }
+        },
+        {
+            "go": "DnsRecordConfigurationFinished",
+            "name": "App\\Events\\DnsRecordConfigurationFinished",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "payload": "<encrypted>",
+                "socket": null
+            }
+        },
+        {
+            "go": "DockerCleanupDone",
+            "name": "App\\Events\\DockerCleanupDone",
+            "channels": [
+                "private-team.3"
+            ],
+            "payload": {
+                "executionId": 55,
+                "serverId": 9,
+                "status": "done",
+                "socket": null
+            }
+        },
+        {
+            "go": "FileStorageChanged",
+            "name": "App\\Events\\FileStorageChanged",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "ImageScanUpdated",
+            "name": "App\\Events\\ImageScanUpdated",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "resourceUuid": "app-uuid",
+                "scanUuid": "scan-uuid",
+                "final": true,
+                "socket": null
+            }
+        },
+        {
+            "go": "ImageScanUpdated",
+            "name": "App\\Events\\ImageScanUpdated",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "resourceUuid": "app-uuid",
+                "scanUuid": "scan-uuid",
+                "final": false,
+                "socket": null
+            }
+        },
+        {
+            "go": "ProxyStatusChanged",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "ProxyStatusChangedUI",
+            "name": "App\\Events\\ProxyStatusChangedUI",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "activityId": 77,
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "RestoreJobFinished",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "S3RestoreJobFinished",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "ScheduledTaskDone",
+            "name": "App\\Events\\ScheduledTaskDone",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "SentinelRestarted",
+            "name": "App\\Events\\SentinelRestarted",
+            "channels": [
+                "private-team.3"
+            ],
+            "payload": {
+                "version": "1.2.3",
+                "serverUuid": "srv-uuid",
+                "teamId": 3,
+                "socket": null
+            }
+        },
+        {
+            "go": "SentinelSynchronized",
+            "name": "App\\Events\\SentinelSynchronized",
+            "channels": [
+                "private-team.3"
+            ],
+            "payload": {
+                "serverUuid": "srv-uuid",
+                "teamId": 3,
+                "socket": null
+            }
+        },
+        {
+            "go": "ServerPackagesUpdateFinished",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "ServerPatchCheckFinished",
+            "name": "App\\Events\\ServerPatchCheckFinished",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "serverUuid": "srv-uuid",
+                "socket": null
+            }
+        },
+        {
+            "go": "ServerValidated",
+            "name": "App\\Events\\ServerValidated",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "serverUuid": "srv-uuid",
+                "socket": null
+            }
+        },
+        {
+            "go": "ServiceChecked",
+            "name": "App\\Events\\ServiceChecked",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "ServiceStartFinished",
+            "name": null,
+            "channels": [],
+            "payload": null
+        },
+        {
+            "go": "ServiceStatusChanged",
+            "name": "App\\Events\\ServiceStatusChanged",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "TestEvent",
+            "name": "App\\Events\\TestEvent",
+            "channels": [
+                "private-team.1"
+            ],
+            "payload": {
+                "teamId": 1,
+                "socket": null
+            }
+        },
+        {
+            "go": "TransferFinishChanged",
+            "name": "App\\Events\\TransferFinishChanged",
+            "channels": [
+                "private-team.3"
+            ],
+            "payload": {
+                "serverUuid": "srv-uuid",
+                "teamId": 3,
+                "socket": null
+            }
+        }
+    ]
+}
