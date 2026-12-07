@@ -41,7 +41,7 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | [x] F-02 | Read config from the existing `.env` (DB, Redis, `APP_KEY`, mail, URLs) | `config/*.php` (only keys the app reads) | `go/config/` | Unit test: same `.env` gives same values as `php artisan config:show` | F-01 |
 | [x] F-03 | Decrypt and encrypt Laravel PHP payloads (`APP_KEY`, AES-256-CBC, `iv`/`value`/`mac`, previous keys) | `app/Casts/EncryptedArrayCast.php`, `ReencryptWithAppKey` command | `go/internal/phpcrypt/` | Fixture file of 20 values encrypted by PHP, decrypted by Go; Go output decrypted by PHP | F-01 |
 | [x] F-04 | Verify `$2y$` bcrypt password hashes | Fortify config | `go/internal/auth/hash` | Fixture hashes from PHP verify in Go | F-01 |
-| [ ] F-05 | Sanctum token middleware (`personal_access_tokens`, SHA-256, abilities, expiry, team) | `ApiAbility`, `ApiAllowed`, `ApiIpAllowed`, `ApiSensitiveData`, `ThrottleFailedApiRequests`, `EnsureTokenBelongsToCurrentTeamMember` middleware | `go/middleware/api*` | `e2e/api/smoke.spec.ts` 401/403 cases pass against Go | F-02, M-01 |
+| [x] F-05 | Sanctum token middleware (`personal_access_tokens`, SHA-256, abilities, expiry, team) | `ApiAbility`, `ApiAllowed`, `ApiIpAllowed`, `ApiSensitiveData`, `ThrottleFailedApiRequests`, `EnsureTokenBelongsToCurrentTeamMember` middleware | `go/middleware/api*` | `e2e/api/smoke.spec.ts` 401/403 cases pass against Go | F-02, M-01 |
 | [x] F-06 | Proxy routing by path with a per-prefix flag | `docker-compose.prod.yml` | Traefik labels + `go/config/routing` | A flagged prefix reaches Go, others reach PHP | F-01 |
 | [x] F-07 | Go harness for golden fixtures (`tests/Fixtures/golden/**`) with the same transcript format | `tests/Golden/Support/GoldenHarness.php` (docblock = format) | `go/tests/golden/` | Harness loads every fixture and diffs a hand-written transcript | F-01 |
 | [x] F-08 | Go harness for parser fixtures (`tests/Fixtures/parser/**`) | `tests/Feature/ServiceParserReferenceTest.php` | `go/tests/parser/` | Harness loads fixtures and expected files | F-01 |
@@ -59,8 +59,8 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | ID | Models | Needs |
 | --- | --- | --- |
 | [x] M-01 | `User`, `Team`, `TeamInvitation`, `PersonalAccessToken`, `InstanceSettings` (row id `0` is the instance) | F-03, F-11 |
-| [ ] M-02 | `Project`, `ProjectSetting`, `Environment`, `Tag`, `Star`, `ResourceLink`, `UserChangelogRead` | M-01 |
-| [ ] M-03 | `Server`, `ServerSetting`, `PrivateKey`, `StandaloneDocker`, `SwarmDocker`, `ServerHostScan`, `SslCertificate` | M-01 |
+| [x] M-02 | `Project`, `ProjectSetting`, `Environment`, `Tag`, `Star`, `ResourceLink`, `UserChangelogRead` | M-01 |
+| [x] M-03 | `Server`, `ServerSetting`, `PrivateKey`, `StandaloneDocker`, `SwarmDocker`, `ServerHostScan`, `SslCertificate` | M-01 |
 | [ ] M-04 | `CloudProviderToken`, `CloudInitScript`, `DnsProviderZone`, `ManagedDnsRecord`, `ManagedDnsRecordReference` | M-03 |
 | [ ] M-05 | `Application`, `ApplicationSetting`, `ApplicationPreview`, `ApplicationDeploymentQueue` | M-02, M-03 |
 | [ ] M-06 | `EnvironmentVariable`, `SharedEnvironmentVariable`, `LocalFileVolume`, `LocalPersistentVolume`, `SecretManagerLink` (polymorphic owners) | M-05 |
@@ -69,10 +69,10 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [ ] M-09 | `Service`, `ServiceApplication`, `ServiceDatabase` | M-02, M-03 |
 | [ ] M-10 | `S3Storage`, `ScheduledDatabaseBackup`, `ScheduledDatabaseBackupExecution`, `DatabaseBackupS3Replica`, `ScheduledVolumeBackup`, `ScheduledVolumeBackupExecution`, `VolumeBackupS3Replica` | M-07 |
 | [ ] M-11 | `ScheduledTask`, `ScheduledTaskExecution`, `ScheduledJobState`, `ScheduledJobDelivery`, `DockerCleanupExecution` | M-05 |
-| [ ] M-12 | `GithubApp`, `GitlabApp`, `GiteaApp`, `GithubRunnerConfig`, `GithubRunnerExecution` | M-01 |
-| [ ] M-13 | `EmailNotificationSettings`, `DiscordNotificationSettings`, `SlackNotificationSettings`, `TelegramNotificationSettings`, `PushoverNotificationSettings`, `WebhookNotificationSettings`, `NotificationThrottle` | M-01 |
+| [x] M-12 | `GithubApp`, `GitlabApp`, `GiteaApp`, `GithubRunnerConfig`, `GithubRunnerExecution` | M-01 |
+| [x] M-13 | `EmailNotificationSettings`, `DiscordNotificationSettings`, `SlackNotificationSettings`, `TelegramNotificationSettings`, `PushoverNotificationSettings`, `WebhookNotificationSettings`, `NotificationThrottle` | M-01 |
 | [ ] M-14 | `ImageScan`, `ImageScanIgnore`, `ImageScanPolicy`, `ImageScanNotificationState`, `ImageSbom` | M-05 |
-| [ ] M-15 | `AuditEvent`, `IntegrationToken`, `OauthIdentity`, `OauthSetting`, `Subscription` | M-01 |
+| [x] M-15 | `AuditEvent`, `IntegrationToken`, `OauthIdentity`, `OauthSetting`, `Subscription` | M-01 |
 | [ ] M-16 | Morph map and shared resource interface (Application, Service, every Standalone*) | M-05..M-09 |
 | [ ] M-17 | Policies (`app/Policies/`, `app/Services/Access/`) as Go policies | M-16 |
 
