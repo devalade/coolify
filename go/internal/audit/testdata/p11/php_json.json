@@ -1,0 +1,47 @@
+{
+    "php_version": "8.4.20",
+    "cases": [
+        {
+            "name": "ascii",
+            "value": [
+                "api.auth.unauthenticated",
+                "203.0.113.9",
+                "forbidden",
+                "srv-uuid-1",
+                "ada@example.com",
+                null,
+                [
+                    "read",
+                    "write"
+                ]
+            ],
+            "json": "[\"api.auth.unauthenticated\",\"203.0.113.9\",\"forbidden\",\"srv-uuid-1\",\"ada@example.com\",null,[\"read\",\"write\"]]"
+        },
+        {
+            "name": "escaped",
+            "value": [
+                "quote\" slash/ back\\ newline\n tab\t",
+                "héllo ☃ 😀",
+                null,
+                null,
+                " Ada@Example.COM ",
+                21,
+                []
+            ],
+            "json": "[\"quote\\\" slash\\/ back\\\\ newline\\n tab\\t\",\"h\\u00e9llo \\u2603 \\ud83d\\ude00\",null,null,\" Ada@Example.COM \",21,[]]"
+        },
+        {
+            "name": "encoded",
+            "value": [
+                "webhook.github.signature_failed",
+                null,
+                "invalid_signature",
+                null,
+                "",
+                null,
+                null
+            ],
+            "json": "[\"webhook.github.signature_failed\",null,\"invalid_signature\",null,\"\",null,null]"
+        }
+    ]
+}
