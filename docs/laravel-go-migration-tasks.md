@@ -45,8 +45,8 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | [x] F-06 | Proxy routing by path with a per-prefix flag | `docker-compose.prod.yml` | Traefik labels + `go/config/routing` | A flagged prefix reaches Go, others reach PHP | F-01 |
 | [x] F-07 | Go harness for golden fixtures (`tests/Fixtures/golden/**`) with the same transcript format | `tests/Golden/Support/GoldenHarness.php` (docblock = format) | `go/tests/golden/` | Harness loads every fixture and diffs a hand-written transcript | F-01 |
 | [x] F-08 | Go harness for parser fixtures (`tests/Fixtures/parser/**`) | `tests/Feature/ServiceParserReferenceTest.php` | `go/tests/parser/` | Harness loads fixtures and expected files | F-01 |
-| [ ] F-09 | PHP↔Go job bridge (DB table or internal HTTP, signed) | — | `go/internal/bridge/` + one small PHP class | PHP dispatches, Go job runs once; retries are idempotent | F-02 |
-| [ ] F-10 | CI runs `e2e/api` against both stacks | `e2e/playwright.config.ts` | CI workflow | Both runs reported per spec | F-06 |
+| [x] F-09 | PHP↔Go job bridge (DB table or internal HTTP, signed) | — | `go/internal/bridge/` + one small PHP class | PHP dispatches, Go job runs once; retries are idempotent | F-02 |
+| [x] F-10 | CI runs `e2e/api` against both stacks | `e2e/playwright.config.ts` | CI workflow | Both runs reported per spec | F-06 |
 | [x] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
 | [ ] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
 
@@ -91,7 +91,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [ ] P-07 | Compose parser: applications | `bootstrap/helpers/parsers.php` (application part) | `go/internal/compose/` | `application-reference.yaml` identical | P-06 |
 | [ ] P-08 | Every template in `templates/compose` parses | — | — | Parser harness over all templates | P-06 |
 | [ ] P-09 | Environment variable resolution and magic variables | `bootstrap/helpers/shared.php` (env parts), `app/Support/RemoteSecretReferences.php` | `go/internal/envvars/` | Parser fixtures with magic variables | P-06 |
-| [ ] P-10 | Mail transports (SMTP presets, Resend) | `app/Support/SmtpPresets.php`, `SmtpTransportFactory.php`, `bootstrap/helpers/email.php` | `go/internal/mail/` | Sends to Mailpit in dev | F-02 |
+| [x] P-10 | Mail transports (SMTP presets, Resend) | `app/Support/SmtpPresets.php`, `SmtpTransportFactory.php`, `bootstrap/helpers/email.php` | `go/internal/mail/` | Sends to Mailpit in dev | F-02 |
 | [ ] P-11 | Audit log | `bootstrap/helpers/audit.php`, `AuditEvent` usage | `go/internal/audit/` | Same rows written for 3 sample actions | M-15 |
 | [x] P-12 | Version and update helpers | `bootstrap/helpers/versions.php`, `app/Services/CoolifyUpgradeStatus.php`, `ChangelogService.php` | `go/internal/versions/` | Table tests | — |
 | [ ] P-13 | Git provider helpers (GitHub app JWT, GitLab, Gitea APIs) | `bootstrap/helpers/github.php`, `gitlab.php`, `gitea.php`, `app/Auth/GitlabProvider.php` | `go/internal/git/` | Recorded HTTP fixtures | M-12 |
