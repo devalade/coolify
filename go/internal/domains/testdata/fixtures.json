@@ -1,0 +1,2057 @@
+{
+    "is_valid_domain_url": [
+        {
+            "input": null,
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "   ",
+            "want": false
+        },
+        {
+            "input": "https://example.com",
+            "want": true
+        },
+        {
+            "input": "http://sub.example.com:8080/path?q=1",
+            "want": true
+        },
+        {
+            "input": "https://myapp_service.example.com",
+            "want": true
+        },
+        {
+            "input": "http://my_app.example.com",
+            "want": true
+        },
+        {
+            "input": "https://a_b_c.example.com/path",
+            "want": true
+        },
+        {
+            "input": "https://example.com/a_b",
+            "want": true
+        },
+        {
+            "input": "HTTPS://EXAMPLE.COM",
+            "want": true
+        },
+        {
+            "input": "https://EXAMPLE.com/Mixed/Path?Token=ABC#Frag",
+            "want": true
+        },
+        {
+            "input": "not a url",
+            "want": false
+        },
+        {
+            "input": "example.com",
+            "want": false
+        },
+        {
+            "input": "ht_tp://example.com",
+            "want": false
+        },
+        {
+            "input": "ftp://example.com",
+            "want": false
+        },
+        {
+            "input": "javascript://example.com",
+            "want": false
+        },
+        {
+            "input": "data://example.com",
+            "want": false
+        },
+        {
+            "input": "//example.com",
+            "want": false
+        },
+        {
+            "input": "git.example.com:80",
+            "want": false
+        },
+        {
+            "input": "https://exa mple.com",
+            "want": false
+        },
+        {
+            "input": "https://ex\u00e4mple.com",
+            "want": false
+        },
+        {
+            "input": "https://-bad.com",
+            "want": false
+        },
+        {
+            "input": "https://.com",
+            "want": false
+        },
+        {
+            "input": "https://a..b.com",
+            "want": false
+        },
+        {
+            "input": "https://user:secret@git.example.com:80",
+            "want": true
+        },
+        {
+            "input": "https://user@example.com",
+            "want": true
+        },
+        {
+            "input": "https://user:pass@example.com/x",
+            "want": true
+        },
+        {
+            "input": "https://[::1]:8080",
+            "want": true
+        },
+        {
+            "input": "https://[::1]",
+            "want": true
+        },
+        {
+            "input": "https://192.0.2.10:8000",
+            "want": true
+        },
+        {
+            "input": "https://example.com:0",
+            "want": true
+        },
+        {
+            "input": "https://example.com:1",
+            "want": true
+        },
+        {
+            "input": "https://example.com:65535",
+            "want": true
+        },
+        {
+            "input": "https://example.com:65536",
+            "want": false
+        },
+        {
+            "input": "https://example.com/path with space",
+            "want": false
+        },
+        {
+            "input": "https://example.com/%20",
+            "want": true
+        },
+        {
+            "input": "https://example.com/\u00fc",
+            "want": false
+        },
+        {
+            "input": "https://example.com?x=\u00fc",
+            "want": false
+        },
+        {
+            "input": "https://example.com#\u00fc",
+            "want": false
+        },
+        {
+            "input": "https://\u4f8b\u5b50.\u6d4b\u8bd5",
+            "want": false
+        },
+        {
+            "input": "https://example.com.",
+            "want": true
+        },
+        {
+            "input": "https://.example.com",
+            "want": false
+        },
+        {
+            "input": "https://example.com:80:90",
+            "want": false
+        },
+        {
+            "input": "http://",
+            "want": false
+        },
+        {
+            "input": "https://:80",
+            "want": false
+        },
+        {
+            "input": "https://user:@example.com",
+            "want": true
+        },
+        {
+            "input": "https://:pass@example.com",
+            "want": true
+        },
+        {
+            "input": "https://example.com/a?b=c#d",
+            "want": true
+        },
+        {
+            "input": "https://example.com?a=1&b=2",
+            "want": true
+        },
+        {
+            "input": "https://example.com/;x",
+            "want": true
+        },
+        {
+            "input": "https://example.com/|x",
+            "want": true
+        },
+        {
+            "input": "https://example.com/a\\b",
+            "want": true
+        },
+        {
+            "input": "https://xn--mnchen-3ya.de",
+            "want": true
+        },
+        {
+            "input": "https://example.com//double",
+            "want": true
+        },
+        {
+            "input": "https://example.com?",
+            "want": true
+        },
+        {
+            "input": "https://example.com#",
+            "want": true
+        },
+        {
+            "input": "https://example.com:",
+            "want": true
+        },
+        {
+            "input": "HtTpS://example.com",
+            "want": true
+        },
+        {
+            "input": "https://example.com/foo/../bar",
+            "want": true
+        },
+        {
+            "input": "https://localhost",
+            "want": true
+        },
+        {
+            "input": "https://aaa",
+            "want": true
+        },
+        {
+            "input": "http://192.0.2.10",
+            "want": true
+        },
+        {
+            "input": "https://example.com:8080/",
+            "want": true
+        }
+    ],
+    "count_domains": [
+        {
+            "input": null,
+            "want": 0
+        },
+        {
+            "input": "",
+            "want": 0
+        },
+        {
+            "input": "   ",
+            "want": 0
+        },
+        {
+            "input": "https://app.coolify.io",
+            "want": 1
+        },
+        {
+            "input": " https://app.coolify.io ",
+            "want": 1
+        },
+        {
+            "input": "https://app.coolify.io,https://cloud.coolify.io/dashboard",
+            "want": 2
+        },
+        {
+            "input": "https://a.com, https://b.com , https://c.com",
+            "want": 3
+        },
+        {
+            "input": "https://a.com,,https://b.com,",
+            "want": 2
+        },
+        {
+            "input": ",,,",
+            "want": 0
+        }
+    ],
+    "domain_conflict_key": [
+        {
+            "input": "https://example.com",
+            "want": "example.com"
+        },
+        {
+            "input": "https://example.com/",
+            "want": "example.com"
+        },
+        {
+            "input": "https://example.com:3000",
+            "want": "example.com"
+        },
+        {
+            "input": "https://example.com:3000/",
+            "want": "example.com"
+        },
+        {
+            "input": "https://example.com:3000/path",
+            "want": "example.com/path"
+        },
+        {
+            "input": "HTTP://EXAMPLE.COM:8080/Path",
+            "want": "EXAMPLE.COM/Path"
+        },
+        {
+            "input": "http://example.com/path/",
+            "want": "example.com/path"
+        },
+        {
+            "input": "[::1]:8080",
+            "want": "[::1]"
+        },
+        {
+            "input": "http://[::1]:8080/path",
+            "want": "[::1]/path"
+        },
+        {
+            "input": "example.com",
+            "want": "example.com"
+        },
+        {
+            "input": "example.com:3000",
+            "want": "example.com"
+        },
+        {
+            "input": "https://",
+            "want": "https:/"
+        },
+        {
+            "input": "",
+            "want": ""
+        }
+    ],
+    "url_parts_split": [
+        {
+            "input": null,
+            "want": {
+                "scheme": "https",
+                "host": "",
+                "port": "",
+                "path": ""
+            }
+        },
+        {
+            "input": "",
+            "want": {
+                "scheme": "https",
+                "host": "",
+                "port": "",
+                "path": ""
+            }
+        },
+        {
+            "input": "http://app.example.com:8080/api?v=1#docs",
+            "want": {
+                "scheme": "http",
+                "host": "app.example.com",
+                "port": "8080",
+                "path": "/api?v=1#docs"
+            }
+        },
+        {
+            "input": "https://app.example.com:443",
+            "want": {
+                "scheme": "https",
+                "host": "app.example.com",
+                "port": "443",
+                "path": ""
+            }
+        },
+        {
+            "input": "https://app.example.com",
+            "want": {
+                "scheme": "https",
+                "host": "app.example.com",
+                "port": "",
+                "path": ""
+            }
+        },
+        {
+            "input": "https://app.example.com/",
+            "want": {
+                "scheme": "https",
+                "host": "app.example.com",
+                "port": "",
+                "path": "/"
+            }
+        },
+        {
+            "input": "https://app.example.com/api/",
+            "want": {
+                "scheme": "https",
+                "host": "app.example.com",
+                "port": "",
+                "path": "/api/"
+            }
+        },
+        {
+            "input": "git.example.com:80",
+            "want": {
+                "scheme": "https",
+                "host": "git.example.com",
+                "port": "80",
+                "path": ""
+            }
+        },
+        {
+            "input": "not-a-url",
+            "want": {
+                "scheme": "https",
+                "host": "",
+                "port": "",
+                "path": ""
+            }
+        },
+        {
+            "input": "example.com/path",
+            "want": {
+                "scheme": "https",
+                "host": "",
+                "port": "",
+                "path": ""
+            }
+        },
+        {
+            "input": "https://",
+            "want": {
+                "scheme": "https",
+                "host": "",
+                "port": "",
+                "path": ""
+            }
+        },
+        {
+            "input": "https://example.com?",
+            "want": {
+                "scheme": "https",
+                "host": "example.com",
+                "port": "",
+                "path": "?"
+            }
+        },
+        {
+            "input": "https://example.com#",
+            "want": {
+                "scheme": "https",
+                "host": "example.com",
+                "port": "",
+                "path": "#"
+            }
+        },
+        {
+            "input": "https://user:pass@host:80/p?q#f",
+            "want": {
+                "scheme": "https",
+                "host": "host",
+                "port": "80",
+                "path": "/p?q#f"
+            }
+        },
+        {
+            "input": "//example.com:80",
+            "want": {
+                "scheme": "https",
+                "host": "example.com",
+                "port": "80",
+                "path": ""
+            }
+        },
+        {
+            "input": "https://[::1]:8080/x",
+            "want": {
+                "scheme": "https",
+                "host": "[::1]",
+                "port": "8080",
+                "path": "/x"
+            }
+        },
+        {
+            "input": "FTP://example.com",
+            "want": {
+                "scheme": "https",
+                "host": "example.com",
+                "port": "",
+                "path": ""
+            }
+        }
+    ],
+    "url_parts_compose": [
+        {
+            "scheme": "https",
+            "host": "app.example.com",
+            "port": "3000",
+            "path": "api/v3",
+            "want": "https://app.example.com:3000/api/v3"
+        },
+        {
+            "scheme": "https",
+            "host": "app.example.com",
+            "port": null,
+            "path": "",
+            "want": "https://app.example.com"
+        },
+        {
+            "scheme": "http",
+            "host": "app.example.com",
+            "port": "",
+            "path": "",
+            "want": "http://app.example.com"
+        },
+        {
+            "scheme": "HTTPS",
+            "host": " example.com ",
+            "port": " 8080 ",
+            "path": "/path",
+            "want": "https://example.com:8080/path"
+        },
+        {
+            "scheme": "ftp",
+            "host": "example.com",
+            "port": "",
+            "path": "?x=1",
+            "want": "https://example.com?x=1"
+        },
+        {
+            "scheme": "https",
+            "host": "example.com",
+            "port": "",
+            "path": "#frag",
+            "want": "https://example.com#frag"
+        },
+        {
+            "scheme": "https",
+            "host": "",
+            "port": "",
+            "path": "",
+            "want": "https://"
+        },
+        {
+            "scheme": "  Http  ",
+            "host": "host",
+            "port": "443",
+            "path": "a/b/",
+            "want": "http://host:443/a/b/"
+        }
+    ],
+    "url_parts_has_dns_relevant_change": [
+        {
+            "old": "https://example.com",
+            "new": "https://example.com/path",
+            "want": false
+        },
+        {
+            "old": "https://example.com",
+            "new": "http://example.com",
+            "want": true
+        },
+        {
+            "old": "https://example.com",
+            "new": "https://www.example.com",
+            "want": true
+        },
+        {
+            "old": "https://EXAMPLE.com",
+            "new": "https://example.com",
+            "want": false
+        },
+        {
+            "old": "https://example.com:8080",
+            "new": "https://example.com:9090",
+            "want": false
+        },
+        {
+            "old": "https://example.com",
+            "new": "https://example.com",
+            "want": false
+        },
+        {
+            "old": "not-a-url",
+            "new": "not-a-url",
+            "want": false
+        },
+        {
+            "old": "not-a-url",
+            "new": "https://example.com",
+            "want": true
+        }
+    ],
+    "fqdn_without_port": [
+        {
+            "input": null,
+            "want": ""
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "   ",
+            "want": "   "
+        },
+        {
+            "input": "http://git.example.com:80",
+            "want": "http://git.example.com"
+        },
+        {
+            "input": "http://git.example.com:80/v1/realtime",
+            "want": "http://git.example.com/v1/realtime"
+        },
+        {
+            "input": "http://git.example.com",
+            "want": "http://git.example.com"
+        },
+        {
+            "input": "https://n8n.example.com:5678",
+            "want": "https://n8n.example.com"
+        },
+        {
+            "input": "http://user:secret@git.example.com:80",
+            "want": "http://git.example.com"
+        },
+        {
+            "input": "https://example.com/",
+            "want": "https://example.com"
+        },
+        {
+            "input": "https://example.com/a/",
+            "want": "https://example.com/a/"
+        },
+        {
+            "input": "https://example.com/a?b=1",
+            "want": "https://example.com/a"
+        },
+        {
+            "input": "https://example.com/a#f",
+            "want": "https://example.com/a"
+        },
+        {
+            "input": "not-a-url",
+            "want": "not-a-url"
+        },
+        {
+            "input": "git.example.com:80",
+            "want": "git.example.com:80"
+        }
+    ],
+    "host_without_port": [
+        {
+            "input": null,
+            "want": ""
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "   ",
+            "want": "   "
+        },
+        {
+            "input": "http://git.example.com:80",
+            "want": "git.example.com"
+        },
+        {
+            "input": "http://git.example.com:80/v1/realtime",
+            "want": "git.example.com/v1/realtime"
+        },
+        {
+            "input": "http://git.example.com",
+            "want": "git.example.com"
+        },
+        {
+            "input": "https://n8n.example.com:5678",
+            "want": "n8n.example.com"
+        },
+        {
+            "input": "http://user:secret@git.example.com:80",
+            "want": "git.example.com"
+        },
+        {
+            "input": "https://example.com/",
+            "want": "example.com"
+        },
+        {
+            "input": "https://example.com/a/",
+            "want": "example.com/a/"
+        },
+        {
+            "input": "https://example.com/a?b=1",
+            "want": "example.com/a"
+        },
+        {
+            "input": "https://example.com/a#f",
+            "want": "example.com/a"
+        },
+        {
+            "input": "not-a-url",
+            "want": "not-a-url"
+        },
+        {
+            "input": "git.example.com:80",
+            "want": "git.example.com"
+        }
+    ],
+    "first_domain_from_list": [
+        {
+            "input": null,
+            "want": ""
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "http://a.example.com:80,http://b.example.com:80",
+            "want": "http://a.example.com:80"
+        },
+        {
+            "input": "  https://only.example.com  ",
+            "want": "https://only.example.com"
+        },
+        {
+            "input": ",https://b.example.com",
+            "want": ""
+        },
+        {
+            "input": "https://a.example.com, https://b.example.com",
+            "want": "https://a.example.com"
+        }
+    ],
+    "domain_port_overrides_sorted": [
+        {
+            "input": null,
+            "want": []
+        },
+        {
+            "input": [],
+            "want": []
+        },
+        {
+            "input": {
+                "https://b.example.com": 9090,
+                "https://a.example.com": 8080
+            },
+            "want": {
+                "https://a.example.com": 8080,
+                "https://b.example.com": 9090
+            }
+        },
+        {
+            "input": {
+                "https://www.example.com": "8080",
+                "https://example.com": 3000
+            },
+            "want": {
+                "https://example.com": 3000,
+                "https://www.example.com": "8080"
+            }
+        }
+    ],
+    "domain_port_overrides_without_port": [
+        {
+            "input": "https://example.com:8080",
+            "want": "https://example.com"
+        },
+        {
+            "input": "https://example.com:8080/path",
+            "want": "https://example.com/path"
+        },
+        {
+            "input": "http://example.com",
+            "want": "http://example.com"
+        },
+        {
+            "input": "https://example.com/",
+            "want": "https://example.com/"
+        },
+        {
+            "input": "https://example.com/api/",
+            "want": "https://example.com/api/"
+        },
+        {
+            "input": "https://user:pass@example.com:8080/x",
+            "want": "https://example.com/x"
+        },
+        {
+            "input": "git.example.com:80",
+            "want": "https://git.example.com"
+        },
+        {
+            "input": "https://[::1]:8080/x",
+            "want": "https://[::1]/x"
+        },
+        {
+            "input": "not-a-url",
+            "want": "https://"
+        },
+        {
+            "input": "",
+            "want": "https://"
+        }
+    ],
+    "domain_port_overrides_normalize": [
+        {
+            "fqdn": "https://example.com,https://www.example.com",
+            "existing": {
+                "https://example.com": 8080
+            },
+            "want": {
+                "fqdn": "https://example.com,https://www.example.com",
+                "overrides": {
+                    "https://example.com": 8080,
+                    "https://www.example.com": 8080
+                }
+            }
+        },
+        {
+            "fqdn": "https://www.example.com,https://example.com",
+            "existing": {
+                "https://www.example.com": 8080
+            },
+            "want": {
+                "fqdn": "https://www.example.com,https://example.com",
+                "overrides": {
+                    "https://www.example.com": 8080,
+                    "https://example.com": 8080
+                }
+            }
+        },
+        {
+            "fqdn": "https://example.com,https://www.example.com",
+            "existing": {
+                "https://example.com": 8080,
+                "https://www.example.com": 9090
+            },
+            "want": {
+                "fqdn": "https://example.com,https://www.example.com",
+                "overrides": {
+                    "https://example.com": 8080,
+                    "https://www.example.com": 9090
+                }
+            }
+        },
+        {
+            "fqdn": "https://,https://example.com",
+            "existing": {
+                "https://": 3000,
+                "https://example.com": 8080
+            },
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 8080
+                }
+            }
+        },
+        {
+            "fqdn": "https://",
+            "existing": {
+                "https://": 3000
+            },
+            "want": {
+                "fqdn": null,
+                "overrides": null
+            }
+        },
+        {
+            "fqdn": null,
+            "existing": null,
+            "want": {
+                "fqdn": null,
+                "overrides": null
+            }
+        },
+        {
+            "fqdn": "",
+            "existing": {
+                "https://example.com": 8080
+            },
+            "want": {
+                "fqdn": null,
+                "overrides": null
+            }
+        },
+        {
+            "fqdn": "   ",
+            "existing": null,
+            "want": {
+                "fqdn": null,
+                "overrides": null
+            }
+        },
+        {
+            "fqdn": "https://example.com:3000",
+            "existing": null,
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 3000
+                }
+            }
+        },
+        {
+            "fqdn": "https://example.com:3000,https://example.com",
+            "existing": {
+                "https://example.com": 9090
+            },
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 9090
+                }
+            }
+        },
+        {
+            "fqdn": "https://example.com:0",
+            "existing": null,
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 0
+                }
+            }
+        },
+        {
+            "fqdn": "not-a-url",
+            "existing": null,
+            "want": {
+                "fqdn": null,
+                "overrides": null
+            }
+        },
+        {
+            "fqdn": "https://a.example.com/path,https://b.example.com/path",
+            "existing": {
+                "https://a.example.com/path": "8080"
+            },
+            "want": {
+                "fqdn": "https://a.example.com/path,https://b.example.com/path",
+                "overrides": {
+                    "https://a.example.com/path": 8080
+                }
+            }
+        },
+        {
+            "fqdn": "https://www.example.com/path,https://example.com/path",
+            "existing": {
+                "https://example.com/path": 7070
+            },
+            "want": {
+                "fqdn": "https://www.example.com/path,https://example.com/path",
+                "overrides": {
+                    "https://www.example.com/path": 7070,
+                    "https://example.com/path": 7070
+                }
+            }
+        },
+        {
+            "fqdn": "https://example.com,https://example.com:8080",
+            "existing": null,
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 8080
+                }
+            }
+        },
+        {
+            "fqdn": "https://example.com,https://example.com",
+            "existing": {
+                "https://example.com": 8080
+            },
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 8080
+                }
+            }
+        },
+        {
+            "fqdn": "https://example.com:65535,https://example.com:8080",
+            "existing": null,
+            "want": {
+                "fqdn": "https://example.com",
+                "overrides": {
+                    "https://example.com": 8080
+                }
+            }
+        }
+    ],
+    "normalize_compose_service_name": [
+        {
+            "input": "another-service",
+            "want": "another_service"
+        },
+        {
+            "input": "api.test",
+            "want": "api_test"
+        },
+        {
+            "input": "api",
+            "want": "api"
+        },
+        {
+            "input": "web_api",
+            "want": "web_api"
+        },
+        {
+            "input": "a-b.c_d",
+            "want": "a_b_c_d"
+        },
+        {
+            "input": "",
+            "want": ""
+        }
+    ],
+    "find_compose_service_name": [
+        {
+            "candidate": "another-service",
+            "names": [
+                "another-service",
+                "api.test",
+                "api"
+            ],
+            "want": "another-service"
+        },
+        {
+            "candidate": "another_service",
+            "names": [
+                "another-service",
+                "api.test",
+                "api"
+            ],
+            "want": "another-service"
+        },
+        {
+            "candidate": "api.test",
+            "names": [
+                "another-service",
+                "api.test",
+                "api"
+            ],
+            "want": "api.test"
+        },
+        {
+            "candidate": "api_test",
+            "names": [
+                "another-service",
+                "api.test",
+                "api"
+            ],
+            "want": "api.test"
+        },
+        {
+            "candidate": "missing",
+            "names": [
+                "another-service",
+                "api.test",
+                "api"
+            ],
+            "want": null
+        },
+        {
+            "candidate": "api-test",
+            "names": [
+                "api-test",
+                "api.test"
+            ],
+            "want": "api-test"
+        },
+        {
+            "candidate": "api_test",
+            "names": [
+                "api-test",
+                "api.test"
+            ],
+            "want": null
+        },
+        {
+            "candidate": "API_TEST",
+            "names": [
+                "api.test",
+                "web"
+            ],
+            "want": null
+        },
+        {
+            "candidate": "web",
+            "names": [
+                "another-service",
+                "api.test",
+                "web"
+            ],
+            "want": "web"
+        }
+    ],
+    "preferred_compose_service_names_from_domain_keys": [
+        {
+            "input": [
+                "web_api",
+                "web-api",
+                "api"
+            ],
+            "want": [
+                "web-api",
+                "api"
+            ]
+        },
+        {
+            "input": [
+                "web_api",
+                "web-api"
+            ],
+            "want": [
+                "web-api"
+            ]
+        },
+        {
+            "input": [
+                "api_test"
+            ],
+            "want": [
+                "api_test"
+            ]
+        },
+        {
+            "input": [
+                "api.test",
+                "api_test"
+            ],
+            "want": [
+                "api.test"
+            ]
+        },
+        {
+            "input": [],
+            "want": []
+        },
+        {
+            "input": [
+                "a",
+                "a"
+            ],
+            "want": [
+                "a"
+            ]
+        }
+    ],
+    "get_compose_service_domain_string": [
+        {
+            "domains": {
+                "api.test": {
+                    "domain": "https://dotted.example.com"
+                },
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service": "api.test",
+            "want": "https://dotted.example.com"
+        },
+        {
+            "domains": {
+                "api.test": {
+                    "domain": "https://dotted.example.com"
+                },
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service": "another-service",
+            "want": "https://legacy.example.com"
+        },
+        {
+            "domains": {
+                "api.test": {
+                    "domain": "https://dotted.example.com"
+                }
+            },
+            "service": "missing",
+            "want": null
+        },
+        {
+            "domains": {
+                "another-service": {
+                    "domain": ""
+                },
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service": "another-service",
+            "want": "https://legacy.example.com"
+        },
+        {
+            "domains": {
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service": "another_service",
+            "want": "https://legacy.example.com"
+        },
+        {
+            "domains": {
+                "another-service": {
+                    "domain": ""
+                },
+                "another_service": {
+                    "domain": ""
+                }
+            },
+            "service": "another-service",
+            "want": ""
+        },
+        {
+            "domains": {
+                "web": {
+                    "domain": "https://web.example.com"
+                }
+            },
+            "service": "web",
+            "want": "https://web.example.com"
+        },
+        {
+            "domains": {
+                "web": "https://plain.example.com"
+            },
+            "service": "web",
+            "want": "https://plain.example.com"
+        },
+        {
+            "domains": {
+                "web": {
+                    "domain": null
+                }
+            },
+            "service": "web",
+            "want": null
+        }
+    ],
+    "has_compose_service_domain_entry": [
+        {
+            "domains": {
+                "web": {
+                    "domain": ""
+                }
+            },
+            "service": "web",
+            "want": true
+        },
+        {
+            "domains": {
+                "web_api": {
+                    "domain": ""
+                }
+            },
+            "service": "web-api",
+            "want": true
+        },
+        {
+            "domains": {
+                "web-api": {
+                    "domain": "https://a.example.com"
+                }
+            },
+            "service": "web_api",
+            "want": true
+        },
+        {
+            "domains": {
+                "other": {
+                    "domain": "https://a.example.com"
+                }
+            },
+            "service": "web",
+            "want": false
+        },
+        {
+            "domains": [],
+            "service": "web",
+            "want": false
+        }
+    ],
+    "rekey_compose_domains_to_service_names": [
+        {
+            "domains": {
+                "another_service": {
+                    "domain": "https://hyphen.example.com"
+                },
+                "api_test": {
+                    "domain": "https://dotted.example.com"
+                },
+                "orphan": {
+                    "domain": "https://orphan.example.com"
+                }
+            },
+            "service_names": [
+                "another-service",
+                "api.test"
+            ],
+            "want": {
+                "another-service": {
+                    "domain": "https://hyphen.example.com"
+                },
+                "api.test": {
+                    "domain": "https://dotted.example.com"
+                },
+                "orphan": {
+                    "domain": "https://orphan.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                },
+                "another-service": {
+                    "domain": "https://canonical.example.com"
+                }
+            },
+            "service_names": [
+                "another-service"
+            ],
+            "want": {
+                "another-service": {
+                    "domain": "https://canonical.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "another-service": {
+                    "domain": "https://canonical.example.com"
+                },
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service_names": [
+                "another-service"
+            ],
+            "want": {
+                "another-service": {
+                    "domain": "https://canonical.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "another-service": {
+                    "domain": ""
+                },
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service_names": [
+                "another-service"
+            ],
+            "want": {
+                "another-service": {
+                    "domain": "https://legacy.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "another_service": {
+                    "domain": "https://legacy.example.com"
+                },
+                "another-service": {
+                    "domain": ""
+                }
+            },
+            "service_names": [
+                "another-service"
+            ],
+            "want": {
+                "another-service": {
+                    "domain": "https://legacy.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "api-test": {
+                    "domain": "https://hyphen.example.com"
+                },
+                "api.test": {
+                    "domain": "https://dot.example.com"
+                },
+                "api_test": {
+                    "domain": "https://legacy.example.com"
+                }
+            },
+            "service_names": [
+                "api-test",
+                "api.test"
+            ],
+            "want": {
+                "api-test": {
+                    "domain": "https://hyphen.example.com"
+                },
+                "api.test": {
+                    "domain": "https://dot.example.com"
+                },
+                "api_test": {
+                    "domain": "https://legacy.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "web": "https://plain.example.com"
+            },
+            "service_names": [
+                "web"
+            ],
+            "want": {
+                "web": {
+                    "domain": "https://plain.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "web": {
+                    "domain": "https://web.example.com",
+                    "internal_port": 3000
+                },
+                "web_api": {
+                    "domain": "",
+                    "internal_port": 4000
+                }
+            },
+            "service_names": [
+                "web-api"
+            ],
+            "want": {
+                "web": {
+                    "domain": "https://web.example.com",
+                    "internal_port": 3000
+                },
+                "web-api": {
+                    "domain": "",
+                    "internal_port": 4000
+                }
+            }
+        }
+    ],
+    "put_compose_service_domain": [
+        {
+            "domains": {
+                "another_service": {
+                    "domain": "https://old.example.com"
+                }
+            },
+            "service": "another-service",
+            "domain": "https://new.example.com",
+            "service_names": [
+                "another-service",
+                "analytics"
+            ],
+            "want": {
+                "another-service": {
+                    "domain": "https://new.example.com"
+                }
+            }
+        },
+        {
+            "domains": [],
+            "service": "web-api",
+            "domain": "https://api.example.com",
+            "service_names": [],
+            "want": {
+                "web-api": {
+                    "domain": "https://api.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "web_api": {
+                    "domain": "https://old.example.com",
+                    "internal_port": 3000
+                }
+            },
+            "service": "web-api",
+            "domain": null,
+            "service_names": [
+                "web-api"
+            ],
+            "want": {
+                "web-api": {
+                    "domain": null,
+                    "internal_port": 3000
+                }
+            }
+        },
+        {
+            "domains": {
+                "web": "https://plain.example.com"
+            },
+            "service": "web",
+            "domain": "https://new.example.com",
+            "service_names": [
+                "web"
+            ],
+            "want": {
+                "web": {
+                    "domain": "https://new.example.com"
+                }
+            }
+        },
+        {
+            "domains": {
+                "analytics": {
+                    "domain": "https://analytics.example.com"
+                }
+            },
+            "service": "web",
+            "domain": "https://web.example.com",
+            "service_names": [
+                "analytics",
+                "web"
+            ],
+            "want": {
+                "analytics": {
+                    "domain": "https://analytics.example.com"
+                },
+                "web": {
+                    "domain": "https://web.example.com"
+                }
+            }
+        }
+    ],
+    "application_domain_list": [
+        {
+            "input": null,
+            "want": []
+        },
+        {
+            "input": "",
+            "want": []
+        },
+        {
+            "input": "   ",
+            "want": []
+        },
+        {
+            "input": " https://a.example.com , https://b.example.com ",
+            "want": [
+                "https://a.example.com",
+                "https://b.example.com"
+            ]
+        },
+        {
+            "input": ",https://a.example.com,",
+            "want": [
+                "https://a.example.com"
+            ]
+        },
+        {
+            "input": ",,https://a.example.com,,https://b.example.com",
+            "want": [
+                "https://a.example.com",
+                "https://b.example.com"
+            ]
+        },
+        {
+            "input": ",",
+            "want": []
+        },
+        {
+            "input": "https://a.example.com,,,",
+            "want": [
+                "https://a.example.com"
+            ]
+        }
+    ],
+    "validate_application_domains": [
+        {
+            "input": null,
+            "want": []
+        },
+        {
+            "input": "",
+            "want": []
+        },
+        {
+            "input": "   ",
+            "want": []
+        },
+        {
+            "input": "https://myapp_service.example.com",
+            "want": []
+        },
+        {
+            "input": "https://example.com",
+            "want": []
+        },
+        {
+            "input": "https://aaa",
+            "want": [
+                "Invalid URL: https://aaa. The hostname must be a fully qualified domain name."
+            ]
+        },
+        {
+            "input": "https://localhost",
+            "want": [
+                "Invalid URL: https://localhost. The hostname must be a fully qualified domain name."
+            ]
+        },
+        {
+            "input": "http://192.0.2.10:8000",
+            "want": []
+        },
+        {
+            "input": "http://[::1]:8000",
+            "want": []
+        },
+        {
+            "input": "https://example.com:0",
+            "want": [
+                "Invalid port for URL: https://example.com:0. The port must be between 1 and 65535."
+            ]
+        },
+        {
+            "input": "https://example.com:65536",
+            "want": [
+                "Invalid URL: https://example.com:65536"
+            ]
+        },
+        {
+            "input": "https://example.com:1",
+            "want": []
+        },
+        {
+            "input": "https://example.com:65535",
+            "want": []
+        },
+        {
+            "input": "https://example.com,http://other.example.com:8080/path",
+            "want": []
+        },
+        {
+            "input": "https://example.com,https://aaa",
+            "want": [
+                "Invalid URL: https://aaa. The hostname must be a fully qualified domain name."
+            ]
+        },
+        {
+            "input": "ftp://example.com",
+            "want": [
+                "Invalid URL: ftp://example.com"
+            ]
+        },
+        {
+            "input": "not a url",
+            "want": [
+                "Invalid URL: not a url"
+            ]
+        },
+        {
+            "input": "https://example.com/`evil`",
+            "want": [
+                "Invalid URL: https://example.com/`evil`"
+            ]
+        },
+        {
+            "input": "https://example.com/$var",
+            "want": [
+                "Invalid URL: https://example.com/$var"
+            ]
+        },
+        {
+            "input": "https://example.com/a;b",
+            "want": [
+                "Invalid URL: https://example.com/a;b"
+            ]
+        },
+        {
+            "input": "https://example.com/a&b",
+            "want": [
+                "Invalid URL: https://example.com/a&b"
+            ]
+        },
+        {
+            "input": "https://example.com/a|b",
+            "want": [
+                "Invalid URL: https://example.com/a|b"
+            ]
+        },
+        {
+            "input": "https://example.com/a(b)",
+            "want": [
+                "Invalid URL: https://example.com/a(b)"
+            ]
+        },
+        {
+            "input": "https://example.com/a<b",
+            "want": [
+                "Invalid URL: https://example.com/a<b"
+            ]
+        },
+        {
+            "input": "https://example.com/a>b",
+            "want": [
+                "Invalid URL: https://example.com/a>b"
+            ]
+        },
+        {
+            "input": "https://example.com/a\\b",
+            "want": [
+                "Invalid URL: https://example.com/a\\b"
+            ]
+        },
+        {
+            "input": 123,
+            "want": [
+                "The domains field must be a string."
+            ]
+        },
+        {
+            "input": [
+                "https://example.com"
+            ],
+            "want": [
+                "The domains field must be a string."
+            ]
+        },
+        {
+            "input": "http://example.com:8080",
+            "want": []
+        },
+        {
+            "input": "HTTP://EXAMPLE.COM",
+            "want": []
+        },
+        {
+            "input": "https://example.com/a_b?q=1#f",
+            "want": []
+        },
+        {
+            "input": "https://.com",
+            "want": [
+                "Invalid URL: https://.com"
+            ]
+        },
+        {
+            "input": "https://-bad.com",
+            "want": [
+                "Invalid URL: https://-bad.com"
+            ]
+        },
+        {
+            "input": "https://exa mple.com",
+            "want": [
+                "Invalid URL: https://exa mple.com"
+            ]
+        }
+    ],
+    "normalize_application_domains": [
+        {
+            "input": null,
+            "want": null
+        },
+        {
+            "input": "",
+            "want": null
+        },
+        {
+            "input": "   ",
+            "want": null
+        },
+        {
+            "input": " HTTPS://EXAMPLE.COM/MixedCase/Path?Token=ABC#Fragment, http://Sub.EXAMPLE.com/Api/V1 ",
+            "want": "https://example.com/MixedCase/Path?Token=ABC#Fragment,http://sub.example.com/Api/V1"
+        },
+        {
+            "input": "https://example.com",
+            "want": "https://example.com"
+        },
+        {
+            "input": "https://example.com:8080/path",
+            "want": "https://example.com:8080/path"
+        },
+        {
+            "input": "https://user:pass@EXAMPLE.com:8080/P?Q=1#F",
+            "want": "https://user:pass@example.com:8080/P?Q=1#F"
+        },
+        {
+            "input": ",https://a.example.com,",
+            "want": "https://a.example.com"
+        },
+        {
+            "input": "not a url",
+            "want": "not a url"
+        },
+        {
+            "input": "https://example.com?",
+            "want": "https://example.com?"
+        },
+        {
+            "input": "https://example.com#",
+            "want": "https://example.com#"
+        }
+    ],
+    "normalize_application_domain_url": [
+        {
+            "input": "https://Example.com/Path?Q=1#Frag",
+            "want": "https://example.com/Path?Q=1#Frag"
+        },
+        {
+            "input": "HTTPS://EXAMPLE.COM",
+            "want": "https://example.com"
+        },
+        {
+            "input": "HTTPS://user:Pass@EXAMPLE.COM:8080/A/B?C=D#E",
+            "want": "https://user:Pass@example.com:8080/A/B?C=D#E"
+        },
+        {
+            "input": "http://example.com",
+            "want": "http://example.com"
+        },
+        {
+            "input": "https://example.com?",
+            "want": "https://example.com?"
+        },
+        {
+            "input": "https://example.com#",
+            "want": "https://example.com#"
+        },
+        {
+            "input": "not a url",
+            "want": "not a url"
+        },
+        {
+            "input": "example.com",
+            "want": "example.com"
+        },
+        {
+            "input": "https://example.com:8080",
+            "want": "https://example.com:8080"
+        },
+        {
+            "input": "https://example.com/",
+            "want": "https://example.com/"
+        }
+    ],
+    "is_valid_health_check_host": [
+        {
+            "input": null,
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "localhost",
+            "want": true
+        },
+        {
+            "input": "example.com",
+            "want": true
+        },
+        {
+            "input": "192.0.2.10",
+            "want": true
+        },
+        {
+            "input": "::1",
+            "want": true
+        },
+        {
+            "input": "[::1]",
+            "want": true
+        },
+        {
+            "input": "::ffff:1.2.3.4",
+            "want": true
+        },
+        {
+            "input": "[gggg::1]",
+            "want": false
+        },
+        {
+            "input": "exa mple.com",
+            "want": false
+        },
+        {
+            "input": "http://example.com",
+            "want": false
+        },
+        {
+            "input": "host:80",
+            "want": false
+        },
+        {
+            "input": "-host",
+            "want": true
+        }
+    ],
+    "is_valid_port_mapping": [
+        {
+            "input": "8080:80",
+            "want": true
+        },
+        {
+            "input": "127.0.0.1:8080:80",
+            "want": true
+        },
+        {
+            "input": "[::1]::80/udp",
+            "want": true
+        },
+        {
+            "input": "127.0.0.1:8080:80/tcp",
+            "want": true
+        },
+        {
+            "input": "3000:3000, 8080:80/udp",
+            "want": false
+        },
+        {
+            "input": "3000:3000,8080:80/udp",
+            "want": true
+        },
+        {
+            "input": "80",
+            "want": false
+        },
+        {
+            "input": ":80",
+            "want": true
+        },
+        {
+            "input": "8080:",
+            "want": false
+        },
+        {
+            "input": "8080-8090:80-90",
+            "want": true
+        },
+        {
+            "input": "8080:80/sctp",
+            "want": true
+        },
+        {
+            "input": "8080:80/tcp/udp",
+            "want": false
+        },
+        {
+            "input": "999.999.999.999:8080:80",
+            "want": true
+        },
+        {
+            "input": "[::1]:8080:80",
+            "want": true
+        },
+        {
+            "input": "::80",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "3000:3000,",
+            "want": false
+        },
+        {
+            "input": "3000:3000;8080:80",
+            "want": false
+        },
+        {
+            "input": "abc:def",
+            "want": false
+        },
+        {
+            "input": "0:0",
+            "want": true
+        }
+    ],
+    "is_valid_exposed_ports": [
+        {
+            "input": "80",
+            "want": true
+        },
+        {
+            "input": "80,443",
+            "want": true
+        },
+        {
+            "input": "1",
+            "want": true
+        },
+        {
+            "input": "65535",
+            "want": true
+        },
+        {
+            "input": "0",
+            "want": false
+        },
+        {
+            "input": "65536",
+            "want": false
+        },
+        {
+            "input": "80,",
+            "want": false
+        },
+        {
+            "input": ",80",
+            "want": false
+        },
+        {
+            "input": "80,443,8080",
+            "want": true
+        },
+        {
+            "input": "80,abc",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "80, 443",
+            "want": false
+        },
+        {
+            "input": "80,443,65536",
+            "want": false
+        }
+    ]
+}
