@@ -1,0 +1,35 @@
+# Runs the Go application in front of the PHP application while the port is in
+# progress. Go answers the prefixes in GO_ROUTE_PREFIXES and forwards every
+# other request to GO_ROUTE_UPSTREAM, so the proxy in front has one upstream.
+#
+#   GO_ROUTE_PREFIXES=/api/v1 \
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml \
+#     -f go/deploy/docker-compose.go.yml --profile go up -d
+#
+# Without a proxy, publish ${APP_PORT:-8000}:8000 on this service instead of on
+# coolify. When a flag is removed from GO_ROUTE_PREFIXES the path goes back to
+# PHP, so a prefix can be rolled back on its own.
+services:
+  go:
+    image: "${REGISTRY_URL:-docker.io}/coollabsio/coolify-go:${LATEST_IMAGE:-latest}"
+    profiles: ["go"]
+    restart: always
+    env_file:
+      - /data/coolify/source/.env
+    environment:
+      - GO_ROUTE_PREFIXES=${GO_ROUTE_PREFIXES:-}
+      - GO_ROUTE_UPSTREAM=${GO_ROUTE_UPSTREAM:-http://coolify:8080}
+    networks:
+      - coolify
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=coolify"
+      - "traefik.http.services.coolify-go.loadbalancer.server.port=8000"
+      - "traefik.http.routers.coolify-go.rule=PathPrefix(`/`)"
+      # To split in Traefik instead of in Go, replace that router with one per
+      # prefix and keep the same list in GO_ROUTE_PREFIXES:
+      #   - "traefik.http.routers.coolify-go-api.rule=PathPrefix(`/api/v1`)"
+      #   - "traefik.http.routers.coolify-go-api.service=coolify-go"
+    depends_on:
+      coolify:
+        condition: service_started
