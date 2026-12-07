@@ -2,6 +2,9 @@ name: E2E
 
 # Black-box API and UI tests (e2e/) against the image of the pull request, installed with scripts/install.sh
 # on a fresh runner. The localhost server of that install is the runner itself (SSH and Docker).
+# The API suite then runs a second time against the Go stack from go/, started in front of the PHP
+# application as the split entrypoint: Go answers GO_ROUTE_PREFIXES and forwards the rest to PHP.
+# The step summary prints the result of every spec on both stacks.
 # Non-blocking for now: the job does not fail the pull request until it is stable.
 
 on:
@@ -33,7 +36,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-26.04 # https://github.com/actions/runner-images
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -112,17 +115,129 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
 
-      - name: Run the tests
+      - name: Run the tests against the PHP stack
+        id: php
         working-directory: e2e
         env:
           CI: 'true'
-        run: npx playwright test --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          RESULTS: ${{ runner.temp }}/e2e-results
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/e2e-results/php.json
+        run: |
+          mkdir -p "$RESULTS"
+          status=0
+          npx playwright test --shard=${{ matrix.shard }}/${{ strategy.job-total }} --add-reporter=json || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Build the Go stack image
+        run: docker build --tag coolify-go:e2e go
+
+      - name: Start the Go stack in front of the PHP application
+        run: |
+          # One entrypoint serves both stacks, the shape of the cutover. Go answers the prefixes below and
+          # forwards every other request to the coolify container on port 8080, so the UI and the setup
+          # project still reach PHP. The /api/v1 prefix joins the list as the A wave lands its controllers.
+          sudo docker run --detach --name coolify-go \
+            --network coolify \
+            --env-file /data/coolify/source/.env \
+            --env APP_ENV=production \
+            --env APP_DEBUG=false \
+            --env SERVER_HOST=0.0.0.0 \
+            --env SERVER_PORT=8000 \
+            --env GO_ROUTE_PREFIXES=/up,/api/v1 \
+            --env GO_ROUTE_UPSTREAM=http://coolify:8080 \
+            --publish 127.0.0.1:8001:8000 \
+            coolify-go:e2e
+          # /up is Go's own health route, /api/health is forwarded to PHP, so both sides of the split answer.
+          for attempt in $(seq 1 60); do
+            if curl -fsS -o /dev/null http://localhost:8001/up \
+              && curl -fsS -o /dev/null http://localhost:8001/api/health; then
+              exit 0
+            fi
+            echo "Waiting for the Go stack (attempt $attempt)"
+            sleep 5
+          done
+          echo "::error::The Go stack does not answer /up and /api/health"
+          sudo docker logs coolify-go || true
+          exit 1
+
+      - name: Keep the scoped project for the Go run
+        # The teardown of the PHP run deletes every e2e- project, including the scoped project that the
+        # setup created. The Go run reuses the setup state of the PHP run, so create that project again,
+        # and update the state, before the two project-scoped specs read it.
+        working-directory: e2e
+        run: |
+          state=.auth/state.json
+          if [ ! -f "$state" ]; then
+            echo "::warning::The PHP run left no setup state, so the Go run has no tokens to reuse."
+            exit 0
+          fi
+          token="$(jq -r '.tokens.root' "$state")"
+          uuid="$(jq -r '.scopedProject.uuid' "$state")"
+          headers=(-H "Authorization: Bearer $token" -H 'Accept: application/json')
+          if curl -fs -o /dev/null "http://localhost:8000/api/v1/projects/$uuid" "${headers[@]}"; then
+            echo "The scoped project of the setup still exists."
+            exit 0
+          fi
+          name="$(jq -r '.scopedProject.name' "$state")"
+          if ! created="$(curl -fsS -X POST http://localhost:8000/api/v1/projects "${headers[@]}" \
+            -H 'Content-Type: application/json' --data "$(jq -cn --arg name "$name" '{name: $name}')")"; then
+            echo "::warning::Could not create the scoped project again, so the two project-scoped specs will fail."
+            exit 0
+          fi
+          jq --arg uuid "$(jq -r '.uuid' <<<"$created")" '.scopedProject.uuid = $uuid' "$state" > "$state.new"
+          mv "$state.new" "$state"
+          echo "Recreated the scoped project $name."
+
+      - name: Run the API suite against the Go stack
+        id: go
+        working-directory: e2e
+        env:
+          BASE_URL: http://localhost:8001
+          CI: 'true'
+          RESULTS: ${{ runner.temp }}/e2e-results
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/e2e-results/go.json
+        run: |
+          mkdir -p "$RESULTS"
+          status=0
+          # --no-deps reuses the setup state of the PHP run, so both stacks run the same tokens and
+          # projects, and the Go run does not need the Go UI to prepare the instance.
+          npx playwright test --project=api --no-deps --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=json,list || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Report both stacks per spec
+        if: ${{ !cancelled() }}
+        env:
+          RESULTS: ${{ runner.temp }}/e2e-results
+        run: |
+          {
+            echo "PHP suite exit code: ${{ steps.php.outputs.status || 'not run' }}. Go suite exit code: ${{ steps.go.outputs.status || 'not run' }}."
+            echo
+            node .github/scripts/e2e-stack-report.mjs \
+              --php "$RESULTS/php.json" \
+              --go "$RESULTS/go.json"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the results of both stacks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: e2e-stack-results-${{ matrix.shard }}
+          path: ${{ runner.temp }}/e2e-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Fail when the PHP suite failed
+        if: ${{ steps.php.outputs.status != '' && steps.php.outputs.status != '0' }}
+        run: |
+          echo "The PHP suite exited with ${{ steps.php.outputs.status }}."
+          exit 1
 
       - name: Show the Coolify logs
         if: ${{ failure() }}
         run: |
           sudo docker ps -a
           sudo docker logs --tail 300 coolify || true
+          sudo docker logs --tail 300 coolify-go || true
           sudo tail -n 100 /data/coolify/source/upgrade-*.log || true
 
       - name: Upload the blob report
