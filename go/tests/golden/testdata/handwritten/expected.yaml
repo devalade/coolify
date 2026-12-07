@@ -1,0 +1,67 @@
+operation: database.start
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p /data/<cuid:1>3
+      echo '<file /data/it's.yml>' | sudo base64 -d | sudo tee '/data/it'\''s.yml' > /dev/null
+      echo '<file /data/notes.txt>' | tee -a /data/notes.txt
+      echo '<cuid:2>'
+      echo 'docker build --build-arg COOLIFY_BUILD_SECRETS_HASH=<hash>'
+      sudo docker exec dep1 bash -c 'rm -f /artifacts/dep1/.env && echo '\''<file /artifacts/dep1/.env>'\'' | base64 -d | tee /artifacts/dep1/.env > /dev/null'
+  - via: stdin
+    host: golden-server
+    command: "sudo tee '/etc/app.conf' > /dev/null"
+    input: '<file /etc/app.conf>'
+  - via: stdin
+    host: golden-server
+    command: 'sudo docker exec -i dep1 tee /artifacts/dep1/docker-compose.yaml > /dev/null'
+    input: '<file /artifacts/dep1/docker-compose.yaml>'
+  - via: stdin
+    host: golden-server
+    command: 'docker load'
+  - via: stdin
+    host: golden-server
+    command: 'tee /data/blank.txt'
+    input: '<file /data/blank.txt>'
+  - via: stdin
+    host: golden-server
+    command: 'tee /data/indented.txt'
+    input: '<file /data/indented.txt>'
+  - via: local
+    command: "printf 'col1\tcol2'"
+  - via: batch
+    host: golden-server
+    script: "echo 'it'\\''s one line'"
+  - via: scp
+    host: golden-server
+    upload: /data/cert.pem
+  - via: local
+    command: 'cp /tmp/coolify-upload-<tmp> /data/copy.pem'
+files:
+  'golden-server:/data/blank.txt': |+
+    line one
+
+  'golden-server:/data/cert.pem': |
+    <pem:CERTIFICATE:1>
+  'golden-server:/data/indented.txt': |2
+      indented
+    second
+  "golden-server:/data/it's.yml": |
+    a: 1
+  'golden-server:/data/notes.txt': |
+    line one
+    it's two
+  'golden-server:/etc/app.conf': |
+    password=<bcrypt>
+  'helper:/artifacts/dep1/.env': |
+    PORT=80
+  'helper:/artifacts/dep1/docker-compose.yaml': |
+    services: {}
+http:
+  - method: GET
+    url: 'https://api.example.com/v1/version'
+  - method: POST
+    url: 'https://api.example.com/v1/deploy'
+    body: '{"uuid":"goldendeploy000000000001"}'
+error: 'failed: could not start'
