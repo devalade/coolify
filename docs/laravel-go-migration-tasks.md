@@ -38,16 +38,16 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | ID | Task | PHP sources | Go target | Gate | Needs |
 | --- | --- | --- | --- | --- | --- |
 | [x] F-01 | Create the Laravel Go app, Dockerfile, CI build | `docker/`, `docker-compose*.yml` | repo root `go/` | `go build` in CI, image starts, `/up` returns 200 | — |
-| [ ] F-02 | Read config from the existing `.env` (DB, Redis, `APP_KEY`, mail, URLs) | `config/*.php` (only keys the app reads) | `go/config/` | Unit test: same `.env` gives same values as `php artisan config:show` | F-01 |
-| [ ] F-03 | Decrypt and encrypt Laravel PHP payloads (`APP_KEY`, AES-256-CBC, `iv`/`value`/`mac`, previous keys) | `app/Casts/EncryptedArrayCast.php`, `ReencryptWithAppKey` command | `go/internal/phpcrypt/` | Fixture file of 20 values encrypted by PHP, decrypted by Go; Go output decrypted by PHP | F-01 |
-| [ ] F-04 | Verify `$2y$` bcrypt password hashes | Fortify config | `go/internal/auth/hash` | Fixture hashes from PHP verify in Go | F-01 |
+| [x] F-02 | Read config from the existing `.env` (DB, Redis, `APP_KEY`, mail, URLs) | `config/*.php` (only keys the app reads) | `go/config/` | Unit test: same `.env` gives same values as `php artisan config:show` | F-01 |
+| [x] F-03 | Decrypt and encrypt Laravel PHP payloads (`APP_KEY`, AES-256-CBC, `iv`/`value`/`mac`, previous keys) | `app/Casts/EncryptedArrayCast.php`, `ReencryptWithAppKey` command | `go/internal/phpcrypt/` | Fixture file of 20 values encrypted by PHP, decrypted by Go; Go output decrypted by PHP | F-01 |
+| [x] F-04 | Verify `$2y$` bcrypt password hashes | Fortify config | `go/internal/auth/hash` | Fixture hashes from PHP verify in Go | F-01 |
 | [ ] F-05 | Sanctum token middleware (`personal_access_tokens`, SHA-256, abilities, expiry, team) | `ApiAbility`, `ApiAllowed`, `ApiIpAllowed`, `ApiSensitiveData`, `ThrottleFailedApiRequests`, `EnsureTokenBelongsToCurrentTeamMember` middleware | `go/middleware/api*` | `e2e/api/smoke.spec.ts` 401/403 cases pass against Go | F-02, M-01 |
-| [ ] F-06 | Proxy routing by path with a per-prefix flag | `docker-compose.prod.yml` | Traefik labels + `go/config/routing` | A flagged prefix reaches Go, others reach PHP | F-01 |
-| [ ] F-07 | Go harness for golden fixtures (`tests/Fixtures/golden/**`) with the same transcript format | `tests/Golden/Support/GoldenHarness.php` (docblock = format) | `go/tests/golden/` | Harness loads every fixture and diffs a hand-written transcript | F-01 |
-| [ ] F-08 | Go harness for parser fixtures (`tests/Fixtures/parser/**`) | `tests/Feature/ServiceParserReferenceTest.php` | `go/tests/parser/` | Harness loads fixtures and expected files | F-01 |
+| [x] F-06 | Proxy routing by path with a per-prefix flag | `docker-compose.prod.yml` | Traefik labels + `go/config/routing` | A flagged prefix reaches Go, others reach PHP | F-01 |
+| [x] F-07 | Go harness for golden fixtures (`tests/Fixtures/golden/**`) with the same transcript format | `tests/Golden/Support/GoldenHarness.php` (docblock = format) | `go/tests/golden/` | Harness loads every fixture and diffs a hand-written transcript | F-01 |
+| [x] F-08 | Go harness for parser fixtures (`tests/Fixtures/parser/**`) | `tests/Feature/ServiceParserReferenceTest.php` | `go/tests/parser/` | Harness loads fixtures and expected files | F-01 |
 | [ ] F-09 | PHP↔Go job bridge (DB table or internal HTTP, signed) | — | `go/internal/bridge/` + one small PHP class | PHP dispatches, Go job runs once; retries are idempotent | F-02 |
 | [ ] F-10 | CI runs `e2e/api` against both stacks | `e2e/playwright.config.ts` | CI workflow | Both runs reported per spec | F-06 |
-| [ ] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
+| [x] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
 | [ ] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
 
 ---
@@ -85,7 +85,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [ ] P-01 | SSH: connect, multiplexing, run command, stream output, timeouts | `bootstrap/helpers/remoteProcess.php`, `app/Support/RemoteProcessCommand.php`, `app/Actions/CoolifyTask/` | `go/internal/ssh/` | Runs against `e2e/ssh-target.sh` | M-03 |
 | [ ] P-02 | SFTP / FTPS / WebDAV filesystems | `app/Support/Sftp*`, `Ftps*`, `WebdavFilesystemAdapter.php`, `AtomicFilesystem.php` | `go/internal/remotefs/` | Read/write/delete test on the SSH target | P-01 |
 | [ ] P-03 | Docker command helpers | `bootstrap/helpers/docker.php`, `app/Services/DockerImageParser.php`, `DockerRegistryLogins.php` | `go/internal/docker/` | Table tests from PHP outputs (fixtures) | P-01 |
-| [ ] P-04 | Domains, URLs, FQDN, ports | `bootstrap/helpers/domains.php`, `app/Support/Domain*`, `ValidationPatterns.php` | `go/internal/domains/` | Fixture table tests | — |
+| [x] P-04 | Domains, URLs, FQDN, ports | `bootstrap/helpers/domains.php`, `app/Support/Domain*`, `ValidationPatterns.php` | `go/internal/domains/` | Fixture table tests | — |
 | [ ] P-05 | Proxy labels and config generation (Traefik/Caddy) | `bootstrap/helpers/proxy.php`, `app/Services/ProxyPortParser.php`, `TraefikAcmeService.php` | `go/internal/proxy/` | Parser fixtures for proxy labels | P-04, F-08 |
 | [ ] P-06 | Compose parser: services | `bootstrap/helpers/parsers.php` (service part), `services.php`, `app/Services/ComposeIncludeFlattener.php` | `go/internal/compose/` | All `service-*.yaml` parser fixtures identical | P-05, M-09 |
 | [ ] P-07 | Compose parser: applications | `bootstrap/helpers/parsers.php` (application part) | `go/internal/compose/` | `application-reference.yaml` identical | P-06 |
@@ -93,7 +93,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [ ] P-09 | Environment variable resolution and magic variables | `bootstrap/helpers/shared.php` (env parts), `app/Support/RemoteSecretReferences.php` | `go/internal/envvars/` | Parser fixtures with magic variables | P-06 |
 | [ ] P-10 | Mail transports (SMTP presets, Resend) | `app/Support/SmtpPresets.php`, `SmtpTransportFactory.php`, `bootstrap/helpers/email.php` | `go/internal/mail/` | Sends to Mailpit in dev | F-02 |
 | [ ] P-11 | Audit log | `bootstrap/helpers/audit.php`, `AuditEvent` usage | `go/internal/audit/` | Same rows written for 3 sample actions | M-15 |
-| [ ] P-12 | Version and update helpers | `bootstrap/helpers/versions.php`, `app/Services/CoolifyUpgradeStatus.php`, `ChangelogService.php` | `go/internal/versions/` | Table tests | — |
+| [x] P-12 | Version and update helpers | `bootstrap/helpers/versions.php`, `app/Services/CoolifyUpgradeStatus.php`, `ChangelogService.php` | `go/internal/versions/` | Table tests | — |
 | [ ] P-13 | Git provider helpers (GitHub app JWT, GitLab, Gitea APIs) | `bootstrap/helpers/github.php`, `gitlab.php`, `gitea.php`, `app/Auth/GitlabProvider.php` | `go/internal/git/` | Recorded HTTP fixtures | M-12 |
 | [ ] P-14 | Resource status aggregation | `app/Services/ContainerStatusAggregator.php`, `ResourceStatusRefresher.php`, `RestartCountTracker.php` | `go/internal/status/` | Table tests | M-16 |
 | [ ] P-15 | Backups support (compression, file validation, ClickHouse command, Postgres user) | `app/Support/BackupCompression.php`, `DatabaseBackupFileValidator.php`, `ClickhouseBackupCommand.php`, `PostgresUser.php`, `app/Services/RcloneTransfer.php` | `go/internal/backup/` | Table tests | P-03 |

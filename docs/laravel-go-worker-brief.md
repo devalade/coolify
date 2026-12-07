@@ -11,7 +11,7 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 ## Stack
 
 - Go app lives in `go/` at the repo root. Module name is `app` (Laravel Go convention).
-- Laravel Go v0.x beta, Go 1.27 or later. If the installed Go is older, set `go 1.27` in `go.mod` and let `GOTOOLCHAIN=auto` fetch it. Do not install anything system-wide.
+- Laravel Go v0.x beta, Go 1.27 or later. If the installed Go is older, set `go 1.27` in `go.mod` and let `GOTOOLCHAIN=auto` fetch it. Do not install or upgrade anything outside the repo (no `curl | sh`, no `brew`, no global npm). If a tool is missing or too old, stop and report `BLOCKED`.
 - CLI: `laravel` (`laravel new <name> --go`, `laravel dev`, `laravel make:*`, `laravel route:list`). Docs: https://laravel.com/go/docs/installation
 - Frontend: Inertia + React + TypeScript + Tailwind + shadcn/ui.
 - Database: the existing Coolify Postgres schema. Never run `laravel migrate` against it. Never add Go migrations (until task Z-02).
@@ -20,6 +20,9 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 
 - Postgres schema of the PHP app: `tests/Fixtures/schema/pgsql-schema.sql`. A throwaway Postgres with that schema may run at `127.0.0.1:55432` (db `coolify`, user `postgres`, password `pg`). Treat it as read-only unless your task says otherwise.
 - PHP 8.4 is installed (`php`). To produce fixtures with real Laravel code, require `/Users/macuser/Works/opensource/coollabsio/coolify/vendor/autoload.php` from a script you keep in your task's `testdata/` folder.
+- `go test ./...` needs `DATABASE_URL` (the scaffold feature tests use a database). Use `DATABASE_URL=postgres://postgres:pg@127.0.0.1:55432/coolify`.
+- For PHP-parity fixtures, set `COOLIFY_PHP_AUTOLOAD=/Users/macuser/Works/opensource/coollabsio/coolify/vendor/autoload.php`.
+- Model tasks: generate structs with `go run ./tools/modelgen -dsn "$DATABASE_URL" ...` (see `go/tools/modelgen`), then add relationships and typed fields by hand. Use `internal/phpcrypt` for encrypted columns.
 - Add a Go dependency only if your task needs it. Several workers run at once; extra deps cause `go.mod` conflicts.
 
 ## While you work
