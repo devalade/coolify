@@ -1,0 +1,48 @@
+# Laravel Go port: worker brief
+
+You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do **one task** from [`laravel-go-migration-tasks.md`](laravel-go-migration-tasks.md). Your prompt gives the task ID.
+
+## Before you start
+
+1. Read the "Rules for every task" section and your task row in `docs/laravel-go-migration-tasks.md`.
+2. Read only the PHP sources your task row lists. Do not explore the rest of the PHP app.
+3. If a task you need (column "Needs") is not marked `[x]`, stop and report `BLOCKED`.
+
+## Stack
+
+- Go app lives in `go/` at the repo root. Module name is `app` (Laravel Go convention).
+- Laravel Go v0.x beta, Go 1.27 or later. If the installed Go is older, set `go 1.27` in `go.mod` and let `GOTOOLCHAIN=auto` fetch it. Do not install anything system-wide.
+- CLI: `laravel` (`laravel new <name> --go`, `laravel dev`, `laravel make:*`, `laravel route:list`). Docs: https://laravel.com/go/docs/installation
+- Frontend: Inertia + React + TypeScript + Tailwind + shadcn/ui.
+- Database: the existing Coolify Postgres schema. Never run `laravel migrate` against it. Never add Go migrations (until task Z-02).
+
+## While you work
+
+- Write only inside the Go target folder of your task, plus your task's checkbox in `docs/laravel-go-migration-tasks.md`.
+- Do not edit PHP code, PHP tests, `composer.*`, or other tasks' folders. If you need that, write it under "Notes" in your report.
+- No `panic` for normal errors. Return errors. Wrap them with context (`fmt.Errorf("load server %d: %w", id, err)`).
+- Keep tests small. One test that proves the gate beats ten that repeat it.
+
+## Done
+
+Run, from `go/`:
+
+```bash
+gofmt -l .        # must print nothing
+go vet ./...
+go test ./...
+```
+
+Then mark your task `[x]` in `docs/laravel-go-migration-tasks.md`.
+
+Do **not** commit, push, or create branches. The orchestrator reviews and commits.
+
+## Final report (last message, exactly this shape)
+
+```
+TASK: <ID>
+STATUS: DONE | BLOCKED | PARTIAL
+FILES: <changed files, one per line>
+GATE: <the command you ran and its last lines of output>
+NOTES: <anything the orchestrator must know: deviations, follow-ups, questions>
+```
