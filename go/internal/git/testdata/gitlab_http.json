@@ -1,0 +1,1753 @@
+{
+    "now": "2026-12-07T19:00:00Z",
+    "scenarios": [
+        {
+            "kind": "refresh",
+            "name": "refresh_fresh_token",
+            "exchanges": [],
+            "want": {
+                "access_token": "old-access",
+                "refresh_token": "old-refresh",
+                "expires_at": 1796677200,
+                "expires_in": 3664
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "old-access",
+                "refresh_token": "old-refresh",
+                "expires_at": 1796677200
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_expired_token",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitlab.com/oauth/token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitlab-client-id&client_secret=gitlab-client-secret&refresh_token=expired-refresh&grant_type=refresh_token&redirect_uri=https%3A%2F%2Fcoolify.example.com%2Fauth%2Fgitlab%2Fcallback",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\",\"token_type\":\"Bearer\",\"expires_in\":7200,\"scope\":\"api\"}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "new-refresh",
+                "expires_at": 1796680737,
+                "expires_in": 7200
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_without_expiry_uses_default",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitlab.com/oauth/token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitlab-client-id&client_secret=gitlab-client-secret&refresh_token=expired-refresh&grant_type=refresh_token&redirect_uri=https%3A%2F%2Fcoolify.example.com%2Fauth%2Fgitlab%2Fcallback",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\",\"token_type\":\"Bearer\"}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "new-refresh",
+                "expires_at": 1796680737,
+                "expires_in": 7200
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_without_expiry_value",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitlab.com/oauth/token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitlab-client-id&client_secret=gitlab-client-secret&refresh_token=no-expiry-refresh&grant_type=refresh_token&redirect_uri=https%3A%2F%2Fcoolify.example.com%2Fauth%2Fgitlab%2Fcallback",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\",\"expires_in\":7200}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "new-refresh",
+                "expires_at": 1796680737,
+                "expires_in": 7200
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "no-expiry-access",
+                "refresh_token": "no-expiry-refresh",
+                "expires_at": null
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_without_refresh_token",
+            "exchanges": [],
+            "want": null,
+            "error": "GitLab source has no refresh token. Please reconnect the GitLab app.",
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "expired-access",
+                "refresh_token": null,
+                "expires_at": 1796669990
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_rejected",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitlab.com/oauth/token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitlab-client-id&client_secret=gitlab-client-secret&refresh_token=expired-refresh&grant_type=refresh_token&redirect_uri=https%3A%2F%2Fcoolify.example.com%2Fauth%2Fgitlab%2Fcallback",
+                    "status": 400,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":\"invalid_grant\",\"error_description\":\"The provided authorization grant is invalid, expired, or revoked\"}"
+                }
+            ],
+            "want": null,
+            "error": "Failed to refresh GitLab token: The provided authorization grant is invalid, expired, or revoked",
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "api",
+            "name": "api_get",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-Total": "7"
+                    },
+                    "response_body": "[{\"id\":1,\"name\":\"app\"},{\"id\":2,\"name\":\"web\"}]"
+                }
+            ],
+            "want": {
+                "data": [
+                    {
+                        "id": 1,
+                        "name": "app"
+                    },
+                    {
+                        "id": 2,
+                        "name": "web"
+                    }
+                ],
+                "total": 7
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "endpoint": "/projects"
+        },
+        {
+            "kind": "api",
+            "name": "api_post",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitlab.com/api/v4/projects/1/merge_requests",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"title\":\"Deployed\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-Total": "0"
+                    },
+                    "response_body": "{\"id\":9,\"title\":\"Deployed\"}"
+                }
+            ],
+            "want": {
+                "data": {
+                    "id": 9,
+                    "title": "Deployed"
+                },
+                "total": 0
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "endpoint": "/projects/1/merge_requests",
+            "method": "post",
+            "data": {
+                "title": "Deployed"
+            }
+        },
+        {
+            "kind": "api",
+            "name": "api_failure",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/404",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"404 Project Not Found\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/404",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"404 Project Not Found\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/404",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"404 Project Not Found\"}"
+                }
+            ],
+            "want": null,
+            "error": "GitLab API call failed: 404 Project Not Found",
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "endpoint": "/projects/404"
+        },
+        {
+            "kind": "repositories",
+            "name": "repositories",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects?membership=true&per_page=100&page=1&order_by=name&sort=asc",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"id\":10,\"name\":\"app\",\"path_with_namespace\":\"Acme\\/team\\/app\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/app\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":11,\"name\":\"platform-tools\",\"path_with_namespace\":\"platform\\/platform-tools\",\"default_branch\":\"trunk\",\"web_url\":\"https:\\/\\/gitlab.com\\/platform\\/platform-tools\",\"namespace\":{\"full_path\":\"platform\",\"kind\":\"group\"}},{\"id\":12,\"name\":\"other\",\"path_with_namespace\":\"someone\\/other\",\"default_branch\":null,\"web_url\":\"https:\\/\\/gitlab.com\\/someone\\/other\",\"namespace\":{\"full_path\":\"someone\",\"kind\":\"user\"}}]"
+                }
+            ],
+            "want": {
+                "total_count": 2,
+                "has_more": false,
+                "repositories": [
+                    {
+                        "id": 10,
+                        "name": "app",
+                        "path_with_namespace": "Acme/team/app",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/app",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 11,
+                        "name": "platform-tools",
+                        "path_with_namespace": "platform/platform-tools",
+                        "default_branch": "trunk",
+                        "web_url": "https://gitlab.com/platform/platform-tools",
+                        "namespace": {
+                            "full_path": "platform",
+                            "kind": "group"
+                        }
+                    }
+                ]
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200,
+                "group_name": "Acme, Platform"
+            },
+            "page": 1
+        },
+        {
+            "kind": "repositories",
+            "name": "repositories_has_more",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects?membership=true&per_page=100&page=2&order_by=name&sort=asc",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"id\":1001,\"name\":\"project-1\",\"path_with_namespace\":\"Acme\\/team\\/project-1\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-1\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1002,\"name\":\"project-2\",\"path_with_namespace\":\"Acme\\/team\\/project-2\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-2\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1003,\"name\":\"project-3\",\"path_with_namespace\":\"Acme\\/team\\/project-3\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-3\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1004,\"name\":\"project-4\",\"path_with_namespace\":\"Acme\\/team\\/project-4\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-4\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1005,\"name\":\"project-5\",\"path_with_namespace\":\"Acme\\/team\\/project-5\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-5\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1006,\"name\":\"project-6\",\"path_with_namespace\":\"Acme\\/team\\/project-6\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-6\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1007,\"name\":\"project-7\",\"path_with_namespace\":\"Acme\\/team\\/project-7\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-7\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1008,\"name\":\"project-8\",\"path_with_namespace\":\"Acme\\/team\\/project-8\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-8\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1009,\"name\":\"project-9\",\"path_with_namespace\":\"Acme\\/team\\/project-9\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-9\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1010,\"name\":\"project-10\",\"path_with_namespace\":\"Acme\\/team\\/project-10\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-10\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1011,\"name\":\"project-11\",\"path_with_namespace\":\"Acme\\/team\\/project-11\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-11\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1012,\"name\":\"project-12\",\"path_with_namespace\":\"Acme\\/team\\/project-12\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-12\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1013,\"name\":\"project-13\",\"path_with_namespace\":\"Acme\\/team\\/project-13\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-13\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1014,\"name\":\"project-14\",\"path_with_namespace\":\"Acme\\/team\\/project-14\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-14\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1015,\"name\":\"project-15\",\"path_with_namespace\":\"Acme\\/team\\/project-15\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-15\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1016,\"name\":\"project-16\",\"path_with_namespace\":\"Acme\\/team\\/project-16\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-16\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1017,\"name\":\"project-17\",\"path_with_namespace\":\"Acme\\/team\\/project-17\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-17\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1018,\"name\":\"project-18\",\"path_with_namespace\":\"Acme\\/team\\/project-18\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-18\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1019,\"name\":\"project-19\",\"path_with_namespace\":\"Acme\\/team\\/project-19\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-19\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1020,\"name\":\"project-20\",\"path_with_namespace\":\"Acme\\/team\\/project-20\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-20\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1021,\"name\":\"project-21\",\"path_with_namespace\":\"Acme\\/team\\/project-21\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-21\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1022,\"name\":\"project-22\",\"path_with_namespace\":\"Acme\\/team\\/project-22\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-22\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1023,\"name\":\"project-23\",\"path_with_namespace\":\"Acme\\/team\\/project-23\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-23\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1024,\"name\":\"project-24\",\"path_with_namespace\":\"Acme\\/team\\/project-24\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-24\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1025,\"name\":\"project-25\",\"path_with_namespace\":\"Acme\\/team\\/project-25\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-25\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1026,\"name\":\"project-26\",\"path_with_namespace\":\"Acme\\/team\\/project-26\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-26\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1027,\"name\":\"project-27\",\"path_with_namespace\":\"Acme\\/team\\/project-27\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-27\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1028,\"name\":\"project-28\",\"path_with_namespace\":\"Acme\\/team\\/project-28\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-28\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1029,\"name\":\"project-29\",\"path_with_namespace\":\"Acme\\/team\\/project-29\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-29\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1030,\"name\":\"project-30\",\"path_with_namespace\":\"Acme\\/team\\/project-30\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-30\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1031,\"name\":\"project-31\",\"path_with_namespace\":\"Acme\\/team\\/project-31\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-31\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1032,\"name\":\"project-32\",\"path_with_namespace\":\"Acme\\/team\\/project-32\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-32\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1033,\"name\":\"project-33\",\"path_with_namespace\":\"Acme\\/team\\/project-33\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-33\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1034,\"name\":\"project-34\",\"path_with_namespace\":\"Acme\\/team\\/project-34\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-34\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1035,\"name\":\"project-35\",\"path_with_namespace\":\"Acme\\/team\\/project-35\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-35\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1036,\"name\":\"project-36\",\"path_with_namespace\":\"Acme\\/team\\/project-36\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-36\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1037,\"name\":\"project-37\",\"path_with_namespace\":\"Acme\\/team\\/project-37\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-37\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1038,\"name\":\"project-38\",\"path_with_namespace\":\"Acme\\/team\\/project-38\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-38\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1039,\"name\":\"project-39\",\"path_with_namespace\":\"Acme\\/team\\/project-39\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-39\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1040,\"name\":\"project-40\",\"path_with_namespace\":\"Acme\\/team\\/project-40\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-40\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1041,\"name\":\"project-41\",\"path_with_namespace\":\"Acme\\/team\\/project-41\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-41\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1042,\"name\":\"project-42\",\"path_with_namespace\":\"Acme\\/team\\/project-42\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-42\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1043,\"name\":\"project-43\",\"path_with_namespace\":\"Acme\\/team\\/project-43\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-43\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1044,\"name\":\"project-44\",\"path_with_namespace\":\"Acme\\/team\\/project-44\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-44\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1045,\"name\":\"project-45\",\"path_with_namespace\":\"Acme\\/team\\/project-45\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-45\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1046,\"name\":\"project-46\",\"path_with_namespace\":\"Acme\\/team\\/project-46\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-46\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1047,\"name\":\"project-47\",\"path_with_namespace\":\"Acme\\/team\\/project-47\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-47\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1048,\"name\":\"project-48\",\"path_with_namespace\":\"Acme\\/team\\/project-48\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-48\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1049,\"name\":\"project-49\",\"path_with_namespace\":\"Acme\\/team\\/project-49\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-49\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1050,\"name\":\"project-50\",\"path_with_namespace\":\"Acme\\/team\\/project-50\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-50\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1051,\"name\":\"project-51\",\"path_with_namespace\":\"Acme\\/team\\/project-51\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-51\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1052,\"name\":\"project-52\",\"path_with_namespace\":\"Acme\\/team\\/project-52\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-52\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1053,\"name\":\"project-53\",\"path_with_namespace\":\"Acme\\/team\\/project-53\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-53\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1054,\"name\":\"project-54\",\"path_with_namespace\":\"Acme\\/team\\/project-54\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-54\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1055,\"name\":\"project-55\",\"path_with_namespace\":\"Acme\\/team\\/project-55\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-55\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1056,\"name\":\"project-56\",\"path_with_namespace\":\"Acme\\/team\\/project-56\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-56\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1057,\"name\":\"project-57\",\"path_with_namespace\":\"Acme\\/team\\/project-57\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-57\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1058,\"name\":\"project-58\",\"path_with_namespace\":\"Acme\\/team\\/project-58\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-58\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1059,\"name\":\"project-59\",\"path_with_namespace\":\"Acme\\/team\\/project-59\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-59\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1060,\"name\":\"project-60\",\"path_with_namespace\":\"Acme\\/team\\/project-60\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-60\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1061,\"name\":\"project-61\",\"path_with_namespace\":\"Acme\\/team\\/project-61\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-61\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1062,\"name\":\"project-62\",\"path_with_namespace\":\"Acme\\/team\\/project-62\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-62\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1063,\"name\":\"project-63\",\"path_with_namespace\":\"Acme\\/team\\/project-63\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-63\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1064,\"name\":\"project-64\",\"path_with_namespace\":\"Acme\\/team\\/project-64\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-64\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1065,\"name\":\"project-65\",\"path_with_namespace\":\"Acme\\/team\\/project-65\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-65\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1066,\"name\":\"project-66\",\"path_with_namespace\":\"Acme\\/team\\/project-66\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-66\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1067,\"name\":\"project-67\",\"path_with_namespace\":\"Acme\\/team\\/project-67\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-67\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1068,\"name\":\"project-68\",\"path_with_namespace\":\"Acme\\/team\\/project-68\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-68\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1069,\"name\":\"project-69\",\"path_with_namespace\":\"Acme\\/team\\/project-69\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-69\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1070,\"name\":\"project-70\",\"path_with_namespace\":\"Acme\\/team\\/project-70\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-70\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1071,\"name\":\"project-71\",\"path_with_namespace\":\"Acme\\/team\\/project-71\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-71\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1072,\"name\":\"project-72\",\"path_with_namespace\":\"Acme\\/team\\/project-72\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-72\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1073,\"name\":\"project-73\",\"path_with_namespace\":\"Acme\\/team\\/project-73\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-73\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1074,\"name\":\"project-74\",\"path_with_namespace\":\"Acme\\/team\\/project-74\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-74\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1075,\"name\":\"project-75\",\"path_with_namespace\":\"Acme\\/team\\/project-75\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-75\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1076,\"name\":\"project-76\",\"path_with_namespace\":\"Acme\\/team\\/project-76\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-76\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1077,\"name\":\"project-77\",\"path_with_namespace\":\"Acme\\/team\\/project-77\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-77\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1078,\"name\":\"project-78\",\"path_with_namespace\":\"Acme\\/team\\/project-78\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-78\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1079,\"name\":\"project-79\",\"path_with_namespace\":\"Acme\\/team\\/project-79\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-79\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1080,\"name\":\"project-80\",\"path_with_namespace\":\"Acme\\/team\\/project-80\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-80\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1081,\"name\":\"project-81\",\"path_with_namespace\":\"Acme\\/team\\/project-81\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-81\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1082,\"name\":\"project-82\",\"path_with_namespace\":\"Acme\\/team\\/project-82\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-82\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1083,\"name\":\"project-83\",\"path_with_namespace\":\"Acme\\/team\\/project-83\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-83\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1084,\"name\":\"project-84\",\"path_with_namespace\":\"Acme\\/team\\/project-84\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-84\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1085,\"name\":\"project-85\",\"path_with_namespace\":\"Acme\\/team\\/project-85\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-85\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1086,\"name\":\"project-86\",\"path_with_namespace\":\"Acme\\/team\\/project-86\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-86\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1087,\"name\":\"project-87\",\"path_with_namespace\":\"Acme\\/team\\/project-87\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-87\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1088,\"name\":\"project-88\",\"path_with_namespace\":\"Acme\\/team\\/project-88\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-88\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1089,\"name\":\"project-89\",\"path_with_namespace\":\"Acme\\/team\\/project-89\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-89\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1090,\"name\":\"project-90\",\"path_with_namespace\":\"Acme\\/team\\/project-90\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-90\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1091,\"name\":\"project-91\",\"path_with_namespace\":\"Acme\\/team\\/project-91\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-91\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1092,\"name\":\"project-92\",\"path_with_namespace\":\"Acme\\/team\\/project-92\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-92\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1093,\"name\":\"project-93\",\"path_with_namespace\":\"Acme\\/team\\/project-93\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-93\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1094,\"name\":\"project-94\",\"path_with_namespace\":\"Acme\\/team\\/project-94\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-94\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1095,\"name\":\"project-95\",\"path_with_namespace\":\"Acme\\/team\\/project-95\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-95\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1096,\"name\":\"project-96\",\"path_with_namespace\":\"Acme\\/team\\/project-96\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-96\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1097,\"name\":\"project-97\",\"path_with_namespace\":\"Acme\\/team\\/project-97\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-97\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1098,\"name\":\"project-98\",\"path_with_namespace\":\"Acme\\/team\\/project-98\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-98\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1099,\"name\":\"project-99\",\"path_with_namespace\":\"Acme\\/team\\/project-99\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-99\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}},{\"id\":1100,\"name\":\"project-100\",\"path_with_namespace\":\"Acme\\/team\\/project-100\",\"default_branch\":\"main\",\"web_url\":\"https:\\/\\/gitlab.com\\/Acme\\/team\\/project-100\",\"namespace\":{\"full_path\":\"Acme\\/team\",\"kind\":\"group\"}}]"
+                }
+            ],
+            "want": {
+                "total_count": 100,
+                "has_more": true,
+                "repositories": [
+                    {
+                        "id": 1001,
+                        "name": "project-1",
+                        "path_with_namespace": "Acme/team/project-1",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-1",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1002,
+                        "name": "project-2",
+                        "path_with_namespace": "Acme/team/project-2",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-2",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1003,
+                        "name": "project-3",
+                        "path_with_namespace": "Acme/team/project-3",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-3",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1004,
+                        "name": "project-4",
+                        "path_with_namespace": "Acme/team/project-4",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-4",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1005,
+                        "name": "project-5",
+                        "path_with_namespace": "Acme/team/project-5",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-5",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1006,
+                        "name": "project-6",
+                        "path_with_namespace": "Acme/team/project-6",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-6",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1007,
+                        "name": "project-7",
+                        "path_with_namespace": "Acme/team/project-7",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-7",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1008,
+                        "name": "project-8",
+                        "path_with_namespace": "Acme/team/project-8",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-8",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1009,
+                        "name": "project-9",
+                        "path_with_namespace": "Acme/team/project-9",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-9",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1010,
+                        "name": "project-10",
+                        "path_with_namespace": "Acme/team/project-10",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-10",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1011,
+                        "name": "project-11",
+                        "path_with_namespace": "Acme/team/project-11",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-11",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1012,
+                        "name": "project-12",
+                        "path_with_namespace": "Acme/team/project-12",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-12",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1013,
+                        "name": "project-13",
+                        "path_with_namespace": "Acme/team/project-13",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-13",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1014,
+                        "name": "project-14",
+                        "path_with_namespace": "Acme/team/project-14",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-14",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1015,
+                        "name": "project-15",
+                        "path_with_namespace": "Acme/team/project-15",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-15",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1016,
+                        "name": "project-16",
+                        "path_with_namespace": "Acme/team/project-16",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-16",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1017,
+                        "name": "project-17",
+                        "path_with_namespace": "Acme/team/project-17",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-17",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1018,
+                        "name": "project-18",
+                        "path_with_namespace": "Acme/team/project-18",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-18",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1019,
+                        "name": "project-19",
+                        "path_with_namespace": "Acme/team/project-19",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-19",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1020,
+                        "name": "project-20",
+                        "path_with_namespace": "Acme/team/project-20",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-20",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1021,
+                        "name": "project-21",
+                        "path_with_namespace": "Acme/team/project-21",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-21",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1022,
+                        "name": "project-22",
+                        "path_with_namespace": "Acme/team/project-22",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-22",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1023,
+                        "name": "project-23",
+                        "path_with_namespace": "Acme/team/project-23",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-23",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1024,
+                        "name": "project-24",
+                        "path_with_namespace": "Acme/team/project-24",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-24",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1025,
+                        "name": "project-25",
+                        "path_with_namespace": "Acme/team/project-25",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-25",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1026,
+                        "name": "project-26",
+                        "path_with_namespace": "Acme/team/project-26",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-26",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1027,
+                        "name": "project-27",
+                        "path_with_namespace": "Acme/team/project-27",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-27",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1028,
+                        "name": "project-28",
+                        "path_with_namespace": "Acme/team/project-28",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-28",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1029,
+                        "name": "project-29",
+                        "path_with_namespace": "Acme/team/project-29",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-29",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1030,
+                        "name": "project-30",
+                        "path_with_namespace": "Acme/team/project-30",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-30",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1031,
+                        "name": "project-31",
+                        "path_with_namespace": "Acme/team/project-31",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-31",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1032,
+                        "name": "project-32",
+                        "path_with_namespace": "Acme/team/project-32",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-32",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1033,
+                        "name": "project-33",
+                        "path_with_namespace": "Acme/team/project-33",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-33",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1034,
+                        "name": "project-34",
+                        "path_with_namespace": "Acme/team/project-34",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-34",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1035,
+                        "name": "project-35",
+                        "path_with_namespace": "Acme/team/project-35",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-35",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1036,
+                        "name": "project-36",
+                        "path_with_namespace": "Acme/team/project-36",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-36",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1037,
+                        "name": "project-37",
+                        "path_with_namespace": "Acme/team/project-37",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-37",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1038,
+                        "name": "project-38",
+                        "path_with_namespace": "Acme/team/project-38",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-38",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1039,
+                        "name": "project-39",
+                        "path_with_namespace": "Acme/team/project-39",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-39",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1040,
+                        "name": "project-40",
+                        "path_with_namespace": "Acme/team/project-40",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-40",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1041,
+                        "name": "project-41",
+                        "path_with_namespace": "Acme/team/project-41",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-41",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1042,
+                        "name": "project-42",
+                        "path_with_namespace": "Acme/team/project-42",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-42",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1043,
+                        "name": "project-43",
+                        "path_with_namespace": "Acme/team/project-43",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-43",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1044,
+                        "name": "project-44",
+                        "path_with_namespace": "Acme/team/project-44",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-44",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1045,
+                        "name": "project-45",
+                        "path_with_namespace": "Acme/team/project-45",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-45",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1046,
+                        "name": "project-46",
+                        "path_with_namespace": "Acme/team/project-46",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-46",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1047,
+                        "name": "project-47",
+                        "path_with_namespace": "Acme/team/project-47",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-47",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1048,
+                        "name": "project-48",
+                        "path_with_namespace": "Acme/team/project-48",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-48",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1049,
+                        "name": "project-49",
+                        "path_with_namespace": "Acme/team/project-49",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-49",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1050,
+                        "name": "project-50",
+                        "path_with_namespace": "Acme/team/project-50",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-50",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1051,
+                        "name": "project-51",
+                        "path_with_namespace": "Acme/team/project-51",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-51",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1052,
+                        "name": "project-52",
+                        "path_with_namespace": "Acme/team/project-52",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-52",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1053,
+                        "name": "project-53",
+                        "path_with_namespace": "Acme/team/project-53",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-53",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1054,
+                        "name": "project-54",
+                        "path_with_namespace": "Acme/team/project-54",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-54",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1055,
+                        "name": "project-55",
+                        "path_with_namespace": "Acme/team/project-55",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-55",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1056,
+                        "name": "project-56",
+                        "path_with_namespace": "Acme/team/project-56",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-56",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1057,
+                        "name": "project-57",
+                        "path_with_namespace": "Acme/team/project-57",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-57",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1058,
+                        "name": "project-58",
+                        "path_with_namespace": "Acme/team/project-58",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-58",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1059,
+                        "name": "project-59",
+                        "path_with_namespace": "Acme/team/project-59",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-59",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1060,
+                        "name": "project-60",
+                        "path_with_namespace": "Acme/team/project-60",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-60",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1061,
+                        "name": "project-61",
+                        "path_with_namespace": "Acme/team/project-61",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-61",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1062,
+                        "name": "project-62",
+                        "path_with_namespace": "Acme/team/project-62",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-62",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1063,
+                        "name": "project-63",
+                        "path_with_namespace": "Acme/team/project-63",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-63",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1064,
+                        "name": "project-64",
+                        "path_with_namespace": "Acme/team/project-64",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-64",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1065,
+                        "name": "project-65",
+                        "path_with_namespace": "Acme/team/project-65",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-65",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1066,
+                        "name": "project-66",
+                        "path_with_namespace": "Acme/team/project-66",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-66",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1067,
+                        "name": "project-67",
+                        "path_with_namespace": "Acme/team/project-67",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-67",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1068,
+                        "name": "project-68",
+                        "path_with_namespace": "Acme/team/project-68",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-68",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1069,
+                        "name": "project-69",
+                        "path_with_namespace": "Acme/team/project-69",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-69",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1070,
+                        "name": "project-70",
+                        "path_with_namespace": "Acme/team/project-70",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-70",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1071,
+                        "name": "project-71",
+                        "path_with_namespace": "Acme/team/project-71",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-71",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1072,
+                        "name": "project-72",
+                        "path_with_namespace": "Acme/team/project-72",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-72",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1073,
+                        "name": "project-73",
+                        "path_with_namespace": "Acme/team/project-73",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-73",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1074,
+                        "name": "project-74",
+                        "path_with_namespace": "Acme/team/project-74",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-74",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1075,
+                        "name": "project-75",
+                        "path_with_namespace": "Acme/team/project-75",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-75",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1076,
+                        "name": "project-76",
+                        "path_with_namespace": "Acme/team/project-76",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-76",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1077,
+                        "name": "project-77",
+                        "path_with_namespace": "Acme/team/project-77",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-77",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1078,
+                        "name": "project-78",
+                        "path_with_namespace": "Acme/team/project-78",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-78",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1079,
+                        "name": "project-79",
+                        "path_with_namespace": "Acme/team/project-79",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-79",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1080,
+                        "name": "project-80",
+                        "path_with_namespace": "Acme/team/project-80",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-80",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1081,
+                        "name": "project-81",
+                        "path_with_namespace": "Acme/team/project-81",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-81",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1082,
+                        "name": "project-82",
+                        "path_with_namespace": "Acme/team/project-82",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-82",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1083,
+                        "name": "project-83",
+                        "path_with_namespace": "Acme/team/project-83",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-83",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1084,
+                        "name": "project-84",
+                        "path_with_namespace": "Acme/team/project-84",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-84",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1085,
+                        "name": "project-85",
+                        "path_with_namespace": "Acme/team/project-85",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-85",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1086,
+                        "name": "project-86",
+                        "path_with_namespace": "Acme/team/project-86",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-86",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1087,
+                        "name": "project-87",
+                        "path_with_namespace": "Acme/team/project-87",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-87",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1088,
+                        "name": "project-88",
+                        "path_with_namespace": "Acme/team/project-88",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-88",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1089,
+                        "name": "project-89",
+                        "path_with_namespace": "Acme/team/project-89",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-89",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1090,
+                        "name": "project-90",
+                        "path_with_namespace": "Acme/team/project-90",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-90",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1091,
+                        "name": "project-91",
+                        "path_with_namespace": "Acme/team/project-91",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-91",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1092,
+                        "name": "project-92",
+                        "path_with_namespace": "Acme/team/project-92",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-92",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1093,
+                        "name": "project-93",
+                        "path_with_namespace": "Acme/team/project-93",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-93",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1094,
+                        "name": "project-94",
+                        "path_with_namespace": "Acme/team/project-94",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-94",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1095,
+                        "name": "project-95",
+                        "path_with_namespace": "Acme/team/project-95",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-95",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1096,
+                        "name": "project-96",
+                        "path_with_namespace": "Acme/team/project-96",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-96",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1097,
+                        "name": "project-97",
+                        "path_with_namespace": "Acme/team/project-97",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-97",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1098,
+                        "name": "project-98",
+                        "path_with_namespace": "Acme/team/project-98",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-98",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1099,
+                        "name": "project-99",
+                        "path_with_namespace": "Acme/team/project-99",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-99",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    },
+                    {
+                        "id": 1100,
+                        "name": "project-100",
+                        "path_with_namespace": "Acme/team/project-100",
+                        "default_branch": "main",
+                        "web_url": "https://gitlab.com/Acme/team/project-100",
+                        "namespace": {
+                            "full_path": "Acme/team",
+                            "kind": "group"
+                        }
+                    }
+                ]
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200,
+                "group_name": "Acme, Platform"
+            },
+            "page": 2
+        },
+        {
+            "kind": "repositories",
+            "name": "repositories_failure",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects?membership=true&per_page=100&page=1&order_by=name&sort=asc",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"500 Internal Server Error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects?membership=true&per_page=100&page=1&order_by=name&sort=asc",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"500 Internal Server Error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects?membership=true&per_page=100&page=1&order_by=name&sort=asc",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"500 Internal Server Error\"}"
+                }
+            ],
+            "want": {
+                "total_count": 0,
+                "has_more": false,
+                "repositories": []
+            },
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200,
+                "group_name": "Acme, Platform"
+            },
+            "page": 1
+        },
+        {
+            "kind": "branches",
+            "name": "branches",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/42/repository/branches?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"name\":\"main\",\"default\":true,\"commit\":{\"id\":\"aaa111\"}},{\"name\":\"release\\/1.0\",\"default\":false,\"commit\":{\"id\":\"bbb222\"}}]"
+                }
+            ],
+            "want": [
+                {
+                    "name": "main",
+                    "default": true,
+                    "commit": {
+                        "id": "aaa111"
+                    }
+                },
+                {
+                    "name": "release/1.0",
+                    "default": false,
+                    "commit": {
+                        "id": "bbb222"
+                    }
+                }
+            ],
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "project_id": 42,
+            "page": 1
+        },
+        {
+            "kind": "branches",
+            "name": "branches_failure",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/42/repository/branches?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"500 Internal Server Error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/42/repository/branches?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"500 Internal Server Error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitlab.com/api/v4/projects/42/repository/branches?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"500 Internal Server Error\"}"
+                }
+            ],
+            "want": [],
+            "error": null,
+            "app": {
+                "name": "Acme GitLab",
+                "html_url": "https://gitlab.com",
+                "api_url": "https://gitlab.com",
+                "client_id": "gitlab-client-id",
+                "client_secret": "gitlab-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitlab/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "project_id": 42,
+            "page": 1
+        }
+    ],
+    "provider_user": {
+        "host": "https://gitlab.com",
+        "token": "gitlab-user-token",
+        "exchanges": [
+            {
+                "method": "GET",
+                "url": "https://gitlab.com/api/v4/user",
+                "headers": {
+                    "authorization": "Bearer gitlab-user-token"
+                },
+                "body": "",
+                "status": 200,
+                "response_headers": {
+                    "Content-Type": "application/json"
+                },
+                "response_body": "{\"id\":501,\"username\":\"alade\",\"name\":\"Alade C. Yessoufou\",\"email\":\"alade@example.com\",\"avatar_url\":\"https:\\/\\/gitlab.com\\/uploads\\/alade\\/avatar.png\",\"state\":\"active\"}"
+            }
+        ],
+        "want": {
+            "id": 501,
+            "username": "alade",
+            "name": "Alade C. Yessoufou",
+            "email": "alade@example.com",
+            "avatar_url": "https://gitlab.com/uploads/alade/avatar.png",
+            "state": "active"
+        }
+    }
+}

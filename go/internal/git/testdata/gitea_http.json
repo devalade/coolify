@@ -1,0 +1,982 @@
+{
+    "now": "2026-12-07T19:00:00Z",
+    "scenarios": [
+        {
+            "kind": "refresh",
+            "name": "refresh_fresh_token",
+            "exchanges": [],
+            "want": {
+                "access_token": "old-access",
+                "refresh_token": "old-refresh",
+                "expires_at": 1796677200,
+                "expires_in": 3663
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "old-access",
+                "refresh_token": "old-refresh",
+                "expires_at": 1796677200
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_expired_token",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitea.com/login/oauth/access_token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitea-client-id&client_secret=gitea-client-secret&refresh_token=expired-refresh&grant_type=refresh_token",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "new-refresh",
+                "expires_at": 1796675337,
+                "expires_in": 1800
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_keeps_refresh_token",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitea.com/login/oauth/access_token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitea-client-id&client_secret=gitea-client-secret&refresh_token=expired-refresh&grant_type=refresh_token",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"expires_in\":1800}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796675337,
+                "expires_in": 1800
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_default_expiry",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitea.com/login/oauth/access_token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitea-client-id&client_secret=gitea-client-secret&refresh_token=expired-refresh&grant_type=refresh_token",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\"}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "new-refresh",
+                "expires_at": 1796677137,
+                "expires_in": 3600
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_without_expiry_value",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitea.com/login/oauth/access_token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitea-client-id&client_secret=gitea-client-secret&refresh_token=no-expiry-refresh&grant_type=refresh_token",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\"}"
+                }
+            ],
+            "want": {
+                "access_token": "new-access",
+                "refresh_token": "new-refresh",
+                "expires_at": 1796677137,
+                "expires_in": 3600
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "no-expiry-access",
+                "refresh_token": "no-expiry-refresh",
+                "expires_at": null
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_without_refresh_token",
+            "exchanges": [],
+            "want": null,
+            "error": "Gitea / Forgejo source has no refresh token. Please reconnect the Gitea / Forgejo App.",
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "expired-access",
+                "refresh_token": null,
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "refresh",
+            "name": "refresh_rejected",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://gitea.com/login/oauth/access_token",
+                    "headers": {
+                        "content-type": "application/x-www-form-urlencoded"
+                    },
+                    "body": "client_id=gitea-client-id&client_secret=gitea-client-secret&refresh_token=expired-refresh&grant_type=refresh_token",
+                    "status": 400,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":\"invalid_grant\",\"error_description\":\"Refresh token is invalid\"}"
+                }
+            ],
+            "want": null,
+            "error": "Failed to refresh Gitea token: Refresh token is invalid",
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "expired-access",
+                "refresh_token": "expired-refresh",
+                "expires_at": 1796583600
+            }
+        },
+        {
+            "kind": "api",
+            "name": "api_get",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/user",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-Total-Count": "4"
+                    },
+                    "response_body": "[{\"id\":1,\"login\":\"alade\"}]"
+                }
+            ],
+            "want": {
+                "data": [
+                    {
+                        "id": 1,
+                        "login": "alade"
+                    }
+                ],
+                "total": 4
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "endpoint": "/user"
+        },
+        {
+            "kind": "api",
+            "name": "api_failure",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/missing",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"not found\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/missing",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"not found\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/missing",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"not found\"}"
+                }
+            ],
+            "want": null,
+            "error": "Gitea API call failed: not found",
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "endpoint": "/repos/acme/missing"
+        },
+        {
+            "kind": "repositories",
+            "name": "repositories",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/user/repos?limit=50&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"id\":20,\"name\":\"app\",\"full_name\":\"Acme\\/app\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/app\",\"owner\":{\"login\":\"Acme\"}},{\"id\":21,\"name\":\"web\",\"full_name\":\"acme\\/web\",\"default_branch\":null,\"html_url\":\"https:\\/\\/gitea.com\\/acme\\/web\",\"owner\":{\"login\":\"acme\"}},{\"id\":22,\"name\":\"other\",\"full_name\":\"someone\\/other\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/someone\\/other\",\"owner\":{\"login\":\"someone\"}}]"
+                }
+            ],
+            "want": {
+                "total_count": 2,
+                "has_more": false,
+                "repositories": [
+                    {
+                        "id": 20,
+                        "name": "app",
+                        "full_name": "Acme/app",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/app",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 21,
+                        "name": "web",
+                        "full_name": "acme/web",
+                        "default_branch": null,
+                        "html_url": "https://gitea.com/acme/web",
+                        "owner": "acme"
+                    }
+                ]
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200,
+                "organization": "Acme"
+            },
+            "page": 1
+        },
+        {
+            "kind": "repositories",
+            "name": "repositories_has_more",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/user/repos?limit=50&page=2",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"id\":2001,\"name\":\"repo-1\",\"full_name\":\"Acme\\/repo-1\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-1\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2002,\"name\":\"repo-2\",\"full_name\":\"Acme\\/repo-2\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-2\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2003,\"name\":\"repo-3\",\"full_name\":\"Acme\\/repo-3\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-3\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2004,\"name\":\"repo-4\",\"full_name\":\"Acme\\/repo-4\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-4\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2005,\"name\":\"repo-5\",\"full_name\":\"Acme\\/repo-5\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-5\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2006,\"name\":\"repo-6\",\"full_name\":\"Acme\\/repo-6\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-6\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2007,\"name\":\"repo-7\",\"full_name\":\"Acme\\/repo-7\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-7\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2008,\"name\":\"repo-8\",\"full_name\":\"Acme\\/repo-8\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-8\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2009,\"name\":\"repo-9\",\"full_name\":\"Acme\\/repo-9\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-9\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2010,\"name\":\"repo-10\",\"full_name\":\"Acme\\/repo-10\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-10\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2011,\"name\":\"repo-11\",\"full_name\":\"Acme\\/repo-11\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-11\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2012,\"name\":\"repo-12\",\"full_name\":\"Acme\\/repo-12\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-12\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2013,\"name\":\"repo-13\",\"full_name\":\"Acme\\/repo-13\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-13\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2014,\"name\":\"repo-14\",\"full_name\":\"Acme\\/repo-14\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-14\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2015,\"name\":\"repo-15\",\"full_name\":\"Acme\\/repo-15\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-15\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2016,\"name\":\"repo-16\",\"full_name\":\"Acme\\/repo-16\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-16\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2017,\"name\":\"repo-17\",\"full_name\":\"Acme\\/repo-17\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-17\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2018,\"name\":\"repo-18\",\"full_name\":\"Acme\\/repo-18\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-18\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2019,\"name\":\"repo-19\",\"full_name\":\"Acme\\/repo-19\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-19\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2020,\"name\":\"repo-20\",\"full_name\":\"Acme\\/repo-20\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-20\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2021,\"name\":\"repo-21\",\"full_name\":\"Acme\\/repo-21\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-21\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2022,\"name\":\"repo-22\",\"full_name\":\"Acme\\/repo-22\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-22\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2023,\"name\":\"repo-23\",\"full_name\":\"Acme\\/repo-23\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-23\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2024,\"name\":\"repo-24\",\"full_name\":\"Acme\\/repo-24\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-24\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2025,\"name\":\"repo-25\",\"full_name\":\"Acme\\/repo-25\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-25\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2026,\"name\":\"repo-26\",\"full_name\":\"Acme\\/repo-26\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-26\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2027,\"name\":\"repo-27\",\"full_name\":\"Acme\\/repo-27\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-27\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2028,\"name\":\"repo-28\",\"full_name\":\"Acme\\/repo-28\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-28\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2029,\"name\":\"repo-29\",\"full_name\":\"Acme\\/repo-29\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-29\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2030,\"name\":\"repo-30\",\"full_name\":\"Acme\\/repo-30\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-30\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2031,\"name\":\"repo-31\",\"full_name\":\"Acme\\/repo-31\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-31\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2032,\"name\":\"repo-32\",\"full_name\":\"Acme\\/repo-32\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-32\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2033,\"name\":\"repo-33\",\"full_name\":\"Acme\\/repo-33\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-33\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2034,\"name\":\"repo-34\",\"full_name\":\"Acme\\/repo-34\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-34\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2035,\"name\":\"repo-35\",\"full_name\":\"Acme\\/repo-35\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-35\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2036,\"name\":\"repo-36\",\"full_name\":\"Acme\\/repo-36\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-36\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2037,\"name\":\"repo-37\",\"full_name\":\"Acme\\/repo-37\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-37\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2038,\"name\":\"repo-38\",\"full_name\":\"Acme\\/repo-38\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-38\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2039,\"name\":\"repo-39\",\"full_name\":\"Acme\\/repo-39\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-39\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2040,\"name\":\"repo-40\",\"full_name\":\"Acme\\/repo-40\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-40\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2041,\"name\":\"repo-41\",\"full_name\":\"Acme\\/repo-41\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-41\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2042,\"name\":\"repo-42\",\"full_name\":\"Acme\\/repo-42\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-42\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2043,\"name\":\"repo-43\",\"full_name\":\"Acme\\/repo-43\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-43\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2044,\"name\":\"repo-44\",\"full_name\":\"Acme\\/repo-44\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-44\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2045,\"name\":\"repo-45\",\"full_name\":\"Acme\\/repo-45\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-45\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2046,\"name\":\"repo-46\",\"full_name\":\"Acme\\/repo-46\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-46\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2047,\"name\":\"repo-47\",\"full_name\":\"Acme\\/repo-47\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-47\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2048,\"name\":\"repo-48\",\"full_name\":\"Acme\\/repo-48\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-48\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2049,\"name\":\"repo-49\",\"full_name\":\"Acme\\/repo-49\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-49\",\"owner\":{\"login\":\"Acme\"}},{\"id\":2050,\"name\":\"repo-50\",\"full_name\":\"Acme\\/repo-50\",\"default_branch\":\"main\",\"html_url\":\"https:\\/\\/gitea.com\\/Acme\\/repo-50\",\"owner\":{\"login\":\"someone\"}}]"
+                }
+            ],
+            "want": {
+                "total_count": 49,
+                "has_more": true,
+                "repositories": [
+                    {
+                        "id": 2001,
+                        "name": "repo-1",
+                        "full_name": "Acme/repo-1",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-1",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2002,
+                        "name": "repo-2",
+                        "full_name": "Acme/repo-2",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-2",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2003,
+                        "name": "repo-3",
+                        "full_name": "Acme/repo-3",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-3",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2004,
+                        "name": "repo-4",
+                        "full_name": "Acme/repo-4",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-4",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2005,
+                        "name": "repo-5",
+                        "full_name": "Acme/repo-5",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-5",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2006,
+                        "name": "repo-6",
+                        "full_name": "Acme/repo-6",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-6",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2007,
+                        "name": "repo-7",
+                        "full_name": "Acme/repo-7",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-7",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2008,
+                        "name": "repo-8",
+                        "full_name": "Acme/repo-8",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-8",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2009,
+                        "name": "repo-9",
+                        "full_name": "Acme/repo-9",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-9",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2010,
+                        "name": "repo-10",
+                        "full_name": "Acme/repo-10",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-10",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2011,
+                        "name": "repo-11",
+                        "full_name": "Acme/repo-11",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-11",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2012,
+                        "name": "repo-12",
+                        "full_name": "Acme/repo-12",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-12",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2013,
+                        "name": "repo-13",
+                        "full_name": "Acme/repo-13",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-13",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2014,
+                        "name": "repo-14",
+                        "full_name": "Acme/repo-14",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-14",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2015,
+                        "name": "repo-15",
+                        "full_name": "Acme/repo-15",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-15",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2016,
+                        "name": "repo-16",
+                        "full_name": "Acme/repo-16",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-16",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2017,
+                        "name": "repo-17",
+                        "full_name": "Acme/repo-17",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-17",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2018,
+                        "name": "repo-18",
+                        "full_name": "Acme/repo-18",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-18",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2019,
+                        "name": "repo-19",
+                        "full_name": "Acme/repo-19",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-19",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2020,
+                        "name": "repo-20",
+                        "full_name": "Acme/repo-20",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-20",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2021,
+                        "name": "repo-21",
+                        "full_name": "Acme/repo-21",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-21",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2022,
+                        "name": "repo-22",
+                        "full_name": "Acme/repo-22",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-22",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2023,
+                        "name": "repo-23",
+                        "full_name": "Acme/repo-23",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-23",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2024,
+                        "name": "repo-24",
+                        "full_name": "Acme/repo-24",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-24",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2025,
+                        "name": "repo-25",
+                        "full_name": "Acme/repo-25",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-25",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2026,
+                        "name": "repo-26",
+                        "full_name": "Acme/repo-26",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-26",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2027,
+                        "name": "repo-27",
+                        "full_name": "Acme/repo-27",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-27",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2028,
+                        "name": "repo-28",
+                        "full_name": "Acme/repo-28",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-28",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2029,
+                        "name": "repo-29",
+                        "full_name": "Acme/repo-29",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-29",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2030,
+                        "name": "repo-30",
+                        "full_name": "Acme/repo-30",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-30",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2031,
+                        "name": "repo-31",
+                        "full_name": "Acme/repo-31",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-31",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2032,
+                        "name": "repo-32",
+                        "full_name": "Acme/repo-32",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-32",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2033,
+                        "name": "repo-33",
+                        "full_name": "Acme/repo-33",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-33",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2034,
+                        "name": "repo-34",
+                        "full_name": "Acme/repo-34",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-34",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2035,
+                        "name": "repo-35",
+                        "full_name": "Acme/repo-35",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-35",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2036,
+                        "name": "repo-36",
+                        "full_name": "Acme/repo-36",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-36",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2037,
+                        "name": "repo-37",
+                        "full_name": "Acme/repo-37",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-37",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2038,
+                        "name": "repo-38",
+                        "full_name": "Acme/repo-38",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-38",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2039,
+                        "name": "repo-39",
+                        "full_name": "Acme/repo-39",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-39",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2040,
+                        "name": "repo-40",
+                        "full_name": "Acme/repo-40",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-40",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2041,
+                        "name": "repo-41",
+                        "full_name": "Acme/repo-41",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-41",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2042,
+                        "name": "repo-42",
+                        "full_name": "Acme/repo-42",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-42",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2043,
+                        "name": "repo-43",
+                        "full_name": "Acme/repo-43",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-43",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2044,
+                        "name": "repo-44",
+                        "full_name": "Acme/repo-44",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-44",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2045,
+                        "name": "repo-45",
+                        "full_name": "Acme/repo-45",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-45",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2046,
+                        "name": "repo-46",
+                        "full_name": "Acme/repo-46",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-46",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2047,
+                        "name": "repo-47",
+                        "full_name": "Acme/repo-47",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-47",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2048,
+                        "name": "repo-48",
+                        "full_name": "Acme/repo-48",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-48",
+                        "owner": "Acme"
+                    },
+                    {
+                        "id": 2049,
+                        "name": "repo-49",
+                        "full_name": "Acme/repo-49",
+                        "default_branch": "main",
+                        "html_url": "https://gitea.com/Acme/repo-49",
+                        "owner": "Acme"
+                    }
+                ]
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200,
+                "organization": "Acme"
+            },
+            "page": 2
+        },
+        {
+            "kind": "branches",
+            "name": "branches",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/app/branches?limit=50&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"name\":\"main\",\"commit\":{\"id\":\"ccc333\"},\"protected\":true},{\"name\":\"develop\",\"commit\":{\"id\":\"ddd444\"},\"protected\":false}]"
+                }
+            ],
+            "want": [
+                {
+                    "name": "main",
+                    "commit": {
+                        "id": "ccc333"
+                    },
+                    "protected": true
+                },
+                {
+                    "name": "develop",
+                    "commit": {
+                        "id": "ddd444"
+                    },
+                    "protected": false
+                }
+            ],
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "full_name": "acme/app",
+            "page": 1
+        },
+        {
+            "kind": "branches",
+            "name": "branches_encodes_full_name",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/my%20app/branches?limit=50&page=3",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"name\":\"main\",\"commit\":{\"id\":\"ccc333\"},\"protected\":true},{\"name\":\"develop\",\"commit\":{\"id\":\"ddd444\"},\"protected\":false}]"
+                }
+            ],
+            "want": [
+                {
+                    "name": "main",
+                    "commit": {
+                        "id": "ccc333"
+                    },
+                    "protected": true
+                },
+                {
+                    "name": "develop",
+                    "commit": {
+                        "id": "ddd444"
+                    },
+                    "protected": false
+                }
+            ],
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "full_name": "acme/my app",
+            "page": 3
+        },
+        {
+            "kind": "branches",
+            "name": "branches_failure",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/app/branches?limit=50&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"internal error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/app/branches?limit=50&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"internal error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://gitea.com/api/v1/repos/acme/app/branches?limit=50&page=1",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer api-access"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"internal error\"}"
+                }
+            ],
+            "want": [],
+            "error": null,
+            "app": {
+                "name": "Acme Gitea",
+                "html_url": "https://gitea.com",
+                "api_url": "https://gitea.com",
+                "client_id": "gitea-client-id",
+                "client_secret": "gitea-client-secret",
+                "redirect_uri": "https://coolify.example.com/auth/gitea/callback",
+                "access_token": "api-access",
+                "refresh_token": "api-refresh",
+                "expires_at": 1796677200
+            },
+            "full_name": "acme/app",
+            "page": 1
+        }
+    ]
+}

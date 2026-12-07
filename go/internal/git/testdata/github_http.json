@@ -1,0 +1,1085 @@
+{
+    "now": "2026-12-07T19:00:00Z",
+    "scenarios": [
+        {
+            "kind": "app_jwt",
+            "name": "app_jwt",
+            "app_id": 123456,
+            "exchanges": [],
+            "want": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+            "error": null,
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "team_id": 1,
+                "app_id": 123456
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "app_jwt",
+            "name": "app_jwt_public_app",
+            "exchanges": [],
+            "want": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiI5ODc2NTQiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.YtJKY_eyVSz-5nZhR4xAhNgAQtScSUPPGii85RwrXourhLKLP16_EPxqUZjwSpAEBT4u8smKjEAuRuwZTL4Ly_MZK1KXHDyQhxtZqCiMTcg8CkiG_NbpC9_XycKnkLGN8KoUQA_yaWbuAOKFa4HsX3S4gq-HSck0xsb7e3DDEmYU-B-7_ld7-CUTFaSXvgKA3tDYd_NGDwuaKVQ_tkxC8FNREERAKudoj7myYemGBbUBYBbRJmJ78MCAlfaVUIOeI4bRheNPFd7H7UlPK4Nkqz3wvWAsiOJHxWzAtsA3zkkfwadWJyfl1wRycPsY11hZ1qwR7YFYOAIzSM1ugicFBg",
+            "error": null,
+            "app_id": 987654,
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "team_id": 1
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "installation_token",
+            "name": "installation_token",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"token\":\"ghs_recordedtoken\",\"expires_at\":\"2026-12-07T11:00:00Z\"}"
+                }
+            ],
+            "want": "ghs_recordedtoken",
+            "error": null,
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "installation_id": 424242,
+                "team_id": 1
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "installation_token",
+            "name": "installation_token_not_found",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Not Found\"}"
+                }
+            ],
+            "want": null,
+            "error": "Failed to get installation token for Acme App with error: GitHub App installation 424242 was not found. Install the GitHub App again or update its installation ID.",
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "installation_id": 424242,
+                "team_id": 1
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "installation_token",
+            "name": "installation_token_retries_server_error",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 502,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Server Error\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 503,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Server Error\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"token\":\"ghs_afterretry\"}"
+                }
+            ],
+            "want": "ghs_afterretry",
+            "error": null,
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "installation_id": 424242,
+                "team_id": 1
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "api",
+            "name": "api_public_get",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/commits/abc123",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "4999",
+                        "X-RateLimit-Reset": "1792000000"
+                    },
+                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Alade\"}}}"
+                }
+            ],
+            "want": {
+                "rate_limit_remaining": "4999",
+                "rate_limit_reset": "1792000000",
+                "data": {
+                    "sha": "abc123",
+                    "commit": {
+                        "message": "Fix the thing",
+                        "author": {
+                            "name": "Alade"
+                        }
+                    }
+                }
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "endpoint": "/repos/acme/app/commits/abc123"
+        },
+        {
+            "kind": "api",
+            "name": "api_private_get_with_installation_token",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"token\":\"ghs_installation\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/commits/abc123",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json",
+                        "authorization": "Bearer ghs_installation",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "5000",
+                        "X-RateLimit-Reset": "1792000000"
+                    },
+                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Alade\"}}}"
+                }
+            ],
+            "want": {
+                "rate_limit_remaining": "5000",
+                "rate_limit_reset": "1792000000",
+                "data": {
+                    "sha": "abc123",
+                    "commit": {
+                        "message": "Fix the thing",
+                        "author": {
+                            "name": "Alade"
+                        }
+                    }
+                }
+            },
+            "error": null,
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "installation_id": 424242,
+                "team_id": 1
+            },
+            "key_team_id": 1,
+            "endpoint": "/repos/acme/app/commits/abc123"
+        },
+        {
+            "kind": "api",
+            "name": "api_get_retries_server_error",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/commits/abc123",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Server Error\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/commits/abc123",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "4998"
+                    },
+                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Alade\"}}}"
+                }
+            ],
+            "want": {
+                "rate_limit_remaining": "4998",
+                "rate_limit_reset": "",
+                "data": {
+                    "sha": "abc123",
+                    "commit": {
+                        "message": "Fix the thing",
+                        "author": {
+                            "name": "Alade"
+                        }
+                    }
+                }
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "endpoint": "/repos/acme/app/commits/abc123"
+        },
+        {
+            "kind": "api",
+            "name": "api_post_does_not_retry",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/app/installations/424242/access_tokens",
+                    "headers": {
+                        "accept": "application/vnd.github.machine-man-preview+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"token\":\"ghs_installation\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.github.com/repos/acme/app/issues/1/comments",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json",
+                        "authorization": "Bearer ghs_installation",
+                        "content-type": "application/json",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "{\"body\":\"Deployed\"}",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Reset": "1792000000",
+                        "X-RateLimit-Remaining": "42"
+                    },
+                    "response_body": "{\"message\":\"Server Error\"}"
+                }
+            ],
+            "want": null,
+            "error": "GitHub API call failed:<br>Error: Server Error<br>Rate Limit Status:<br>- Remaining Calls: 42<br>- Reset Time: 2026-10-14 17:46:40 UTC",
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "installation_id": 424242,
+                "team_id": 1
+            },
+            "key_team_id": 1,
+            "endpoint": "/repos/acme/app/issues/1/comments",
+            "method": "post",
+            "data": {
+                "body": "Deployed"
+            }
+        },
+        {
+            "kind": "api",
+            "name": "api_failure_message",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/commits/missing",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "0",
+                        "X-RateLimit-Reset": "1792000000"
+                    },
+                    "response_body": "{\"message\":\"Not Found\"}"
+                }
+            ],
+            "want": null,
+            "error": "GitHub API call failed:<br>Error: Not Found<br>Rate Limit Status:<br>- Remaining Calls: 0<br>- Reset Time: 2026-10-14 17:46:40 UTC",
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "endpoint": "/repos/acme/app/commits/missing"
+        },
+        {
+            "kind": "repositories_page",
+            "name": "repositories_page",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/installation/repositories?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json",
+                        "authorization": "Bearer ghs_token",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"total_count\":2,\"repositories\":[{\"id\":1,\"name\":\"app\",\"full_name\":\"acme/app\",\"private\":true,\"html_url\":\"https://github.com/acme/app\"},{\"id\":2,\"name\":\"web\",\"full_name\":\"acme/web\",\"private\":false,\"html_url\":\"https://github.com/acme/web\"}]}"
+                }
+            ],
+            "want": {
+                "total_count": 2,
+                "repositories": [
+                    {
+                        "id": 1,
+                        "name": "app",
+                        "full_name": "acme/app",
+                        "private": true,
+                        "html_url": "https://github.com/acme/app"
+                    },
+                    {
+                        "id": 2,
+                        "name": "web",
+                        "full_name": "acme/web",
+                        "private": false,
+                        "html_url": "https://github.com/acme/web"
+                    }
+                ]
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "token": "ghs_token",
+            "page": 1
+        },
+        {
+            "kind": "repositories_page",
+            "name": "repositories_page_empty",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/installation/repositories?per_page=100&page=3",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json",
+                        "authorization": "Bearer ghs_token",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"total_count\":0,\"repositories\":[]}"
+                }
+            ],
+            "want": {
+                "total_count": 0,
+                "repositories": []
+            },
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "token": "ghs_token",
+            "page": 3
+        },
+        {
+            "kind": "repositories_page",
+            "name": "repositories_page_rate_limited",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/installation/repositories?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json",
+                        "authorization": "Bearer ghs_token",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "0",
+                        "Retry-After": "120",
+                        "X-GitHub-Request-Id": "E1A2:3F4"
+                    },
+                    "response_body": "{\"message\":\"API rate limit exceeded for 203.0.113.9.\"}"
+                }
+            ],
+            "want": null,
+            "error": "Failed to load repositories for Acme Public with error: GitHub API rate limit exceeded. Try again after 2026-12-07 19:02:00 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api. GitHub request ID: E1A2:3F4.",
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "token": "ghs_token",
+            "page": 1
+        },
+        {
+            "kind": "commit_range_files",
+            "name": "commit_range_files",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/compare/before1...after1",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"files\":[{\"filename\":\"src/a.php\",\"previous_filename\":null},{\"filename\":\"src/b.php\",\"previous_filename\":\"src/old-b.php\"},{\"filename\":\"src/a.php\",\"previous_filename\":null}],\"total_commits\":2}"
+                }
+            ],
+            "want": [
+                "src/a.php",
+                "src/b.php",
+                "src/old-b.php"
+            ],
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "owner": "acme",
+            "repo": "app",
+            "before": "before1",
+            "after": "after1"
+        },
+        {
+            "kind": "commit_range_files",
+            "name": "commit_range_files_truncated",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/compare/before1...after1",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"files\":[{\"filename\":\"src\\/f1.php\"},{\"filename\":\"src\\/f2.php\"},{\"filename\":\"src\\/f3.php\"},{\"filename\":\"src\\/f4.php\"},{\"filename\":\"src\\/f5.php\"},{\"filename\":\"src\\/f6.php\"},{\"filename\":\"src\\/f7.php\"},{\"filename\":\"src\\/f8.php\"},{\"filename\":\"src\\/f9.php\"},{\"filename\":\"src\\/f10.php\"},{\"filename\":\"src\\/f11.php\"},{\"filename\":\"src\\/f12.php\"},{\"filename\":\"src\\/f13.php\"},{\"filename\":\"src\\/f14.php\"},{\"filename\":\"src\\/f15.php\"},{\"filename\":\"src\\/f16.php\"},{\"filename\":\"src\\/f17.php\"},{\"filename\":\"src\\/f18.php\"},{\"filename\":\"src\\/f19.php\"},{\"filename\":\"src\\/f20.php\"},{\"filename\":\"src\\/f21.php\"},{\"filename\":\"src\\/f22.php\"},{\"filename\":\"src\\/f23.php\"},{\"filename\":\"src\\/f24.php\"},{\"filename\":\"src\\/f25.php\"},{\"filename\":\"src\\/f26.php\"},{\"filename\":\"src\\/f27.php\"},{\"filename\":\"src\\/f28.php\"},{\"filename\":\"src\\/f29.php\"},{\"filename\":\"src\\/f30.php\"},{\"filename\":\"src\\/f31.php\"},{\"filename\":\"src\\/f32.php\"},{\"filename\":\"src\\/f33.php\"},{\"filename\":\"src\\/f34.php\"},{\"filename\":\"src\\/f35.php\"},{\"filename\":\"src\\/f36.php\"},{\"filename\":\"src\\/f37.php\"},{\"filename\":\"src\\/f38.php\"},{\"filename\":\"src\\/f39.php\"},{\"filename\":\"src\\/f40.php\"},{\"filename\":\"src\\/f41.php\"},{\"filename\":\"src\\/f42.php\"},{\"filename\":\"src\\/f43.php\"},{\"filename\":\"src\\/f44.php\"},{\"filename\":\"src\\/f45.php\"},{\"filename\":\"src\\/f46.php\"},{\"filename\":\"src\\/f47.php\"},{\"filename\":\"src\\/f48.php\"},{\"filename\":\"src\\/f49.php\"},{\"filename\":\"src\\/f50.php\"},{\"filename\":\"src\\/f51.php\"},{\"filename\":\"src\\/f52.php\"},{\"filename\":\"src\\/f53.php\"},{\"filename\":\"src\\/f54.php\"},{\"filename\":\"src\\/f55.php\"},{\"filename\":\"src\\/f56.php\"},{\"filename\":\"src\\/f57.php\"},{\"filename\":\"src\\/f58.php\"},{\"filename\":\"src\\/f59.php\"},{\"filename\":\"src\\/f60.php\"},{\"filename\":\"src\\/f61.php\"},{\"filename\":\"src\\/f62.php\"},{\"filename\":\"src\\/f63.php\"},{\"filename\":\"src\\/f64.php\"},{\"filename\":\"src\\/f65.php\"},{\"filename\":\"src\\/f66.php\"},{\"filename\":\"src\\/f67.php\"},{\"filename\":\"src\\/f68.php\"},{\"filename\":\"src\\/f69.php\"},{\"filename\":\"src\\/f70.php\"},{\"filename\":\"src\\/f71.php\"},{\"filename\":\"src\\/f72.php\"},{\"filename\":\"src\\/f73.php\"},{\"filename\":\"src\\/f74.php\"},{\"filename\":\"src\\/f75.php\"},{\"filename\":\"src\\/f76.php\"},{\"filename\":\"src\\/f77.php\"},{\"filename\":\"src\\/f78.php\"},{\"filename\":\"src\\/f79.php\"},{\"filename\":\"src\\/f80.php\"},{\"filename\":\"src\\/f81.php\"},{\"filename\":\"src\\/f82.php\"},{\"filename\":\"src\\/f83.php\"},{\"filename\":\"src\\/f84.php\"},{\"filename\":\"src\\/f85.php\"},{\"filename\":\"src\\/f86.php\"},{\"filename\":\"src\\/f87.php\"},{\"filename\":\"src\\/f88.php\"},{\"filename\":\"src\\/f89.php\"},{\"filename\":\"src\\/f90.php\"},{\"filename\":\"src\\/f91.php\"},{\"filename\":\"src\\/f92.php\"},{\"filename\":\"src\\/f93.php\"},{\"filename\":\"src\\/f94.php\"},{\"filename\":\"src\\/f95.php\"},{\"filename\":\"src\\/f96.php\"},{\"filename\":\"src\\/f97.php\"},{\"filename\":\"src\\/f98.php\"},{\"filename\":\"src\\/f99.php\"},{\"filename\":\"src\\/f100.php\"},{\"filename\":\"src\\/f101.php\"},{\"filename\":\"src\\/f102.php\"},{\"filename\":\"src\\/f103.php\"},{\"filename\":\"src\\/f104.php\"},{\"filename\":\"src\\/f105.php\"},{\"filename\":\"src\\/f106.php\"},{\"filename\":\"src\\/f107.php\"},{\"filename\":\"src\\/f108.php\"},{\"filename\":\"src\\/f109.php\"},{\"filename\":\"src\\/f110.php\"},{\"filename\":\"src\\/f111.php\"},{\"filename\":\"src\\/f112.php\"},{\"filename\":\"src\\/f113.php\"},{\"filename\":\"src\\/f114.php\"},{\"filename\":\"src\\/f115.php\"},{\"filename\":\"src\\/f116.php\"},{\"filename\":\"src\\/f117.php\"},{\"filename\":\"src\\/f118.php\"},{\"filename\":\"src\\/f119.php\"},{\"filename\":\"src\\/f120.php\"},{\"filename\":\"src\\/f121.php\"},{\"filename\":\"src\\/f122.php\"},{\"filename\":\"src\\/f123.php\"},{\"filename\":\"src\\/f124.php\"},{\"filename\":\"src\\/f125.php\"},{\"filename\":\"src\\/f126.php\"},{\"filename\":\"src\\/f127.php\"},{\"filename\":\"src\\/f128.php\"},{\"filename\":\"src\\/f129.php\"},{\"filename\":\"src\\/f130.php\"},{\"filename\":\"src\\/f131.php\"},{\"filename\":\"src\\/f132.php\"},{\"filename\":\"src\\/f133.php\"},{\"filename\":\"src\\/f134.php\"},{\"filename\":\"src\\/f135.php\"},{\"filename\":\"src\\/f136.php\"},{\"filename\":\"src\\/f137.php\"},{\"filename\":\"src\\/f138.php\"},{\"filename\":\"src\\/f139.php\"},{\"filename\":\"src\\/f140.php\"},{\"filename\":\"src\\/f141.php\"},{\"filename\":\"src\\/f142.php\"},{\"filename\":\"src\\/f143.php\"},{\"filename\":\"src\\/f144.php\"},{\"filename\":\"src\\/f145.php\"},{\"filename\":\"src\\/f146.php\"},{\"filename\":\"src\\/f147.php\"},{\"filename\":\"src\\/f148.php\"},{\"filename\":\"src\\/f149.php\"},{\"filename\":\"src\\/f150.php\"},{\"filename\":\"src\\/f151.php\"},{\"filename\":\"src\\/f152.php\"},{\"filename\":\"src\\/f153.php\"},{\"filename\":\"src\\/f154.php\"},{\"filename\":\"src\\/f155.php\"},{\"filename\":\"src\\/f156.php\"},{\"filename\":\"src\\/f157.php\"},{\"filename\":\"src\\/f158.php\"},{\"filename\":\"src\\/f159.php\"},{\"filename\":\"src\\/f160.php\"},{\"filename\":\"src\\/f161.php\"},{\"filename\":\"src\\/f162.php\"},{\"filename\":\"src\\/f163.php\"},{\"filename\":\"src\\/f164.php\"},{\"filename\":\"src\\/f165.php\"},{\"filename\":\"src\\/f166.php\"},{\"filename\":\"src\\/f167.php\"},{\"filename\":\"src\\/f168.php\"},{\"filename\":\"src\\/f169.php\"},{\"filename\":\"src\\/f170.php\"},{\"filename\":\"src\\/f171.php\"},{\"filename\":\"src\\/f172.php\"},{\"filename\":\"src\\/f173.php\"},{\"filename\":\"src\\/f174.php\"},{\"filename\":\"src\\/f175.php\"},{\"filename\":\"src\\/f176.php\"},{\"filename\":\"src\\/f177.php\"},{\"filename\":\"src\\/f178.php\"},{\"filename\":\"src\\/f179.php\"},{\"filename\":\"src\\/f180.php\"},{\"filename\":\"src\\/f181.php\"},{\"filename\":\"src\\/f182.php\"},{\"filename\":\"src\\/f183.php\"},{\"filename\":\"src\\/f184.php\"},{\"filename\":\"src\\/f185.php\"},{\"filename\":\"src\\/f186.php\"},{\"filename\":\"src\\/f187.php\"},{\"filename\":\"src\\/f188.php\"},{\"filename\":\"src\\/f189.php\"},{\"filename\":\"src\\/f190.php\"},{\"filename\":\"src\\/f191.php\"},{\"filename\":\"src\\/f192.php\"},{\"filename\":\"src\\/f193.php\"},{\"filename\":\"src\\/f194.php\"},{\"filename\":\"src\\/f195.php\"},{\"filename\":\"src\\/f196.php\"},{\"filename\":\"src\\/f197.php\"},{\"filename\":\"src\\/f198.php\"},{\"filename\":\"src\\/f199.php\"},{\"filename\":\"src\\/f200.php\"},{\"filename\":\"src\\/f201.php\"},{\"filename\":\"src\\/f202.php\"},{\"filename\":\"src\\/f203.php\"},{\"filename\":\"src\\/f204.php\"},{\"filename\":\"src\\/f205.php\"},{\"filename\":\"src\\/f206.php\"},{\"filename\":\"src\\/f207.php\"},{\"filename\":\"src\\/f208.php\"},{\"filename\":\"src\\/f209.php\"},{\"filename\":\"src\\/f210.php\"},{\"filename\":\"src\\/f211.php\"},{\"filename\":\"src\\/f212.php\"},{\"filename\":\"src\\/f213.php\"},{\"filename\":\"src\\/f214.php\"},{\"filename\":\"src\\/f215.php\"},{\"filename\":\"src\\/f216.php\"},{\"filename\":\"src\\/f217.php\"},{\"filename\":\"src\\/f218.php\"},{\"filename\":\"src\\/f219.php\"},{\"filename\":\"src\\/f220.php\"},{\"filename\":\"src\\/f221.php\"},{\"filename\":\"src\\/f222.php\"},{\"filename\":\"src\\/f223.php\"},{\"filename\":\"src\\/f224.php\"},{\"filename\":\"src\\/f225.php\"},{\"filename\":\"src\\/f226.php\"},{\"filename\":\"src\\/f227.php\"},{\"filename\":\"src\\/f228.php\"},{\"filename\":\"src\\/f229.php\"},{\"filename\":\"src\\/f230.php\"},{\"filename\":\"src\\/f231.php\"},{\"filename\":\"src\\/f232.php\"},{\"filename\":\"src\\/f233.php\"},{\"filename\":\"src\\/f234.php\"},{\"filename\":\"src\\/f235.php\"},{\"filename\":\"src\\/f236.php\"},{\"filename\":\"src\\/f237.php\"},{\"filename\":\"src\\/f238.php\"},{\"filename\":\"src\\/f239.php\"},{\"filename\":\"src\\/f240.php\"},{\"filename\":\"src\\/f241.php\"},{\"filename\":\"src\\/f242.php\"},{\"filename\":\"src\\/f243.php\"},{\"filename\":\"src\\/f244.php\"},{\"filename\":\"src\\/f245.php\"},{\"filename\":\"src\\/f246.php\"},{\"filename\":\"src\\/f247.php\"},{\"filename\":\"src\\/f248.php\"},{\"filename\":\"src\\/f249.php\"},{\"filename\":\"src\\/f250.php\"},{\"filename\":\"src\\/f251.php\"},{\"filename\":\"src\\/f252.php\"},{\"filename\":\"src\\/f253.php\"},{\"filename\":\"src\\/f254.php\"},{\"filename\":\"src\\/f255.php\"},{\"filename\":\"src\\/f256.php\"},{\"filename\":\"src\\/f257.php\"},{\"filename\":\"src\\/f258.php\"},{\"filename\":\"src\\/f259.php\"},{\"filename\":\"src\\/f260.php\"},{\"filename\":\"src\\/f261.php\"},{\"filename\":\"src\\/f262.php\"},{\"filename\":\"src\\/f263.php\"},{\"filename\":\"src\\/f264.php\"},{\"filename\":\"src\\/f265.php\"},{\"filename\":\"src\\/f266.php\"},{\"filename\":\"src\\/f267.php\"},{\"filename\":\"src\\/f268.php\"},{\"filename\":\"src\\/f269.php\"},{\"filename\":\"src\\/f270.php\"},{\"filename\":\"src\\/f271.php\"},{\"filename\":\"src\\/f272.php\"},{\"filename\":\"src\\/f273.php\"},{\"filename\":\"src\\/f274.php\"},{\"filename\":\"src\\/f275.php\"},{\"filename\":\"src\\/f276.php\"},{\"filename\":\"src\\/f277.php\"},{\"filename\":\"src\\/f278.php\"},{\"filename\":\"src\\/f279.php\"},{\"filename\":\"src\\/f280.php\"},{\"filename\":\"src\\/f281.php\"},{\"filename\":\"src\\/f282.php\"},{\"filename\":\"src\\/f283.php\"},{\"filename\":\"src\\/f284.php\"},{\"filename\":\"src\\/f285.php\"},{\"filename\":\"src\\/f286.php\"},{\"filename\":\"src\\/f287.php\"},{\"filename\":\"src\\/f288.php\"},{\"filename\":\"src\\/f289.php\"},{\"filename\":\"src\\/f290.php\"},{\"filename\":\"src\\/f291.php\"},{\"filename\":\"src\\/f292.php\"},{\"filename\":\"src\\/f293.php\"},{\"filename\":\"src\\/f294.php\"},{\"filename\":\"src\\/f295.php\"},{\"filename\":\"src\\/f296.php\"},{\"filename\":\"src\\/f297.php\"},{\"filename\":\"src\\/f298.php\"},{\"filename\":\"src\\/f299.php\"},{\"filename\":\"src\\/f300.php\"}]}"
+                }
+            ],
+            "want": null,
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "owner": "acme",
+            "repo": "app",
+            "before": "before1",
+            "after": "after1"
+        },
+        {
+            "kind": "commit_message",
+            "name": "commit_message",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/commits/abc123",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"commit\":{\"message\":\"Initial import\"}}"
+                }
+            ],
+            "want": "Initial import",
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "owner": "acme",
+            "repo": "app",
+            "sha": "abc123"
+        },
+        {
+            "kind": "commit_message",
+            "name": "commit_message_head_sha",
+            "exchanges": [],
+            "want": null,
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "owner": "acme",
+            "repo": "app",
+            "sha": "HEAD"
+        },
+        {
+            "kind": "pull_request_files",
+            "name": "pull_request_files",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/pulls/77/files?per_page=100&page=1",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"filename\":\"src\\/p1-f1.php\"},{\"filename\":\"src\\/p1-f2.php\"},{\"filename\":\"src\\/p1-f3.php\"},{\"filename\":\"src\\/p1-f4.php\"},{\"filename\":\"src\\/p1-f5.php\"},{\"filename\":\"src\\/p1-f6.php\"},{\"filename\":\"src\\/p1-f7.php\"},{\"filename\":\"src\\/p1-f8.php\"},{\"filename\":\"src\\/p1-f9.php\"},{\"filename\":\"src\\/p1-f10.php\"},{\"filename\":\"src\\/p1-f11.php\"},{\"filename\":\"src\\/p1-f12.php\"},{\"filename\":\"src\\/p1-f13.php\"},{\"filename\":\"src\\/p1-f14.php\"},{\"filename\":\"src\\/p1-f15.php\"},{\"filename\":\"src\\/p1-f16.php\"},{\"filename\":\"src\\/p1-f17.php\"},{\"filename\":\"src\\/p1-f18.php\"},{\"filename\":\"src\\/p1-f19.php\"},{\"filename\":\"src\\/p1-f20.php\"},{\"filename\":\"src\\/p1-f21.php\"},{\"filename\":\"src\\/p1-f22.php\"},{\"filename\":\"src\\/p1-f23.php\"},{\"filename\":\"src\\/p1-f24.php\"},{\"filename\":\"src\\/p1-f25.php\"},{\"filename\":\"src\\/p1-f26.php\"},{\"filename\":\"src\\/p1-f27.php\"},{\"filename\":\"src\\/p1-f28.php\"},{\"filename\":\"src\\/p1-f29.php\"},{\"filename\":\"src\\/p1-f30.php\"},{\"filename\":\"src\\/p1-f31.php\"},{\"filename\":\"src\\/p1-f32.php\"},{\"filename\":\"src\\/p1-f33.php\"},{\"filename\":\"src\\/p1-f34.php\"},{\"filename\":\"src\\/p1-f35.php\"},{\"filename\":\"src\\/p1-f36.php\"},{\"filename\":\"src\\/p1-f37.php\"},{\"filename\":\"src\\/p1-f38.php\"},{\"filename\":\"src\\/p1-f39.php\"},{\"filename\":\"src\\/p1-f40.php\"},{\"filename\":\"src\\/p1-f41.php\"},{\"filename\":\"src\\/p1-f42.php\"},{\"filename\":\"src\\/p1-f43.php\"},{\"filename\":\"src\\/p1-f44.php\"},{\"filename\":\"src\\/p1-f45.php\"},{\"filename\":\"src\\/p1-f46.php\"},{\"filename\":\"src\\/p1-f47.php\"},{\"filename\":\"src\\/p1-f48.php\"},{\"filename\":\"src\\/p1-f49.php\"},{\"filename\":\"src\\/p1-f50.php\"},{\"filename\":\"src\\/p1-f51.php\"},{\"filename\":\"src\\/p1-f52.php\"},{\"filename\":\"src\\/p1-f53.php\"},{\"filename\":\"src\\/p1-f54.php\"},{\"filename\":\"src\\/p1-f55.php\"},{\"filename\":\"src\\/p1-f56.php\"},{\"filename\":\"src\\/p1-f57.php\"},{\"filename\":\"src\\/p1-f58.php\"},{\"filename\":\"src\\/p1-f59.php\"},{\"filename\":\"src\\/p1-f60.php\"},{\"filename\":\"src\\/p1-f61.php\"},{\"filename\":\"src\\/p1-f62.php\"},{\"filename\":\"src\\/p1-f63.php\"},{\"filename\":\"src\\/p1-f64.php\"},{\"filename\":\"src\\/p1-f65.php\"},{\"filename\":\"src\\/p1-f66.php\"},{\"filename\":\"src\\/p1-f67.php\"},{\"filename\":\"src\\/p1-f68.php\"},{\"filename\":\"src\\/p1-f69.php\"},{\"filename\":\"src\\/p1-f70.php\"},{\"filename\":\"src\\/p1-f71.php\"},{\"filename\":\"src\\/p1-f72.php\"},{\"filename\":\"src\\/p1-f73.php\"},{\"filename\":\"src\\/p1-f74.php\"},{\"filename\":\"src\\/p1-f75.php\"},{\"filename\":\"src\\/p1-f76.php\"},{\"filename\":\"src\\/p1-f77.php\"},{\"filename\":\"src\\/p1-f78.php\"},{\"filename\":\"src\\/p1-f79.php\"},{\"filename\":\"src\\/p1-f80.php\"},{\"filename\":\"src\\/p1-f81.php\"},{\"filename\":\"src\\/p1-f82.php\"},{\"filename\":\"src\\/p1-f83.php\"},{\"filename\":\"src\\/p1-f84.php\"},{\"filename\":\"src\\/p1-f85.php\"},{\"filename\":\"src\\/p1-f86.php\"},{\"filename\":\"src\\/p1-f87.php\"},{\"filename\":\"src\\/p1-f88.php\"},{\"filename\":\"src\\/p1-f89.php\"},{\"filename\":\"src\\/p1-f90.php\"},{\"filename\":\"src\\/p1-f91.php\"},{\"filename\":\"src\\/p1-f92.php\"},{\"filename\":\"src\\/p1-f93.php\"},{\"filename\":\"src\\/p1-f94.php\"},{\"filename\":\"src\\/p1-f95.php\"},{\"filename\":\"src\\/p1-f96.php\"},{\"filename\":\"src\\/p1-f97.php\"},{\"filename\":\"src\\/p1-f98.php\"},{\"filename\":\"src\\/p1-f99.php\"},{\"filename\":\"src\\/p1-f100.php\"}]"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/repos/acme/app/pulls/77/files?per_page=100&page=2",
+                    "headers": {
+                        "accept": "application/vnd.github.v3+json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"filename\":\"src\\/p2-f1.php\"},{\"filename\":\"src\\/p2-f2.php\"}]"
+                }
+            ],
+            "want": [
+                "src/p1-f1.php",
+                "src/p1-f2.php",
+                "src/p1-f3.php",
+                "src/p1-f4.php",
+                "src/p1-f5.php",
+                "src/p1-f6.php",
+                "src/p1-f7.php",
+                "src/p1-f8.php",
+                "src/p1-f9.php",
+                "src/p1-f10.php",
+                "src/p1-f11.php",
+                "src/p1-f12.php",
+                "src/p1-f13.php",
+                "src/p1-f14.php",
+                "src/p1-f15.php",
+                "src/p1-f16.php",
+                "src/p1-f17.php",
+                "src/p1-f18.php",
+                "src/p1-f19.php",
+                "src/p1-f20.php",
+                "src/p1-f21.php",
+                "src/p1-f22.php",
+                "src/p1-f23.php",
+                "src/p1-f24.php",
+                "src/p1-f25.php",
+                "src/p1-f26.php",
+                "src/p1-f27.php",
+                "src/p1-f28.php",
+                "src/p1-f29.php",
+                "src/p1-f30.php",
+                "src/p1-f31.php",
+                "src/p1-f32.php",
+                "src/p1-f33.php",
+                "src/p1-f34.php",
+                "src/p1-f35.php",
+                "src/p1-f36.php",
+                "src/p1-f37.php",
+                "src/p1-f38.php",
+                "src/p1-f39.php",
+                "src/p1-f40.php",
+                "src/p1-f41.php",
+                "src/p1-f42.php",
+                "src/p1-f43.php",
+                "src/p1-f44.php",
+                "src/p1-f45.php",
+                "src/p1-f46.php",
+                "src/p1-f47.php",
+                "src/p1-f48.php",
+                "src/p1-f49.php",
+                "src/p1-f50.php",
+                "src/p1-f51.php",
+                "src/p1-f52.php",
+                "src/p1-f53.php",
+                "src/p1-f54.php",
+                "src/p1-f55.php",
+                "src/p1-f56.php",
+                "src/p1-f57.php",
+                "src/p1-f58.php",
+                "src/p1-f59.php",
+                "src/p1-f60.php",
+                "src/p1-f61.php",
+                "src/p1-f62.php",
+                "src/p1-f63.php",
+                "src/p1-f64.php",
+                "src/p1-f65.php",
+                "src/p1-f66.php",
+                "src/p1-f67.php",
+                "src/p1-f68.php",
+                "src/p1-f69.php",
+                "src/p1-f70.php",
+                "src/p1-f71.php",
+                "src/p1-f72.php",
+                "src/p1-f73.php",
+                "src/p1-f74.php",
+                "src/p1-f75.php",
+                "src/p1-f76.php",
+                "src/p1-f77.php",
+                "src/p1-f78.php",
+                "src/p1-f79.php",
+                "src/p1-f80.php",
+                "src/p1-f81.php",
+                "src/p1-f82.php",
+                "src/p1-f83.php",
+                "src/p1-f84.php",
+                "src/p1-f85.php",
+                "src/p1-f86.php",
+                "src/p1-f87.php",
+                "src/p1-f88.php",
+                "src/p1-f89.php",
+                "src/p1-f90.php",
+                "src/p1-f91.php",
+                "src/p1-f92.php",
+                "src/p1-f93.php",
+                "src/p1-f94.php",
+                "src/p1-f95.php",
+                "src/p1-f96.php",
+                "src/p1-f97.php",
+                "src/p1-f98.php",
+                "src/p1-f99.php",
+                "src/p1-f100.php",
+                "src/p2-f1.php",
+                "src/p2-f2.php"
+            ],
+            "error": null,
+            "app": {
+                "name": "Acme Public",
+                "api_url": "https://api.github.com",
+                "is_public": true,
+                "team_id": 1
+            },
+            "owner": "acme",
+            "repo": "app",
+            "pull_request": 77
+        },
+        {
+            "kind": "app_slug",
+            "name": "app_slug",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {
+                        "accept": "application/vnd.github+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"slug\":\"acme-coolify\",\"name\":\"Acme Coolify\"}"
+                }
+            ],
+            "want": "acme-coolify",
+            "error": null,
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "private_key_id": 7,
+                "team_id": 1
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "app_slug",
+            "name": "app_slug_clock_skew",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {
+                        "accept": "application/vnd.github+json",
+                        "authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxMjM0NTYiLCJpYXQiOjE3OTY2Njk5NDAsImV4cCI6MTc5NjY3MDQ4MH0.wBjSRaXG5FAJBSvmNgllRJXro6pGkVTMPEHA5uBXX1xRsRDbey_YQWAd2ifvcEaRIV2-jkrGTUf_vfnkvJPs4spfW4LD5L-7IunD7irCpRKZcoxA-PrAqrG0bnWOsNKJlqvLqmzdir2aUpSaX6T6A0GtCiE1MAQKqhPyLujRUHb5HF7q5EDpp78cKv0thYpa90XD2ylJr3MMF3bd2KTYbg26rb5P0uLsojCJy9lFCy3mKHesy34-KN5kDBi19-vfE5FrnHAGLxqntkWpcHqzRjh7tDl127mZReaRl9l13fe1YkwGMXPOZtZ3X-HqlbW-aWdiKsgFc582u2Ma-6Socg",
+                        "x-github-api-version": "2022-11-28"
+                    },
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Date": "Mon, 07 Dec 2026 19:03:00 GMT"
+                    },
+                    "response_body": "{\"message\":\"Bad credentials\"}"
+                }
+            ],
+            "want": null,
+            "error": "System time is out of sync with GitHub API time:<br>- System time: 2026-12-07 19:00:00 UTC<br>- GitHub time: 2026-12-07 19:03:00 UTC<br>- Difference: 180 seconds<br>Please synchronize your system clock.",
+            "app": {
+                "name": "Acme App",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "app_id": 123456,
+                "private_key_id": 7,
+                "team_id": 1
+            },
+            "key_team_id": 1
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "rate_limit_retry_after",
+            "want": "GitHub API rate limit exceeded. Try again after 2026-12-07 19:00:30 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api.",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "30"
+                    },
+                    "response_body": "{\"message\":\"You have exceeded a secondary rate limit.\"}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "rate_limit_reset",
+            "want": "GitHub API rate limit exceeded. Try again after 2026-10-14 17:46:40 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api.",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "0",
+                        "X-RateLimit-Reset": "1792000000"
+                    },
+                    "response_body": "{\"message\":\"API rate limit exceeded\"}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "rate_limit_default_minute",
+            "want": "GitHub API rate limit exceeded. Try again after 2026-12-07 19:01:00 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api.",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "0"
+                    },
+                    "response_body": "{\"message\":\"Too many requests\"}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "rate_limit_message_word",
+            "want": "GitHub API rate limit exceeded. Try again after 2026-12-07 19:01:00 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api.",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "12"
+                    },
+                    "response_body": "{\"message\":\"You have exceeded a secondary rate limit.\"}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "rate_limit_request_id",
+            "want": "GitHub API rate limit exceeded. Try again after 2026-10-14 17:46:40 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api. GitHub request ID: A1B2:C3D4.",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "0",
+                        "X-RateLimit-Reset": "1792000000",
+                        "X-GitHub-Request-Id": "A1B2:C3D4"
+                    },
+                    "response_body": "{\"message\":\"API rate limit exceeded\"}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "not_rate_limit",
+            "want": null,
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "12"
+                    },
+                    "response_body": "{\"message\":\"Resource not accessible by integration\"}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "rate_limit_message",
+            "name": "not_rate_limit_success",
+            "want": null,
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/rate_limit",
+                    "headers": {},
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "X-RateLimit-Remaining": "0"
+                    },
+                    "response_body": "{\"ok\":true}"
+                }
+            ],
+            "error": null
+        },
+        {
+            "kind": "clock_in_sync",
+            "name": "clock_in_sync",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {},
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Date": "Mon, 07 Dec 2026 19:00:00 GMT"
+                    },
+                    "response_body": "{\"message\":\"Bad credentials\"}"
+                }
+            ],
+            "want": "",
+            "error": null
+        },
+        {
+            "kind": "clock_in_sync",
+            "name": "clock_skewed",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {},
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Date": "Mon, 07 Dec 2026 19:03:00 GMT"
+                    },
+                    "response_body": "{\"message\":\"Bad credentials\"}"
+                }
+            ],
+            "want": null,
+            "error": "System time is out of sync with GitHub API time:<br>- System time: 2026-12-07 19:00:00 UTC<br>- GitHub time: 2026-12-07 19:03:00 UTC<br>- Difference: 180 seconds<br>Please synchronize your system clock."
+        },
+        {
+            "kind": "clock_in_sync",
+            "name": "clock_skewed_backwards",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {},
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Date": "Mon, 07 Dec 2026 18:59:00 GMT"
+                    },
+                    "response_body": "{\"message\":\"Bad credentials\"}"
+                }
+            ],
+            "want": null,
+            "error": "System time is out of sync with GitHub API time:<br>- System time: 2026-12-07 19:00:00 UTC<br>- GitHub time: 2026-12-07 18:59:00 UTC<br>- Difference: 60 seconds<br>Please synchronize your system clock."
+        },
+        {
+            "kind": "clock_in_sync",
+            "name": "clock_missing_date",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {},
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Bad credentials\"}"
+                }
+            ],
+            "want": "",
+            "error": null
+        },
+        {
+            "kind": "clock_in_sync",
+            "name": "clock_unparseable_date",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.github.com/app",
+                    "headers": {},
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Date": "not a date"
+                    },
+                    "response_body": "{\"message\":\"Bad credentials\"}"
+                }
+            ],
+            "want": "",
+            "error": null
+        }
+    ]
+}
