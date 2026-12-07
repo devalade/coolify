@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/commands"
+	"app/config/routing"
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
@@ -22,12 +23,17 @@ import (
 )
 
 func Options() laravel.Options {
+	var split routing.Config
+
 	return laravel.Options{
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
 			Channels: routes.Channels,
 			Health:   "/up",
+		},
+		Configure: func(_ *config.Config, env *config.Env) {
+			split = routing.FromEnv(env)
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
@@ -36,6 +42,12 @@ func Options() laravel.Options {
 				Share:     share,
 				ErrorPage: "Error",
 			})
+
+			// Outermost, so a request that belongs to the PHP application
+			// never enters the Go middleware stack.
+			if proxy := split.Middleware(); proxy != nil {
+				m.Global.Prepend(proxy)
+			}
 		},
 		Views: resources.Views,
 
