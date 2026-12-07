@@ -1,0 +1,331 @@
+{
+    "app": {
+        "id": "instance-01",
+        "port": 8000,
+        "name": "Coolify",
+        "env": "production",
+        "debug": false,
+        "server_timing": true,
+        "url": "https://coolify.example.com",
+        "asset_url": "",
+        "timezone": "UTC",
+        "locale": "en",
+        "fallback_locale": "en",
+        "faker_locale": "en_US",
+        "key": "base64:8VEfVNVkXQ9mH2L33WBWNMF4eQ0BWD5CTzB8mIxcl+k=",
+        "cipher": "AES-256-CBC",
+        "maintenance": {
+            "driver": "cache",
+            "store": "redis"
+        }
+    },
+    "api": {
+        "rate_limit": 300,
+        "failed_request_rate_limit": 0
+    },
+    "cache": {
+        "default": "redis",
+        "prefix": "coolify_cache_"
+    },
+    "constants": {
+        "coolify": {
+            "version": "4.7.10",
+            "helper_version": "1.0.19",
+            "self_hosted": false,
+            "autoupdate": true,
+            "base_config_path": "/data/coolify",
+            "dev_data_volume": "coolify_dev_coolify_data",
+            "dev_backups_volume": "coolify_dev_backups_data",
+            "dev_seed_ip": "100.64.0.1",
+            "registry_url": "registry.example.com",
+            "helper_image": "registry.example.com/coollabsio/coolify-helper",
+            "rclone_image": "registry.example.com/rclone/rclone:1.75.2@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5",
+            "cdn_url": "https://cdn.coollabs.io",
+            "versions_url": "https://cdn.coollabs.io/coolify/versions.json",
+            "upgrade_script_url": "https://cdn.coollabs.io/coolify/upgrade.sh",
+            "releases_url": "https://cdn.coollabs.io/coolify/releases.json",
+            "scheduled_jobs_dispatch_mode": ""
+        },
+        "cloud": {
+            "data_retention_days": 30
+        },
+        "urls": {
+            "docs": "https://coolify.io/docs",
+            "contact": "https://coolify.io/docs/contact"
+        },
+        "services": {
+            "official": "https://cdn.coollabs.io/coolify/service-templates-latest.json",
+            "file_name": "service-templates-latest.json",
+            "cache_key": "coolify:service-templates-bundle"
+        },
+        "terminal": {
+            "protocol": "wss",
+            "host": "coolify.example.com",
+            "port": "6002",
+            "command_timeout": 0,
+            "detach_keys": "ctrl-p,ctrl-q",
+            "console_history_lines": 200
+        },
+        "pusher": {
+            "host": "ws.example.com",
+            "port": "443",
+            "app_key": "reverb-key"
+        },
+        "migration": {
+            "is_migration_enabled": false
+        },
+        "seeder": {
+            "is_seeder_enabled": true,
+            "is_root_user_predefined": true
+        },
+        "horizon": {
+            "is_horizon_enabled": true,
+            "is_scheduler_enabled": true
+        },
+        "docker": {
+            "minimum_required_version": "24.0",
+            "stop_timeout_flag_since": "28.0.0"
+        },
+        "image_scan": {
+            "images": {
+                "syft": {
+                    "repo": "anchore/syft",
+                    "version": "1.55.0",
+                    "digest": "sha256:4cc92b64ca74ffca4c94d4c8fcc01f217731375300be14d0b6eeb2e82eaa110a"
+                },
+                "grype": {
+                    "repo": "anchore/grype",
+                    "version": "0.121.0",
+                    "digest": "sha256:621d56d1d68106b787022c81546f7e0a36202a25d1239f0c20195fab8c16f7ea"
+                },
+                "regctl": {
+                    "repo": "regclient/regctl",
+                    "version": "0.11.7",
+                    "digest": "sha256:45b57933c2b67bb1e280b4baaa220ef1ab212c81268ab19589fa1e83719c7c82"
+                },
+                "init": {
+                    "repo": "alpine",
+                    "version": "3.22.7",
+                    "digest": "sha256:2e0b81d60597f449baa56dc25d355367869d2dca4cd57e866f1e2b52af3eb55f"
+                }
+            }
+        },
+        "ssh": {
+            "mux_enabled": false,
+            "mux_persist_time": 3600,
+            "mux_health_check_enabled": true,
+            "mux_health_check_timeout": 7,
+            "mux_lock_ttl": 30,
+            "mux_lock_timeout": 10,
+            "mux_orphan_min_age": 600,
+            "mux_orphan_reap_enabled": true,
+            "connection_timeout": 10,
+            "server_interval": 20,
+            "command_timeout": 7200,
+            "max_retries": 4,
+            "handshake_max_retries": 6,
+            "retry_base_delay": 2,
+            "retry_max_delay": 30,
+            "retry_multiplier": 2,
+            "host_key_checking": "enforce"
+        },
+        "invitation": {
+            "link": {
+                "expiration_days": 3
+            }
+        },
+        "email_change": {
+            "verification_code_expiry_minutes": 10
+        },
+        "sentinel": {
+            "dev_url": "",
+            "push_force_interval_seconds": 600
+        },
+        "github_runner": {
+            "image": "ghcr.io/actions/actions-runner:2.320.0",
+            "dind_image": "docker:29.8-dind",
+            "sysbox": {
+                "version": "0.7.1",
+                "checksums": {
+                    "amd64": "9d6d5484f980d0a17f86c492c1262015c2afb66280bdb97215b79fde6a0261c5",
+                    "arm64": "04ca894ae0b53f0fa54eaacc173ce40363c9a95ea5450f773716a84ef650a69b"
+                }
+            }
+        },
+        "webhooks": {
+            "feedback_discord_webhook": "https://discord.example.com/webhook",
+            "dev_webhook": "https://dev.example.com"
+        },
+        "server_checks": {
+            "notification_delay_min": 120,
+            "notification_delay_max": 300,
+            "notification_delay_scaling": 0.2
+        }
+    },
+    "database": {
+        "default": "pgsql",
+        "migrations": "migrations",
+        "pgsql": {
+            "driver": "pgsql",
+            "url": "",
+            "host": "db.internal",
+            "port": 5433,
+            "database": "coolify",
+            "username": "coolify",
+            "password": "s3cret",
+            "charset": "utf8",
+            "prefix": "",
+            "prefix_indexes": true,
+            "search_path": "public",
+            "timezone": "UTC",
+            "sslmode": "prefer",
+            "disable_prepares": true,
+            "read": {
+                "host": [
+                    "replica1",
+                    "replica2"
+                ],
+                "port": 5434,
+                "username": "reader",
+                "password": "readpass"
+            },
+            "write": {
+                "host": [
+                    "primary"
+                ],
+                "port": 5435,
+                "username": "writer",
+                "password": "writepass"
+            },
+            "sticky": false
+        },
+        "redis": {
+            "client": "phpredis",
+            "cluster": "redis",
+            "prefix": "coolify_database_",
+            "default": {
+                "url": "",
+                "host": "redis.internal",
+                "username": "",
+                "password": "redispass",
+                "port": 6380,
+                "database": 2
+            },
+            "cache": {
+                "url": "",
+                "host": "redis.internal",
+                "username": "",
+                "password": "redispass",
+                "port": 6380,
+                "database": 3
+            }
+        }
+    },
+    "hashing": {
+        "driver": "bcrypt",
+        "bcrypt": {
+            "rounds": 12
+        },
+        "argon": {
+            "memory": 65536,
+            "threads": 1,
+            "time": 4
+        }
+    },
+    "mail": {
+        "default": "smtp",
+        "mailers": {
+            "smtp": {
+                "transport": "smtp",
+                "host": "smtp.example.com",
+                "port": 2525,
+                "encryption": "tls",
+                "username": "mailer",
+                "password": "mailpass",
+                "local_domain": "example.com"
+            },
+            "resend": {
+                "transport": "resend"
+            },
+            "ses": {
+                "transport": "ses"
+            },
+            "mailgun": {
+                "transport": "mailgun"
+            },
+            "postmark": {
+                "transport": "postmark"
+            },
+            "sendmail": {
+                "transport": "sendmail",
+                "path": "/usr/sbin/sendmail -bs -i"
+            },
+            "log": {
+                "transport": "log",
+                "channel": ""
+            },
+            "array": {
+                "transport": "array"
+            },
+            "failover": {
+                "transport": "failover",
+                "mailers": [
+                    "smtp",
+                    "log"
+                ]
+            }
+        },
+        "from": {
+            "address": "noreply@example.com",
+            "name": "Coolify"
+        },
+        "markdown": {
+            "theme": "default"
+        }
+    },
+    "queue": {
+        "default": "redis",
+        "redis": {
+            "connection": "default",
+            "queue": "deployments",
+            "retry_after": 86400,
+            "block_for": null,
+            "after_commit": true
+        },
+        "database": {
+            "table": "jobs",
+            "queue": "default",
+            "retry_after": 90,
+            "after_commit": false
+        },
+        "failed": {
+            "driver": "database-uuids",
+            "database": "pgsql",
+            "table": "failed_jobs"
+        }
+    },
+    "session": {
+        "driver": "database",
+        "lifetime": 20160,
+        "expire_on_close": false,
+        "encrypt": true,
+        "connection": "pgsql",
+        "table": "sessions",
+        "store": "redis",
+        "cookie": "coolify_session",
+        "xsrf_cookie": "XSRF-TOKEN",
+        "path": "/",
+        "domain": ".example.com",
+        "secure": true,
+        "http_only": true,
+        "same_site": "lax"
+    },
+    "subscription": {
+        "provider": "stripe",
+        "stripe_api_key": "sk_test_config",
+        "stripe_webhook_secret": "whsec_config",
+        "stripe_excluded_plans": "",
+        "stripe_price_id_dynamic_monthly": "price_monthly",
+        "stripe_price_id_dynamic_yearly": "price_yearly"
+    }
+}
