@@ -16,6 +16,7 @@ import (
 	"app/database/seeders"
 	"app/jobs"
 	"app/listeners"
+	"app/middleware"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -34,6 +35,7 @@ func Options() laravel.Options {
 		},
 		Configure: func(_ *config.Config, env *config.Env) {
 			split = routing.FromEnv(env)
+			middleware.Configure(env)
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
@@ -42,6 +44,10 @@ func Options() laravel.Options {
 				Share:     share,
 				ErrorPage: "Error",
 			})
+
+			// Counts failed API requests before routing, so a request to an
+			// endpoint that does not exist counts too.
+			m.Global.Append(middleware.ThrottleFailedAPIRequests{})
 
 			// Outermost, so a request that belongs to the PHP application
 			// never enters the Go middleware stack.
