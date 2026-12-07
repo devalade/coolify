@@ -1,0 +1,52 @@
+{
+  "operation": "database.start",
+  "host_names": { "10.0.0.1": "golden-server" },
+  "generated_ids": ["proj1", "proj12", "def456"],
+  "processes": [
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'sh -c \"if command -v bash >/dev/null 2>&1; then exec bash -se; else exec sh -se; fi\"'",
+      "input": "mkdir -p /data/proj123\necho 'YTogMQo=' | sudo base64 -d | sudo tee '/data/it'\\''s.yml' > /dev/null\necho 'line one\nit'\\''s two' | tee -a /data/notes.txt\necho 'def456'\necho 'docker build --build-arg COOLIFY_BUILD_SECRETS_HASH=deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef'\nsudo docker exec dep1 bash -c 'rm -f /artifacts/dep1/.env && echo '\\''UE9SVD04MAo='\\'' | base64 -d | tee /artifacts/dep1/.env > /dev/null'\n"
+    },
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'sudo tee '\\''/etc/app.conf'\\'' > /dev/null'",
+      "input": "password=$2y$10$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+    },
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'sudo docker exec -i dep1 tee /artifacts/dep1/docker-compose.yaml > /dev/null'",
+      "input": "services: {}\n"
+    },
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'docker load'",
+      "input": ""
+    },
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'tee /data/blank.txt'",
+      "input": "line one\n\n"
+    },
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'tee /data/indented.txt'",
+      "input": "  indented\nsecond\n"
+    },
+    {
+      "command": "printf 'col1\tcol2'"
+    },
+    {
+      "command": "timeout 30 ssh -i /key -o ControlPath='/mux sock' -- 'ubuntu'@'10.0.0.1' 'sh -c \"if command -v bash >/dev/null 2>&1; then exec bash -se; else exec sh -se; fi\"'",
+      "input": "echo 'it'\\''s one line'"
+    },
+    {
+      "command": "timeout 30 scp -o X=1 -- '/tmp/coolify-upload-abc123' 'ubuntu'@'10.0.0.1':'/data/cert.pem'",
+      "uploads": {
+        "/tmp/coolify-upload-abc123": "-----BEGIN CERTIFICATE-----\nMIIBszCCAVmgAwIBAgIU\nQ0VSVElGSUNBVEU=\n-----END CERTIFICATE-----\n"
+      }
+    },
+    {
+      "command": "cp /tmp/coolify-upload-abc123 /data/copy.pem"
+    }
+  ],
+  "http": [
+    { "method": "GET", "url": "https://api.example.com/v1/version", "body": "" },
+    { "method": "POST", "url": "https://api.example.com/v1/deploy", "body": "{\"uuid\":\"goldendeploy000000000001\"}" }
+  ],
+  "error": "failed: could not start"
+}
