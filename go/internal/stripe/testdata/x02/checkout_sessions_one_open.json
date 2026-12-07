@@ -1,0 +1,14 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "cs_x02",
+      "object": "checkout.session",
+      "mode": "subscription",
+      "status": "open",
+      "url": "https://checkout.stripe.test/cs_x02",
+      "customer": "cus_x02"
+    }
+  ],
+  "has_more": false
+}

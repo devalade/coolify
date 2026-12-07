@@ -1,0 +1,10 @@
+{
+  "id": "sub_x02",
+  "object": "subscription",
+  "status": "active",
+  "customer": "cus_x02",
+  "items": {"data": [
+    {"id": "si_x02", "quantity": 4, "subscription": "sub_x02", "price": {"id": "price_monthly", "currency": "usd", "recurring": {"interval": "month"}}}
+  ]},
+  "latest_invoice": {"id": "in_x02", "object": "invoice", "status": "paid"}
+}

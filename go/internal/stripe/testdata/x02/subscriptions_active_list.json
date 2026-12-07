@@ -1,0 +1,7 @@
+{
+  "object": "list",
+  "data": [
+    {"id": "sub_x02", "object": "subscription", "status": "active", "customer": "cus_x02", "items": {"data": []}}
+  ],
+  "has_more": false
+}
