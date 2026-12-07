@@ -1,0 +1,74 @@
+# Runs the Go application in place of the PHP application in the development
+# stack of scripts/dev. Enable it with COOLIFY_DEV_APP=go (the default):
+#
+#   ./scripts/dev start                  # Go
+#   COOLIFY_DEV_APP=php ./scripts/dev start
+#
+# The service keeps the name and ports of the PHP application, so the health
+# check, the proxy and `./scripts/dev exec` work unchanged. Postgres, Redis,
+# Mailpit and MinIO come from docker-compose.dev-multi.yml.
+services:
+  coolify:
+    image: coolify-go:dev
+    pull_policy: never
+    init: true
+    build:
+      context: ./go
+      dockerfile: ./docker/development/Dockerfile
+    healthcheck:
+      test: curl -sf http://127.0.0.1:8080/up || exit 1
+      interval: 5s
+      retries: 10
+      timeout: 2s
+    environment:
+      # The container listens on the port the stack publishes from
+      # docker-compose.dev-multi.yml.
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8080"
+      # Coolify's .env names the database parts; the Go framework reads one
+      # connection URL. An empty value is unset, so neither the PHP
+      # DB_CONNECTION name nor the parts reach the framework. Set
+      # DATABASE_URL or REDIS_URL explicitly to override them.
+      DATABASE_URL: "${DATABASE_URL:-postgres://${DB_USERNAME:-coolify}:${DB_PASSWORD:-password}@postgres:5432/${DB_DATABASE:-coolify}}"
+      DB_CONNECTION: ""
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379}"
+      REDIS_DB: "0"
+      REDIS_CACHE_DB: "1"
+      SESSION_DRIVER: redis
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      REDIS_QUEUE_CONNECTION: default
+      # Reverb is not ported yet (F-12); log broadcasts instead of refusing to
+      # start on the PHP application's BROADCAST_CONNECTION=reverb.
+      BROADCAST_CONNECTION: log
+      REVERB_APP_ID: "${PUSHER_APP_ID:-coolify}"
+      REVERB_APP_KEY: "${PUSHER_APP_KEY:-coolify}"
+      REVERB_APP_SECRET: "${PUSHER_APP_SECRET:-coolify}"
+      REVERB_HOST: "${PUSHER_HOST:-localhost}"
+      REVERB_PORT: "6001"
+      REVERB_SCHEME: "${PUSHER_SCHEME:-http}"
+    volumes:
+      # The checkout, so air sees edits; the image holds the module cache.
+      - ./go:/src:cached
+
+  # The Vite dev server of the Go frontend. scripts/dev enables this profile
+  # instead of the PHP `vite` profile when the Go application runs.
+  go-vite:
+    profiles: ["go-vite"]
+    image: node:24-alpine
+    pull_policy: always
+    working_dir: /src
+    environment:
+      VITE_HOST: "${VITE_HOST:-localhost}"
+      VITE_HMR_HOST: "${VITE_HMR_HOST:-${VITE_HOST:-localhost}}"
+      VITE_PORT: "${VITE_PORT:-5173}"
+      VITE_PROTOCOL: "${VITE_PROTOCOL:-http}"
+    ports:
+      - "${DEV_BIND_ADDRESS:-0.0.0.0}:${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+    volumes:
+      - ./go:/src:cached
+    # npm ci keeps the committed package-lock.json untouched, so starting the
+    # stack leaves the checkout clean.
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev:vite"
+    networks:
+      - coolify

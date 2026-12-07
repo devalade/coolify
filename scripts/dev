@@ -14,6 +14,15 @@
 # named after it, so stop + start keeps the same data. Detached HEAD uses the
 # checkout directory name. Set COOLIFY_DEV_INSTANCE=<name> to override.
 #
+# App: COOLIFY_DEV_APP=go serves the Go application from go/ in the
+# app container, with air rebuilding on a Go change and Vite in the go-vite
+# service. COOLIFY_DEV_APP=php (default) serves the PHP application. The instance
+# remembers the choice. ./scripts/dev exec runs in that app container.
+#
+# A Go instance starts no server VM and no testing-host: the Go deployment
+# engine does not exist yet. The database keeps its data, so an instance can
+# switch between the two applications.
+#
 # Server backend (auto): KVM on Linux with /dev/kvm and root/sudo, Lima on macOS when
 # limactl (Lima >= 2.0) is installed, else the testing-host container. Lima VMs are
 # named coolify-dev-<slot>-<profile>; rebuild one with: limactl delete -f <vm>
@@ -35,6 +44,7 @@ cd "$(dirname "$0")/.."
 ROOT="$(pwd -P)"
 
 COMPOSE_FILE="docker-compose.dev-multi.yml"
+GO_COMPOSE_FILE="docker-compose.dev-go.yml"
 SIDE_BY_SIDE_COMPOSE_FILE="docker-compose.dev-side-by-side.yml"
 GIT_COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
 # Shared by all worktrees, so slots, APP_KEYs, and data survive worktree removal.
@@ -44,7 +54,7 @@ QEMU_STORAGE="${DEVELOPMENT_QEMU_STORAGE_PATH:-/var/lib/libvirt/images/coolify-d
 LEGACY_CONTAINERS=(coolify coolify-db coolify-redis coolify-vite coolify-mail coolify-minio coolify-minio-init coolify-testing-host)
 
 usage() {
-  sed -n '2,30p' "$0" | sed 's/^# \?//'
+  sed -n '2,39p' "$0" | sed 's/^# \?//'
 }
 
 normalize_name() {
@@ -73,6 +83,24 @@ project_name() { echo "coolify-dev-$1"; }
 env_file() { echo "$ENV_DIR/$1.env"; }
 env_value() { grep -E "^$2=" "$(env_file "$1")" | cut -d= -f2-; }
 is_side_by_side() { [[ -f "$(env_file "$1")" ]] && grep -qxF 'DEV_SIDE_BY_SIDE=1' "$(env_file "$1")"; }
+
+# The application the instance serves: COOLIFY_DEV_APP, else the value it
+# remembered, else PHP.
+resolve_dev_app() {
+  local name="$1" app="${COOLIFY_DEV_APP:-}"
+  if [[ -z "$app" && -f "$(env_file "$name")" ]]; then
+    app="$(grep -E '^DEV_APP=' "$(env_file "$name")" | tail -n1 | cut -d= -f2- || true)"
+  fi
+  app="${app:-php}"
+  case "$app" in
+    go | php) ;;
+    *)
+      echo 'COOLIFY_DEV_APP must be go or php.' >&2
+      exit 2
+      ;;
+  esac
+  echo "$app"
+}
 
 # Lowest free slot (1..254), stable per instance name. It selects the port block
 # and the libvirt network (10.221.<slot>.0/24) of the instance.
@@ -156,6 +184,7 @@ DEVELOPMENT_QEMU_SLOT=${slot}
 APP_NAME=Coolify-${name}
 APP_URL=$(app_url "$app")
 APP_KEY=${existing_key}
+DEV_APP=${dev_app:-php}
 APP_PORT=${app}
 FORWARD_PUSHER_PORT=${reverb}
 FORWARD_TERMINAL_PORT=${terminal}
@@ -189,6 +218,9 @@ compose() {
   if is_side_by_side "$name"; then
     compose_files+=(-f "$SIDE_BY_SIDE_COMPOSE_FILE")
   fi
+  if [[ "${dev_app:-php}" == "go" ]]; then
+    compose_files+=(-f "$GO_COMPOSE_FILE")
+  fi
   docker compose -p "$(project_name "$name")" "${compose_files[@]}" \
     "${env_files[@]}" "${profiles[@]}" "$@"
 }
@@ -216,9 +248,19 @@ select_backend() {
   else
     backend=testing-host
   fi
-  profiles=(--profile vite --profile mailpit --profile minio)
-  if [[ "$backend" == "testing-host" ]]; then
-    profiles+=(--profile testing-host)
+}
+
+# The profiles of the services this app needs. Mailpit and MinIO serve both
+# applications; the Vite profile follows the frontend that runs.
+select_profiles() {
+  profiles=(--profile mailpit --profile minio)
+  if [[ "${dev_app:-php}" == "go" ]]; then
+    profiles+=(--profile go-vite)
+  else
+    profiles+=(--profile vite)
+    if [[ "$backend" == "testing-host" ]]; then
+      profiles+=(--profile testing-host)
+    fi
   fi
 }
 
@@ -397,10 +439,19 @@ start_lima_vm() {
 
 start_backend() {
   stop_other_checkout_instances
-  echo "==> Instance ${instance} → $(env_value "$instance" APP_URL) (backend: ${backend})"
+  if [[ "$dev_app" == "go" ]]; then
+    echo "==> Instance ${instance} → $(env_value "$instance" APP_URL) (app: go)"
+  else
+    echo "==> Instance ${instance} → $(env_value "$instance" APP_URL) (app: php, backend: ${backend})"
+  fi
   compose "$instance" up -d --build
   wait_for_coolify
   tailscale_serve on
+  if [[ "$dev_app" == "go" ]]; then
+    echo 'Go answers the app URL. No server VM or testing-host starts until the Go deployment engine exists.'
+    echo 'Back to the PHP application: COOLIFY_DEV_APP=php ./scripts/dev start (PHP is the default)'
+    return 0
+  fi
   if [[ "$backend" == "kvm" ]]; then
     local host="${DEV_BIND_ADDRESS:-127.0.0.1}"
     [[ "$host" == 0.0.0.0 ]] && host=127.0.0.1
@@ -445,14 +496,15 @@ stop_backend() {
 }
 
 cmd_urls() {
-  local name file state
-  printf '%-40s %-44s %-7s %-7s %-6s %s\n' NAME URL STATE DB REDIS CHECKOUT
+  local name file state app
+  printf '%-40s %-44s %-7s %-5s %-7s %-6s %s\n' NAME URL STATE APP DB REDIS CHECKOUT
   for file in "$ENV_DIR"/*.env; do
     [[ -f "$file" ]] || continue
     name="$(basename "$file" .env)"
+    app="$(env_value "$name" DEV_APP)"
     state="$(docker inspect --format '{{.State.Status}}' "$(project_name "$name")" 2>/dev/null || echo stopped)"
-    printf '%-40s %-44s %-7s %-7s %-6s %s\n' "$name" "$(env_value "$name" APP_URL)" "$state" \
-      "$(env_value "$name" FORWARD_DB_PORT)" "$(env_value "$name" FORWARD_REDIS_PORT)" \
+    printf '%-40s %-44s %-7s %-5s %-7s %-6s %s\n' "$name" "$(env_value "$name" APP_URL)" "$state" \
+      "${app:-php}" "$(env_value "$name" FORWARD_DB_PORT)" "$(env_value "$name" FORWARD_REDIS_PORT)" \
       "$(env_value "$name" DEV_CHECKOUT)"
   done
 }
@@ -531,6 +583,8 @@ case "$command" in
     exit 0
     ;;
   destroy)
+    dev_app="$(resolve_dev_app "$(normalize_name "$1")")"
+    select_profiles
     cmd_destroy "$(normalize_name "$1")"
     exit 0
     ;;
@@ -545,12 +599,16 @@ case "$command" in
       echo "No dev instance for ${instance}; nothing to destroy."
       exit 0
     fi
+    dev_app="$(resolve_dev_app "$instance")"
+    select_profiles
     cmd_destroy "$instance"
     exit 0
     ;;
 esac
 
 instance="$(current_instance)"
+dev_app="$(resolve_dev_app "$instance")"
+select_profiles
 ensure_env "$instance"
 
 case "$command" in
