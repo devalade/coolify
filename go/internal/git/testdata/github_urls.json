@@ -1,0 +1,533 @@
+{
+    "url_host": [
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "   ",
+            "want": ""
+        },
+        {
+            "input": "https://github.com/acme/app",
+            "want": "github.com"
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": "github.com"
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": "github.com"
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": "acme.ghe.com"
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": "api.acme.ghe.com"
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": "github.example.com"
+        },
+        {
+            "input": "git@github.com:acme/app.git",
+            "want": ""
+        },
+        {
+            "input": "github.com/acme/app",
+            "want": ""
+        },
+        {
+            "input": "not a url",
+            "want": ""
+        }
+    ],
+    "url_origin": [
+        {
+            "input": "",
+            "want": "",
+            "error": "GitHub URL must include a valid scheme and host."
+        },
+        {
+            "input": "",
+            "want": "",
+            "error": "GitHub URL must include a valid scheme and host."
+        },
+        {
+            "input": "   ",
+            "want": "",
+            "error": "GitHub URL must include a valid scheme and host."
+        },
+        {
+            "input": "https://github.com/acme/app",
+            "want": "https://github.com",
+            "error": ""
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": "https://github.com",
+            "error": ""
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": "HTTP://github.com",
+            "error": ""
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": "https://acme.ghe.com",
+            "error": ""
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": "https://api.acme.ghe.com",
+            "error": ""
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": "https://github.example.com:8443",
+            "error": ""
+        },
+        {
+            "input": "git@github.com:acme/app.git",
+            "want": "",
+            "error": "GitHub URL must include a valid scheme and host."
+        },
+        {
+            "input": "github.com/acme/app",
+            "want": "",
+            "error": "GitHub URL must include a valid scheme and host."
+        },
+        {
+            "input": "not a url",
+            "want": "",
+            "error": "GitHub URL must include a valid scheme and host."
+        }
+    ],
+    "dot_com_host": [
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "   ",
+            "want": false
+        },
+        {
+            "input": "https://github.com/acme/app",
+            "want": true
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": true
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": true
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": false
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": false
+        },
+        {
+            "input": "git@github.com:acme/app.git",
+            "want": false
+        },
+        {
+            "input": "github.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "not a url",
+            "want": false
+        }
+    ],
+    "ghe_dot_com_host": [
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "   ",
+            "want": false
+        },
+        {
+            "input": "https://github.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": false
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": false
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": true
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": false
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": false
+        },
+        {
+            "input": "git@github.com:acme/app.git",
+            "want": false
+        },
+        {
+            "input": "github.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "not a url",
+            "want": false
+        }
+    ],
+    "cloud_family_host": [
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "   ",
+            "want": false
+        },
+        {
+            "input": "https://github.com/acme/app",
+            "want": true
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": true
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": true
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": true
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": false
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": false
+        },
+        {
+            "input": "git@github.com:acme/app.git",
+            "want": false
+        },
+        {
+            "input": "github.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "not a url",
+            "want": false
+        }
+    ],
+    "enterprise_server_host": [
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        },
+        {
+            "input": "   ",
+            "want": false
+        },
+        {
+            "input": "https://github.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": false
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": false
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": false
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": true
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": true
+        },
+        {
+            "input": "git@github.com:acme/app.git",
+            "want": true
+        },
+        {
+            "input": "github.com/acme/app",
+            "want": true
+        },
+        {
+            "input": "not a url",
+            "want": true
+        }
+    ],
+    "api_url": [
+        {
+            "input": "https://github.com/acme/app",
+            "want": "https://api.github.com"
+        },
+        {
+            "input": "https://github.com/acme/app.git",
+            "want": "https://api.github.com"
+        },
+        {
+            "input": "HTTP://GitHub.COM/acme/app",
+            "want": "https://api.github.com"
+        },
+        {
+            "input": "https://acme.ghe.com/acme/app",
+            "want": "https://api.acme.ghe.com"
+        },
+        {
+            "input": "https://api.acme.ghe.com/",
+            "want": "https://api.acme.ghe.com/api/v3"
+        },
+        {
+            "input": "https://github.example.com:8443/acme/app",
+            "want": "https://github.example.com:8443/api/v3"
+        }
+    ],
+    "normalize_organization": [
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "   ",
+            "want": ""
+        },
+        {
+            "input": "acme",
+            "want": "acme"
+        },
+        {
+            "input": "/acme/",
+            "want": "acme"
+        },
+        {
+            "input": " /acme/platform/ ",
+            "want": "acme/platform"
+        },
+        {
+            "input": "acme\n",
+            "want": "acme"
+        },
+        {
+            "input": "acme//",
+            "want": "acme"
+        }
+    ],
+    "encode_segment": [
+        {
+            "input": "acme",
+            "want": "acme"
+        },
+        {
+            "input": "my app",
+            "want": "my%20app"
+        },
+        {
+            "input": "a/b",
+            "want": "a%2Fb"
+        },
+        {
+            "input": "naïve",
+            "want": "na%C3%AFve"
+        },
+        {
+            "input": "a+b",
+            "want": "a%2Bb"
+        },
+        {
+            "input": "acme.app",
+            "want": "acme.app"
+        },
+        {
+            "input": "x:y",
+            "want": "x%3Ay"
+        },
+        {
+            "input": "100%",
+            "want": "100%25"
+        }
+    ],
+    "kebab": [
+        {
+            "input": "My App",
+            "want": "my-app"
+        },
+        {
+            "input": "myApp",
+            "want": "my-app"
+        },
+        {
+            "input": "my_app",
+            "want": "my_app"
+        },
+        {
+            "input": "API Client",
+            "want": "a-p-i-client"
+        },
+        {
+            "input": "acme",
+            "want": "acme"
+        },
+        {
+            "input": "My-App Name",
+            "want": "my--app-name"
+        },
+        {
+            "input": "HTTPServer2",
+            "want": "h-t-t-p-server2"
+        }
+    ],
+    "installation_path": [
+        {
+            "name": "Acme App",
+            "html_url": "https://github.com",
+            "organization": null,
+            "state": "W8Usu5WvdZ8S4yMHoA8NMPobskMDpPaut1bVggnLXHUm3GgJLKElRKcjKh2IiBcT",
+            "want": "https://github.com/apps/acme-app/installations/new?state=W8Usu5WvdZ8S4yMHoA8NMPobskMDpPaut1bVggnLXHUm3GgJLKElRKcjKh2IiBcT"
+        },
+        {
+            "name": "Acme App",
+            "html_url": "https://github.com/",
+            "organization": "acme",
+            "state": "Mv2s2V7JwEopMrIkdYDjCwxpHL2VHzfZFSH0ODWZ8CXfyRu8bbgLy3wBkCK0Co1A",
+            "want": "https://github.com/apps/acme-app/installations/new?state=Mv2s2V7JwEopMrIkdYDjCwxpHL2VHzfZFSH0ODWZ8CXfyRu8bbgLy3wBkCK0Co1A"
+        },
+        {
+            "name": "myApp",
+            "html_url": "https://acme.ghe.com",
+            "organization": "Acme/Platform/",
+            "state": "hWid41jdXheoQ1NQ93FlISJvNgugV8E0AN2YRfzRA0kCqMMTThqN6eFJBg2gwhzt",
+            "want": "https://acme.ghe.com/apps/Acme%2FPlatform/my-app/installations/new?state=hWid41jdXheoQ1NQ93FlISJvNgugV8E0AN2YRfzRA0kCqMMTThqN6eFJBg2gwhzt"
+        },
+        {
+            "name": "myApp",
+            "html_url": "https://acme.ghe.com",
+            "organization": null,
+            "state": "VLPYoUaUKghNLhpyqJAsTFtKERgyHIejID9wNaER1RGhZnsKWyYWKT0JqQ9buRBX",
+            "want": "https://acme.ghe.com/apps/my-app/installations/new?state=VLPYoUaUKghNLhpyqJAsTFtKERgyHIejID9wNaER1RGhZnsKWyYWKT0JqQ9buRBX"
+        },
+        {
+            "name": "Coolify App",
+            "html_url": "https://github.example.com:8443",
+            "organization": "acme",
+            "state": "BfAPG1LvE84pfRjYbD28CmOAsSwKO6Go2yDYnu7BMdfOCjdwRoYRosat0X4Pw2S7",
+            "want": "https://github.example.com:8443/github-apps/coolify-app/installations/new?state=BfAPG1LvE84pfRjYbD28CmOAsSwKO6Go2yDYnu7BMdfOCjdwRoYRosat0X4Pw2S7"
+        }
+    ],
+    "permissions_path": [
+        {
+            "name": "Acme App",
+            "html_url": "https://github.com",
+            "organization": null,
+            "want": "https://github.com/settings/apps/acme-app/permissions"
+        },
+        {
+            "name": "Acme App",
+            "html_url": "https://github.com/",
+            "organization": "acme",
+            "want": "https://github.com/organizations/acme/settings/apps/acme-app/permissions"
+        },
+        {
+            "name": "myApp",
+            "html_url": "https://acme.ghe.com",
+            "organization": "Acme/Platform/",
+            "want": "https://acme.ghe.com/organizations/Acme%2FPlatform/settings/apps/my-app/permissions"
+        },
+        {
+            "name": "myApp",
+            "html_url": "https://acme.ghe.com",
+            "organization": null,
+            "want": "https://acme.ghe.com/settings/apps/my-app/permissions"
+        },
+        {
+            "name": "Coolify App",
+            "html_url": "https://github.example.com:8443",
+            "organization": "acme",
+            "want": "https://github.example.com:8443/organizations/acme/settings/apps/coolify-app/permissions"
+        }
+    ],
+    "private_key_belongs": [
+        {
+            "key_team_id": 1,
+            "app_team_id": 1,
+            "no_key": false,
+            "want": true
+        },
+        {
+            "key_team_id": 1,
+            "app_team_id": 2,
+            "no_key": false,
+            "want": false
+        },
+        {
+            "key_team_id": 2,
+            "app_team_id": 1,
+            "no_key": false,
+            "want": false
+        },
+        {
+            "key_team_id": 1,
+            "app_team_id": 1,
+            "no_key": true,
+            "want": false
+        }
+    ]
+}
