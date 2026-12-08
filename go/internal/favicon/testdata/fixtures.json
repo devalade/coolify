@@ -1,0 +1,3876 @@
+{
+    "urls": [
+        {
+            "url": "https://example.com",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "https://example.com:8443/path?q=1",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com:8443/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "http://example.com:80",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "http://example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "https://Example.COM:8080",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://Example.COM:8080/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "HTTPS://EXAMPLE.COM",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "HTTPS://EXAMPLE.COM/favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://example.com.",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com./favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user:pass@example.com/x",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://example.com/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://user@Example.com:80/x",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://Example.com:80/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://8.8.8.8/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://8.8.8.8:3000/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://8.8.8.8:3000/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://[2606:4700::1111]/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[2606:4700::1111]:8443/x",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://[2606:4700::1111]:8443/favicon.ico"
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[::1]/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://[fd00::1]:8000/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://localhost",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://app.localhost:3000",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.local",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://x.lan",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://y.internal",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://z.home.arpa",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://t.test",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://10.0.0.5",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://192.168.1.1:3000",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://127.0.0.1",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://169.254.1.1",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.64.0.1",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://100.128.0.1",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://100.128.0.1/favicon.ico"
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://224.0.0.1",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://1-2-3-4.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://1-2-3-4.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://10-0-0-5.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://8-8-8-8.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://8-8-8-8.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://fd00--1.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://2606-4700--1111.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://2606-4700--1111.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://a.b.1-2-3-4.nip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://a.b.1-2-3-4.nip.io/favicon.ico"
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://999-1-1-1.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo-1.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://foo-1.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "https://foo.sslip.io/",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://foo.sslip.io/favicon.ico"
+        },
+        {
+            "url": "not a url",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "not a url",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "example.com",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "//example.com",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://exa mple.com",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": "https://exa mple.com/favicon.ico"
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:65536/x",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://example.com:abc/x",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "https://:80",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": null,
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": null,
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "  ",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "8.8.8.8",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "203.0.113.10",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "100.64.0.9",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "::1",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "2606:4700::1111",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "ok",
+            "expected_ip": "garbage",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "pending",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        },
+        {
+            "url": "http://",
+            "dns_status": "failed",
+            "expected_ip": "10.0.0.1",
+            "favicon": null
+        }
+    ],
+    "addresses": [
+        {
+            "address": "8.8.8.8",
+            "public": true
+        },
+        {
+            "address": "1.1.1.1",
+            "public": true
+        },
+        {
+            "address": "203.0.113.10",
+            "public": true
+        },
+        {
+            "address": "10.0.0.1",
+            "public": false
+        },
+        {
+            "address": "10.255.255.255",
+            "public": false
+        },
+        {
+            "address": "172.15.255.255",
+            "public": true
+        },
+        {
+            "address": "172.16.0.1",
+            "public": false
+        },
+        {
+            "address": "172.31.255.255",
+            "public": false
+        },
+        {
+            "address": "172.32.0.1",
+            "public": true
+        },
+        {
+            "address": "192.168.0.1",
+            "public": false
+        },
+        {
+            "address": "169.254.1.1",
+            "public": false
+        },
+        {
+            "address": "127.0.0.1",
+            "public": false
+        },
+        {
+            "address": "127.255.255.255",
+            "public": false
+        },
+        {
+            "address": "0.0.0.0",
+            "public": false
+        },
+        {
+            "address": "0.1.2.3",
+            "public": false
+        },
+        {
+            "address": "100.63.255.255",
+            "public": true
+        },
+        {
+            "address": "100.64.0.0",
+            "public": false
+        },
+        {
+            "address": "100.64.0.1",
+            "public": false
+        },
+        {
+            "address": "100.127.255.254",
+            "public": false
+        },
+        {
+            "address": "100.128.0.1",
+            "public": true
+        },
+        {
+            "address": "100.191.255.255",
+            "public": true
+        },
+        {
+            "address": "100.192.0.1",
+            "public": true
+        },
+        {
+            "address": "223.255.255.255",
+            "public": true
+        },
+        {
+            "address": "224.0.0.1",
+            "public": false
+        },
+        {
+            "address": "239.255.255.255",
+            "public": false
+        },
+        {
+            "address": "240.0.0.1",
+            "public": false
+        },
+        {
+            "address": "255.255.255.255",
+            "public": false
+        },
+        {
+            "address": "::1",
+            "public": false
+        },
+        {
+            "address": "::",
+            "public": false
+        },
+        {
+            "address": "2a00:1450:4001::1",
+            "public": true
+        },
+        {
+            "address": "2001:db8::1",
+            "public": true
+        },
+        {
+            "address": "2606:4700::1111",
+            "public": true
+        },
+        {
+            "address": "fc00::1",
+            "public": false
+        },
+        {
+            "address": "fd00::1",
+            "public": false
+        },
+        {
+            "address": "fdff:ffff::1",
+            "public": false
+        },
+        {
+            "address": "fe7f::1",
+            "public": true
+        },
+        {
+            "address": "fe80::1",
+            "public": false
+        },
+        {
+            "address": "febf::1",
+            "public": false
+        },
+        {
+            "address": "fec0::1",
+            "public": true
+        },
+        {
+            "address": "ff02::1",
+            "public": false
+        },
+        {
+            "address": "::ffff:127.0.0.1",
+            "public": false
+        },
+        {
+            "address": "::ffff:10.0.0.1",
+            "public": false
+        },
+        {
+            "address": "::ffff:8.8.8.8",
+            "public": true
+        },
+        {
+            "address": "::ffff:100.64.0.1",
+            "public": false
+        },
+        {
+            "address": "64:ff9b::1",
+            "public": true
+        },
+        {
+            "address": "5f00::1",
+            "public": true
+        },
+        {
+            "address": "not-an-ip",
+            "public": false
+        },
+        {
+            "address": "010.1.1.1",
+            "public": false
+        },
+        {
+            "address": "1.2.3",
+            "public": false
+        },
+        {
+            "address": " 8.8.8.8 ",
+            "public": false
+        },
+        {
+            "address": "",
+            "public": false
+        }
+    ]
+}

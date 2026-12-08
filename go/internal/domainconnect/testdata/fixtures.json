@@ -1,0 +1,580 @@
+{
+    "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+    "availability": [
+        {
+            "name": "cloud with key",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "configured": true,
+            "available": true
+        },
+        {
+            "name": "cloud without key",
+            "self_hosted": false,
+            "private_key": null,
+            "configured": false,
+            "available": false
+        },
+        {
+            "name": "cloud with blank key",
+            "self_hosted": false,
+            "private_key": "   ",
+            "configured": false,
+            "available": false
+        },
+        {
+            "name": "self hosted with key",
+            "self_hosted": true,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "configured": true,
+            "available": false
+        },
+        {
+            "name": "self hosted without key",
+            "self_hosted": true,
+            "private_key": null,
+            "configured": false,
+            "available": false
+        }
+    ],
+    "apply": [
+        {
+            "name": "apply 0",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com",
+            "variables": [],
+            "host": null,
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=&key=_dcpubkeyv1&sig=zSmip9gdBla4LgbIqkjBUq8kgvxluIhK7t7pK69ooSP%2Fc9qnZxzfwSk%2B1lOTJb%2Blhoo0FeofX9e8%2Fry8y%2FSSidRGgO%2BnuxIl0ZDEQ2pVRlgj7LfytDuKXmDDGE77ZRs1jQFE6%2Fkw8NeDmr2R4BNfgS86rVWffh5vo9PvvFXHmiX0s9fYB13906UEmN4ykZjpnnySjKaj9Zon1Vrlsr370MgotbTEYvgwEgQmn41TJNsnwedZ5Zr783edv%2BjOEkazngJPYxZGRABNaG%2BT9yEbfcWEHT1Aux2ykuIFGIbh8Wl2MlMB67jX3bH9gDI4jCn4v87STUts9it2ssxZh0VZDA%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 1",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": null,
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=&ip=203.0.113.10&key=_dcpubkeyv1&sig=P%2BIZyNZzXvWEQuJwJR%2B69l%2FcQ5MH0o9%2BY6RTBzRrG3I91spHT615QI%2BxHY4vUlhXZS96HL0Hb%2F6CF2YxAqy8HmeDjcDA0AbXAIqhDNlQN%2FuChsr1lxazfIMxm0b5t5UpmkW3XOyWhHNzXGvPUhyCKfFfOm0idh7Wbcb7grrjvum3xfIOH2EjaR%2FtoHgchawT65gvbWa%2B3RKV1BXO%2Bh%2FiwqJ30iEI7NfBrCZVYFVcjDiuNs1YZnmCYc5Rete9kl2H%2BtBCO7lXZS%2FfICH4aVHP5BXdD00uaJdTHFyulaEEyDaPRwFwvR92dXMM3R1iZ%2Bh23cJMPQpR6OJdR6GEMycDEA%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 2",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "Example.COM",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": "App",
+            "redirect_uri": "https://app.example.com/done",
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=app&ip=203.0.113.10&redirect_uri=https%3A%2F%2Fapp.example.com%2Fdone&key=_dcpubkeyv1&sig=HrM53gr0r9%2BjO2CiQa%2F8%2FlByOsuTaLCA5ygCk%2FhyDQKO2xHB4NlnrZD5QwCfKhC9RwhheyRL0p4CflbcqDNGSnxT1wJzjsVIwf4mwwlQTXREGYWYNXbQf4BgXuP26l9LMBZb7DaJPm6ebfIKm3GpfQJcqSv3wha83fOLmQZZznUsFp%2B0pVrBQvAzxgAxs3qFedUtXk09AGyqwyBfkHKVwBKBW%2FdwRxD6EYdhZAR82nrmGMbvwaw577LG%2BTDc7sE9WjegRym%2BP04sWgM%2FGrb7L38VdKneDXscoWtab4lukCX2FOe4xRrquHoXUj2jTc%2B%2BOla1t4vbR389L5ps8VANDg%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 3",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "https://Example.com./path?q=1",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": "@",
+            "redirect_uri": "  ",
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=&ip=203.0.113.10&key=_dcpubkeyv1&sig=P%2BIZyNZzXvWEQuJwJR%2B69l%2FcQ5MH0o9%2BY6RTBzRrG3I91spHT615QI%2BxHY4vUlhXZS96HL0Hb%2F6CF2YxAqy8HmeDjcDA0AbXAIqhDNlQN%2FuChsr1lxazfIMxm0b5t5UpmkW3XOyWhHNzXGvPUhyCKfFfOm0idh7Wbcb7grrjvum3xfIOH2EjaR%2FtoHgchawT65gvbWa%2B3RKV1BXO%2Bh%2FiwqJ30iEI7NfBrCZVYFVcjDiuNs1YZnmCYc5Rete9kl2H%2BtBCO7lXZS%2FfICH4aVHP5BXdD00uaJdTHFyulaEEyDaPRwFwvR92dXMM3R1iZ%2Bh23cJMPQpR6OJdR6GEMycDEA%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 4",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com:8080",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": "www.",
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com%3A8080&host=www&ip=203.0.113.10&key=_dcpubkeyv1&sig=grD98kWb72CZOW6bwzsbDw376Mf%2FOfBHkJ61QRx%2BuW9AlnS9RWm5mWGXG9c%2B2sBJOevW77BTmdDrxgMxCUlegGJtlisolPZqb2VxSKfllt3DA7psScYtXZY99rK5c4liO33mOTdE7ccH0WY8eHjdayuAxs0yxqIlz0BQzsRza9LMjcjq59I6CoHnrxFqVAr3%2B1gZItdysz%2Frsz%2FKnzolWUDoK15jlvZ2P1iuxWfY0Btudmcw910Xzxs7dkHBtmA6ha7%2BgWzGF4hKZB3EQzrPgTcJ5qkLyZnfPa49%2FELk4Pqf%2BYLSkezYMlVuprsbx%2BDsiwScJfJrWxeudL0qEvGu2g%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 5",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.co.uk",
+            "variables": [
+                [
+                    "ip",
+                    "2001:db8::10"
+                ],
+                [
+                    "ttl",
+                    "3600"
+                ],
+                [
+                    "domain",
+                    "ignored"
+                ],
+                [
+                    "key",
+                    "ignored"
+                ],
+                [
+                    "sig",
+                    "ignored"
+                ],
+                [
+                    "host",
+                    "ignored"
+                ]
+            ],
+            "host": "api",
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.co.uk&host=api&ip=2001%3Adb8%3A%3A10&ttl=3600&key=_dcpubkeyv1&sig=JdT88YhS7UajlBujGBju019EH0Di4HJcKoCcrNjvLwkGspA1OviFwf8XHyV8FqPEgqbMVe%2FMDaLVE9ytI%2FE5cEmZiYDF10%2ByLI3KrVSZsjs1XbN1VZsDrr8JbiGq0B0sKkUqgRrX2Afr3qAxuJHzPdSMnmejoIaHLijB3fvrbKUVyjwEAf9bnNFUR5N02jkQCH1%2Bb9DLVegxaBAYh8zeXMBzpW3vZRrWVvVeNJpZXhMTWag0yB8j6M3kYHx4%2Ff89Ml64dQKfreHl6Eox1PnCNpFIoa0plbJpwqE6yv9W9Yku9bjHlZaWPU9A%2ByrVnrkW7XVbcGHcilUZXTbUha34Wg%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 6",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com",
+            "variables": [
+                [
+                    "empty",
+                    ""
+                ],
+                [
+                    "null",
+                    null
+                ]
+            ],
+            "host": null,
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=&empty=&null=&key=_dcpubkeyv1&sig=QStNECQ9jcy%2F1BPgLqpMOEzlgM6Ogzu%2BF7O77tR%2BsCWLF%2FErs4iiRiFBSzmLU30g4izox7b1KB%2FyNrDcTUxn%2FojRT0YtadKfRckZzwmWVIg49iWfGrQupjkz8VT0FuEpCIZydYstfioPPM2k1s%2FmyIwYxb%2BHQtxTKeUv6DJzg8EjmOnoKYyNgBK8iXDRYW0JLWADddD4GUUFkVi0XMbSPdanUHsVJN0s0cQXjxsPgAm6IqucAkTuFvtdyPuD5IUkgNQMrsLkbx8rkcG1tY%2B2DGkM%2B3FdQoTvZgXWgXBgBbpbdMRv1reYs%2F5GI4uNtdm4VNpHbnPkfSxAARScjzDRtg%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 7",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com",
+            "variables": [
+                [
+                    "path",
+                    "a b+c/d?e=f&g~h#i%j"
+                ],
+                [
+                    "unicode",
+                    "héllo"
+                ]
+            ],
+            "host": "h~st",
+            "redirect_uri": "https://example.com/cb?a=b~c",
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=h~st&path=a%20b%2Bc%2Fd%3Fe%3Df%26g~h%23i%25j&unicode=h%C3%A9llo&redirect_uri=https%3A%2F%2Fexample.com%2Fcb%3Fa%3Db~c&key=_dcpubkeyv1&sig=TfuzAkJz03W8L93BsrbWYWeh1rvFKxFReTI1pUOtwjN6HeiPmZy0YJuuapNQzGkf87eReVAk46Id%2BUgZm%2BkFGl%2FlNe7ppquEG3VgZ5iTzDi82%2FkocXiCYca1GA9a8LBvEuOoXiNwcZ0mxCv6s2U7hGE54Kh8xDTbv9iuZRYygcFTInPLOcmhqfCy1PzLoHhdVqT%2Fyp5nxyW88n6e5P82m7G0wqJnxcnSJGwQiSijWGGo4ULgpf491oqsxg2o80c0Aa2BGSQWX1xwPIwreDpWE1DOTk78%2BYNzEji0COd%2FkD29VGabdVf6Es%2FxOQCOtnOwibwFVCWjpkXWxLVx%2BZJ%2FqQ%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 8",
+            "self_hosted": true,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "Domain Connect is only available on Coolify Cloud when a Domain Connect private key is configured."
+        },
+        {
+            "name": "apply 9",
+            "self_hosted": false,
+            "private_key": null,
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "example.com",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "Domain Connect is only available on Coolify Cloud when a Domain Connect private key is configured."
+        },
+        {
+            "name": "apply 10",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "acme.example",
+            "service_id": "dns hosting",
+            "key_id": "custom key",
+            "domain": "example.com",
+            "variables": [
+                [
+                    "ip",
+                    "203.0.113.10"
+                ]
+            ],
+            "host": null,
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/acme.example/services/dns%20hosting/apply?domain=example.com&host=&ip=203.0.113.10&key=custom%20key&sig=P%2BIZyNZzXvWEQuJwJR%2B69l%2FcQ5MH0o9%2BY6RTBzRrG3I91spHT615QI%2BxHY4vUlhXZS96HL0Hb%2F6CF2YxAqy8HmeDjcDA0AbXAIqhDNlQN%2FuChsr1lxazfIMxm0b5t5UpmkW3XOyWhHNzXGvPUhyCKfFfOm0idh7Wbcb7grrjvum3xfIOH2EjaR%2FtoHgchawT65gvbWa%2B3RKV1BXO%2Bh%2FiwqJ30iEI7NfBrCZVYFVcjDiuNs1YZnmCYc5Rete9kl2H%2BtBCO7lXZS%2FfICH4aVHP5BXdD00uaJdTHFyulaEEyDaPRwFwvR92dXMM3R1iZ%2Bh23cJMPQpR6OJdR6GEMycDEA%3D%3D",
+            "error": null
+        },
+        {
+            "name": "apply 11",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "",
+            "variables": [],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid domain is required for Cloudflare Domain Connect."
+        },
+        {
+            "name": "apply 12",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "   ",
+            "variables": [],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid domain is required for Cloudflare Domain Connect."
+        },
+        {
+            "name": "apply 13",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "https://",
+            "variables": [],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid domain is required for Cloudflare Domain Connect."
+        },
+        {
+            "name": "apply 14",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "localhost",
+            "variables": [],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid domain is required for Cloudflare Domain Connect."
+        },
+        {
+            "name": "apply 15",
+            "self_hosted": false,
+            "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAzX3rg1Pm71J5iJ03RCiO24FwUt+0B63VNfxpA3ues+TQwcqG\n+cRA/oYvJ4uL3kwob9e4vlbOKNKYiG1xYGezgdgNge4imeoB6Ae79ksn5v1HWW/d\nW9pPe6Vm9p0k4RmrWZ80kQa2ogiP/RGkEcjxrG/WqAqrnsACQW5f4rjADPUN/vKY\noH+UzB6CfVB+EBLWz2DhY/p0KtSs2NlkOctAPbOIPNfBcQbETy5OoF/RJakGrBFy\nsICw+MxbodU8lVl7FTtyoH77VwjkgLbXeQnYElU6He9HzhVWPBI6JzzTCO32AUZw\n/RkOT8wmz33yEWXXkytv4zoVZXZcOSll/kbJiwIDAQABAoIBAHxEObghdPYlGfnT\nmShOnpV/oT18qpI6PUV4bsj8aOzA4r1OjHFejS9eVgXEDcFQrON1wPLZ67IkKLnX\n9UgnbhaHYSPBrosFSEHY64H10RuO7ybWzzZMvuQ3EhzwyuyVaVm5PUC2nps+MlUH\n5gAbVIrC1zynt0E5PCP1a2bf8sPiGB3CeO53SFR43MF4OObAB7fNB8857NaqEEHK\ngP2ZDVzLHSbTTDjMuSxUIdg/wKarOoBk15Dc2FQKKOJInLvo9k9Sd42ZN0h/8C+3\nI9r0u6VBd3ISqVd090X9WhuJX2rRETS8zWHRS97yy6ds+4fW4VtVQEvVbT6RVUB1\nOd6gvwECgYEA7EcMHLi9Led1KBXFGVlPHmNUPnk10fLGuIgQZmtvMPNVbx7bn53i\nkd0QT5D/3V6xzIkiwp3+gWew8odpc9AKDw7LhgkpCayUz50QhFyrbcKqiL7++rxx\nPaDy6+EoEujlzLYccqQn0uMSEDa1ZUnAfx1shm/lLV/wkWT3fashfwMCgYEA3qUF\npxmStpqnlpddIOwjo83+yjbtLDBCNIXw+GEoAOMQujqBvryNmibKtRWQx5rcjhXq\nFsQj3tgX0Cq9pPtt5WiqyizGqxDuSh3+340Rr7LMgoeybGwVeuzXyU6i/msqMH2c\nswN6zpg/CES0ET6WTN7PlGLCMV/2uua6/MNrYNkCgYAztrkn8Cc3zNkPlPQ2wB1Z\nAVSG9/CXqxNjgCRWxlzn0dp5H7/iB6R3WHMhdxMJWJiBs+IvxnTVzeQksQ6bkoUh\nFpPlGkwpGeTYLABZeA7tTxYUJ/mW13fRjVCd4AHtYZwqWhGP5e3xclGZyt+Y87N2\nHvKJ2iPG8qCssfSZRMNoEQKBgDuYJEkz+SdTgiQ248CaNHf1/YsW5Kj9SdtRNszl\nBJYoMSQH4Q6y3ZwzYfLSkOw8sWh+ySfK3GcbpFQd/KEag7HyMDTpg0vqvj2shbpE\nwkUrML6Hn+SRkbZTivbhS5OaD7LnDHiGJ+sAqW6HJUOwYv60bQ+k16Hrs9kXRVm+\n3RERAoGBAOUa1ctFAzwrnfW7kQjUmWP8o/0kkSoGWaiXGJHnTDfxVilWksal//Jo\nKSXVIag2QqGJ0cKRTjQdt7VusTLc0fKRm5carZ9+WJqqHbG5WUTgFDTO0SuSvWHr\nfR46i//o5VHwgH/G0HxzUpN8YZOxqiQFymhB682idKF2jthTRcd0\n-----END RSA PRIVATE KEY-----",
+            "provider_id": "coolify.io",
+            "service_id": "hosting",
+            "key_id": "_dcpubkeyv1",
+            "domain": "https://example/path",
+            "variables": [],
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid domain is required for Cloudflare Domain Connect."
+        }
+    ],
+    "hosting": [
+        {
+            "name": "hosting 0",
+            "self_hosted": false,
+            "domain": "example.com",
+            "ip": "203.0.113.10",
+            "host": null,
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=&ip=203.0.113.10&key=_dcpubkeyv1&sig=P%2BIZyNZzXvWEQuJwJR%2B69l%2FcQ5MH0o9%2BY6RTBzRrG3I91spHT615QI%2BxHY4vUlhXZS96HL0Hb%2F6CF2YxAqy8HmeDjcDA0AbXAIqhDNlQN%2FuChsr1lxazfIMxm0b5t5UpmkW3XOyWhHNzXGvPUhyCKfFfOm0idh7Wbcb7grrjvum3xfIOH2EjaR%2FtoHgchawT65gvbWa%2B3RKV1BXO%2Bh%2FiwqJ30iEI7NfBrCZVYFVcjDiuNs1YZnmCYc5Rete9kl2H%2BtBCO7lXZS%2FfICH4aVHP5BXdD00uaJdTHFyulaEEyDaPRwFwvR92dXMM3R1iZ%2Bh23cJMPQpR6OJdR6GEMycDEA%3D%3D",
+            "error": null
+        },
+        {
+            "name": "hosting 1",
+            "self_hosted": false,
+            "domain": "example.com",
+            "ip": "203.0.113.10",
+            "host": "www",
+            "redirect_uri": "https://app.example.com/done",
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.com&host=www&ip=203.0.113.10&redirect_uri=https%3A%2F%2Fapp.example.com%2Fdone&key=_dcpubkeyv1&sig=Zdy6ZGIXZ6zNKARYOeuwbZ%2BqHXhpIjao6sp%2BG8G5IJHD0QmUTjsraFRldkR%2FJej6rmQ8inj7T9Jo1UTDAvM8groN7o8T%2F2X4ekzjv8L4OHdU1dZcSd%2BLqod3Z001vRyAdFZQZMC9uDTC8QuzHnOSd6r%2FhpfboIKeH%2F%2FkxI45uZW4N1bOs3lbx%2FxQuceE%2Fwl3sEXMROqkWYV%2Bo%2FA8ZrJOC2Mfo8E4p0DZbks%2FWKr%2FIbakfnrw%2Fx6A9YOwKB8iR99I1Schgz4kAH1FhJnFLwsaaO42yxtjGyGQplmALcnYrbaKQyQILY4V13i8%2BXo5wyc0PK0ZP3GR8fgR47y7XSnDYQ%3D%3D",
+            "error": null
+        },
+        {
+            "name": "hosting 2",
+            "self_hosted": false,
+            "domain": "example.co.uk",
+            "ip": "2606:4700::1111",
+            "host": "",
+            "redirect_uri": null,
+            "url": "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/coolify.io/services/hosting/apply?domain=example.co.uk&host=&ip=2606%3A4700%3A%3A1111&key=_dcpubkeyv1&sig=elQ1b1QK9GqVfMb64PDVhlpuIeWJp%2FefqOJ%2BxHRaWSzrxixtObS60G6h6zyCqLu6ZrNtYMZKaAzvmkLqwCRzknamaO50H8PMHvXHaVA1f8f4Z%2BW%2F5AMli0xiMa2UXC3R3gECkayjqYliKKqUuwcwf6TU7ptAHQz6QpWmN7kgUAGwfeXbiO%2BaVcEBt%2FeCfP%2BLJjjW3SjTxopLZPqEXN6l%2BYY2fxx99F4%2Fhnd79Cp4Kakfh5J5zCTq3NK9kVq0ckIoJDzCXe2F79CeX2GZMgMjQXBZrDGXPZ40ill4%2Fzh9jF4wA32x9sD8dqHma3PoIoYblNAg9BBm%2FSUTDptBtJMJSw%3D%3D",
+            "error": null
+        },
+        {
+            "name": "hosting 3",
+            "self_hosted": false,
+            "domain": "example.com",
+            "ip": "not-an-ip",
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid IPv4 or IPv6 address is required for DNS autoconfigure."
+        },
+        {
+            "name": "hosting 4",
+            "self_hosted": false,
+            "domain": "example.com",
+            "ip": "",
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid IPv4 or IPv6 address is required for DNS autoconfigure."
+        },
+        {
+            "name": "hosting 5",
+            "self_hosted": true,
+            "domain": "example.com",
+            "ip": "203.0.113.10",
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "Domain Connect is only available on Coolify Cloud when a Domain Connect private key is configured."
+        },
+        {
+            "name": "hosting 6",
+            "self_hosted": false,
+            "domain": "localhost",
+            "ip": "not-an-ip",
+            "host": null,
+            "redirect_uri": null,
+            "url": null,
+            "error": "A valid IPv4 or IPv6 address is required for DNS autoconfigure."
+        }
+    ],
+    "split": [
+        {
+            "hostname": "example.com",
+            "domain": "example.com",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "app.example.com",
+            "domain": "example.com",
+            "host": "app",
+            "error": null
+        },
+        {
+            "hostname": "a.b.c.example.com",
+            "domain": "example.com",
+            "host": "a.b.c",
+            "error": null
+        },
+        {
+            "hostname": "example.co.uk",
+            "domain": "example.co.uk",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "app.example.co.uk",
+            "domain": "example.co.uk",
+            "host": "app",
+            "error": null
+        },
+        {
+            "hostname": "a.b.example.co.uk",
+            "domain": "example.co.uk",
+            "host": "a.b",
+            "error": null
+        },
+        {
+            "hostname": "deep.sub.app.example.com",
+            "domain": "example.com",
+            "host": "deep.sub.app",
+            "error": null
+        },
+        {
+            "hostname": "https://App.Example.COM./path",
+            "domain": "example.com",
+            "host": "app",
+            "error": null
+        },
+        {
+            "hostname": "APP.EXAMPLE.COM",
+            "domain": "example.com",
+            "host": "app",
+            "error": null
+        },
+        {
+            "hostname": "example.com:8080",
+            "domain": "example.com",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "example.com.",
+            "domain": "example.com",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": ".example.com",
+            "domain": "example.com",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "app..example.com",
+            "domain": "example.com",
+            "host": "app",
+            "error": null
+        },
+        {
+            "hostname": "www.example.com.",
+            "domain": "example.com",
+            "host": "www",
+            "error": null
+        },
+        {
+            "hostname": "foo.github.io",
+            "domain": "foo.github.io",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "app.foo.github.io",
+            "domain": "foo.github.io",
+            "host": "app",
+            "error": null
+        },
+        {
+            "hostname": "x.pages.dev",
+            "domain": "x.pages.dev",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "x.y.z.pages.dev",
+            "domain": "z.pages.dev",
+            "host": "x.y",
+            "error": null
+        },
+        {
+            "hostname": "example.com.au",
+            "domain": "example.com.au",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "shop.example.com.au",
+            "domain": "example.com.au",
+            "host": "shop",
+            "error": null
+        },
+        {
+            "hostname": "example.co.jp",
+            "domain": "example.co.jp",
+            "host": "",
+            "error": null
+        },
+        {
+            "hostname": "localhost",
+            "domain": null,
+            "host": null,
+            "error": "Hostname must include a domain (e.g. example.com or app.example.com)."
+        },
+        {
+            "hostname": "com",
+            "domain": null,
+            "host": null,
+            "error": "Hostname must include a domain (e.g. example.com or app.example.com)."
+        },
+        {
+            "hostname": "",
+            "domain": null,
+            "host": null,
+            "error": "Hostname must include a domain (e.g. example.com or app.example.com)."
+        },
+        {
+            "hostname": "https://localhost/path",
+            "domain": null,
+            "host": null,
+            "error": "Hostname must include a domain (e.g. example.com or app.example.com)."
+        },
+        {
+            "hostname": "127.0.0.1",
+            "domain": "0.1",
+            "host": "127.0",
+            "error": null
+        },
+        {
+            "hostname": "example.c",
+            "domain": "example.c",
+            "host": "",
+            "error": null
+        }
+    ]
+}
