@@ -3,9 +3,11 @@
 namespace Tests\Golden\Support;
 
 use App\Actions\Database\StartDatabase;
+use App\Actions\Server\ValidateServer;
 use App\Enums\ApplicationDeploymentStatus;
 use App\Helpers\SslHelper;
 use App\Jobs\ApplicationDeploymentJob;
+use App\Jobs\ValidateAndInstallServerJob;
 use App\Models\Application;
 use App\Models\ApplicationDeploymentQueue;
 use App\Models\ApplicationPreview;
@@ -110,6 +112,8 @@ final class GoldenHarness
 
     private bool $recording = false;
 
+    private ?Server $server = null;
+
     /**
      * @param  array<string, mixed>  $fixture
      */
@@ -211,6 +215,7 @@ final class GoldenHarness
         test()->travelTo(CarbonImmutable::parse($this->fixture['now']));
 
         $server = $this->createServer();
+        $this->server = $server;
         $resource = match (true) {
             isset($this->fixture['database']) => $this->createDatabase($server),
             isset($this->fixture['application']) => $this->createApplicationDeployment($server),
@@ -252,8 +257,58 @@ final class GoldenHarness
         return match ($key) {
             'database.start' => fn () => StartDatabase::run($resource->fresh()),
             'application.deploy' => fn () => $this->deployApplication($resource),
+            'server.validate' => fn () => $this->validateServer(),
+            'server.install' => fn () => $this->validateAndInstallServer(),
             default => throw new \InvalidArgumentException("Unknown golden operation {$key}"),
         };
+    }
+
+    /**
+     * The "Validate" button. Returns the error the user sees, or null when the
+     * server passed, so the transcript stays the same on every stack.
+     */
+    private function validateServer(): ?string
+    {
+        try {
+            ValidateServer::run($this->server);
+
+            return null;
+        } catch (Throwable $e) {
+            return $this->serverUserMessage($e->getMessage());
+        }
+    }
+
+    /**
+     * The "Validate & install" button. The retry that the job queues runs in
+     * this same script, so the queue is faked and the transcript shows the
+     * install of this attempt.
+     */
+    private function validateAndInstallServer(): ?string
+    {
+        // The retry of the job waits 30 seconds and runs the same checks again.
+        // Only that dispatch is faked; the install runs through CoolifyTask as
+        // it does on a queue worker.
+        Queue::fake([ValidateAndInstallServerJob::class]);
+
+        $attempts = (int) ($this->fixture['server']['validation_attempts'] ?? 0);
+        (new ValidateAndInstallServerJob($this->server, $attempts))->handle();
+
+        return $this->serverUserMessage($this->server->fresh()->validation_logs);
+    }
+
+    /**
+     * The message a person reads in the UI, as text: the stored log is HTML
+     * (links, line breaks) and HTMLPurifier rewrites it, which another stack
+     * does not have to reproduce byte for byte.
+     */
+    private function serverUserMessage(?string $message): ?string
+    {
+        if ($message === null) {
+            return null;
+        }
+        $text = preg_replace('/<br\s*\/?>/i', ' ', $message);
+
+        return trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
     }
 
     private function createServer(): Server

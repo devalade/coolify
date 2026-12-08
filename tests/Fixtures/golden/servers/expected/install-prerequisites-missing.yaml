@@ -1,0 +1,33 @@
+operation: server.install
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+  - via: batch
+    host: golden-server
+    script: 'command -v git'
+  - via: batch
+    host: golden-server
+    script: 'command -v curl'
+  - via: batch
+    host: golden-server
+    script: 'command -v jq'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+  - via: batch
+    host: golden-server
+    script: |-
+      echo 'Installing Prerequisites...'
+      apt-get update -y
+      command -v curl >/dev/null || apt install -y curl
+      command -v wget >/dev/null || apt install -y wget
+      command -v git >/dev/null || apt install -y git
+      command -v jq >/dev/null || apt install -y jq
+      echo 'Prerequisites installed successfully.'
+files: []
+http: []
+error: null

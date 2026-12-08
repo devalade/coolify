@@ -1,0 +1,20 @@
+operation: server.validate
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+  - via: batch
+    host: golden-server
+    script: 'command -v git'
+  - via: batch
+    host: golden-server
+    script: 'command -v curl'
+  - via: batch
+    host: golden-server
+    script: 'command -v jq'
+files: []
+http: []
+error: 'Prerequisites (jq) are not installed. Please install them before continuing or use the validation with installation endpoint.'

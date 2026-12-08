@@ -1,0 +1,47 @@
+# Validate a server without installing anything (the "Validate" button).
+# The proxy is NONE, so validation stays in this area; proxy checks are E-14.
+operation: server.validate
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root, proxy: NONE }
+server_replies:
+  - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+  - { match: 'command -v git', stdout: /usr/bin/git }
+  - { match: 'command -v curl', stdout: /usr/bin/curl }
+  - { match: 'command -v jq', stdout: /usr/bin/jq }
+  - { match: 'command -v docker', stdout: /usr/bin/docker }
+  - { match: 'docker version --format json', stdout: '{"Client":{"Version":"27.3.1"},"Server":{"Version":"27.3.1"}}' }
+  - { match: 'docker compose version --short', stdout: 2.30.3 }
+variants:
+  non-root:
+    server: { user: ubuntu }
+  unreachable:
+    server_replies:
+      - { match: 'ls /', stderr: 'ssh: connect to host 10.0.0.1 port 22: Connection refused', exit_code: 255 }
+  unsupported-os:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "NAME=\"Amazon Linux\"\nVERSION=\"2\"\nID=\"amzn\"\nVERSION_ID=\"2\"" }
+  missing-prerequisites:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stdout: /usr/bin/curl }
+      - { match: 'command -v jq', stderr: 'bash: jq: command not found', exit_code: 1 }
+  old-docker:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stdout: /usr/bin/curl }
+      - { match: 'command -v jq', stdout: /usr/bin/jq }
+      - { match: 'command -v docker', stdout: /usr/bin/docker }
+      - { match: 'docker version --format json', stdout: '{"Client":{"Version":"20.10.24"},"Server":{"Version":"20.10.24"}}' }
+      - { match: 'docker compose version --short', stdout: 2.30.3 }
+  unreadable-docker-version:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stdout: /usr/bin/curl }
+      - { match: 'command -v jq', stdout: /usr/bin/jq }
+      - { match: 'command -v docker', stdout: /usr/bin/docker }
+      - { match: 'docker version --format json', stdout: "Welcome to Ubuntu 24.04\nnot json", exit_code: 0 }
+      - { match: 'docker compose version --short', stdout: 2.30.3 }

@@ -1,0 +1,72 @@
+operation: server.install
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+  - via: batch
+    host: golden-server
+    script: 'command -v git'
+  - via: batch
+    host: golden-server
+    script: 'command -v curl'
+  - via: batch
+    host: golden-server
+    script: 'command -v jq'
+  - via: batch
+    host: golden-server
+    script: 'command -v docker'
+  - via: batch
+    host: golden-server
+    script: 'docker compose version'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+  - via: batch
+    host: golden-server
+    script: |-
+      echo 'Installing Docker Engine...'
+      curl -fsSL https://get.docker.com | sh || (. /etc/os-release && DOCKER_CODENAME="${UBUNTU_CODENAME:-$VERSION_CODENAME}" && case "$ID:$DOCKER_CODENAME: $ID_LIKE " in raspbian:trixie:*) DOCKER_REPO=debian ;; *" ubuntu "*) DOCKER_REPO=ubuntu ;; *) DOCKER_REPO=$ID ;; esac && install -m 0755 -d /etc/apt/keyrings && curl -fsSL https://download.docker.com/linux/${DOCKER_REPO}/gpg -o /etc/apt/keyrings/docker.asc && chmod a+r /etc/apt/keyrings/docker.asc && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/${DOCKER_REPO} ${DOCKER_CODENAME} stable" > /etc/apt/sources.list.d/docker.list && apt-get update && apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin)
+      echo 'Configuring Docker Engine (merging existing configuration with the required)...'
+      test -s /etc/docker/daemon.json && cp /etc/docker/daemon.json "/etc/docker/daemon.json.original-$(date +"%Y%m%d-%H%M%S")"
+      test ! -s /etc/docker/daemon.json && echo '<file /etc/docker/daemon.json>' | base64 -d | tee /etc/docker/daemon.json > /dev/null
+      echo '<file /etc/docker/daemon.json.coolify>' | base64 -d | tee /etc/docker/daemon.json.coolify > /dev/null
+      jq . /etc/docker/daemon.json.coolify | tee /etc/docker/daemon.json.coolify.pretty > /dev/null
+      mv /etc/docker/daemon.json.coolify.pretty /etc/docker/daemon.json.coolify
+      jq -s '.[0] * .[1]' /etc/docker/daemon.json.coolify /etc/docker/daemon.json | tee /etc/docker/daemon.json.appended > /dev/null
+      mv /etc/docker/daemon.json.appended /etc/docker/daemon.json
+      echo 'Restarting Docker Engine...'
+      systemctl enable docker >/dev/null 2>&1 || true
+      systemctl restart docker
+      sh -c 'net='\''coolify'\''
+      docker network inspect "$net" >/dev/null 2>&1 && exit 0
+      if docker network create --attachable --ipv6 "$net" >/dev/null 2>&1; then
+          case "$(docker network inspect --format '\''{{range .IPAM.Config}}{{.Gateway}} {{end}}'\'' "$net" 2>/dev/null)" in
+              */*) docker network rm "$net" >/dev/null 2>&1 && docker network create --attachable "$net" >/dev/null ;;
+          esac
+      else
+          docker network create --attachable "$net" >/dev/null
+      fi
+      exit 0'
+      echo 'Done!'
+files:
+  'golden-server:/etc/docker/daemon.json': |-
+    {
+                "log-driver": "json-file",
+                "log-opts": {
+                  "max-size": "10m",
+                  "max-file": "3"
+                }
+              }
+  'golden-server:/etc/docker/daemon.json.coolify': |-
+    {
+                "log-driver": "json-file",
+                "log-opts": {
+                  "max-size": "10m",
+                  "max-file": "3"
+                }
+              }
+http: []
+error: null

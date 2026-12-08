@@ -1,0 +1,58 @@
+# Validate and install a server (the "Validate & install" button): the job
+# checks the connection, the OS and the prerequisites, installs what is
+# missing, and queues a retry 30 seconds later.
+# The proxy is NONE, so the success path stops before the proxy and the
+# metadata of E-14 and E-16.
+operation: server.install
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root, proxy: NONE, validation_attempts: 0 }
+server_replies:
+  - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+  - { match: 'command -v git', stdout: /usr/bin/git }
+  - { match: 'command -v curl', stdout: /usr/bin/curl }
+  - { match: 'command -v jq', stdout: /usr/bin/jq }
+  - { match: 'command -v docker', stdout: /usr/bin/docker }
+variants:
+  prerequisites-missing:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stderr: 'bash: curl: command not found', exit_code: 1 }
+      - { match: 'command -v jq', stderr: 'bash: jq: command not found', exit_code: 1 }
+  prerequisites-missing-non-root:
+    server: { user: ubuntu }
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stderr: 'bash: curl: command not found', exit_code: 1 }
+      - { match: 'command -v jq', stderr: 'bash: jq: command not found', exit_code: 1 }
+  docker-missing:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stdout: /usr/bin/curl }
+      - { match: 'command -v jq', stdout: /usr/bin/jq }
+      - { match: 'command -v docker', stderr: 'bash: docker: command not found', exit_code: 1 }
+      - { match: 'docker compose version', stderr: 'docker: not found', exit_code: 127 }
+  docker-missing-alpine:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "NAME=\"Alpine Linux\"\nID=alpine\nVERSION_ID=3.20.3" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stdout: /usr/bin/curl }
+      - { match: 'command -v jq', stdout: /usr/bin/jq }
+      - { match: 'command -v docker', stderr: 'sh: docker: not found', exit_code: 127 }
+      - { match: 'docker compose version', stderr: 'sh: docker: not found', exit_code: 127 }
+  prerequisites-missing-max-tries:
+    server: { validation_attempts: 3 }
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+      - { match: 'command -v git', stdout: /usr/bin/git }
+      - { match: 'command -v curl', stdout: /usr/bin/curl }
+      - { match: 'command -v jq', stderr: 'bash: jq: command not found', exit_code: 1 }
+  unsupported-os:
+    server_replies:
+      - { match: 'cat /etc/os-release', stdout: "NAME=\"Amazon Linux\"\nVERSION=\"2\"\nID=\"amzn\"\nVERSION_ID=\"2\"" }
+  unreachable:
+    server_replies:
+      - { match: 'ls /', stderr: 'ssh: connect to host 10.0.0.1 port 22: Connection refused', exit_code: 255 }
