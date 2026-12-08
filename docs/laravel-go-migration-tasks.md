@@ -63,15 +63,15 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] M-03 | `Server`, `ServerSetting`, `PrivateKey`, `StandaloneDocker`, `SwarmDocker`, `ServerHostScan`, `SslCertificate` | M-01 |
 | [x] M-04 | `CloudProviderToken`, `CloudInitScript`, `DnsProviderZone`, `ManagedDnsRecord`, `ManagedDnsRecordReference` | M-03 |
 | [x] M-05 | `Application`, `ApplicationSetting`, `ApplicationPreview`, `ApplicationDeploymentQueue` | M-02, M-03 |
-| [ ] M-06 | `EnvironmentVariable`, `SharedEnvironmentVariable`, `LocalFileVolume`, `LocalPersistentVolume`, `SecretManagerLink` (polymorphic owners) | M-05 |
+| [x] M-06 | `EnvironmentVariable`, `SharedEnvironmentVariable`, `LocalFileVolume`, `LocalPersistentVolume`, `SecretManagerLink` (polymorphic owners) | M-05 |
 | [x] M-07 | `StandalonePostgresql`, `StandaloneMysql`, `StandaloneMariadb`, `StandaloneMongodb`, `StandaloneRedis` | M-02, M-03 |
-| [ ] M-08 | `StandaloneKeydb`, `StandaloneDragonfly`, `StandaloneClickhouse`, `StandaloneSqlite` | M-07 |
+| [x] M-08 | `StandaloneKeydb`, `StandaloneDragonfly`, `StandaloneClickhouse`, `StandaloneSqlite` | M-07 |
 | [x] M-09 | `Service`, `ServiceApplication`, `ServiceDatabase` | M-02, M-03 |
-| [ ] M-10 | `S3Storage`, `ScheduledDatabaseBackup`, `ScheduledDatabaseBackupExecution`, `DatabaseBackupS3Replica`, `ScheduledVolumeBackup`, `ScheduledVolumeBackupExecution`, `VolumeBackupS3Replica` | M-07 |
-| [ ] M-11 | `ScheduledTask`, `ScheduledTaskExecution`, `ScheduledJobState`, `ScheduledJobDelivery`, `DockerCleanupExecution` | M-05 |
+| [x] M-10 | `S3Storage`, `ScheduledDatabaseBackup`, `ScheduledDatabaseBackupExecution`, `DatabaseBackupS3Replica`, `ScheduledVolumeBackup`, `ScheduledVolumeBackupExecution`, `VolumeBackupS3Replica` | M-07 |
+| [x] M-11 | `ScheduledTask`, `ScheduledTaskExecution`, `ScheduledJobState`, `ScheduledJobDelivery`, `DockerCleanupExecution` | M-05 |
 | [x] M-12 | `GithubApp`, `GitlabApp`, `GiteaApp`, `GithubRunnerConfig`, `GithubRunnerExecution` | M-01 |
 | [x] M-13 | `EmailNotificationSettings`, `DiscordNotificationSettings`, `SlackNotificationSettings`, `TelegramNotificationSettings`, `PushoverNotificationSettings`, `WebhookNotificationSettings`, `NotificationThrottle` | M-01 |
-| [ ] M-14 | `ImageScan`, `ImageScanIgnore`, `ImageScanPolicy`, `ImageScanNotificationState`, `ImageSbom` | M-05 |
+| [x] M-14 | `ImageScan`, `ImageScanIgnore`, `ImageScanPolicy`, `ImageScanNotificationState`, `ImageSbom` | M-05 |
 | [x] M-15 | `AuditEvent`, `IntegrationToken`, `OauthIdentity`, `OauthSetting`, `Subscription` | M-01 |
 | [ ] M-16 | Morph map and shared resource interface (Application, Service, every Standalone*) | M-05..M-09 |
 | [ ] M-17 | Policies (`app/Policies/`, `app/Services/Access/`) as Go policies | M-16 |
@@ -83,10 +83,10 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | ID | Task | PHP sources | Go target | Gate | Needs |
 | --- | --- | --- | --- | --- | --- |
 | [x] P-01 | SSH: connect, multiplexing, run command, stream output, timeouts | `bootstrap/helpers/remoteProcess.php`, `app/Support/RemoteProcessCommand.php`, `app/Actions/CoolifyTask/` | `go/internal/ssh/` | Runs against `e2e/ssh-target.sh` | M-03 |
-| [ ] P-02 | SFTP / FTPS / WebDAV filesystems | `app/Support/Sftp*`, `Ftps*`, `WebdavFilesystemAdapter.php`, `AtomicFilesystem.php` | `go/internal/remotefs/` | Read/write/delete test on the SSH target | P-01 |
-| [ ] P-03 | Docker command helpers | `bootstrap/helpers/docker.php`, `app/Services/DockerImageParser.php`, `DockerRegistryLogins.php` | `go/internal/docker/` | Table tests from PHP outputs (fixtures) | P-01 |
+| [x] P-02 | SFTP / FTPS / WebDAV filesystems | `app/Support/Sftp*`, `Ftps*`, `WebdavFilesystemAdapter.php`, `AtomicFilesystem.php` | `go/internal/remotefs/` | Read/write/delete test on the SSH target | P-01 |
+| [x] P-03 | Docker command helpers | `bootstrap/helpers/docker.php`, `app/Services/DockerImageParser.php`, `DockerRegistryLogins.php` | `go/internal/docker/` | Table tests from PHP outputs (fixtures) | P-01 |
 | [x] P-04 | Domains, URLs, FQDN, ports | `bootstrap/helpers/domains.php`, `app/Support/Domain*`, `ValidationPatterns.php` | `go/internal/domains/` | Fixture table tests | — |
-| [ ] P-05 | Proxy labels and config generation (Traefik/Caddy) | `bootstrap/helpers/proxy.php`, `app/Services/ProxyPortParser.php`, `TraefikAcmeService.php` | `go/internal/proxy/` | Parser fixtures for proxy labels | P-04, F-08 |
+| [x] P-05 | Proxy labels and config generation (Traefik/Caddy) | `bootstrap/helpers/proxy.php`, `app/Services/ProxyPortParser.php`, `TraefikAcmeService.php` | `go/internal/proxy/` | Parser fixtures for proxy labels | P-04, F-08 |
 | [ ] P-06 | Compose parser: services | `bootstrap/helpers/parsers.php` (service part), `services.php`, `app/Services/ComposeIncludeFlattener.php` | `go/internal/compose/` | All `service-*.yaml` parser fixtures identical | P-05, M-09 |
 | [ ] P-07 | Compose parser: applications | `bootstrap/helpers/parsers.php` (application part) | `go/internal/compose/` | `application-reference.yaml` identical | P-06 |
 | [ ] P-08 | Every template in `templates/compose` parses | — | — | Parser harness over all templates | P-06 |
@@ -126,7 +126,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [ ] E-20 | Server transfer and resource migration | `app/Services/ServerTransfer/`, `MigrateServerToInstanceJob`, `FinalizeResourceMigrationJob`, `CheckTransferFinishStepsJob` | `scripts/transfer-test/` passes on Go | E-15, E-18, E-19 |
 | [ ] E-21 | Image scanning and SBOM | `app/Actions/ImageScan/`, `app/Services/ImageScan/`, `ImageScan*Job`, `ScanResourceImagesJob`, `PrepareImageScannerJob`, `RefreshImageScanSummariesJob` | New golden fixtures | P-03, M-14 |
 | [ ] E-22 | GitHub runners | `app/Services/GithubRunner/`, `ProvisionGithubRunnerJob`, `DeregisterGithubRunnerJob`, `ReconcileGithubRunnersJob`, `CleanupGithubRunnerJob` | New golden fixtures | P-13 |
-| [ ] E-23 | Managed DNS records | `app/Services/Dns/`, `ConfigureDnsRecordJob`, `CheckDomainDnsJob`, `Release*DnsRecordsJob`, `ReleaseRemovedDnsHostnamesJob` | Recorded HTTP fixtures | M-04 |
+| [x] E-23 | Managed DNS records | `app/Services/Dns/`, `ConfigureDnsRecordJob`, `CheckDomainDnsJob`, `Release*DnsRecordsJob`, `ReleaseRemovedDnsHostnamesJob` | Recorded HTTP fixtures | M-04 |
 | [ ] E-24 | Sentinel metrics and traffic | `app/Services/SentinelMetricsClient.php`, `SentinelTrafficClient.php`, `FleetMetricsAggregator.php`, `TrafficAnalyticsAggregator.php`, `app/Support/Metrics/` | Recorded HTTP fixtures | P-14 |
 | [ ] E-25 | Container files, file browser, downloads | `app/Services/ContainerFilesystemService.php`, `FileDownloadStorageService.php`, `PrepareFileDownloadJob`, `DeleteFileDownloadJob`, `ServerFilesFromServerJob` | New golden fixtures | P-02 |
 | [ ] E-26 | Resource delete and container removal | `DeleteResourceJob`, `RemoveContainerJob`, `NotifyResourceStoppedJob` | New golden fixtures | E-01, E-08, E-13 |
@@ -200,13 +200,13 @@ Gate: for each notification, the rendered message per channel equals the PHP out
 | ID | Task | PHP sources | Needs |
 | --- | --- | --- | --- |
 | [x] N-01 | Channel framework, throttling, per-team settings | `app/Notifications/Channels/`, `Dto/`, `ThrottledNotification`, `bootstrap/helpers/notifications.php` | M-13 |
-| [ ] N-02 | Email channel + transactional emails | `EmailChannel`, `TransactionalEmailChannel`, `TransactionalEmails/`, `SendVerificationEmailJob` | N-01, P-10 |
-| [ ] N-03 | Discord, Slack | `DiscordChannel`, `SlackChannel`, `SendMessageToDiscordJob`, `SendMessageToSlackJob` | N-01 |
-| [ ] N-04 | Telegram, Pushover, Webhook | channels + `SendMessageTo*Job`, `SendWebhookJob` | N-01 |
-| [ ] N-05 | Application and container notifications | `Application/`, `Container/` | N-01 |
-| [ ] N-06 | Database, scheduled task, volume backup notifications | `Database/`, `ScheduledTask/`, `VolumeBackup/`, `ScheduledJobRecovered` | N-01 |
-| [ ] N-07 | Server notifications | `Server/`, `SslExpirationNotification` | N-01 |
-| [ ] N-08 | Image scan, internal, API token, custom, test | `ImageScan/`, `Internal/`, `ApiToken*`, `CustomEmailNotification`, `Test` | N-01 |
+| [x] N-02 | Email channel + transactional emails | `EmailChannel`, `TransactionalEmailChannel`, `TransactionalEmails/`, `SendVerificationEmailJob` | N-01, P-10 |
+| [x] N-03 | Discord, Slack | `DiscordChannel`, `SlackChannel`, `SendMessageToDiscordJob`, `SendMessageToSlackJob` | N-01 |
+| [x] N-04 | Telegram, Pushover, Webhook | channels + `SendMessageTo*Job`, `SendWebhookJob` | N-01 |
+| [x] N-05 | Application and container notifications | `Application/`, `Container/` | N-01 |
+| [x] N-06 | Database, scheduled task, volume backup notifications | `Database/`, `ScheduledTask/`, `VolumeBackup/`, `ScheduledJobRecovered` | N-01 |
+| [x] N-07 | Server notifications | `Server/`, `SslExpirationNotification` | N-01 |
+| [x] N-08 | Image scan, internal, API token, custom, test | `ImageScan/`, `Internal/`, `ApiToken*`, `CustomEmailNotification`, `Test` | N-01 |
 
 ---
 
@@ -265,11 +265,11 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
-| [ ] X-01 | Cloud providers: Hetzner, DigitalOcean, Vultr, Hostinger | `app/Services/{Hetzner,DigitalOcean,Vultr,Hostinger}Service.php`, `ServerCloudProviderStatusCheckJob`, `ValidateNewCloudServerJob` | Recorded HTTP fixtures | M-04 |
+| [~] X-01 | Cloud providers: Hetzner, DigitalOcean, Vultr, Hostinger (clients done; `ValidateNewCloudServerJob` waits for E-15) | `app/Services/{Hetzner,DigitalOcean,Vultr,Hostinger}Service.php`, `ServerCloudProviderStatusCheckJob`, `ValidateNewCloudServerJob` | Recorded HTTP fixtures | M-04 |
 | [x] X-02 | Stripe billing | `app/Actions/Stripe/`, `bootstrap/helpers/subscriptions.php`, `Subscription*Job`, `VerifyStripeSubscriptionStatusJob`, `UpdateStripeCustomerEmailJob` | Stripe test-mode fixtures | M-15 |
 | [ ] X-03 | Secret managers: Doppler, Infisical, Vault | `app/Services/SecretManagers/`, `DopplerService.php`, `InfisicalService.php`, `VaultService.php` | Recorded HTTP fixtures | M-06 |
 | [ ] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
-| [ ] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
+| [x] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
 | [x] X-06 | Development tooling (`scripts/dev` works with the Go container) | `app/Actions/Development/`, `scripts/dev` | `./scripts/dev start` serves Go | F-01 |
 
 ---

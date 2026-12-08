@@ -30,6 +30,7 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 - Write only inside the Go target folder of your task. Do not edit `docs/`: the orchestrator marks tasks done.
 - Do not edit PHP code, PHP tests, `composer.*`, or other tasks' folders. If you need that, write it under "Notes" in your report.
 - Do not edit files that another task created, even in your own package. Add new files named after your task (for example `go/models/server.go`, `go/models/roundtrip_m03_test.go`, `go/models/testdata/m03/`). Shared helpers you need go in a new file too; note them in your report.
+- Prefix every new name in a shared package with your task, exported or not, unless your task row says you own that type. Before you declare a shared type (a message, payload or DTO), check whether the task that owns the channel or model already declared it, and use that one.
 - Prefix every new unexported name in a shared package with your task (`m05StringPointer`, `m05Fixture`). Parallel workers in the same package otherwise declare the same helper twice and the merge does not compile.
 - If your test needs its own database, name it after your task (`coolify_m03`), like M-01 does.
 - No `panic` for normal errors. Return errors. Wrap them with context (`fmt.Errorf("load server %d: %w", id, err)`).
