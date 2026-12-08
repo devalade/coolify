@@ -237,10 +237,10 @@ export default function Kit() {
                 <Section title="Avatar" description="Fallback initials in a round tile.">
                     <div className="flex items-center gap-3">
                         <Avatar>
-                            <AvatarFallback>CY</AvatarFallback>
+                            <AvatarFallback>JC</AvatarFallback>
                         </Avatar>
                         <div className="text-[13px]">
-                            <p className="font-medium">Alade C. Yessoufou</p>
+                            <p className="font-medium">Jane Cooper</p>
                             <p className="text-fg-faint">Owner</p>
                         </div>
                     </div>

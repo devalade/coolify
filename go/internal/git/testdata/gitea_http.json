@@ -239,14 +239,14 @@
                         "Content-Type": "application/json",
                         "X-Total-Count": "4"
                     },
-                    "response_body": "[{\"id\":1,\"login\":\"alade\"}]"
+                    "response_body": "[{\"id\":1,\"login\":\"ada\"}]"
                 }
             ],
             "want": {
                 "data": [
                     {
                         "id": 1,
-                        "login": "alade"
+                        "login": "ada"
                     }
                 ],
                 "total": 4

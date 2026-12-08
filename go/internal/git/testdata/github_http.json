@@ -173,7 +173,7 @@
                         "X-RateLimit-Remaining": "4999",
                         "X-RateLimit-Reset": "1792000000"
                     },
-                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Alade\"}}}"
+                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Ada\"}}}"
                 }
             ],
             "want": {
@@ -184,7 +184,7 @@
                     "commit": {
                         "message": "Fix the thing",
                         "author": {
-                            "name": "Alade"
+                            "name": "Ada"
                         }
                     }
                 }
@@ -232,7 +232,7 @@
                         "X-RateLimit-Remaining": "5000",
                         "X-RateLimit-Reset": "1792000000"
                     },
-                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Alade\"}}}"
+                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Ada\"}}}"
                 }
             ],
             "want": {
@@ -243,7 +243,7 @@
                     "commit": {
                         "message": "Fix the thing",
                         "author": {
-                            "name": "Alade"
+                            "name": "Ada"
                         }
                     }
                 }
@@ -289,7 +289,7 @@
                         "Content-Type": "application/json",
                         "X-RateLimit-Remaining": "4998"
                     },
-                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Alade\"}}}"
+                    "response_body": "{\"sha\":\"abc123\",\"commit\":{\"message\":\"Fix the thing\",\"author\":{\"name\":\"Ada\"}}}"
                 }
             ],
             "want": {
@@ -300,7 +300,7 @@
                     "commit": {
                         "message": "Fix the thing",
                         "author": {
-                            "name": "Alade"
+                            "name": "Ada"
                         }
                     }
                 }

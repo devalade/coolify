@@ -426,7 +426,7 @@ $github['scenarios'][] = ['kind' => 'installation_token', 'name' => 'installatio
     fn (): string => generateGithubToken($acmeApp(), 'installation')
 ) + ['app' => ['name' => 'Acme App', 'api_url' => 'https://api.github.com', 'html_url' => 'https://github.com', 'app_id' => 123456, 'installation_id' => 424242, 'team_id' => 1], 'key_team_id' => 1];
 
-$commitBody = '{"sha":"abc123","commit":{"message":"Fix the thing","author":{"name":"Alade"}}}';
+$commitBody = '{"sha":"abc123","commit":{"message":"Fix the thing","author":{"name":"Ada"}}}';
 
 $github['scenarios'][] = ['kind' => 'api', 'name' => 'api_public_get'] + p13Record(
     'api_public_get',
@@ -880,10 +880,10 @@ $gitlab['scenarios'][] = ['kind' => 'branches', 'name' => 'branches_failure'] + 
 $history = [];
 $mock = new MockHandler([new GuzzleResponse(200, ['Content-Type' => 'application/json'], json_encode([
     'id' => 501,
-    'username' => 'alade',
-    'name' => 'Alade C. Yessoufou',
-    'email' => 'alade@example.com',
-    'avatar_url' => 'https://gitlab.com/uploads/alade/avatar.png',
+    'username' => 'ada',
+    'name' => 'Ada Lovelace',
+    'email' => 'ada@example.com',
+    'avatar_url' => 'https://gitlab.com/uploads/ada/avatar.png',
     'state' => 'active',
 ]))]);
 $stack = HandlerStack::create($mock);
@@ -1054,7 +1054,7 @@ $giteaApiAttributes = $giteaBase + [
 
 $gitea['scenarios'][] = ['kind' => 'api', 'name' => 'api_get'] + p13Record(
     'api_get',
-    [['body' => '[{"id":1,"login":"alade"}]', 'headers' => p13Json(['X-Total-Count' => '4'])]],
+    [['body' => '[{"id":1,"login":"ada"}]', 'headers' => p13Json(['X-Total-Count' => '4'])]],
     function () use ($giteaApiAttributes): array {
         return giteaApi(p13Gitea($giteaApiAttributes), '/user');
     }

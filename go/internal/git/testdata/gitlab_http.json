@@ -1738,15 +1738,15 @@
                 "response_headers": {
                     "Content-Type": "application/json"
                 },
-                "response_body": "{\"id\":501,\"username\":\"alade\",\"name\":\"Alade C. Yessoufou\",\"email\":\"alade@example.com\",\"avatar_url\":\"https:\\/\\/gitlab.com\\/uploads\\/alade\\/avatar.png\",\"state\":\"active\"}"
+                "response_body": "{\"id\":501,\"username\":\"ada\",\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"avatar_url\":\"https:\\/\\/gitlab.com\\/uploads\\/ada\\/avatar.png\",\"state\":\"active\"}"
             }
         ],
         "want": {
             "id": 501,
-            "username": "alade",
-            "name": "Alade C. Yessoufou",
-            "email": "alade@example.com",
-            "avatar_url": "https://gitlab.com/uploads/alade/avatar.png",
+            "username": "ada",
+            "name": "Ada Lovelace",
+            "email": "ada@example.com",
+            "avatar_url": "https://gitlab.com/uploads/ada/avatar.png",
             "state": "active"
         }
     }
