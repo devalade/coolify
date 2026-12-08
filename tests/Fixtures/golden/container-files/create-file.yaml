@@ -1,0 +1,22 @@
+operation: container.files.create
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+path: /var/www/html/.env.example
+variants:
+  helper:
+    use_helper: true
+    server_replies:
+      - match: /status
+        stdout: "Name:\tphp\nUid:\t33\t33\t33\t33\nGid:\t33\t33\t33\t33\nGroups:\t33 82\nCapPrm:\t00000000a80425fb\n"

@@ -6,4 +6,7 @@ var All = []any{
 	SubscriptionCheckoutReminder{},
 	SubscriptionInvoiceFailed{},
 	ServerCloudProviderStatusCheck{},
+	PrepareFileDownload{},
+	DeleteFileDownload{},
+	ServerFilesFromServer{},
 }

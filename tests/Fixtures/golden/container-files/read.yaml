@@ -1,0 +1,36 @@
+operation: container.files.read
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+path: /var/www/html/index.php
+server_replies:
+  - match: base64 --
+    stdout: "OK\naGVsbG8gd29ybGQK\n"
+variants:
+  non-root:
+    server:
+      user: ubuntu
+  binary:
+    server_replies:
+      - match: base64 --
+        stdout: "BINARY\n"
+  too-big:
+    server_replies:
+      - match: base64 --
+        stdout: "TOOBIG\n"
+  unreadable:
+    server_replies:
+      - match: base64 --
+        stderr: "stat: cannot statx '/var/www/html/index.php': No such file or directory"
+        exit_code: 1

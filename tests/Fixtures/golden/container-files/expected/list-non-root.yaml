@@ -1,0 +1,8 @@
+operation: container.files.list
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo bash -c 'timeout -k 5s 30s docker exec '\\''app-abc'\\'' sh -c '\\''command -v find >/dev/null && command -v stat >/dev/null || exit 127; cd '\\''\\'\\'''\\''/var/www/html'\\''\\'\\'''\\'' 2>/dev/null || exit 0; find . ! -name . -prune -exec stat -c \"%F\t%s\t%Y\t%a\t%U\t%G\t%n\" -- {} + 2>/dev/null; exit 0'\\'''"
+files: []
+http: []
+error: null

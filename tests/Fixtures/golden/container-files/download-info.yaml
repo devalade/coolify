@@ -1,0 +1,32 @@
+operation: container.files.download-info
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+path: /var/www/html
+server_replies:
+  - match: du -sk
+    stdout: "dir 12\n"
+variants:
+  file:
+    path: /var/www/html/index.php
+    server_replies:
+      - match: stat -L -c %s
+        stdout: "file 4096\n"
+  missing:
+    server_replies:
+      - match: du -sk
+        stdout: ''
+  non-root:
+    server:
+      user: ubuntu

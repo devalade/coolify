@@ -1,0 +1,8 @@
+operation: container.files.mkdir
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''mkdir -p -- '\\''\\'\\'''\\''/var/www/html/storage/logs'\\''\\'\\'''\\'''\\'''"
+files: []
+http: []
+error: null

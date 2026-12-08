@@ -1,0 +1,20 @@
+operation: container.files.delete
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+path: /var/www/html/cache
+variants:
+  non-root:
+    server:
+      user: ubuntu

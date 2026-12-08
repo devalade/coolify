@@ -1,0 +1,8 @@
+operation: container.files.upload-to-s3
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo sh -c 'tmp=$(mktemp /tmp/coolify-download-XXXXXXXXXX) || exit 1; trap '\\''rm -f \"$tmp\"'\\'' EXIT; docker exec '\\''app-abc'\\'' tar czf - -C '\\''/var/www/html'\\'' . > \"$tmp\" && curl -fsS --retry 2 -H '\\''Content-Disposition: attachment; filename=\"html.tar.gz\"'\\'' -H '\\''Content-Type: application/gzip'\\'' -T \"$tmp\" '\\''https://downloads.example.com/coolify-file-downloads/abc123?X-Amz-Signature=deadbeef'\\'''"
+files: []
+http: []
+error: null

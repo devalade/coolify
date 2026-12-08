@@ -1,0 +1,28 @@
+operation: container.files.upload-to-s3
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+path: /var/www/html
+is_dir: true
+url: https://downloads.example.com/coolify-file-downloads/abc123?X-Amz-Signature=deadbeef
+headers:
+  Content-Disposition: attachment; filename="html.tar.gz"
+  Content-Type: application/gzip
+variants:
+  file:
+    path: /var/www/html/index.php
+    is_dir: false
+  non-root:
+    server:
+      user: ubuntu

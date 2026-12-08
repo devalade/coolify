@@ -1,0 +1,8 @@
+operation: container.files.delete
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''rm -rf -- '\\''\\'\\'''\\''/var/www/html/cache'\\''\\'\\'''\\'''\\'''"
+files: []
+http: []
+error: null

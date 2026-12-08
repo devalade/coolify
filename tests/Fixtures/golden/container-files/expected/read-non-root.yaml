@@ -1,0 +1,8 @@
+operation: container.files.read
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo bash -c 'timeout -k 5s 30s docker exec '\\''app-abc'\\'' sh -c '\\''[ -f '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' ] && [ -r '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' ] || exit 1; sz=$(stat -Lc %s -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'') || exit 1; if [ \"$sz\" -gt 5242880 ]; then echo TOOBIG; exit 0; fi; if [ -s '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' ] && ! grep -qI '\\''\\'\\'''\\'''\\''\\'\\'''\\'' -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\''; then echo BINARY; exit 0; fi; echo OK; base64 -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' || exit 1'\\'''"
+files: []
+http: []
+error: null
