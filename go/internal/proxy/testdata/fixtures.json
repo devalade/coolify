@@ -1,0 +1,2564 @@
+{
+    "ports": [
+        {
+            "name": "traefik short syntax",
+            "configuration": "services:\n  traefik:\n    ports: [80, '443:443', '127.0.0.1:8080:80', '0443:443/udp']\n",
+            "ports": [
+                80,
+                443,
+                8080
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null,
+                "443": null,
+                "8080": [
+                    "127.0.0.1"
+                ]
+            },
+            "unchecked": false
+        },
+        {
+            "name": "caddy long syntax",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: '8080'\n        protocol: tcp\n      - target: 443\n",
+            "ports": [
+                8080,
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "8080": null,
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "both proxies",
+            "configuration": "services:\n  traefik:\n    ports: ['80:80']\n  caddy:\n    ports: ['443:443/udp']\n",
+            "ports": [
+                80,
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null,
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "range boundaries",
+            "configuration": "services:\n  traefik:\n    ports: ['1:1', '65535:65535']\n",
+            "ports": [
+                1,
+                65535
+            ],
+            "error": null,
+            "host_addresses": {
+                "1": null,
+                "65535": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "port ranges",
+            "configuration": "services:\n  traefik:\n    ports: ['80:80', '10000-10100:10000-10100/udp', '127.0.0.1:5000-5010:5000-5010', '3000-3005', '8000-8010:80']\n",
+            "ports": [
+                80
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "protocols in any case",
+            "configuration": "services:\n  traefik:\n    ports: ['53:53/UDP', '9000:9000/TCP', '5432:5432/sctp']\n",
+            "ports": [
+                53,
+                9000,
+                5432
+            ],
+            "error": null,
+            "host_addresses": {
+                "53": null,
+                "9000": null,
+                "5432": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "random host port",
+            "configuration": "services:\n  traefik:\n    ports: ['127.0.0.1::5000', '[::1]::6000']\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": true
+        },
+        {
+            "name": "ipv6 host with a range",
+            "configuration": "services:\n  traefik:\n    ports: ['[::1]:6000-6001:6000-6001']\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": true
+        },
+        {
+            "name": "long syntax published range",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 443\n        published: '8443-8444'\n        protocol: UDP\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": true
+        },
+        {
+            "name": "empty ports key",
+            "configuration": "services:\n  traefik:\n    image: traefik:v3.6\n    ports:\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "explicit null ports",
+            "configuration": "services:\n  caddy:\n    ports: null\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "empty map ports",
+            "configuration": "services:\n  traefik:\n    ports: {}\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "override ports",
+            "configuration": "services:\n  traefik:\n    ports: !override\n      - '80:80'\n      - '443:443'\n",
+            "ports": [
+                80,
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null,
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "reset ports",
+            "configuration": "services:\n  traefik:\n    ports: !reset []\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "reset labels next to ports",
+            "configuration": "services:\n  caddy:\n    labels: !reset []\n    ports: ['8080:80']\n",
+            "ports": [
+                8080
+            ],
+            "error": null,
+            "host_addresses": {
+                "8080": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "override long syntax",
+            "configuration": "services:\n  traefik:\n    ports: !override\n      - target: 80\n        published: !!str 8080\n",
+            "ports": [
+                8080
+            ],
+            "error": null,
+            "host_addresses": {
+                "8080": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "not a mapping",
+            "configuration": "- 80\n- 443\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "invalid yaml",
+            "configuration": "services:\n  traefik: [\n",
+            "ports": null,
+            "error": "The proxy configuration must contain valid YAML.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "scalar ports",
+            "configuration": "services:\n  traefik:\n    ports: '80:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "map ports",
+            "configuration": "services:\n  traefik:\n    ports: {published: 80}\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "boolean ports",
+            "configuration": "services:\n  traefik:\n    ports: [true]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "zero port",
+            "configuration": "services:\n  traefik:\n    ports: [0]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "too large port",
+            "configuration": "services:\n  traefik:\n    ports: [65536]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "negative port",
+            "configuration": "services:\n  traefik:\n    ports: [-1]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "decimal port",
+            "configuration": "services:\n  traefik:\n    ports: [80.5]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "scientific notation",
+            "configuration": "services:\n  traefik:\n    ports: ['8e1']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "null port",
+            "configuration": "services:\n  traefik:\n    ports: [null]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "nested sequence port",
+            "configuration": "services:\n  traefik:\n    ports:\n      - - '80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host injection",
+            "configuration": "services:\n  traefik:\n    ports: ['\\`id\\`:8080:80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "leading plus",
+            "configuration": "services:\n  traefik:\n    ports: ['+80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "quote",
+            "configuration": "services:\n  traefik:\n    ports: [\"80'\"]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "option prefix",
+            "configuration": "services:\n  traefik:\n    ports: ['--help']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "pipe",
+            "configuration": "services:\n  traefik:\n    ports: ['80|id']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "logical operator",
+            "configuration": "services:\n  traefik:\n    ports: ['80&&id']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "range with command substitution",
+            "configuration": "services:\n  traefik:\n    ports: ['80-$(id):80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "comma separated",
+            "configuration": "services:\n  traefik:\n    ports: ['80,443']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "variable with a semicolon",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT:-80};id:80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "variable with command substitution",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT}$(id):80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "variable default with command substitution",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT:-$(id)}:80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "variable with a pipe",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT}:80|id']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "backticks",
+            "configuration": "services:\n  traefik:\n    ports: ['\\`id\\`${HTTP_PORT}:80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "leading whitespace",
+            "configuration": "services:\n  traefik:\n    ports: [' 80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "newline",
+            "configuration": "services:\n  traefik:\n    ports: [\"80\\nid\"]\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "invalid protocol",
+            "configuration": "services:\n  traefik:\n    ports: ['80:80/http']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "empty protocol",
+            "configuration": "services:\n  traefik:\n    ports: ['80:80/']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "reversed range",
+            "configuration": "services:\n  traefik:\n    ports: ['10-5:10-5']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "range above the limit",
+            "configuration": "services:\n  traefik:\n    ports: ['65535-65536:1-2']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "open range",
+            "configuration": "services:\n  traefik:\n    ports: ['80-:80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "empty host port without a host IP",
+            "configuration": "services:\n  traefik:\n    ports: [':80']\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "malicious published port",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: '$(id)'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "missing target",
+            "configuration": "services:\n  caddy:\n    ports:\n      - published: 8080\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "reversed published range",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: '90-80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "malicious target port",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: '80;id'\n        published: 8080\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "invalid published type",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: true\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "invalid long protocol",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: 8080\n        protocol: http\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long host injection",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: 8080\n        host_ip: '$(id)'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long variable with command substitution",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: '${HTTP_PORT}$(id)'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long variable with an invalid protocol",
+            "configuration": "services:\n  caddy:\n    ports:\n      - target: 80\n        published: '${HTTP_PORT}'\n        protocol: http\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "malformed port in a merge tag",
+            "configuration": "services:\n  traefik:\n    ports: !override\n      - '$(id):80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host port default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT:-80}:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host port default without colon",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT-80}:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host port without default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT}:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "unbraced host port",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '$HTTP_PORT:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "required host port",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT:?HTTP_PORT must be set}:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "alternative host port",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT:+8080}:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host IP with a port default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '127.0.0.1:${P:-8080}:8080'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host IP default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${BIND_IP:-0.0.0.0}:80:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "host IP without default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${BIND_IP}:443:443'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "container port variable",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '8080:${CONTAINER_PORT}'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "default with protocol",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTPS_PORT:-443}:443/udp'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "protocol variable",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '443:443/${PROTOCOL:-udp}'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "invalid default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT:-abc}:80'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "default range",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${RANGE:-10000-10100}:10000-10100'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "mixed literal ports",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        - '${HTTP_PORT:-80}:80'\n        - '${HTTPS_PORT}:443'\n        - '8080:8080'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long syntax published default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        -\n          target: 80\n          published: '${HTTP_PORT:-8080}'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long syntax published variable",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        -\n          target: 80\n          published: '${HTTP_PORT}'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long syntax host IP default",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        -\n          target: 80\n          published: 80\n          host_ip: '${BIND_IP:-127.0.0.1}'\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "long syntax target variable",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        -\n          target: '${TARGET}'\n          published: 9000\n",
+            "ports": null,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "host_addresses": null,
+            "unchecked": null
+        },
+        {
+            "name": "unchecked variables",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT}:80', '${HTTPS_PORT}:443']\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": true
+        },
+        {
+            "name": "one concrete port",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT}:80', '443:443']\n",
+            "ports": [
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "only port ranges",
+            "configuration": "services:\n  traefik:\n    ports: ['10000-10100:10000-10100']\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": true
+        },
+        {
+            "name": "variable with a default",
+            "configuration": "services:\n  traefik:\n    ports: ['${HTTP_PORT:-80}:80']\n",
+            "ports": [
+                80
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "no ports",
+            "configuration": "services:\n  traefik:\n    image: traefik:v3.6\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "empty list",
+            "configuration": "services:\n  traefik:\n    ports: []\n",
+            "ports": [],
+            "error": null,
+            "host_addresses": [],
+            "unchecked": false
+        },
+        {
+            "name": "default ports bind all addresses",
+            "configuration": "services:\n  traefik:\n    ports:\n      - '80:80'\n      - '443:443'\n",
+            "ports": [
+                80,
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null,
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "wildcard host IPs",
+            "configuration": "services:\n  traefik:\n    ports:\n      - '0.0.0.0:80:80'\n      - '[::]:443:443'\n",
+            "ports": [
+                80,
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": null,
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "specific host IPs",
+            "configuration": "services:\n  traefik:\n    ports:\n      - '203.0.113.5:443:443'\n      - '[2001:DB8:0::1]:443:443'\n      - '203.0.113.5:443:443/udp'\n",
+            "ports": [
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "443": [
+                    "203.0.113.5",
+                    "2001:db8::1"
+                ]
+            },
+            "unchecked": false
+        },
+        {
+            "name": "one wildcard entry wins",
+            "configuration": "services:\n  traefik:\n    ports:\n      - '203.0.113.5:443:443'\n      - '443:443'\n",
+            "ports": [
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "443": null
+            },
+            "unchecked": false
+        },
+        {
+            "name": "long syntax and variable defaults",
+            "configuration": "services:\n  traefik:\n    ports:\n      -\n        target: 80\n        published: 80\n        host_ip: 203.0.113.5\n      - '${BIND_IP:-198.51.100.7}:443:443'\n",
+            "ports": [
+                80,
+                443
+            ],
+            "error": null,
+            "host_addresses": {
+                "80": [
+                    "203.0.113.5"
+                ],
+                "443": [
+                    "198.51.100.7"
+                ]
+            },
+            "unchecked": false
+        }
+    ],
+    "acme": {
+        "contents": "{\"letsencrypt\":{\"Account\":{\"Email\":\"admin@example.com\"},\"Certificates\":[{\"domain\":{\"main\":\"example.com\",\"sans\":[\"www.example.com\",\"*.example.com\"]},\"certificate\":\"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNxRENDQVpBQ0NRRGRLS2dHVTZQSVFEQU5CZ2txaGtpRzl3MEJBUXNGQURBV01SUXdFZ1lEVlFRRERBdGwKZUdGdGNHeGxMbU52YlRBZUZ3MHlOakV5TURjeU1UVXlORGRhRncwek5qRXlNRFF5TVRVeU5EZGFNQll4RkRBUwpCZ05WQkFNTUMyVjRZVzF3YkdVdVkyOXRNSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QU1JSUJDZ0tDCkFRRUFyUE9qRVFJWEd0OUY0S0N4bWNzNys5aTQzNFBpS2c0cTFac2wzNXVNNUYvOFJNTTlPWlpwQzl4WWNhTjcKT2M5QnpTcUUyUU1GRlZzdkFqN3VwUUdzMTF6MFVsV3hDRzkwTy9OY3FGajgxOGVSOGJxaHJHWjRwSVlqVHF2MApIWUJsMGhEdnVaa2NpRkd1ZFliMW0vYlV6ZGJkdVBoUnF2ZWh5VURFcEFhd01FNG1LMFpzVjdpNU9LdTdBL0RHCktWdkV3aXU0aGw5YytiY3haa05TeG9VVjB1Y0RiQ2F6V1dSVHNXbUF4OVBWQ05VZVJmWUk3V3JxTzZWaXhpS0YKd1lXZVMyVDhjdVNod2c4WnVTY3Qvb0NIbTlYcVRkc0tFVnV2L2psUHdHb0RsTWlVUy9KKzh1aGFyYlp2Q3NJWQpYUFI1V2JRNXFjZXFESHNjVEVoYThjaG5Ld0lEQVFBQk1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQWlHWTdOCkFLNE04UlJuMU9DUEpHb0JWWXoyR241OVZQSUtqQmVSTjBIL1F3MDFpelVLam9Ea2VEK05GRERNWGxiS2prUk8KQnQ3aVN0dHM5VHNhMVUyZG9QR2MvamZSWTlVRmUrbDZ0VDdaRHlvUElYUkkvempiSVFhYWk0dHBORVloZXB2YQpvRU1JQWVIbGhRaGhkdUNLaG1aUFBtRFFOdXgrd1dVOWMrRHBJRVEvUFNhUWZMc2xlRnorUWlMMVVOdE1BSDJ0Ck9PZXFwcnlWTWQ3SVZOc2Jhc0kyTHNEK2hhTk9qTTBaR2FwY0QzZ1dUN2lnamtTR3NMQWIrSW04OFNRKzl1VHAKdnU0QUtuU3FmcllybDhoamVkck5xMFhnQ1hDOGREd3pvTGV1VUc1ek9YaDBPamVKV244YkE1bjZ4ejJVWXMwQgpTbXVEWEFmQlNUaG5Ja2w4Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0=\",\"key\":\"Zmlyc3Qta2V5\",\"Store\":\"default\"},{\"domain\":{\"main\":\"api.example.net\"},\"certificate\":\"c2Vjb25kLWNlcnRpZmljYXRl\",\"key\":\"c2Vjb25kLWtleQ==\"}]},\"zerossl\":{\"Account\":{\"Email\":\"admin@example.org\"},\"Certificates\":[{\"domain\":{\"main\":\"example.org\",\"sans\":[]},\"certificate\":\"dGhpcmQtY2VydGlmaWNhdGU=\",\"key\":\"dGhpcmQta2V5\"}]}}",
+        "certificates": [
+            {
+                "id": "cd7cbeca7b2e93c67c75801ec7e41badcdc08331bd3006a9f0eae494035007f8",
+                "resolver": "letsencrypt",
+                "main_domain": "example.com",
+                "sans": [
+                    "www.example.com",
+                    "*.example.com"
+                ],
+                "store": "default",
+                "expires_at": "2036-12-04 21:52:47"
+            },
+            {
+                "id": "e9e4df188e807d6888f370c8fa042fd0974c7f864b84ebdfdf98caf8a7ecd993",
+                "resolver": "letsencrypt",
+                "main_domain": "api.example.net",
+                "sans": [],
+                "store": null,
+                "expires_at": null
+            },
+            {
+                "id": "f5cf7f9a06b315e840abedc2b744f3eb290086211045a5764aa12ec25da0f852",
+                "resolver": "zerossl",
+                "main_domain": "example.org",
+                "sans": [],
+                "store": null,
+                "expires_at": null
+            }
+        ],
+        "deleted_empty": {
+            "error": "The selected certificate could not be found."
+        },
+        "deleted_first": "{\n    \"letsencrypt\": {\n        \"Account\": {\n            \"Email\": \"admin@example.com\"\n        },\n        \"Certificates\": [\n            {\n                \"domain\": {\n                    \"main\": \"api.example.net\"\n                },\n                \"certificate\": \"c2Vjb25kLWNlcnRpZmljYXRl\",\n                \"key\": \"c2Vjb25kLWtleQ==\"\n            }\n        ]\n    },\n    \"zerossl\": {\n        \"Account\": {\n            \"Email\": \"admin@example.org\"\n        },\n        \"Certificates\": [\n            {\n                \"domain\": {\n                    \"main\": \"example.org\",\n                    \"sans\": []\n                },\n                \"certificate\": \"dGhpcmQtY2VydGlmaWNhdGU=\",\n                \"key\": \"dGhpcmQta2V5\"\n            }\n        ]\n    }\n}\n",
+        "deleted_other_two": "{\n    \"letsencrypt\": {\n        \"Account\": {\n            \"Email\": \"admin@example.com\"\n        },\n        \"Certificates\": [\n            {\n                \"domain\": {\n                    \"main\": \"example.com\",\n                    \"sans\": [\n                        \"www.example.com\",\n                        \"*.example.com\"\n                    ]\n                },\n                \"certificate\": \"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNxRENDQVpBQ0NRRGRLS2dHVTZQSVFEQU5CZ2txaGtpRzl3MEJBUXNGQURBV01SUXdFZ1lEVlFRRERBdGwKZUdGdGNHeGxMbU52YlRBZUZ3MHlOakV5TURjeU1UVXlORGRhRncwek5qRXlNRFF5TVRVeU5EZGFNQll4RkRBUwpCZ05WQkFNTUMyVjRZVzF3YkdVdVkyOXRNSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QU1JSUJDZ0tDCkFRRUFyUE9qRVFJWEd0OUY0S0N4bWNzNys5aTQzNFBpS2c0cTFac2wzNXVNNUYvOFJNTTlPWlpwQzl4WWNhTjcKT2M5QnpTcUUyUU1GRlZzdkFqN3VwUUdzMTF6MFVsV3hDRzkwTy9OY3FGajgxOGVSOGJxaHJHWjRwSVlqVHF2MApIWUJsMGhEdnVaa2NpRkd1ZFliMW0vYlV6ZGJkdVBoUnF2ZWh5VURFcEFhd01FNG1LMFpzVjdpNU9LdTdBL0RHCktWdkV3aXU0aGw5YytiY3haa05TeG9VVjB1Y0RiQ2F6V1dSVHNXbUF4OVBWQ05VZVJmWUk3V3JxTzZWaXhpS0YKd1lXZVMyVDhjdVNod2c4WnVTY3Qvb0NIbTlYcVRkc0tFVnV2L2psUHdHb0RsTWlVUy9KKzh1aGFyYlp2Q3NJWQpYUFI1V2JRNXFjZXFESHNjVEVoYThjaG5Ld0lEQVFBQk1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQWlHWTdOCkFLNE04UlJuMU9DUEpHb0JWWXoyR241OVZQSUtqQmVSTjBIL1F3MDFpelVLam9Ea2VEK05GRERNWGxiS2prUk8KQnQ3aVN0dHM5VHNhMVUyZG9QR2MvamZSWTlVRmUrbDZ0VDdaRHlvUElYUkkvempiSVFhYWk0dHBORVloZXB2YQpvRU1JQWVIbGhRaGhkdUNLaG1aUFBtRFFOdXgrd1dVOWMrRHBJRVEvUFNhUWZMc2xlRnorUWlMMVVOdE1BSDJ0Ck9PZXFwcnlWTWQ3SVZOc2Jhc0kyTHNEK2hhTk9qTTBaR2FwY0QzZ1dUN2lnamtTR3NMQWIrSW04OFNRKzl1VHAKdnU0QUtuU3FmcllybDhoamVkck5xMFhnQ1hDOGREd3pvTGV1VUc1ek9YaDBPamVKV244YkE1bjZ4ejJVWXMwQgpTbXVEWEFmQlNUaG5Ja2w4Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0=\",\n                \"key\": \"Zmlyc3Qta2V5\",\n                \"Store\": \"default\"\n            }\n        ]\n    },\n    \"zerossl\": {\n        \"Account\": {\n            \"Email\": \"admin@example.org\"\n        },\n        \"Certificates\": []\n    }\n}\n",
+        "deleted_missing": {
+            "error": "The selected certificate could not be found."
+        },
+        "invalid": {
+            "error": "The Traefik ACME file contains invalid JSON."
+        },
+        "hostnames": [
+            {
+                "text": "{\"traefik.http.routers.http-0-abc.rule\":\"Host(`App.Example.com`) && PathPrefix(`/`)\"}\nrule: Host(`api.example.net`)\ndomains:\n  - main: '*.wild.example.org'\nhttps://shop.example.com:8443/path,http://www.example.com",
+                "want": [
+                    "traefik.http.routers.http-0-abc.rule",
+                    "app.example.com",
+                    "api.example.net",
+                    "*.wild.example.org",
+                    "shop.example.com",
+                    "www.example.com"
+                ]
+            },
+            {
+                "text": "",
+                "want": []
+            },
+            {
+                "text": "no hosts here",
+                "want": []
+            },
+            {
+                "text": "https://example.com.",
+                "want": [
+                    "example.com"
+                ]
+            },
+            {
+                "text": "https://a..b.com",
+                "want": [
+                    "b.com"
+                ]
+            },
+            {
+                "text": "Host(`web-service.localhost`)",
+                "want": [
+                    "web-service.localhost"
+                ]
+            },
+            {
+                "text": "xexample.com and example.com",
+                "want": [
+                    "xexample.com",
+                    "example.com"
+                ]
+            },
+            {
+                "text": "https://例子.测试",
+                "want": []
+            }
+        ],
+        "in_use": [
+            {
+                "hosts": [
+                    "example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": true
+            },
+            {
+                "hosts": [
+                    "www.example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": true
+            },
+            {
+                "hosts": [
+                    "shop.apps.example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": true
+            },
+            {
+                "hosts": [
+                    "*.apps.example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": true
+            },
+            {
+                "hosts": [
+                    "a.shop.apps.example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": false
+            },
+            {
+                "hosts": [
+                    "apps.example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": false
+            },
+            {
+                "hosts": [
+                    "example.net",
+                    "other.example.com"
+                ],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": false
+            },
+            {
+                "hosts": [],
+                "certificate": {
+                    "main_domain": "Example.com",
+                    "sans": [
+                        "www.example.com",
+                        "*.apps.example.com"
+                    ]
+                },
+                "want": false
+            }
+        ]
+    },
+    "access_log": {
+        "enabled": [
+            "--accesslog=true",
+            "--accesslog.filepath=/traefik/access.log",
+            "--accesslog.format=json",
+            "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+            "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+            "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+            "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+            "--accesslog.fields.headers.names.Cf-Ray=keep",
+            "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+            "--accesslog.fields.headers.names.User-Agent=keep",
+            "--accesslog.fields.headers.names.Referer=keep"
+        ],
+        "disabled": [],
+        "script": "log=\"${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$(stat -c %s \"$log\" 2>/dev/null || echo 0)\n  if [ \"$size\" -gt \"$max_bytes\" ]; then\n    rm -f \"$log.$keep.gz\"\n    i=$((keep - 1))\n    while [ \"$i\" -ge 1 ]; do\n      if [ -f \"$log.$i.gz\" ]; then mv -f \"$log.$i.gz\" \"$log.$((i + 1)).gz\"; fi\n      i=$((i - 1))\n    done\n    if cp \"$log\" \"$log.1\"; then\n      : > \"$log\"\n      gzip -f \"$log.1\"\n    fi\n  fi\n  sleep \"$interval\"\ndone",
+        "is_command": [
+            {
+                "input": "--accesslog",
+                "want": true
+            },
+            {
+                "input": "--accesslog=true",
+                "want": true
+            },
+            {
+                "input": "--ACCESSLOG.FORMAT=json",
+                "want": true
+            },
+            {
+                "input": "--accesslog.filters.statuscodes=400-599",
+                "want": true
+            },
+            {
+                "input": "--ping=true",
+                "want": false
+            },
+            {
+                "input": "",
+                "want": false
+            },
+            {
+                "input": null,
+                "want": false
+            },
+            {
+                "input": 42,
+                "want": false
+            }
+        ],
+        "is_caddy_volume": [
+            {
+                "input": "/data/coolify/proxy/caddy:/traffic",
+                "want": true
+            },
+            {
+                "input": "/data/coolify/proxy/caddy:/traffic/",
+                "want": true
+            },
+            {
+                "input": "/data/x:/data",
+                "want": false
+            },
+            {
+                "input": "targetless",
+                "want": false
+            },
+            {
+                "input": {
+                    "target": "/traffic"
+                },
+                "want": true
+            },
+            {
+                "input": {
+                    "target": "/traffic/"
+                },
+                "want": true
+            },
+            {
+                "input": {
+                    "target": "/data"
+                },
+                "want": false
+            },
+            {
+                "input": 42,
+                "want": false
+            }
+        ]
+    },
+    "traffic_analytics": [
+        {
+            "name": "traefik memory",
+            "steps": [
+                {
+                    "name": "enable replaces the user access log flags",
+                    "enabled": true,
+                    "configuration": "services:\n  traefik:\n    command: ['--providers.docker=true', '--accesslog=true', '--accesslog.format=common']\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "command": [
+                                    "--providers.docker=true",
+                                    "--accesslog=true",
+                                    "--accesslog.filepath=/traefik/access.log",
+                                    "--accesslog.format=json",
+                                    "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                                    "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                                    "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ray=keep",
+                                    "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                                    "--accesslog.fields.headers.names.User-Agent=keep",
+                                    "--accesslog.fields.headers.names.Referer=keep"
+                                ]
+                            },
+                            "traefik-logrotate": {
+                                "container_name": "coolify-proxy-logrotate",
+                                "image": "alpine:3.24",
+                                "restart": "unless-stopped",
+                                "network_mode": "none",
+                                "volumes": [
+                                    "/data/coolify/proxy/:/traefik"
+                                ],
+                                "labels": [
+                                    "coolify.managed=true"
+                                ],
+                                "entrypoint": [
+                                    "/bin/sh",
+                                    "-c",
+                                    "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+                                ]
+                            }
+                        }
+                    },
+                    "stored": [
+                        "--accesslog=true",
+                        "--accesslog.format=common"
+                    ],
+                    "stored_set": true
+                },
+                {
+                    "name": "disable restores them exactly",
+                    "enabled": false,
+                    "configuration": "services:\n  traefik:\n    command:\n      - '--providers.docker=true'\n      - '--accesslog=true'\n      - '--accesslog.filepath=/traefik/access.log'\n      - '--accesslog.format=json'\n      - '--accesslog.fields.headers.names.Cf-Connecting-Ip=keep'\n      - '--accesslog.fields.headers.names.Cf-Ipcountry=keep'\n      - '--accesslog.fields.headers.names.Cf-Cache-Status=keep'\n      - '--accesslog.fields.headers.names.Cf-Verified-Bot=keep'\n      - '--accesslog.fields.headers.names.Cf-Ray=keep'\n      - '--accesslog.fields.headers.names.X-Forwarded-For=keep'\n      - '--accesslog.fields.headers.names.User-Agent=keep'\n      - '--accesslog.fields.headers.names.Referer=keep'\n  traefik-logrotate:\n    container_name: coolify-proxy-logrotate\n    image: 'alpine:3.24'\n    restart: unless-stopped\n    network_mode: none\n    volumes:\n      - '/data/coolify/proxy/:/traefik'\n    labels:\n      - coolify.managed=true\n    entrypoint:\n      - /bin/sh\n      - '-c'\n      - \"log=\\\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\\\"\\nmax_bytes=\\\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\\\"\\ninterval=\\\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\\\"\\nkeep=5\\nwhile true; do\\n  size=$$(stat -c %s \\\"$$log\\\" 2>/dev/null || echo 0)\\n  if [ \\\"$$size\\\" -gt \\\"$$max_bytes\\\" ]; then\\n    rm -f \\\"$$log.$$keep.gz\\\"\\n    i=$$((keep - 1))\\n    while [ \\\"$$i\\\" -ge 1 ]; do\\n      if [ -f \\\"$$log.$$i.gz\\\" ]; then mv -f \\\"$$log.$$i.gz\\\" \\\"$$log.$$((i + 1)).gz\\\"; fi\\n      i=$$((i - 1))\\n    done\\n    if cp \\\"$$log\\\" \\\"$$log.1\\\"; then\\n      : > \\\"$$log\\\"\\n      gzip -f \\\"$$log.1\\\"\\n    fi\\n  fi\\n  sleep \\\"$$interval\\\"\\ndone\"\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "command": [
+                                    "--providers.docker=true",
+                                    "--accesslog=true",
+                                    "--accesslog.format=common"
+                                ]
+                            }
+                        }
+                    },
+                    "stored": null,
+                    "stored_set": false
+                },
+                {
+                    "name": "enable twice is idempotent",
+                    "enabled": true,
+                    "configuration": "services:\n  traefik:\n    command: ['--providers.docker=true', '--accesslog=true', '--accesslog.filters.statuscodes=400-599', '--accesslog.bufferingsize=100']\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "command": [
+                                    "--providers.docker=true",
+                                    "--accesslog=true",
+                                    "--accesslog.filepath=/traefik/access.log",
+                                    "--accesslog.format=json",
+                                    "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                                    "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                                    "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ray=keep",
+                                    "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                                    "--accesslog.fields.headers.names.User-Agent=keep",
+                                    "--accesslog.fields.headers.names.Referer=keep"
+                                ]
+                            },
+                            "traefik-logrotate": {
+                                "container_name": "coolify-proxy-logrotate",
+                                "image": "alpine:3.24",
+                                "restart": "unless-stopped",
+                                "network_mode": "none",
+                                "volumes": [
+                                    "/data/coolify/proxy/:/traefik"
+                                ],
+                                "labels": [
+                                    "coolify.managed=true"
+                                ],
+                                "entrypoint": [
+                                    "/bin/sh",
+                                    "-c",
+                                    "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+                                ]
+                            }
+                        }
+                    },
+                    "stored": [
+                        "--accesslog=true",
+                        "--accesslog.filters.statuscodes=400-599",
+                        "--accesslog.bufferingsize=100"
+                    ],
+                    "stored_set": true
+                },
+                {
+                    "name": "second enable keeps the remembered flags",
+                    "enabled": true,
+                    "configuration": "services:\n  traefik:\n    command:\n      - '--providers.docker=true'\n      - '--accesslog=true'\n      - '--accesslog.filepath=/traefik/access.log'\n      - '--accesslog.format=json'\n      - '--accesslog.fields.headers.names.Cf-Connecting-Ip=keep'\n      - '--accesslog.fields.headers.names.Cf-Ipcountry=keep'\n      - '--accesslog.fields.headers.names.Cf-Cache-Status=keep'\n      - '--accesslog.fields.headers.names.Cf-Verified-Bot=keep'\n      - '--accesslog.fields.headers.names.Cf-Ray=keep'\n      - '--accesslog.fields.headers.names.X-Forwarded-For=keep'\n      - '--accesslog.fields.headers.names.User-Agent=keep'\n      - '--accesslog.fields.headers.names.Referer=keep'\n  traefik-logrotate:\n    container_name: coolify-proxy-logrotate\n    image: 'alpine:3.24'\n    restart: unless-stopped\n    network_mode: none\n    volumes:\n      - '/data/coolify/proxy/:/traefik'\n    labels:\n      - coolify.managed=true\n    entrypoint:\n      - /bin/sh\n      - '-c'\n      - \"log=\\\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\\\"\\nmax_bytes=\\\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\\\"\\ninterval=\\\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\\\"\\nkeep=5\\nwhile true; do\\n  size=$$(stat -c %s \\\"$$log\\\" 2>/dev/null || echo 0)\\n  if [ \\\"$$size\\\" -gt \\\"$$max_bytes\\\" ]; then\\n    rm -f \\\"$$log.$$keep.gz\\\"\\n    i=$$((keep - 1))\\n    while [ \\\"$$i\\\" -ge 1 ]; do\\n      if [ -f \\\"$$log.$$i.gz\\\" ]; then mv -f \\\"$$log.$$i.gz\\\" \\\"$$log.$$((i + 1)).gz\\\"; fi\\n      i=$$((i - 1))\\n    done\\n    if cp \\\"$$log\\\" \\\"$$log.1\\\"; then\\n      : > \\\"$$log\\\"\\n      gzip -f \\\"$$log.1\\\"\\n    fi\\n  fi\\n  sleep \\\"$$interval\\\"\\ndone\"\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "command": [
+                                    "--providers.docker=true",
+                                    "--accesslog=true",
+                                    "--accesslog.filepath=/traefik/access.log",
+                                    "--accesslog.format=json",
+                                    "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                                    "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                                    "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ray=keep",
+                                    "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                                    "--accesslog.fields.headers.names.User-Agent=keep",
+                                    "--accesslog.fields.headers.names.Referer=keep"
+                                ]
+                            },
+                            "traefik-logrotate": {
+                                "container_name": "coolify-proxy-logrotate",
+                                "image": "alpine:3.24",
+                                "restart": "unless-stopped",
+                                "network_mode": "none",
+                                "volumes": [
+                                    "/data/coolify/proxy/:/traefik"
+                                ],
+                                "labels": [
+                                    "coolify.managed=true"
+                                ],
+                                "entrypoint": [
+                                    "/bin/sh",
+                                    "-c",
+                                    "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+                                ]
+                            }
+                        }
+                    },
+                    "stored": [
+                        "--accesslog=true",
+                        "--accesslog.filters.statuscodes=400-599",
+                        "--accesslog.bufferingsize=100"
+                    ],
+                    "stored_set": true
+                },
+                {
+                    "name": "disable restores the filters",
+                    "enabled": false,
+                    "configuration": "services:\n  traefik:\n    command:\n      - '--providers.docker=true'\n      - '--accesslog=true'\n      - '--accesslog.filepath=/traefik/access.log'\n      - '--accesslog.format=json'\n      - '--accesslog.fields.headers.names.Cf-Connecting-Ip=keep'\n      - '--accesslog.fields.headers.names.Cf-Ipcountry=keep'\n      - '--accesslog.fields.headers.names.Cf-Cache-Status=keep'\n      - '--accesslog.fields.headers.names.Cf-Verified-Bot=keep'\n      - '--accesslog.fields.headers.names.Cf-Ray=keep'\n      - '--accesslog.fields.headers.names.X-Forwarded-For=keep'\n      - '--accesslog.fields.headers.names.User-Agent=keep'\n      - '--accesslog.fields.headers.names.Referer=keep'\n  traefik-logrotate:\n    container_name: coolify-proxy-logrotate\n    image: 'alpine:3.24'\n    restart: unless-stopped\n    network_mode: none\n    volumes:\n      - '/data/coolify/proxy/:/traefik'\n    labels:\n      - coolify.managed=true\n    entrypoint:\n      - /bin/sh\n      - '-c'\n      - \"log=\\\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\\\"\\nmax_bytes=\\\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\\\"\\ninterval=\\\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\\\"\\nkeep=5\\nwhile true; do\\n  size=$$(stat -c %s \\\"$$log\\\" 2>/dev/null || echo 0)\\n  if [ \\\"$$size\\\" -gt \\\"$$max_bytes\\\" ]; then\\n    rm -f \\\"$$log.$$keep.gz\\\"\\n    i=$$((keep - 1))\\n    while [ \\\"$$i\\\" -ge 1 ]; do\\n      if [ -f \\\"$$log.$$i.gz\\\" ]; then mv -f \\\"$$log.$$i.gz\\\" \\\"$$log.$$((i + 1)).gz\\\"; fi\\n      i=$$((i - 1))\\n    done\\n    if cp \\\"$$log\\\" \\\"$$log.1\\\"; then\\n      : > \\\"$$log\\\"\\n      gzip -f \\\"$$log.1\\\"\\n    fi\\n  fi\\n  sleep \\\"$$interval\\\"\\ndone\"\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "command": [
+                                    "--providers.docker=true",
+                                    "--accesslog=true",
+                                    "--accesslog.filters.statuscodes=400-599",
+                                    "--accesslog.bufferingsize=100"
+                                ]
+                            }
+                        }
+                    },
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "traefik keeps merge tags",
+            "steps": [
+                {
+                    "name": "traefik keeps merge tags",
+                    "type": "TRAEFIK",
+                    "analytics": true,
+                    "swarm": false,
+                    "configuration": "services:\n  traefik:\n    image: 'traefik:v3.6'\n    ports: !override\n      - '8080:80'\n      - '8443:443'\n    expose: !reset []\n    environment: !reset {}\n    dns: !reset null\n    healthcheck: {}\n    command: !override\n      - '--ping=true'\n      - '--providers.docker=true'\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "image": "traefik:v3.6",
+                                "ports": {
+                                    "@tag": "override",
+                                    "value": [
+                                        "8080:80",
+                                        "8443:443"
+                                    ]
+                                },
+                                "expose": {
+                                    "@tag": "reset",
+                                    "value": []
+                                },
+                                "environment": {
+                                    "@tag": "reset",
+                                    "value": {}
+                                },
+                                "dns": {
+                                    "@tag": "reset",
+                                    "value": null
+                                },
+                                "healthcheck": {},
+                                "command": {
+                                    "@tag": "override",
+                                    "value": [
+                                        "--ping=true",
+                                        "--providers.docker=true",
+                                        "--accesslog=true",
+                                        "--accesslog.filepath=/traefik/access.log",
+                                        "--accesslog.format=json",
+                                        "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                                        "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                                        "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                                        "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                                        "--accesslog.fields.headers.names.Cf-Ray=keep",
+                                        "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                                        "--accesslog.fields.headers.names.User-Agent=keep",
+                                        "--accesslog.fields.headers.names.Referer=keep"
+                                    ]
+                                }
+                            },
+                            "traefik-logrotate": {
+                                "container_name": "coolify-proxy-logrotate",
+                                "image": "alpine:3.24",
+                                "restart": "unless-stopped",
+                                "network_mode": "none",
+                                "volumes": [
+                                    "/data/coolify/proxy/:/traefik"
+                                ],
+                                "labels": [
+                                    "coolify.managed=true"
+                                ],
+                                "entrypoint": [
+                                    "/bin/sh",
+                                    "-c",
+                                    "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+                                ]
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": [],
+                    "stored_set": true
+                }
+            ]
+        },
+        {
+            "name": "traefik keeps a reset command list",
+            "steps": [
+                {
+                    "name": "traefik keeps a reset command list",
+                    "type": "TRAEFIK",
+                    "analytics": false,
+                    "swarm": false,
+                    "configuration": "services:\n  traefik:\n    image: 'traefik:v3.6'\n    command: !reset []\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "image": "traefik:v3.6",
+                                "command": {
+                                    "@tag": "reset",
+                                    "value": []
+                                }
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "traefik drops the reset tag when it adds flags",
+            "steps": [
+                {
+                    "name": "traefik drops the reset tag when it adds flags",
+                    "type": "TRAEFIK",
+                    "analytics": true,
+                    "swarm": false,
+                    "configuration": "services:\n  traefik:\n    image: 'traefik:v3.6'\n    command: !reset []\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "image": "traefik:v3.6",
+                                "command": [
+                                    "--accesslog=true",
+                                    "--accesslog.filepath=/traefik/access.log",
+                                    "--accesslog.format=json",
+                                    "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                                    "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                                    "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ray=keep",
+                                    "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                                    "--accesslog.fields.headers.names.User-Agent=keep",
+                                    "--accesslog.fields.headers.names.Referer=keep"
+                                ]
+                            },
+                            "traefik-logrotate": {
+                                "container_name": "coolify-proxy-logrotate",
+                                "image": "alpine:3.24",
+                                "restart": "unless-stopped",
+                                "network_mode": "none",
+                                "volumes": [
+                                    "/data/coolify/proxy/:/traefik"
+                                ],
+                                "labels": [
+                                    "coolify.managed=true"
+                                ],
+                                "entrypoint": [
+                                    "/bin/sh",
+                                    "-c",
+                                    "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+                                ]
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": [],
+                    "stored_set": true
+                }
+            ]
+        },
+        {
+            "name": "traefik swarm has no sidecar",
+            "steps": [
+                {
+                    "name": "traefik swarm has no sidecar",
+                    "type": "TRAEFIK",
+                    "analytics": true,
+                    "swarm": true,
+                    "configuration": "services:\n  traefik:\n    command: ['--ping=true']\n",
+                    "want": {
+                        "services": {
+                            "traefik": {
+                                "command": [
+                                    "--ping=true",
+                                    "--accesslog=true",
+                                    "--accesslog.filepath=/traefik/access.log",
+                                    "--accesslog.format=json",
+                                    "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                                    "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                                    "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                                    "--accesslog.fields.headers.names.Cf-Ray=keep",
+                                    "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                                    "--accesslog.fields.headers.names.User-Agent=keep",
+                                    "--accesslog.fields.headers.names.Referer=keep"
+                                ]
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": [],
+                    "stored_set": true
+                }
+            ]
+        },
+        {
+            "name": "caddy adds the traffic volume",
+            "steps": [
+                {
+                    "name": "caddy adds the traffic volume",
+                    "type": "CADDY",
+                    "analytics": true,
+                    "swarm": false,
+                    "configuration": "services:\n  caddy:\n    image: 'lucaslorentz/caddy-docker-proxy:2.8-alpine'\n    ports: !override\n      - '80:80'\n    volumes: !override\n      - '/var/run/docker.sock:/var/run/docker.sock:ro'\n",
+                    "want": {
+                        "services": {
+                            "caddy": {
+                                "image": "lucaslorentz/caddy-docker-proxy:2.8-alpine",
+                                "ports": {
+                                    "@tag": "override",
+                                    "value": [
+                                        "80:80"
+                                    ]
+                                },
+                                "volumes": {
+                                    "@tag": "override",
+                                    "value": [
+                                        "/var/run/docker.sock:/var/run/docker.sock:ro",
+                                        "/data/coolify/proxy/caddy:/traffic"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "caddy replaces an older traffic volume",
+            "steps": [
+                {
+                    "name": "caddy replaces an older traffic volume",
+                    "type": "CADDY",
+                    "analytics": true,
+                    "swarm": false,
+                    "configuration": "services:\n  caddy:\n    volumes:\n      - '/old/path:/traffic'\n      - '/data:/data'\n      - target: /traffic\n        source: /other\n",
+                    "want": {
+                        "services": {
+                            "caddy": {
+                                "volumes": [
+                                    "/data:/data",
+                                    "/data/coolify/proxy/caddy:/traffic"
+                                ]
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "caddy removes the traffic volume",
+            "steps": [
+                {
+                    "name": "caddy removes the traffic volume",
+                    "type": "CADDY",
+                    "analytics": false,
+                    "swarm": false,
+                    "configuration": "services:\n  caddy:\n    volumes:\n      - '/data/coolify/proxy/caddy:/traffic'\n      - '/data:/data'\n",
+                    "want": {
+                        "services": {
+                            "caddy": {
+                                "volumes": [
+                                    "/data:/data"
+                                ]
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "traefik commands are not a list",
+            "steps": [
+                {
+                    "name": "traefik commands are not a list",
+                    "type": "TRAEFIK",
+                    "analytics": true,
+                    "swarm": false,
+                    "configuration": "services:\n  traefik:\n    command: '--ping=true'\n",
+                    "want": null,
+                    "error": "Traefik commands must be a YAML list.",
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "configuration without services",
+            "steps": [
+                {
+                    "name": "configuration without services",
+                    "type": "TRAEFIK",
+                    "analytics": false,
+                    "swarm": false,
+                    "configuration": "name: coolify-proxy\n",
+                    "want": {
+                        "name": "coolify-proxy",
+                        "services": {
+                            "traefik": {
+                                "command": []
+                            }
+                        }
+                    },
+                    "error": null,
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        },
+        {
+            "name": "empty configuration",
+            "steps": [
+                {
+                    "name": "empty configuration",
+                    "type": "TRAEFIK",
+                    "analytics": false,
+                    "swarm": false,
+                    "configuration": "",
+                    "want": null,
+                    "error": "Proxy configuration must be a YAML mapping.",
+                    "stored": null,
+                    "stored_set": false
+                }
+            ]
+        }
+    ],
+    "custom_commands": [
+        {
+            "type": "TRAEFIK",
+            "configuration": "services:\n  traefik:\n    ports: !override\n      - '80:80'\n    command: !override\n      - '--ping=true'\n      - '--entrypoints.http.forwardedHeaders.trustedIPs=10.0.0.0/8'\n",
+            "want": [
+                "--entrypoints.http.forwardedHeaders.trustedIPs=10.0.0.0/8"
+            ]
+        },
+        {
+            "type": "TRAEFIK",
+            "configuration": "services:\n  traefik:\n    command: ['--ping=true', '--providers.docker=true', '--api.insecure=false']\n",
+            "want": []
+        },
+        {
+            "type": "CADDY",
+            "configuration": "services:\n  traefik:\n    command: ['--custom=true']\n",
+            "want": []
+        },
+        {
+            "type": "TRAEFIK",
+            "configuration": "",
+            "want": []
+        },
+        {
+            "type": "TRAEFIK",
+            "configuration": "services:\n  traefik: [\n",
+            "want": []
+        },
+        {
+            "type": "TRAEFIK",
+            "configuration": "services:\n  traefik:\n    command: [42, '--custom=value']\n",
+            "want": [
+                "--custom=value"
+            ]
+        }
+    ],
+    "legacy_labels": [
+        {
+            "name": "standalone",
+            "configuration": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - traefik.enable=true\n      - traefik.http.routers.traefik.entrypoints=http\n      - traefik.http.routers.traefik.service=api@internal\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n      - coolify.proxy=true\n",
+            "want": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - traefik.enable=false\n      - coolify.managed=true\n      - coolify.proxy=true\n"
+        },
+        {
+            "name": "swarm",
+            "configuration": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    deploy:\n      labels:\n        - traefik.enable=true\n        - traefik.http.routers.traefik.entrypoints=http\n        - traefik.http.routers.traefik.service=api@internal\n        - traefik.http.services.traefik.loadbalancer.server.port=8080\n        - coolify.managed=true\n        - coolify.proxy=true\n",
+            "want": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    deploy:\n      labels:\n        - traefik.enable=false\n        - coolify.managed=true\n        - coolify.proxy=true\n"
+        },
+        {
+            "name": "quoted labels",
+            "configuration": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - 'traefik.enable=true'\n      - traefik.http.routers.traefik.entrypoints=http\n      - \"traefik.http.routers.traefik.service=api@internal\"\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n      - coolify.proxy=true\n",
+            "want": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - 'traefik.enable=false'\n      - coolify.managed=true\n      - coolify.proxy=true\n"
+        },
+        {
+            "name": "custom rule is kept",
+            "configuration": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - traefik.enable=true\n      - traefik.http.routers.traefik.entrypoints=http\n      - traefik.http.routers.traefik.service=api@internal\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n      - coolify.proxy=true\n      - traefik.http.routers.traefik.rule=Host(`traefik.example.com`)\n",
+            "want": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - traefik.enable=true\n      - traefik.http.routers.traefik.entrypoints=http\n      - traefik.http.routers.traefik.service=api@internal\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n      - coolify.proxy=true\n      - traefik.http.routers.traefik.rule=Host(`traefik.example.com`)\n"
+        },
+        {
+            "name": "auth middleware is kept",
+            "configuration": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - traefik.enable=true\n      - traefik.http.routers.traefik.entrypoints=http\n      - traefik.http.routers.traefik.service=api@internal\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n      - coolify.proxy=true\n      - traefik.http.routers.traefik.middlewares=auth\n",
+            "want": "# my custom comment\nname: coolify-proxy\nservices:\n  traefik:\n    image: 'traefik:v3.6'\n    ports:\n      - '80:80'\n      - '443:443'\n      - '8080:8080'\n    command:\n      - '--api.dashboard=true'\n      - '--api.insecure=false'\n      - '--providers.docker.exposedbydefault=false'\n    container_name: coolify-proxy\n    labels:\n      - traefik.enable=true\n      - traefik.http.routers.traefik.entrypoints=http\n      - traefik.http.routers.traefik.service=api@internal\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n      - coolify.proxy=true\n      - traefik.http.routers.traefik.middlewares=auth\n"
+        },
+        {
+            "name": "already fixed",
+            "configuration": "services:\n  traefik:\n    labels:\n      - traefik.enable=false\n      - coolify.managed=true\n      - coolify.proxy=true\n",
+            "want": "services:\n  traefik:\n    labels:\n      - traefik.enable=false\n      - coolify.managed=true\n      - coolify.proxy=true\n"
+        },
+        {
+            "name": "invalid yaml",
+            "configuration": "services:\n  traefik: [\n",
+            "want": "services:\n  traefik: [\n"
+        },
+        {
+            "name": "merge tags",
+            "configuration": "# my custom comment\nservices:\n  traefik:\n    container_name: coolify-proxy\n    image: 'traefik:v3.6'\n    ports: !override\n      - '80:80'\n      - '443:443'\n    expose: !reset []\n    labels:\n      - traefik.enable=true\n      - traefik.http.routers.traefik.entrypoints=http\n      - traefik.http.routers.traefik.service=api@internal\n      - traefik.http.services.traefik.loadbalancer.server.port=8080\n      - coolify.managed=true\n",
+            "want": "# my custom comment\nservices:\n  traefik:\n    container_name: coolify-proxy\n    image: 'traefik:v3.6'\n    ports: !override\n      - '80:80'\n      - '443:443'\n    expose: !reset []\n    labels:\n      - traefik.enable=false\n      - coolify.managed=true\n"
+        }
+    ],
+    "networks": {
+        "predefined": [
+            {
+                "input": "default",
+                "want": true
+            },
+            {
+                "input": "host",
+                "want": true
+            },
+            {
+                "input": "bridge",
+                "want": false
+            },
+            {
+                "input": "coolify",
+                "want": false
+            },
+            {
+                "input": "",
+                "want": false
+            }
+        ],
+        "usable": [
+            {
+                "input": "coolify",
+                "want": true
+            },
+            {
+                "input": "default",
+                "want": false
+            },
+            {
+                "input": "host",
+                "want": false
+            },
+            {
+                "input": "",
+                "want": false
+            },
+            {
+                "input": "web_app-01",
+                "want": true
+            },
+            {
+                "input": "-bad",
+                "want": false
+            },
+            {
+                "input": "bad name",
+                "want": false
+            },
+            {
+                "input": "bad:name",
+                "want": false
+            },
+            {
+                "input": 42,
+                "want": false
+            },
+            {
+                "input": null,
+                "want": false
+            }
+        ],
+        "ensure_commands": [
+            {
+                "network": "coolify",
+                "overlay": false,
+                "quiet": false,
+                "want": "docker network inspect 'coolify' >/dev/null 2>&1 || docker network create --attachable 'coolify'"
+            },
+            {
+                "network": "coolify",
+                "overlay": false,
+                "quiet": true,
+                "want": "docker network inspect 'coolify' >/dev/null 2>&1 || docker network create --attachable 'coolify' >/dev/null"
+            },
+            {
+                "network": "coolify",
+                "overlay": true,
+                "quiet": false,
+                "want": "docker network inspect 'coolify' >/dev/null 2>&1 || docker network create --driver overlay --attachable 'coolify'"
+            },
+            {
+                "network": "coolify",
+                "overlay": true,
+                "quiet": true,
+                "want": "docker network inspect 'coolify' >/dev/null 2>&1 || docker network create --driver overlay --attachable 'coolify' >/dev/null"
+            },
+            {
+                "network": "web_app-01",
+                "overlay": false,
+                "quiet": false,
+                "want": "docker network inspect 'web_app-01' >/dev/null 2>&1 || docker network create --attachable 'web_app-01'"
+            },
+            {
+                "network": "web_app-01",
+                "overlay": false,
+                "quiet": true,
+                "want": "docker network inspect 'web_app-01' >/dev/null 2>&1 || docker network create --attachable 'web_app-01' >/dev/null"
+            },
+            {
+                "network": "web_app-01",
+                "overlay": true,
+                "quiet": false,
+                "want": "docker network inspect 'web_app-01' >/dev/null 2>&1 || docker network create --driver overlay --attachable 'web_app-01'"
+            },
+            {
+                "network": "web_app-01",
+                "overlay": true,
+                "quiet": true,
+                "want": "docker network inspect 'web_app-01' >/dev/null 2>&1 || docker network create --driver overlay --attachable 'web_app-01' >/dev/null"
+            },
+            {
+                "network": "it's",
+                "overlay": false,
+                "quiet": false,
+                "want": "docker network inspect 'it'\\''s' >/dev/null 2>&1 || docker network create --attachable 'it'\\''s'"
+            },
+            {
+                "network": "it's",
+                "overlay": false,
+                "quiet": true,
+                "want": "docker network inspect 'it'\\''s' >/dev/null 2>&1 || docker network create --attachable 'it'\\''s' >/dev/null"
+            },
+            {
+                "network": "it's",
+                "overlay": true,
+                "quiet": false,
+                "want": "docker network inspect 'it'\\''s' >/dev/null 2>&1 || docker network create --driver overlay --attachable 'it'\\''s'"
+            },
+            {
+                "network": "it's",
+                "overlay": true,
+                "quiet": true,
+                "want": "docker network inspect 'it'\\''s' >/dev/null 2>&1 || docker network create --driver overlay --attachable 'it'\\''s' >/dev/null"
+            }
+        ],
+        "proxy_ensure": [
+            {
+                "network": "coolify",
+                "want": "sh -c 'net='\\''coolify'\\''\ndocker network inspect \"$net\" >/dev/null 2>&1 && exit 0\nif docker network create --attachable --ipv6 \"$net\" >/dev/null 2>&1; then\n    case \"$(docker network inspect --format '\\''{{range .IPAM.Config}}{{.Gateway}} {{end}}'\\'' \"$net\" 2>/dev/null)\" in\n        */*) docker network rm \"$net\" >/dev/null 2>&1 && docker network create --attachable \"$net\" >/dev/null ;;\n    esac\nelse\n    docker network create --attachable \"$net\" >/dev/null\nfi\nexit 0'"
+            },
+            {
+                "network": "web_app-01",
+                "want": "sh -c 'net='\\''web_app-01'\\''\ndocker network inspect \"$net\" >/dev/null 2>&1 && exit 0\nif docker network create --attachable --ipv6 \"$net\" >/dev/null 2>&1; then\n    case \"$(docker network inspect --format '\\''{{range .IPAM.Config}}{{.Gateway}} {{end}}'\\'' \"$net\" 2>/dev/null)\" in\n        */*) docker network rm \"$net\" >/dev/null 2>&1 && docker network create --attachable \"$net\" >/dev/null ;;\n    esac\nelse\n    docker network create --attachable \"$net\" >/dev/null\nfi\nexit 0'"
+            },
+            {
+                "network": "it's",
+                "want": "sh -c 'net='\\''it'\\''\\'\\'''\\''s'\\''\ndocker network inspect \"$net\" >/dev/null 2>&1 && exit 0\nif docker network create --attachable --ipv6 \"$net\" >/dev/null 2>&1; then\n    case \"$(docker network inspect --format '\\''{{range .IPAM.Config}}{{.Gateway}} {{end}}'\\'' \"$net\" 2>/dev/null)\" in\n        */*) docker network rm \"$net\" >/dev/null 2>&1 && docker network create --attachable \"$net\" >/dev/null ;;\n    esac\nelse\n    docker network create --attachable \"$net\" >/dev/null\nfi\nexit 0'"
+            }
+        ],
+        "proxy_connect": [
+            {
+                "network": "coolify",
+                "want": "docker network connect --gw-priority -1 'coolify' coolify-proxy >/dev/null 2>&1 || docker network connect 'coolify' coolify-proxy >/dev/null 2>&1 || true"
+            },
+            {
+                "network": "web_app-01",
+                "want": "docker network connect --gw-priority -1 'web_app-01' coolify-proxy >/dev/null 2>&1 || docker network connect 'web_app-01' coolify-proxy >/dev/null 2>&1 || true"
+            },
+            {
+                "network": "it's",
+                "want": "docker network connect --gw-priority -1 'it'\\''s' coolify-proxy >/dev/null 2>&1 || docker network connect 'it'\\''s' coolify-proxy >/dev/null 2>&1 || true"
+            }
+        ],
+        "collect": []
+    },
+    "default_config": [
+        {
+            "name": "traefik standalone",
+            "type": "TRAEFIK",
+            "swarm": false,
+            "analytics": false,
+            "networks": null,
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "traefik": {
+                        "container_name": "coolify-proxy",
+                        "image": "traefik:v3.8",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": [
+                            "coolify"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=false",
+                            "--providers.docker=true",
+                            "--providers.docker.exposedbydefault=false"
+                        ],
+                        "labels": [
+                            "traefik.enable=false",
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "traefik networks",
+            "type": "TRAEFIK",
+            "swarm": false,
+            "analytics": false,
+            "networks": [
+                "coolify",
+                "web",
+                "default"
+            ],
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    },
+                    "web": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "traefik": {
+                        "container_name": "coolify-proxy",
+                        "image": "traefik:v3.8",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": [
+                            "coolify",
+                            "web"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=false",
+                            "--providers.docker=true",
+                            "--providers.docker.exposedbydefault=false"
+                        ],
+                        "labels": [
+                            "traefik.enable=false",
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "traefik only predefined networks",
+            "type": "TRAEFIK",
+            "swarm": false,
+            "analytics": false,
+            "networks": [
+                "default",
+                "host"
+            ],
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {},
+                "services": {
+                    "traefik": {
+                        "container_name": "coolify-proxy",
+                        "image": "traefik:v3.8",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": {},
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=false",
+                            "--providers.docker=true",
+                            "--providers.docker.exposedbydefault=false"
+                        ],
+                        "labels": [
+                            "traefik.enable=false",
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "traefik swarm",
+            "type": "TRAEFIK",
+            "swarm": true,
+            "analytics": false,
+            "networks": null,
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {
+                    "coolify-overlay": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "traefik": {
+                        "image": "traefik:v3.8",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": [
+                            "coolify-overlay"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=false",
+                            "--providers.swarm.endpoint=unix:///var/run/docker.sock",
+                            "--providers.swarm.exposedbydefault=false"
+                        ],
+                        "deploy": {
+                            "labels": [
+                                "traefik.enable=false",
+                                "coolify.managed=true",
+                                "coolify.proxy=true"
+                            ],
+                            "placement": {
+                                "constraints": [
+                                    "node.role==manager"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "name": "traefik analytics",
+            "type": "TRAEFIK",
+            "swarm": false,
+            "analytics": true,
+            "networks": null,
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "traefik": {
+                        "container_name": "coolify-proxy",
+                        "image": "traefik:v3.8",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": [
+                            "coolify"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=false",
+                            "--providers.docker=true",
+                            "--providers.docker.exposedbydefault=false",
+                            "--accesslog=true",
+                            "--accesslog.filepath=/traefik/access.log",
+                            "--accesslog.format=json",
+                            "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep",
+                            "--accesslog.fields.headers.names.Cf-Ipcountry=keep",
+                            "--accesslog.fields.headers.names.Cf-Cache-Status=keep",
+                            "--accesslog.fields.headers.names.Cf-Verified-Bot=keep",
+                            "--accesslog.fields.headers.names.Cf-Ray=keep",
+                            "--accesslog.fields.headers.names.X-Forwarded-For=keep",
+                            "--accesslog.fields.headers.names.User-Agent=keep",
+                            "--accesslog.fields.headers.names.Referer=keep"
+                        ],
+                        "labels": [
+                            "traefik.enable=false",
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ]
+                    },
+                    "traefik-logrotate": {
+                        "container_name": "coolify-proxy-logrotate",
+                        "image": "alpine:3.24",
+                        "restart": "unless-stopped",
+                        "network_mode": "none",
+                        "volumes": [
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "labels": [
+                            "coolify.managed=true"
+                        ],
+                        "entrypoint": [
+                            "/bin/sh",
+                            "-c",
+                            "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "traefik custom commands",
+            "type": "TRAEFIK",
+            "swarm": false,
+            "analytics": false,
+            "networks": null,
+            "development": false,
+            "custom_commands": [
+                "--entrypoints.http.forwardedHeaders.trustedIPs=10.0.0.0/8"
+            ],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "traefik": {
+                        "container_name": "coolify-proxy",
+                        "image": "traefik:v3.8",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": [
+                            "coolify"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=false",
+                            "--providers.docker=true",
+                            "--providers.docker.exposedbydefault=false",
+                            "--entrypoints.http.forwardedHeaders.trustedIPs=10.0.0.0/8"
+                        ],
+                        "labels": [
+                            "traefik.enable=false",
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "caddy standalone",
+            "type": "CADDY",
+            "swarm": false,
+            "analytics": false,
+            "networks": null,
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "caddy": {
+                        "container_name": "coolify-proxy",
+                        "image": "lucaslorentz/caddy-docker-proxy:2.13-alpine",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "environment": [
+                            "CADDY_DOCKER_POLLING_INTERVAL=5s",
+                            "CADDY_DOCKER_CADDYFILE_PATH=/dynamic/Caddyfile"
+                        ],
+                        "networks": [
+                            "coolify"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp"
+                        ],
+                        "labels": [
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ],
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/caddy/dynamic:/dynamic",
+                            "/data/coolify/proxy/caddy/config:/config",
+                            "/data/coolify/proxy/caddy/data:/data"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "caddy analytics",
+            "type": "CADDY",
+            "swarm": false,
+            "analytics": true,
+            "networks": null,
+            "development": false,
+            "custom_commands": [],
+            "want": {
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "caddy": {
+                        "container_name": "coolify-proxy",
+                        "image": "lucaslorentz/caddy-docker-proxy:2.13-alpine",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "environment": [
+                            "CADDY_DOCKER_POLLING_INTERVAL=5s",
+                            "CADDY_DOCKER_CADDYFILE_PATH=/dynamic/Caddyfile"
+                        ],
+                        "networks": [
+                            "coolify"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp"
+                        ],
+                        "labels": [
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ],
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/caddy/dynamic:/dynamic",
+                            "/data/coolify/proxy/caddy/config:/config",
+                            "/data/coolify/proxy/caddy/data:/data",
+                            "/data/coolify/proxy/caddy:/traffic"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "name": "development traefik",
+            "type": "TRAEFIK",
+            "swarm": false,
+            "analytics": false,
+            "networks": null,
+            "development": true,
+            "custom_commands": [],
+            "want": {
+                "name": "coolify-proxy",
+                "networks": {
+                    "coolify": {
+                        "external": true
+                    }
+                },
+                "services": {
+                    "traefik": {
+                        "container_name": "coolify-proxy",
+                        "image": "traefik:v3.8",
+                        "restart": "unless-stopped",
+                        "extra_hosts": [
+                            "host.docker.internal:host-gateway"
+                        ],
+                        "networks": [
+                            "coolify"
+                        ],
+                        "ports": [
+                            "80:80",
+                            "443:443",
+                            "443:443/udp",
+                            "8080:8080"
+                        ],
+                        "healthcheck": {
+                            "test": "wget -qO- http://localhost:80/ping || exit 1",
+                            "interval": "4s",
+                            "timeout": "2s",
+                            "retries": 5
+                        },
+                        "volumes": [
+                            "/var/run/docker.sock:/var/run/docker.sock:ro",
+                            "/data/coolify/proxy/:/traefik"
+                        ],
+                        "command": [
+                            "--ping=true",
+                            "--ping.entrypoint=http",
+                            "--api.dashboard=true",
+                            "--entrypoints.http.address=:80",
+                            "--entrypoints.https.address=:443",
+                            "--entrypoints.http.http.encodequerysemicolons=true",
+                            "--entryPoints.http.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http.encodequerysemicolons=true",
+                            "--entryPoints.https.http2.maxConcurrentStreams=250",
+                            "--entrypoints.https.http3",
+                            "--providers.file.directory=/traefik/dynamic/",
+                            "--providers.file.watch=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge=true",
+                            "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http",
+                            "--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json",
+                            "--api.insecure=true",
+                            "--log.level=debug",
+                            "--accesslog.bufferingsize=100",
+                            "--providers.docker=true",
+                            "--providers.docker.exposedbydefault=false"
+                        ],
+                        "labels": [
+                            "traefik.enable=false",
+                            "coolify.managed=true",
+                            "coolify.proxy=true"
+                        ]
+                    }
+                }
+            }
+        }
+    ],
+    "versions": {
+        "output": [
+            {
+                "input": "Version:      3.6.0\nCodename:     livarot\n",
+                "want": "3.6.0"
+            },
+            {
+                "input": "  Version: 3.8.1",
+                "want": "3.8.1"
+            },
+            {
+                "input": "",
+                "want": null
+            },
+            {
+                "input": "no version",
+                "want": null
+            },
+            {
+                "input": "Version: 3.6\n",
+                "want": null
+            }
+        ],
+        "image": [
+            {
+                "input": "traefik:v3.6",
+                "want": "v3.6"
+            },
+            {
+                "input": "traefik:3.6.0",
+                "want": "3.6.0"
+            },
+            {
+                "input": "traefik:latest",
+                "want": "latest"
+            },
+            {
+                "input": "traefik:v3",
+                "want": null
+            },
+            {
+                "input": "nginx:alpine",
+                "want": null
+            },
+            {
+                "input": "registry.example.com:5000/traefik:v2.11.1",
+                "want": "v2.11.1"
+            },
+            {
+                "input": "TRAEFIK:V3.6.0",
+                "want": "V3.6.0"
+            }
+        ]
+    },
+    "page_size": {
+        "max_bytes": 1048576,
+        "ok_lengths": [
+            10,
+            1048576
+        ],
+        "too_large_length": 1048577
+    }
+}
