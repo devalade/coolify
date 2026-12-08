@@ -1,0 +1,1530 @@
+{
+    "scenarios": [
+        {
+            "name": "hetzner_locations_paginated",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/locations?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"locations\":[{\"id\":1,\"name\":\"fsn1\"}],\"meta\":{\"pagination\":{\"next_page\":2}}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/locations?page=2&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"locations\":[{\"id\":2,\"name\":\"nbg1\"}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": 1,
+                    "name": "fsn1"
+                },
+                {
+                    "id": 2,
+                    "name": "nbg1"
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "hetzner_server_types_filter",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/server_types?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"server_types\":[{\"id\":1,\"name\":\"deprecated-type\",\"deprecated\":true,\"locations\":[{\"name\":\"fsn1\",\"available\":true}]},{\"id\":2,\"name\":\"cx22\",\"deprecated\":false,\"locations\":[{\"name\":\"fsn1\",\"available\":true},{\"name\":\"nbg1\",\"available\":false},{\"name\":\"hel1\",\"deprecation\":{\"announced\":\"2026-01-01\"}}]},{\"id\":3,\"name\":\"out-of-stock\",\"deprecated\":false,\"locations\":[{\"name\":\"ash\",\"available\":false}]},{\"id\":4,\"name\":\"mixed\",\"deprecated\":false,\"locations\":[{\"name\":\"fsn1\",\"available\":true},{\"name\":\"ash\",\"available\":false}]}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": 2,
+                    "name": "cx22",
+                    "deprecated": false,
+                    "locations": [
+                        {
+                            "name": "fsn1",
+                            "available": true
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "name": "mixed",
+                    "deprecated": false,
+                    "locations": [
+                        {
+                            "name": "fsn1",
+                            "available": true
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "hetzner_server_types_location_out_of_stock",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/server_types?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"server_types\":[{\"id\":1,\"name\":\"deprecated-type\",\"deprecated\":true,\"locations\":[{\"name\":\"fsn1\",\"available\":true}]},{\"id\":2,\"name\":\"cx22\",\"deprecated\":false,\"locations\":[{\"name\":\"fsn1\",\"available\":true},{\"name\":\"nbg1\",\"available\":false},{\"name\":\"hel1\",\"deprecation\":{\"announced\":\"2026-01-01\"}}]},{\"id\":3,\"name\":\"out-of-stock\",\"deprecated\":false,\"locations\":[{\"name\":\"ash\",\"available\":false}]},{\"id\":4,\"name\":\"mixed\",\"deprecated\":false,\"locations\":[{\"name\":\"fsn1\",\"available\":true},{\"name\":\"ash\",\"available\":false}]}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": 3,
+                    "name": "out-of-stock",
+                    "deprecated": false,
+                    "locations": [
+                        {
+                            "name": "ash",
+                            "available": false
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "name": "mixed",
+                    "deprecated": false,
+                    "locations": [
+                        {
+                            "name": "fsn1",
+                            "available": true
+                        },
+                        {
+                            "name": "ash",
+                            "available": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "hetzner_create_server",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.hetzner.cloud/v1/servers",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"server_type\":\"cx22\",\"image\":\"ubuntu-24.04\",\"location\":\"fsn1\",\"start_after_create\":true}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"server\":{\"id\":42,\"status\":\"initializing\",\"public_net\":{\"ipv4\":{\"ip\":\"1.2.3.4\"},\"ipv6\":{\"ip\":\"2a01:4f8:c016:bd23::/64\"}}}}"
+                }
+            ],
+            "want": {
+                "id": 42,
+                "status": "initializing",
+                "public_net": {
+                    "ipv4": {
+                        "ip": "1.2.3.4"
+                    },
+                    "ipv6": {
+                        "ip": "2a01:4f8:c016:bd23::/64"
+                    }
+                }
+            },
+            "error": null
+        },
+        {
+            "name": "hetzner_upload_ssh_key",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.hetzner.cloud/v1/ssh_keys",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify\",\"public_key\":\"ssh-ed25519 AAAAC3Nza coolify\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"ssh_key\":{\"id\":7,\"name\":\"coolify\",\"public_key\":\"ssh-ed25519 AAAAC3Nza coolify\"}}"
+                }
+            ],
+            "want": {
+                "id": 7,
+                "name": "coolify",
+                "public_key": "ssh-ed25519 AAAAC3Nza coolify"
+            },
+            "error": null
+        },
+        {
+            "name": "hetzner_get_server",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers/42",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"server\":{\"id\":42,\"status\":\"running\"}}"
+                }
+            ],
+            "want": {
+                "id": 42,
+                "status": "running"
+            },
+            "error": null
+        },
+        {
+            "name": "hetzner_images_system_type",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/images?type=system&page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"images\":[{\"id\":1,\"name\":\"ubuntu-24.04\"}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": 1,
+                    "name": "ubuntu-24.04"
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "hetzner_delete_server",
+            "exchanges": [
+                {
+                    "method": "DELETE",
+                    "url": "https://api.hetzner.cloud/v1/servers/42",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[]"
+                }
+            ],
+            "want": null,
+            "error": null
+        },
+        {
+            "name": "hetzner_rate_limit_retry_after",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "17"
+                    },
+                    "response_body": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded\"}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "17"
+                    },
+                    "response_body": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded\"}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "17"
+                    },
+                    "response_body": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded\"}}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\RateLimitException",
+                "message": "Rate limit exceeded. Please try again later.",
+                "code": 0,
+                "retry_after": 17
+            }
+        },
+        {
+            "name": "hetzner_validation_error",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.hetzner.cloud/v1/servers",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"server_type\":\"cx22\",\"image\":\"ubuntu-24.04\",\"location\":\"fsn1\",\"start_after_create\":true}",
+                    "status": 422,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"invalid input in field name\",\"details\":{\"fields\":[{\"name\":\"name\"},{\"name\":\"ssh_keys[0]\"}]}}}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\CloudProviderApiException",
+                "message": "Hetzner API error: invalid input in field name",
+                "code": 422,
+                "provider": "Hetzner",
+                "status": 422,
+                "error_code": "invalid_input",
+                "invalid_fields": [
+                    "name",
+                    "ssh_keys[0]"
+                ],
+                "safe_message": "Hetzner rejected the request as invalid. Check the selected values and your account limits. Invalid fields: name, ssh_keys[0]."
+            }
+        },
+        {
+            "name": "hetzner_server_error_get_retries",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/locations?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":{\"code\":\"service_error\",\"message\":\"down\"}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/locations?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"locations\":[{\"id\":1,\"name\":\"fsn1\"}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": 1,
+                    "name": "fsn1"
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "hetzner_server_error_post_not_retried",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.hetzner.cloud/v1/servers",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"server_type\":\"cx22\",\"image\":\"ubuntu-24.04\",\"location\":\"fsn1\",\"start_after_create\":true}",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":{\"code\":\"service_error\",\"message\":\"down\"}}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\CloudProviderApiException",
+                "message": "Hetzner API error: down",
+                "code": 500,
+                "provider": "Hetzner",
+                "status": 500,
+                "error_code": "service_error",
+                "invalid_fields": [],
+                "safe_message": "Hetzner cannot process the request now. Try again later."
+            }
+        },
+        {
+            "name": "hetzner_find_server_by_ipv6_network",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"servers\":[{\"id\":7,\"status\":\"running\",\"public_net\":{\"ipv4\":{\"ip\":\"1.2.3.4\"},\"ipv6\":{\"ip\":\"2a01:4f8:c016:bd23::/64\"}}},{\"id\":8,\"status\":\"running\",\"public_net\":{\"ipv4\":{\"ip\":\"5.6.7.8\"},\"ipv6\":{\"ip\":\"2a01:4f8:aaaa:bbbb::/64\"}}}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": {
+                "id": 7,
+                "status": "running",
+                "public_net": {
+                    "ipv4": {
+                        "ip": "1.2.3.4"
+                    },
+                    "ipv6": {
+                        "ip": "2a01:4f8:c016:bd23::/64"
+                    }
+                }
+            },
+            "error": null
+        },
+        {
+            "name": "hetzner_find_server_by_ipv4",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"servers\":[{\"id\":7,\"status\":\"running\",\"public_net\":{\"ipv4\":{\"ip\":\"1.2.3.4\"},\"ipv6\":{\"ip\":\"2a01:4f8:c016:bd23::/64\"}}},{\"id\":8,\"status\":\"running\",\"public_net\":{\"ipv4\":{\"ip\":\"5.6.7.8\"},\"ipv6\":{\"ip\":\"2a01:4f8:aaaa:bbbb::/64\"}}}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": {
+                "id": 8,
+                "status": "running",
+                "public_net": {
+                    "ipv4": {
+                        "ip": "5.6.7.8"
+                    },
+                    "ipv6": {
+                        "ip": "2a01:4f8:aaaa:bbbb::/64"
+                    }
+                }
+            },
+            "error": null
+        },
+        {
+            "name": "hetzner_find_server_by_ip_missing",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.hetzner.cloud/v1/servers?page=1&per_page=50",
+                    "headers": {
+                        "authorization": "Bearer hetzner-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"servers\":[{\"id\":7,\"status\":\"running\",\"public_net\":{\"ipv4\":{\"ip\":\"1.2.3.4\"},\"ipv6\":{\"ip\":\"2a01:4f8:c016:bd23::/64\"}}},{\"id\":8,\"status\":\"running\",\"public_net\":{\"ipv4\":{\"ip\":\"5.6.7.8\"},\"ipv6\":{\"ip\":\"2a01:4f8:aaaa:bbbb::/64\"}}}],\"meta\":{\"pagination\":{\"next_page\":null}}}"
+                }
+            ],
+            "want": null,
+            "error": null
+        },
+        {
+            "name": "digitalocean_regions_filtered_paginated",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/regions?page=1&per_page=50",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"regions\":[{\"slug\":\"nyc1\",\"available\":true},{\"slug\":\"sfo1\",\"available\":false}],\"links\":{\"pages\":{\"next\":\"https://api.digitalocean.com/v2/regions?page=2&per_page=50\"}}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/regions?page=2&per_page=50",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"regions\":[{\"slug\":\"fra1\",\"available\":true},{\"slug\":\"ams9\",\"available\":false}],\"links\":{\"pages\":[]}}"
+                }
+            ],
+            "want": [
+                {
+                    "slug": "nyc1",
+                    "available": true
+                },
+                {
+                    "slug": "fra1",
+                    "available": true
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "digitalocean_sizes_filtered",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/sizes?page=1&per_page=50",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"sizes\":[{\"slug\":\"s-1vcpu-1gb\"},{\"slug\":\"s-2vcpu-2gb\"},{\"slug\":\"gone\"}],\"links\":{\"pages\":[]}}"
+                }
+            ],
+            "want": [
+                {
+                    "slug": "s-1vcpu-1gb"
+                },
+                {
+                    "slug": "s-2vcpu-2gb"
+                },
+                {
+                    "slug": "gone"
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "digitalocean_images_public_only",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/images?type=distribution&page=1&per_page=50",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"images\":[{\"id\":1,\"slug\":\"ubuntu-24-04-x64\",\"public\":true},{\"id\":2,\"slug\":\"private-image\",\"public\":false}],\"links\":{\"pages\":[]}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": 1,
+                    "slug": "ubuntu-24-04-x64",
+                    "public": true
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "digitalocean_create_droplet",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.digitalocean.com/v2/droplets",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"region\":\"fra1\",\"size\":\"s-1vcpu-1gb\",\"image\":\"ubuntu-24-04-x64\",\"ssh_keys\":[123]}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"droplet\":{\"id\":99,\"status\":\"new\"}}"
+                }
+            ],
+            "want": {
+                "id": 99,
+                "status": "new"
+            },
+            "error": null
+        },
+        {
+            "name": "digitalocean_get_droplet",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"droplet\":{\"id\":99,\"status\":\"active\",\"networks\":{\"v4\":[{\"ip_address\":\"10.0.0.2\",\"type\":\"private\"},{\"ip_address\":\"5.6.7.8\",\"type\":\"public\"}],\"v6\":[{\"ip_address\":\"2001:db8::2\",\"type\":\"public\"}]}}}"
+                }
+            ],
+            "want": {
+                "id": 99,
+                "status": "active",
+                "networks": {
+                    "v4": [
+                        {
+                            "ip_address": "10.0.0.2",
+                            "type": "private"
+                        },
+                        {
+                            "ip_address": "5.6.7.8",
+                            "type": "public"
+                        }
+                    ],
+                    "v6": [
+                        {
+                            "ip_address": "2001:db8::2",
+                            "type": "public"
+                        }
+                    ]
+                }
+            },
+            "error": null
+        },
+        {
+            "name": "digitalocean_public_ip_preference",
+            "exchanges": [],
+            "want": {
+                "ipv4": "5.6.7.8",
+                "ipv6_when_v4_disabled": "2001:db8::2",
+                "none_when_both_disabled": null
+            },
+            "error": null
+        },
+        {
+            "name": "digitalocean_find_droplet_by_ip",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets?page=1&per_page=50",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"droplets\":[{\"id\":98,\"networks\":{\"v4\":[{\"ip_address\":\"5.5.5.5\"}],\"v6\":[]}},{\"id\":99,\"networks\":{\"v4\":[{\"ip_address\":\"5.6.7.8\"}],\"v6\":[{\"ip_address\":\"2001:db8::2\"}]}}],\"links\":{\"pages\":[]}}"
+                }
+            ],
+            "want": {
+                "id": 99,
+                "networks": {
+                    "v4": [
+                        {
+                            "ip_address": "5.6.7.8"
+                        }
+                    ],
+                    "v6": [
+                        {
+                            "ip_address": "2001:db8::2"
+                        }
+                    ]
+                }
+            },
+            "error": null
+        },
+        {
+            "name": "digitalocean_rate_limit",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/account",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "12"
+                    },
+                    "response_body": "{\"id\":\"too_many_requests\",\"message\":\"API Rate limit exceeded\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/account",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "12"
+                    },
+                    "response_body": "{\"id\":\"too_many_requests\",\"message\":\"API Rate limit exceeded\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/account",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "12"
+                    },
+                    "response_body": "{\"id\":\"too_many_requests\",\"message\":\"API Rate limit exceeded\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\RateLimitException",
+                "message": "Rate limit exceeded. Please try again later.",
+                "code": 0,
+                "retry_after": 12
+            }
+        },
+        {
+            "name": "digitalocean_not_found",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"not_found\",\"message\":\"The resource you requested could not be found.\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"not_found\",\"message\":\"The resource you requested could not be found.\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"not_found\",\"message\":\"The resource you requested could not be found.\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\CloudProviderApiException",
+                "message": "DigitalOcean API error: The resource you requested could not be found.",
+                "code": 404,
+                "provider": "DigitalOcean",
+                "status": 404,
+                "error_code": "not_found",
+                "invalid_fields": [],
+                "safe_message": "DigitalOcean could not find a requested resource, for example the location, server type, image, or SSH key."
+            }
+        },
+        {
+            "name": "digitalocean_create_droplet_retried_on_rejection",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.digitalocean.com/v2/droplets",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"region\":\"fra1\",\"size\":\"s-1vcpu-1gb\",\"image\":\"ubuntu-24-04-x64\",\"ssh_keys\":[123]}",
+                    "status": 422,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"unprocessable_entity\",\"message\":\"Invalid size\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.digitalocean.com/v2/droplets",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"region\":\"fra1\",\"size\":\"s-1vcpu-1gb\",\"image\":\"ubuntu-24-04-x64\",\"ssh_keys\":[123]}",
+                    "status": 422,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"unprocessable_entity\",\"message\":\"Invalid size\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.digitalocean.com/v2/droplets",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify-1\",\"region\":\"fra1\",\"size\":\"s-1vcpu-1gb\",\"image\":\"ubuntu-24-04-x64\",\"ssh_keys\":[123]}",
+                    "status": 422,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"unprocessable_entity\",\"message\":\"Invalid size\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\CloudProviderApiException",
+                "message": "DigitalOcean API error: Invalid size",
+                "code": 422,
+                "provider": "DigitalOcean",
+                "status": 422,
+                "error_code": "unprocessable_entity",
+                "invalid_fields": [],
+                "safe_message": "DigitalOcean rejected the request as invalid. Check the selected values and your account limits."
+            }
+        },
+        {
+            "name": "digitalocean_upload_ssh_key",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.digitalocean.com/v2/account/keys",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify\",\"public_key\":\"ssh-ed25519 AAAAC3Nza coolify\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"ssh_key\":{\"id\":123,\"name\":\"coolify\",\"public_key\":\"ssh-ed25519 AAAAC3Nza coolify\"}}"
+                }
+            ],
+            "want": {
+                "id": 123,
+                "name": "coolify",
+                "public_key": "ssh-ed25519 AAAAC3Nza coolify"
+            },
+            "error": null
+        },
+        {
+            "name": "digitalocean_wait_for_public_ip",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"droplet\":{\"id\":99,\"status\":\"new\",\"networks\":{\"v4\":[],\"v6\":[]}}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"droplet\":{\"id\":99,\"status\":\"active\",\"networks\":{\"v4\":[{\"ip_address\":\"5.6.7.8\",\"type\":\"public\"}],\"v6\":[]}}}"
+                }
+            ],
+            "want": {
+                "id": 99,
+                "status": "active",
+                "networks": {
+                    "v4": [
+                        {
+                            "ip_address": "5.6.7.8",
+                            "type": "public"
+                        }
+                    ],
+                    "v6": []
+                }
+            },
+            "error": null
+        },
+        {
+            "name": "digitalocean_delete_droplet",
+            "exchanges": [
+                {
+                    "method": "DELETE",
+                    "url": "https://api.digitalocean.com/v2/droplets/99",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer do-secret"
+                    },
+                    "body": "",
+                    "status": 204,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": ""
+                }
+            ],
+            "want": null,
+            "error": null
+        },
+        {
+            "name": "vultr_plans_cursor_pagination",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/plans?per_page=100",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"plans\":[{\"id\":\"vc2-1c-1gb\"}],\"meta\":{\"links\":{\"next\":\"https://api.vultr.com/v2/plans?cursor=cursor-2&per_page=100\"}}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/plans?per_page=100&cursor=cursor-2",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"plans\":[{\"id\":\"vc2-2c-2gb\"}],\"meta\":{\"links\":{\"next\":\"\"}}}"
+                }
+            ],
+            "want": [
+                {
+                    "id": "vc2-1c-1gb"
+                },
+                {
+                    "id": "vc2-2c-2gb"
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "vultr_create_instance_base64",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.vultr.com/v2/instances",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"region\":\"fra\",\"plan\":\"vc2-1c-1gb\",\"os_id\":1743,\"label\":\"coolify-1\",\"user_data\":\"IyEvYmluL2Jhc2gKZWNobyBoaQo=\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"instance\":{\"id\":\"cb676a46-66fd-4dfb-b839-443f2e6c0b60\",\"status\":\"pending\"}}"
+                }
+            ],
+            "want": {
+                "id": "cb676a46-66fd-4dfb-b839-443f2e6c0b60",
+                "status": "pending"
+            },
+            "error": null
+        },
+        {
+            "name": "vultr_public_ip_logic",
+            "exchanges": [],
+            "want": {
+                "ipv6_when_v4_unusable": "2001:db8::5",
+                "ipv6_disabled": null,
+                "ipv4": "5.6.7.9"
+            },
+            "error": null
+        },
+        {
+            "name": "vultr_get_instance",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/instances/i-1",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"instance\":{\"id\":\"i-1\",\"status\":\"active\",\"main_ip\":\"5.6.7.9\"}}"
+                }
+            ],
+            "want": {
+                "id": "i-1",
+                "status": "active",
+                "main_ip": "5.6.7.9"
+            },
+            "error": null
+        },
+        {
+            "name": "vultr_upload_ssh_key",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.vultr.com/v2/ssh-keys",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"name\":\"coolify\",\"ssh_key\":\"ssh-ed25519 AAAAC3Nza coolify\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"ssh_key\":{\"id\":\"key-1\",\"name\":\"coolify\",\"ssh_key\":\"ssh-ed25519 AAAAC3Nza coolify\"}}"
+                }
+            ],
+            "want": {
+                "id": "key-1",
+                "name": "coolify",
+                "ssh_key": "ssh-ed25519 AAAAC3Nza coolify"
+            },
+            "error": null
+        },
+        {
+            "name": "vultr_rate_limit",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/regions?per_page=100",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "9"
+                    },
+                    "response_body": "{\"error\":\"rate limited\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/regions?per_page=100",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "9"
+                    },
+                    "response_body": "{\"error\":\"rate limited\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/regions?per_page=100",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 429,
+                    "response_headers": {
+                        "Content-Type": "application/json",
+                        "Retry-After": "9"
+                    },
+                    "response_body": "{\"error\":\"rate limited\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\RateLimitException",
+                "message": "Rate limit exceeded. Please try again later.",
+                "code": 0,
+                "retry_after": 9
+            }
+        },
+        {
+            "name": "vultr_api_error",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://api.vultr.com/v2/instances",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"region\":\"fra\",\"plan\":\"vc2-1c-1gb\",\"os_id\":1743,\"label\":\"coolify-1\",\"user_data\":\"IyEvYmluL2Jhc2gKZWNobyBoaQo=\"}",
+                    "status": 400,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":\"Invalid plan\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.vultr.com/v2/instances",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"region\":\"fra\",\"plan\":\"vc2-1c-1gb\",\"os_id\":1743,\"label\":\"coolify-1\",\"user_data\":\"IyEvYmluL2Jhc2gKZWNobyBoaQo=\"}",
+                    "status": 400,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":\"Invalid plan\"}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.vultr.com/v2/instances",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"region\":\"fra\",\"plan\":\"vc2-1c-1gb\",\"os_id\":1743,\"label\":\"coolify-1\",\"user_data\":\"IyEvYmluL2Jhc2gKZWNobyBoaQo=\"}",
+                    "status": 400,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":\"Invalid plan\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "App\\Exceptions\\CloudProviderApiException",
+                "message": "Vultr API error: Invalid plan",
+                "code": 400,
+                "provider": "Vultr",
+                "status": 400,
+                "error_code": null,
+                "invalid_fields": [],
+                "safe_message": "Vultr returned HTTP 400."
+            }
+        },
+        {
+            "name": "vultr_find_instance_by_ip",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.vultr.com/v2/instances?per_page=100",
+                    "headers": {
+                        "authorization": "Bearer vultr-secret"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"instances\":[{\"id\":\"i-1\",\"main_ip\":\"5.6.7.9\",\"v6_main_ip\":\"::\"},{\"id\":\"i-2\",\"main_ip\":\"0.0.0.0\",\"v6_main_ip\":\"2001:db8::5\"}],\"meta\":{\"links\":{\"next\":\"\"}}}"
+                }
+            ],
+            "want": {
+                "id": "i-2",
+                "main_ip": "0.0.0.0",
+                "v6_main_ip": "2001:db8::5"
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_catalog_filter",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://developers.hostinger.com/api/billing/v1/catalog?category=VPS",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"id\":\"hostinger-vps-kvm1\",\"name\":\"KVM 1\"},{\"id\":\"hostinger-vps-kvm2\",\"name\":\"KVM 2\"},{\"id\":\"hostinger-vps-game-panel-1\",\"name\":\"Game Panel 1\"},\"not-an-item\"]"
+                }
+            ],
+            "want": [
+                {
+                    "id": "hostinger-vps-kvm1",
+                    "name": "KVM 1"
+                },
+                {
+                    "id": "hostinger-vps-kvm2",
+                    "name": "KVM 2"
+                }
+            ],
+            "error": null
+        },
+        {
+            "name": "hostinger_purchase_strips_short_hostname",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[]"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"item_id\":\"hostinger-vps-kvm1\",\"setup\":{\"template_id\":1000,\"public_key_ids\":[3]}}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"virtual_machine\":{\"id\":5,\"state\":\"running\",\"ipv4\":[{\"address\":\"5.6.7.9\"}]}}"
+                }
+            ],
+            "want": {
+                "id": 5,
+                "state": "running",
+                "ipv4": [
+                    {
+                        "address": "5.6.7.9"
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_purchase_pending_payment",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[]"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"item_id\":\"hostinger-vps-kvm1\",\"setup\":{\"template_id\":1000,\"public_key_ids\":[3]}}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":88,\"subscription_id\":\"sub-1\",\"status\":\"pending\",\"message\":\"\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "Exception",
+                "message": "Hostinger order 88 is waiting for payment. Finish the VPS setup in hPanel.",
+                "code": 202
+            }
+        },
+        {
+            "name": "hostinger_attach_public_keys",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://developers.hostinger.com/api/vps/v1/public-keys/attach/5",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"ids\":[3,4]}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"data\":[{\"id\":3},{\"id\":4}]}"
+                }
+            ],
+            "want": {
+                "data": [
+                    {
+                        "id": 3
+                    },
+                    {
+                        "id": 4
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_public_ip",
+            "exchanges": [],
+            "want": {
+                "ipv4": "5.6.7.9",
+                "ipv6": "2001:db8::9",
+                "none": null
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_get_virtual_machine",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines/5",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":5,\"state\":\"running\"}"
+                }
+            ],
+            "want": {
+                "id": 5,
+                "state": "running"
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_api_error",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines/5/start",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 422,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"error\":\"VPS is already running\"}"
+                }
+            ],
+            "want": null,
+            "error": {
+                "class": "Exception",
+                "message": "Hostinger API error: VPS is already running",
+                "code": 422
+            }
+        },
+        {
+            "name": "hostinger_start_virtual_machine",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines/5/start",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "[]",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":5,\"state\":\"starting\"}"
+                }
+            ],
+            "want": {
+                "id": 5,
+                "state": "starting"
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_disable_auto_renewal",
+            "exchanges": [
+                {
+                    "method": "DELETE",
+                    "url": "https://developers.hostinger.com/api/billing/v1/subscriptions/sub-1/auto-renewal/disable",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"id\":\"sub-1\",\"auto_renewal\":false}"
+                }
+            ],
+            "want": {
+                "id": "sub-1",
+                "auto_renewal": false
+            },
+            "error": null
+        },
+        {
+            "name": "hostinger_find_virtual_machine_by_ip",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://developers.hostinger.com/api/vps/v1/virtual-machines",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer hostinger-secret",
+                        "content-type": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "[{\"id\":5,\"ipv4\":[{\"address\":\"5.6.7.9\"}],\"ipv6\":[]},{\"id\":6,\"ipv4\":[],\"ipv6\":[{\"address\":\"2001:db8::9\"}]}]"
+                }
+            ],
+            "want": {
+                "id": 6,
+                "ipv4": [],
+                "ipv6": [
+                    {
+                        "address": "2001:db8::9"
+                    }
+                ]
+            },
+            "error": null
+        }
+    ]
+}
