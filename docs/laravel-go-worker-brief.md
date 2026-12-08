@@ -20,6 +20,8 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 
 - Postgres schema of the PHP app: `tests/Fixtures/schema/pgsql-schema.sql`. A throwaway Postgres with that schema may run at `127.0.0.1:55432` (db `coolify`, user `postgres`, password `pg`). Treat it as read-only unless your task says otherwise.
 - PHP 8.4 is installed (`php`). To produce fixtures with real Laravel code, require `/Users/macuser/Works/opensource/coollabsio/coolify/vendor/autoload.php` from a script you keep in your task's `testdata/` folder.
+- To run PHP tests in your worktree (for example to record a new golden fixture with `UPDATE_GOLDEN_SNAPSHOTS=1 php artisan test --compact tests/Golden/...`), link the main checkout's packages first: `ln -s /Users/macuser/Works/opensource/coollabsio/coolify/vendor vendor` (gitignored). Commit new fixtures under `tests/Fixtures/golden/`; do not change PHP code.
+- An SSH test target may run as Docker container `coolify-e2e-ssh-target` (see `e2e/ssh-target.sh`). Reuse it; do not stop it.
 - `go test ./...` needs `DATABASE_URL` (the scaffold feature tests use a database). Use `DATABASE_URL=postgres://postgres:pg@127.0.0.1:55432/coolify`.
 - For PHP-parity fixtures, set `COOLIFY_PHP_AUTOLOAD=/Users/macuser/Works/opensource/coollabsio/coolify/vendor/autoload.php`.
 - Model tasks: generate structs with `go run ./tools/modelgen -dsn "$DATABASE_URL" ...` (see `go/tools/modelgen`), then add relationships and typed fields by hand. Use `internal/phpcrypt` for encrypted columns.
