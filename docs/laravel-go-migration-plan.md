@@ -119,7 +119,8 @@ Made:
 - 2026-12-07: **UI is Inertia + React** (TypeScript, Tailwind, Vite), with **shadcn/ui** and shadcn's new primitive kit. The archived V5 React/Inertia/shadcn frontend under `docs/v5/archive/` is a reference, not a base to copy.
 - 2026-12-07: **Workers run in OpenCode** (`opencode2`) with the model `opencode-go/deepseek-v4.1-flash`, one task per worker. Worker rules are in [`laravel-go-worker-brief.md`](laravel-go-worker-brief.md).
 
+- 2026-12-08: **The shadcn kit is UI SDK** (`@ui-sdk/core`, `@ui-sdk/react`, beta), as used by shadcn's Laravel Go + React starter kit: https://github.com/shadcn/laravel-starter-kits/tree/main/go-react. Components live in `go/resources/js/components/ui`, configured by `go/components.json` (shadcn CLI). Task U-KIT brings them in.
+
 Open:
 
-1. Which shadcn primitive kit exactly (name, package, docs link). Needed before task U-00.
-2. Timing: start now on the beta, or run Phase 0 now and wait for Laravel Go 1.0 for Phase 1+?
+1. Timing: start now on the beta, or run Phase 0 now and wait for Laravel Go 1.0 for Phase 1+?

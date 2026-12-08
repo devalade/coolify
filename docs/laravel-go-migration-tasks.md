@@ -226,10 +226,11 @@ Gate: for each notification, the rendered message per channel equals the PHP out
 
 ## U: UI (Inertia + React + shadcn/ui)
 
-Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, shadcn/ui components and shadcn's new primitive kit (exact package to confirm before U-00). One task per Livewire area. Each task ports the screens, their actions (calling the Go services above), and their live updates. Gate: `e2e/ui` journey for that area passes against PHP and Go (write it first). Follow `DESIGN.md`.
+Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, shadcn/ui with **UI SDK** (`@ui-sdk/react`) components from `go/resources/js/components/ui` (task U-KIT). Use those components; add new ones with the shadcn CLI, never hand-roll a primitive that UI SDK has. One task per Livewire area. Each task ports the screens, their actions (calling the Go services above), and their live updates. Gate: `e2e/ui` journey for that area passes against PHP and Go (write it first). Follow `DESIGN.md`.
 
 | ID | Area (`app/Livewire/…` + its Blade views) | Files | Needs |
 | --- | --- | --- | --- |
+| [ ] U-KIT | Bring in UI SDK from shadcn's starter kit (https://github.com/shadcn/laravel-starter-kits/tree/main/go-react): the 25 components in `resources/js/components/ui`, `lib/utils.ts`, `hooks/`, `components.json`, the theme in `resources/css/app.css`, and its npm deps pinned to exact versions. Map theme tokens to `DESIGN.md` (colors, fonts, radius) | `DESIGN.md`, `resources/css/app.css` (PHP, for the current tokens) | — |
 | [ ] U-00 | App shell: layout, navbar, settings dropdown, team switch, global search, deployments indicator, layout popups, help, upgrade banner | root files in `app/Livewire/` | U0-06, F-12 |
 | [ ] U-01 | Dashboard, Fleet, ActivityMonitor, Analytics, DeployCanvas | `Dashboard/`, `Fleet/`, root | U-00 |
 | [ ] U-02 | Onboarding (Boarding) | `Boarding/` | U-00, E-15 |
