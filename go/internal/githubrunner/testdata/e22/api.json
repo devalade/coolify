@@ -1,0 +1,378 @@
+[
+    {
+        "name": "ensureGroupCreates",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/orgs/acme/actions/runner-groups",
+                "body": "{\"name\":\"Coolify e22app0000000000000001\",\"visibility\":\"all\",\"allows_public_repositories\":true}",
+                "status": 201,
+                "response_body": "{\"id\":7,\"default\":false}"
+            }
+        ],
+        "result": {
+            "id": 7,
+            "is_default": false
+        },
+        "error": null
+    },
+    {
+        "name": "ensureGroupReuses",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/orgs/acme/actions/runner-groups/7",
+                "body": "",
+                "status": 200,
+                "response_body": "{\"id\":7,\"default\":true}"
+            }
+        ],
+        "result": {
+            "id": 7,
+            "is_default": true
+        },
+        "error": null
+    },
+    {
+        "name": "ensureGroupRecreatesAfter404",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/orgs/acme/actions/runner-groups/7",
+                "body": "",
+                "status": 404,
+                "response_body": "{\"message\":\"Not Found\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/orgs/acme/actions/runner-groups",
+                "body": "{\"name\":\"Coolify e22app0000000000000001\",\"visibility\":\"all\",\"allows_public_repositories\":true}",
+                "status": 201,
+                "response_body": "{\"id\":9,\"default\":false}"
+            }
+        ],
+        "result": {
+            "id": 9,
+            "is_default": false
+        },
+        "error": null
+    },
+    {
+        "name": "ensureGroupReadFails",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/orgs/acme/actions/runner-groups/7",
+                "body": "",
+                "status": 500,
+                "response_body": "{\"message\":\"Server Error\"}"
+            }
+        ],
+        "result": null,
+        "error": "RuntimeException: Could not read the runner group: Server Error"
+    },
+    {
+        "name": "ensureGroupCreateFails",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/orgs/acme/actions/runner-groups",
+                "body": "{\"name\":\"Coolify e22app0000000000000001\",\"visibility\":\"all\",\"allows_public_repositories\":true}",
+                "status": 422,
+                "response_body": "{\"message\":\"Runner group name already exists\"}"
+            }
+        ],
+        "result": null,
+        "error": "RuntimeException: Could not create a runner group: Runner group name already exists"
+    },
+    {
+        "name": "generateJitConfig",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/orgs/acme/actions/runners/generate-jitconfig",
+                "body": "{\"name\":\"coolify-runner-abc123\",\"runner_group_id\":7,\"labels\":[\"self-hosted\",\"linux\",\"gpu\"],\"work_folder\":\"_work\"}",
+                "status": 201,
+                "response_body": "{\"runner\":{\"id\":42},\"encoded_jit_config\":\"jit-config\"}"
+            }
+        ],
+        "result": {
+            "runner_id": 42,
+            "encoded_jit_config": "jit-config"
+        },
+        "error": null
+    },
+    {
+        "name": "generateJitConfigFails",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/orgs/acme/actions/runners/generate-jitconfig",
+                "body": "{\"name\":\"coolify-runner-abc123\",\"runner_group_id\":7,\"labels\":[\"self-hosted\",\"linux\",\"gpu\"],\"work_folder\":\"_work\"}",
+                "status": 403,
+                "response_body": "{\"message\":\"Resource not accessible by integration\"}"
+            }
+        ],
+        "result": null,
+        "error": "RuntimeException: Could not register the runner on GitHub: Resource not accessible by integration"
+    },
+    {
+        "name": "workflowRunEvent",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/repos/acme/web/actions/runs/99",
+                "body": "",
+                "status": 200,
+                "response_body": "{\"event\":\"pull_request\"}"
+            }
+        ],
+        "result": "pull_request",
+        "error": null
+    },
+    {
+        "name": "cancelUnfinishedRun",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/repos/acme/web/actions/jobs/41234",
+                "body": "",
+                "status": 200,
+                "response_body": "{\"status\":\"in_progress\",\"run_id\":99}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/repos/acme/web/actions/runs/99/cancel",
+                "body": "[]",
+                "status": 202,
+                "response_body": "{\"message\":\"Accepted\"}"
+            }
+        ],
+        "result": true,
+        "error": null
+    },
+    {
+        "name": "cancelCompletedRun",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/repos/acme/web/actions/jobs/41234",
+                "body": "",
+                "status": 200,
+                "response_body": "{\"status\":\"completed\",\"run_id\":99}"
+            }
+        ],
+        "result": false,
+        "error": null
+    },
+    {
+        "name": "cancelMissingRun",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/repos/acme/web/actions/jobs/41234",
+                "body": "",
+                "status": 404,
+                "response_body": "{\"message\":\"Not Found\"}"
+            }
+        ],
+        "result": false,
+        "error": null
+    },
+    {
+        "name": "cancelAlreadyEnded",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/repos/acme/web/actions/jobs/41234",
+                "body": "",
+                "status": 200,
+                "response_body": "{\"status\":\"queued\",\"run_id\":99}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/repos/acme/web/actions/runs/99/cancel",
+                "body": "[]",
+                "status": 409,
+                "response_body": "{\"message\":\"Conflict\"}"
+            }
+        ],
+        "result": false,
+        "error": null
+    },
+    {
+        "name": "cancelWithoutPermission",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "GET",
+                "url": "https://api.github.com/repos/acme/web/actions/jobs/41234",
+                "body": "",
+                "status": 200,
+                "response_body": "{\"status\":\"in_progress\",\"run_id\":99}"
+            },
+            {
+                "method": "POST",
+                "url": "https://api.github.com/repos/acme/web/actions/runs/99/cancel",
+                "body": "[]",
+                "status": 403,
+                "response_body": "{\"message\":\"Resource not accessible by integration\"}"
+            }
+        ],
+        "result": null,
+        "error": "RuntimeException: Could not cancel the workflow run: the GitHub App needs the repository permission \"Actions\": write (Resource not accessible by integration)."
+    },
+    {
+        "name": "deleteRunner",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "DELETE",
+                "url": "https://api.github.com/orgs/acme/actions/runners/42",
+                "body": "",
+                "status": 204,
+                "response_body": ""
+            }
+        ],
+        "result": null,
+        "error": null
+    },
+    {
+        "name": "deleteMissingRunner",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "DELETE",
+                "url": "https://api.github.com/orgs/acme/actions/runners/42",
+                "body": "",
+                "status": 404,
+                "response_body": "{\"message\":\"Not Found\"}"
+            }
+        ],
+        "result": null,
+        "error": null
+    },
+    {
+        "name": "deleteRunnerFails",
+        "exchanges": [
+            {
+                "method": "POST",
+                "url": "https://api.github.com/app/installations/456/access_tokens",
+                "body": "[]",
+                "status": 201,
+                "response_body": "{\"token\":\"ghs-token\"}"
+            },
+            {
+                "method": "DELETE",
+                "url": "https://api.github.com/orgs/acme/actions/runners/42",
+                "body": "",
+                "status": 500,
+                "response_body": "{\"message\":\"Server Error\"}"
+            }
+        ],
+        "result": null,
+        "error": "RuntimeException: Could not remove the runner from GitHub: Server Error"
+    }
+]

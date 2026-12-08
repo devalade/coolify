@@ -1,0 +1,46 @@
+operation: github-runner.provision
+now: '2026-12-07T19:00:00Z'
+server:
+  uuid: e22server0000000000001
+  name: runner-host
+  ip: 203.0.113.10
+  user: root
+  port: 22
+github_runner:
+  execution_uuid: e22exec000000000000001
+  config:
+    docker_mode: dind
+    allow_pull_requests: false
+    cpu_limit: '2'
+    memory_limit: 4g
+    labels:
+      - GPU
+      - linux-8core
+github_app:
+  name: 'Acme Runner'
+  api_url: 'https://api.github.com'
+  organization: acme
+  app_id: 123
+  installation_id: 456
+  runner_group_id: 7
+http_replies:
+  - match: 'POST https://api.github.com/app/installations/456/access_tokens'
+    status: 201
+    body: '{"token":"ghs-token"}'
+  - match: 'POST https://api.github.com/orgs/acme/actions/runners/generate-jitconfig'
+    status: 201
+    body: '{"runner":{"id":42},"encoded_jit_config":"SECRET-JIT"}'
+variants:
+  none:
+    github_runner:
+      config:
+        docker_mode: none
+  sysbox:
+    github_runner:
+      config:
+        docker_mode: sysbox
+  pull-requests:
+    github_runner:
+      config:
+        docker_mode: none
+        allow_pull_requests: true
