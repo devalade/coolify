@@ -10,4 +10,7 @@ var All = []any{
 	CleanupGithubRunner{},
 	DeregisterGithubRunner{},
 	ReconcileGithubRunners{},
+	PrepareFileDownload{},
+	DeleteFileDownload{},
+	ServerFilesFromServer{},
 }

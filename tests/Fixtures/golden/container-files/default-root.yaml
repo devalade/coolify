@@ -1,0 +1,26 @@
+operation: container.files.default-root
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+server_replies:
+  - match: docker inspect --format
+    stdout: "/var/www/html\n"
+variants:
+  empty:
+    server_replies:
+      - match: docker inspect --format
+        stdout: ''
+  non-root:
+    server:
+      user: ubuntu

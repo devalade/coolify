@@ -1,0 +1,8 @@
+operation: container.files.rename
+calls:
+  - via: batch
+    host: alpha
+    script: "docker exec 'app-abc' sh -c 'mv -- '\\''/var/www/html/index.php'\\'' '\\''/var/www/html/index.html'\\'''"
+files: []
+http: []
+error: null

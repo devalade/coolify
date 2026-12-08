@@ -1,0 +1,3586 @@
+{
+    "chmod": {
+        "operation": "container.files.chmod",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'chmod 644 -- '\\''/var/www/html/index.php'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "chmod-invalid-mode": {
+        "operation": "container.files.chmod",
+        "calls": [],
+        "files": {},
+        "http": [],
+        "error": "InvalidArgumentException: Invalid permission mode. Use octal like 644 or 0755.",
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "chmod-non-root": {
+        "operation": "container.files.chmod",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''chmod 644 -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'''\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "create-file": {
+        "operation": "container.files.create",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c '[ -e '\\''/var/www/html/.env.example'\\'' ] || : > '\\''/var/www/html/.env.example'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "create-file-helper": {
+        "operation": "container.files.create",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "cat /proc/$(docker inspect --format '{{.State.Pid}}' 'app-abc')/status"
+            },
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker run --rm --pid container:'app-abc' --user '33:33' --group-add '82' --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add FSETID --cap-add KILL --cap-add SETGID --cap-add SETUID --cap-add SETPCAP --cap-add NET_BIND_SERVICE --cap-add NET_RAW --cap-add SYS_CHROOT --cap-add MKNOD --cap-add AUDIT_WRITE --cap-add SETFCAP --security-opt no-new-privileges --network none --ipc none --read-only --log-driver none --pids-limit 64 --label coolify.file-browser=true --entrypoint '' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sh -c '[ -x /proc/1/root/ ] || exit 126; [ -e '\\''/proc/1/root/var/www/html/.env.example'\\'' ] || : > '\\''/proc/1/root/var/www/html/.env.example'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "default-root": {
+        "operation": "container.files.default-root",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker inspect --format '{{.Config.WorkingDir}}' 'app-abc'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": "/var/www/html",
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "default-root-empty": {
+        "operation": "container.files.default-root",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker inspect --format '{{.Config.WorkingDir}}' 'app-abc'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": "/",
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "default-root-non-root": {
+        "operation": "container.files.default-root",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo timeout -k 5s 30s docker inspect --format '{{.Config.WorkingDir}}' 'app-abc'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": "/var/www/html",
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "delete": {
+        "operation": "container.files.delete",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'rm -rf -- '\\''/var/www/html/cache'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "delete-non-root": {
+        "operation": "container.files.delete",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''rm -rf -- '\\''\\'\\'''\\''/var/www/html/cache'\\''\\'\\'''\\'''\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "download-info": {
+        "operation": "container.files.download-info",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'if [ -d '\\''/var/www/html'\\'' ]; then echo \"dir $(du -sk '\\''/var/www/html'\\'' | cut -f1)\"; elif [ -e '\\''/var/www/html'\\'' ]; then echo \"file $(stat -L -c %s '\\''/var/www/html'\\'')\"; fi'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": {
+            "isDir": true,
+            "size": 12288
+        },
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "download-info-file": {
+        "operation": "container.files.download-info",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'if [ -d '\\''/var/www/html/index.php'\\'' ]; then echo \"dir $(du -sk '\\''/var/www/html/index.php'\\'' | cut -f1)\"; elif [ -e '\\''/var/www/html/index.php'\\'' ]; then echo \"file $(stat -L -c %s '\\''/var/www/html/index.php'\\'')\"; fi'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": {
+            "isDir": false,
+            "size": 4096
+        },
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "download-info-missing": {
+        "operation": "container.files.download-info",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'if [ -d '\\''/var/www/html'\\'' ]; then echo \"dir $(du -sk '\\''/var/www/html'\\'' | cut -f1)\"; elif [ -e '\\''/var/www/html'\\'' ]; then echo \"file $(stat -L -c %s '\\''/var/www/html'\\'')\"; fi'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": "RuntimeException: File not found.",
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "download-info-non-root": {
+        "operation": "container.files.download-info",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''if [ -d '\\''\\'\\'''\\''/var/www/html'\\''\\'\\'''\\'' ]; then echo \"dir $(du -sk '\\''\\'\\'''\\''/var/www/html'\\''\\'\\'''\\'' | cut -f1)\"; elif [ -e '\\''\\'\\'''\\''/var/www/html'\\''\\'\\'''\\'' ]; then echo \"file $(stat -L -c %s '\\''\\'\\'''\\''/var/www/html'\\''\\'\\'''\\'')\"; fi'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": {
+            "isDir": true,
+            "size": 12288
+        },
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "list": {
+        "operation": "container.files.list",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c 'command -v find >/dev/null && command -v stat >/dev/null || exit 127; cd '\\''/var/www/html'\\'' 2>/dev/null || exit 0; find . ! -name . -prune -exec stat -c \"%F\t%s\t%Y\t%a\t%U\t%G\t%n\" -- {} + 2>/dev/null; exit 0'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": [
+            {
+                "name": "assets",
+                "type": "dir",
+                "size": 4096,
+                "mtime": 1735785000,
+                "perms": "755",
+                "owner": "www-data",
+                "group": "www-data"
+            },
+            {
+                "name": "current",
+                "type": "symlink",
+                "size": 11,
+                "mtime": 1735785001,
+                "perms": "777",
+                "owner": "root",
+                "group": "root"
+            },
+            {
+                "name": "index.php",
+                "type": "file",
+                "size": 1234,
+                "mtime": 1735785002,
+                "perms": "644",
+                "owner": "www-data",
+                "group": "www-data"
+            },
+            {
+                "name": "my file.txt",
+                "type": "file",
+                "size": 0,
+                "mtime": 1735785003,
+                "perms": "600",
+                "owner": "root",
+                "group": "root"
+            }
+        ],
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "list-non-root": {
+        "operation": "container.files.list",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'timeout -k 5s 30s docker exec '\\''app-abc'\\'' sh -c '\\''command -v find >/dev/null && command -v stat >/dev/null || exit 127; cd '\\''\\'\\'''\\''/var/www/html'\\''\\'\\'''\\'' 2>/dev/null || exit 0; find . ! -name . -prune -exec stat -c \"%F\t%s\t%Y\t%a\t%U\t%G\t%n\" -- {} + 2>/dev/null; exit 0'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": [
+            {
+                "name": "assets",
+                "type": "dir",
+                "size": 4096,
+                "mtime": 1735785000,
+                "perms": "755",
+                "owner": "www-data",
+                "group": "www-data"
+            },
+            {
+                "name": "current",
+                "type": "symlink",
+                "size": 11,
+                "mtime": 1735785001,
+                "perms": "777",
+                "owner": "root",
+                "group": "root"
+            },
+            {
+                "name": "index.php",
+                "type": "file",
+                "size": 1234,
+                "mtime": 1735785002,
+                "perms": "644",
+                "owner": "www-data",
+                "group": "www-data"
+            },
+            {
+                "name": "my file.txt",
+                "type": "file",
+                "size": 0,
+                "mtime": 1735785003,
+                "perms": "600",
+                "owner": "root",
+                "group": "root"
+            }
+        ],
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "list-helper": {
+        "operation": "container.files.list",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "cat /proc/$(docker inspect --format '{{.State.Pid}}' 'app-abc')/status"
+            },
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker run --rm --pid container:'app-abc' --user '33:33' --group-add '82' --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add FSETID --cap-add KILL --cap-add SETGID --cap-add SETUID --cap-add SETPCAP --cap-add NET_BIND_SERVICE --cap-add NET_RAW --cap-add SYS_CHROOT --cap-add MKNOD --cap-add AUDIT_WRITE --cap-add SETFCAP --security-opt no-new-privileges --network none --ipc none --read-only --log-driver none --pids-limit 64 --label coolify.file-browser=true --entrypoint '' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sh -c '[ -x /proc/1/root/ ] || exit 126; command -v find >/dev/null && command -v stat >/dev/null || exit 127; cd '\\''/proc/1/root/var/www/html'\\'' 2>/dev/null || exit 0; find . ! -name . -prune -exec stat -c \"%F\t%s\t%Y\t%a\t%U\t%G\t%n\" -- {} + 2>/dev/null; exit 0'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": [
+            {
+                "name": "assets",
+                "type": "dir",
+                "size": 4096,
+                "mtime": 1735785000,
+                "perms": "755",
+                "owner": "www-data",
+                "group": "www-data"
+            },
+            {
+                "name": "index.php",
+                "type": "file",
+                "size": 1234,
+                "mtime": 1735785002,
+                "perms": "644",
+                "owner": "www-data",
+                "group": "www-data"
+            }
+        ],
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "list-shell-unavailable": {
+        "operation": "container.files.list",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c 'command -v find >/dev/null && command -v stat >/dev/null || exit 127; cd '\\''/var/www/html'\\'' 2>/dev/null || exit 0; find . ! -name . -prune -exec stat -c \"%F\t%s\t%Y\t%a\t%U\t%G\t%n\" -- {} + 2>/dev/null; exit 0'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": "ContainerShellUnavailableException: OCI runtime exec failed: exec failed: unable to start container process: exec: \"sh\": executable file not found in $PATH",
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "list-empty": {
+        "operation": "container.files.list",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c 'command -v find >/dev/null && command -v stat >/dev/null || exit 127; cd '\\''/var/www/html'\\'' 2>/dev/null || exit 0; find . ! -name . -prune -exec stat -c \"%F\t%s\t%Y\t%a\t%U\t%G\t%n\" -- {} + 2>/dev/null; exit 0'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": [],
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "mkdir": {
+        "operation": "container.files.mkdir",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'mkdir -p -- '\\''/var/www/html/storage/logs'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "mkdir-non-root": {
+        "operation": "container.files.mkdir",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''mkdir -p -- '\\''\\'\\'''\\''/var/www/html/storage/logs'\\''\\'\\'''\\'''\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "read": {
+        "operation": "container.files.read",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c '[ -f '\\''/var/www/html/index.php'\\'' ] && [ -r '\\''/var/www/html/index.php'\\'' ] || exit 1; sz=$(stat -Lc %s -- '\\''/var/www/html/index.php'\\'') || exit 1; if [ \"$sz\" -gt 5242880 ]; then echo TOOBIG; exit 0; fi; if [ -s '\\''/var/www/html/index.php'\\'' ] && ! grep -qI '\\'''\\'' -- '\\''/var/www/html/index.php'\\''; then echo BINARY; exit 0; fi; echo OK; base64 -- '\\''/var/www/html/index.php'\\'' || exit 1'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": "hello world\n",
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "read-non-root": {
+        "operation": "container.files.read",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'timeout -k 5s 30s docker exec '\\''app-abc'\\'' sh -c '\\''[ -f '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' ] && [ -r '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' ] || exit 1; sz=$(stat -Lc %s -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'') || exit 1; if [ \"$sz\" -gt 5242880 ]; then echo TOOBIG; exit 0; fi; if [ -s '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' ] && ! grep -qI '\\''\\'\\'''\\'''\\''\\'\\'''\\'' -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\''; then echo BINARY; exit 0; fi; echo OK; base64 -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'' || exit 1'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": "hello world\n",
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "read-binary": {
+        "operation": "container.files.read",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c '[ -f '\\''/var/www/html/index.php'\\'' ] && [ -r '\\''/var/www/html/index.php'\\'' ] || exit 1; sz=$(stat -Lc %s -- '\\''/var/www/html/index.php'\\'') || exit 1; if [ \"$sz\" -gt 5242880 ]; then echo TOOBIG; exit 0; fi; if [ -s '\\''/var/www/html/index.php'\\'' ] && ! grep -qI '\\'''\\'' -- '\\''/var/www/html/index.php'\\''; then echo BINARY; exit 0; fi; echo OK; base64 -- '\\''/var/www/html/index.php'\\'' || exit 1'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": "RuntimeException: File is not editable (binary or too large).",
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "read-too-big": {
+        "operation": "container.files.read",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c '[ -f '\\''/var/www/html/index.php'\\'' ] && [ -r '\\''/var/www/html/index.php'\\'' ] || exit 1; sz=$(stat -Lc %s -- '\\''/var/www/html/index.php'\\'') || exit 1; if [ \"$sz\" -gt 5242880 ]; then echo TOOBIG; exit 0; fi; if [ -s '\\''/var/www/html/index.php'\\'' ] && ! grep -qI '\\'''\\'' -- '\\''/var/www/html/index.php'\\''; then echo BINARY; exit 0; fi; echo OK; base64 -- '\\''/var/www/html/index.php'\\'' || exit 1'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": "RuntimeException: File is not editable (binary or too large).",
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "read-unreadable": {
+        "operation": "container.files.read",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "timeout -k 5s 30s docker exec 'app-abc' sh -c '[ -f '\\''/var/www/html/index.php'\\'' ] && [ -r '\\''/var/www/html/index.php'\\'' ] || exit 1; sz=$(stat -Lc %s -- '\\''/var/www/html/index.php'\\'') || exit 1; if [ \"$sz\" -gt 5242880 ]; then echo TOOBIG; exit 0; fi; if [ -s '\\''/var/www/html/index.php'\\'' ] && ! grep -qI '\\'''\\'' -- '\\''/var/www/html/index.php'\\''; then echo BINARY; exit 0; fi; echo OK; base64 -- '\\''/var/www/html/index.php'\\'' || exit 1'"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": "RuntimeException: stat: cannot statx '/var/www/html/index.php': No such file or directory",
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "rename": {
+        "operation": "container.files.rename",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'mv -- '\\''/var/www/html/index.php'\\'' '\\''/var/www/html/index.html'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "rename-helper": {
+        "operation": "container.files.rename",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "cat /proc/$(docker inspect --format '{{.State.Pid}}' 'app-abc')/status"
+            },
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker run --rm --pid container:'app-abc' --user '33:33' --group-add '82' --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add FSETID --cap-add KILL --cap-add SETGID --cap-add SETUID --cap-add SETPCAP --cap-add NET_BIND_SERVICE --cap-add NET_RAW --cap-add SYS_CHROOT --cap-add MKNOD --cap-add AUDIT_WRITE --cap-add SETFCAP --security-opt no-new-privileges --network none --ipc none --read-only --log-driver none --pids-limit 64 --label coolify.file-browser=true --entrypoint '' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sh -c '[ -x /proc/1/root/ ] || exit 126; mv -- '\\''/proc/1/root/var/www/html/index.php'\\'' '\\''/proc/1/root/var/www/html/index.html'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "upload-to-s3": {
+        "operation": "container.files.upload-to-s3",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sh -c 'tmp=$(mktemp /tmp/coolify-download-XXXXXXXXXX) || exit 1; trap '\\''rm -f \"$tmp\"'\\'' EXIT; docker exec '\\''app-abc'\\'' tar czf - -C '\\''/var/www/html'\\'' . > \"$tmp\" && curl -fsS --retry 2 -H '\\''Content-Disposition: attachment; filename=\"html.tar.gz\"'\\'' -H '\\''Content-Type: application/gzip'\\'' -T \"$tmp\" '\\''https://downloads.example.com/coolify-file-downloads/abc123?X-Amz-Signature=deadbeef'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "upload-to-s3-file": {
+        "operation": "container.files.upload-to-s3",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sh -c 'tmp=$(mktemp /tmp/coolify-download-XXXXXXXXXX) || exit 1; trap '\\''rm -f \"$tmp\"'\\'' EXIT; docker exec '\\''app-abc'\\'' cat -- '\\''/var/www/html/index.php'\\'' > \"$tmp\" && curl -fsS --retry 2 -H '\\''Content-Disposition: attachment; filename=\"html.tar.gz\"'\\'' -H '\\''Content-Type: application/gzip'\\'' -T \"$tmp\" '\\''https://downloads.example.com/coolify-file-downloads/abc123?X-Amz-Signature=deadbeef'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "upload-to-s3-non-root": {
+        "operation": "container.files.upload-to-s3",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo sh -c 'tmp=$(mktemp /tmp/coolify-download-XXXXXXXXXX) || exit 1; trap '\\''rm -f \"$tmp\"'\\'' EXIT; docker exec '\\''app-abc'\\'' tar czf - -C '\\''/var/www/html'\\'' . > \"$tmp\" && curl -fsS --retry 2 -H '\\''Content-Disposition: attachment; filename=\"html.tar.gz\"'\\'' -H '\\''Content-Type: application/gzip'\\'' -T \"$tmp\" '\\''https://downloads.example.com/coolify-file-downloads/abc123?X-Amz-Signature=deadbeef'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "write": {
+        "operation": "container.files.write",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker exec 'app-abc' sh -c 'echo QVBQX0VOVj1wcm9kdWN0aW9uCkFQUF9ERUJVRz1mYWxzZQo= | base64 -d > '\\''/var/www/html/.env'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "write-non-root": {
+        "operation": "container.files.write",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''echo QVBQX0VOVj1wcm9kdWN0aW9uCkFQUF9ERUJVRz1mYWxzZQo= | base64 -d > '\\''\\'\\'''\\''/var/www/html/.env'\\''\\'\\'''\\'''\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    },
+    "write-helper": {
+        "operation": "container.files.write",
+        "calls": [
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "cat /proc/$(docker inspect --format '{{.State.Pid}}' 'app-abc')/status"
+            },
+            {
+                "via": "batch",
+                "host": "alpha",
+                "script": "docker run --rm --pid container:'app-abc' --user '33:33' --group-add '82' --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add FSETID --cap-add KILL --cap-add SETGID --cap-add SETUID --cap-add SETPCAP --cap-add NET_BIND_SERVICE --cap-add NET_RAW --cap-add SYS_CHROOT --cap-add MKNOD --cap-add AUDIT_WRITE --cap-add SETFCAP --security-opt no-new-privileges --network none --ipc none --read-only --log-driver none --pids-limit 64 --label coolify.file-browser=true --entrypoint '' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sh -c '[ -x /proc/1/root/ ] || exit 126; echo QVBQX0VOVj1wcm9kdWN0aW9uCkFQUF9ERUJVRz1mYWxzZQo= | base64 -d > '\\''/proc/1/root/var/www/html/.env'\\'''"
+            }
+        ],
+        "files": {},
+        "http": [],
+        "error": null,
+        "result": null,
+        "commands": {
+            "download_dir": "docker exec 'app-abc' tar czf - -C '/var/www/html' .",
+            "download_file": "docker exec 'app-abc' cat -- '/var/www/html/index.php'",
+            "download_helper_dir": null,
+            "download_helper_file": null,
+            "host_file_size": "sh -c 'if [ -f '\\''/data/coolify/backups/db.dump'\\'' ]; then stat -L -c %s '\\''/data/coolify/backups/db.dump'\\''; fi'",
+            "host_file_upload": "sh -c 'curl -fsS --retry 2 -H '\\''Content-Type: application/octet-stream'\\'' -T '\\''/data/coolify/backups/db.dump'\\'' '\\''https://downloads.example.com/bucket/key?X-Amz-Signature=deadbeef'\\'''",
+            "curl_headers": "-H 'Content-Type: application/octet-stream' -H 'Content-Disposition: attachment; filename=\"db.dump\"'",
+            "content_disposition": "attachment; filename=\"h__llo_w__rld.tar.gz\"; filename*=UTF-8''h%C3%A9llo%20w%C3%B6rld.tar.gz",
+            "content_disposition_fallback": "attachment; filename=\"---\"; filename*=UTF-8''---"
+        },
+        "parsers": {
+            "legacy_five_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "755",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "644",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "legacy_four_fields": [
+                {
+                    "name": "assets",
+                    "type": "dir",
+                    "size": 4096,
+                    "mtime": 1735785000,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                },
+                {
+                    "name": "index.php",
+                    "type": "file",
+                    "size": 12,
+                    "mtime": 1735785001,
+                    "perms": "",
+                    "owner": "",
+                    "group": ""
+                }
+            ],
+            "odd_rows": [
+                {
+                    "name": "ignored-dir",
+                    "type": "file",
+                    "size": 5,
+                    "mtime": 7,
+                    "perms": "600",
+                    "owner": "root",
+                    "group": "root"
+                }
+            ],
+            "process_status": {
+                "user": "33:33",
+                "groups": [
+                    "82",
+                    "0"
+                ],
+                "capabilities": [
+                    "CHOWN",
+                    "DAC_OVERRIDE",
+                    "FOWNER",
+                    "FSETID",
+                    "KILL",
+                    "SETGID",
+                    "SETUID",
+                    "SETPCAP",
+                    "NET_BIND_SERVICE",
+                    "NET_RAW",
+                    "SYS_CHROOT",
+                    "MKNOD",
+                    "AUDIT_WRITE",
+                    "SETFCAP"
+                ]
+            },
+            "process_status_invalid": "RuntimeException: Could not read the user of the container process."
+        }
+    }
+}

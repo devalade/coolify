@@ -1,0 +1,8 @@
+operation: container.files.chmod
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''chmod 644 -- '\\''\\'\\'''\\''/var/www/html/index.php'\\''\\'\\'''\\'''\\'''"
+files: []
+http: []
+error: null

@@ -1,0 +1,8 @@
+operation: container.files.download-info
+calls:
+  - via: batch
+    host: alpha
+    script: "docker exec 'app-abc' sh -c 'if [ -d '\\''/var/www/html/index.php'\\'' ]; then echo \"dir $(du -sk '\\''/var/www/html/index.php'\\'' | cut -f1)\"; elif [ -e '\\''/var/www/html/index.php'\\'' ]; then echo \"file $(stat -L -c %s '\\''/var/www/html/index.php'\\'')\"; fi'"
+files: []
+http: []
+error: null

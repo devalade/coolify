@@ -1,0 +1,11 @@
+operation: container.files.rename
+calls:
+  - via: batch
+    host: alpha
+    script: "cat /proc/$(docker inspect --format '{{.State.Pid}}' 'app-abc')/status"
+  - via: batch
+    host: alpha
+    script: "docker run --rm --pid container:'app-abc' --user '33:33' --group-add '82' --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add FSETID --cap-add KILL --cap-add SETGID --cap-add SETUID --cap-add SETPCAP --cap-add NET_BIND_SERVICE --cap-add NET_RAW --cap-add SYS_CHROOT --cap-add MKNOD --cap-add AUDIT_WRITE --cap-add SETFCAP --security-opt no-new-privileges --network none --ipc none --read-only --log-driver none --pids-limit 64 --label coolify.file-browser=true --entrypoint '' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sh -c '[ -x /proc/1/root/ ] || exit 126; mv -- '\\''/proc/1/root/var/www/html/index.php'\\'' '\\''/proc/1/root/var/www/html/index.html'\\'''"
+files: []
+http: []
+error: null

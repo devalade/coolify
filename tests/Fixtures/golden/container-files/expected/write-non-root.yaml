@@ -1,0 +1,8 @@
+operation: container.files.write
+calls:
+  - via: batch
+    host: alpha
+    script: "sudo bash -c 'docker exec '\\''app-abc'\\'' sh -c '\\''echo QVBQX0VOVj1wcm9kdWN0aW9uCkFQUF9ERUJVRz1mYWxzZQo= | base64 -d > '\\''\\'\\'''\\''/var/www/html/.env'\\''\\'\\'''\\'''\\'''"
+files: []
+http: []
+error: null

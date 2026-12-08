@@ -1,0 +1,8 @@
+operation: container.files.default-root
+calls:
+  - via: batch
+    host: alpha
+    script: "timeout -k 5s 30s docker inspect --format '{{.Config.WorkingDir}}' 'app-abc'"
+files: []
+http: []
+error: null

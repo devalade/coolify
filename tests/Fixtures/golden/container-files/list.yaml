@@ -1,0 +1,39 @@
+operation: container.files.list
+now: '2026-01-02T03:04:05Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+team:
+  name: Golden Team
+server:
+  uuid: srv-e25-golden
+  name: alpha
+  ip: 10.0.0.5
+  user: root
+  port: 22
+  proxy: TRAEFIK
+container: app-abc
+path: /var/www/html
+server_replies:
+  - match: find . ! -name . -prune
+    stdout: "directory\t4096\t1735785000\t755\twww-data\twww-data\t./assets\nsymbolic link\t11\t1735785001\t777\troot\troot\t./current\nregular file\t1234\t1735785002\t644\twww-data\twww-data\t./index.php\nregular file\t0\t1735785003\t600\troot\troot\t./my file.txt\n"
+variants:
+  non-root:
+    server:
+      user: ubuntu
+  helper:
+    use_helper: true
+    server_replies:
+      - match: /status
+        stdout: "Name:\tphp\nUmask:\t0022\nState:\tS (sleeping)\nPid:\t1\nUid:\t33\t33\t33\t33\nGid:\t33\t33\t33\t33\nGroups:\t33 82\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\n"
+      - match: find . ! -name . -prune
+        stdout: "directory\t4096\t1735785000\t755\twww-data\twww-data\t./assets\nregular file\t1234\t1735785002\t644\twww-data\twww-data\t./index.php\n"
+  shell-unavailable:
+    server_replies:
+      - match: docker exec
+        stderr: "OCI runtime exec failed: exec failed: unable to start container process: exec: \"sh\": executable file not found in $PATH"
+        exit_code: 127
+  empty:
+    server_replies:
+      - match: docker exec
+        stdout: ''

@@ -1,0 +1,8 @@
+operation: container.files.create
+calls:
+  - via: batch
+    host: alpha
+    script: "docker exec 'app-abc' sh -c '[ -e '\\''/var/www/html/.env.example'\\'' ] || : > '\\''/var/www/html/.env.example'\\'''"
+files: []
+http: []
+error: null
