@@ -1,0 +1,22 @@
+{
+    "email-change-verification": {
+        "subject": "Coolify: Verify Your New Email Address",
+        "text": "Hello,\nYou have requested to change your email address to: new-address@example.com\nPlease use the following verification code to confirm this change:\nVerification Code: 482913\nThis code is valid for 10 minutes.\nIf you did not request this change, please ignore this email and your email address will remain unchanged.\nThank you,\nCoolify\nContact Support"
+    },
+    "invitation-link": {
+        "subject": "Coolify: Invitation for Acme",
+        "text": "Hello,\nYou have been invited to \"Acme\" on \"Coolify\".\nPlease click here to accept the invitation.\nIf you have any questions, please contact the team owner.\nIf it was not you who requested this invitation, please ignore this email.\nThank you,\nCoolify\nContact Support"
+    },
+    "reset-password": {
+        "subject": "Coolify: Reset Password",
+        "text": "Hello,\nA password reset has been requested for this email address.\nClick here to reset your password.\nThis link will expire in 60 minutes.\nThank you,\nCoolify\nContact Support"
+    },
+    "test": {
+        "subject": "Coolify: Test Email",
+        "text": "Hello,\nIf you are seeing this, it means that your Email settings are correct.\nThank you,\nCoolify\nContact Support"
+    },
+    "email-verification": {
+        "subject": "Coolify: Verify your email.",
+        "text": "Hello,\nVerify your email here.\nThank you,\nCoolify\nContact Support"
+    }
+}
