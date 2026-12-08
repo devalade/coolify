@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <p>Hello,</p>
+    <p>You have requested to change your email address to: {{.NewEmail}}</p>
+    <p>Please use the following verification code to confirm this change:</p>
+    <p>Verification Code: {{.VerificationCode}}</p>
+    <p>This code is valid for {{.ExpiryMinutes}} minutes.</p>
+    <p>If you did not request this change, please ignore this email and your email address will remain unchanged.</p>
+    <p>Thank you,</p>
+    <p>{{config.App.Name}}</p>
+    <p><a href="https://coolify.io/docs/contact">Contact Support</a></p>
+</body>
+</html>
