@@ -1,0 +1,730 @@
+{
+    "scenarios": [
+        {
+            "kind": "doppler_validate",
+            "name": "doppler_validate_ok",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/me",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.st.recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"name\":\"acme\"}"
+                }
+            ],
+            "want": true,
+            "error": null
+        },
+        {
+            "kind": "doppler_validate",
+            "name": "doppler_validate_rejected",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/me",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.st.recorded"
+                    },
+                    "body": "",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"messages\":[\"Invalid token\"]}"
+                }
+            ],
+            "want": false,
+            "error": null
+        },
+        {
+            "kind": "doppler_fetch",
+            "name": "doppler_fetch_service_token",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/configs/config/secrets/download?format=json",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.st.recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"FOO\":\"bar\",\"NUM\":42,\"FLAG\":true,\"MISSING\":null,\"OBJ\":{\"a\":1,\"b\":\"two\"}}"
+                }
+            ],
+            "want": {
+                "FOO": "bar",
+                "NUM": "42",
+                "FLAG": "true",
+                "MISSING": "null",
+                "OBJ": "{\"a\":1,\"b\":\"two\"}"
+            },
+            "error": null,
+            "project": "",
+            "config": ""
+        },
+        {
+            "kind": "doppler_fetch",
+            "name": "doppler_fetch_project_config",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/configs/config/secrets/download?format=json&project=acme&config=prd",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.sa.recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"FOO\":\"bar\"}"
+                }
+            ],
+            "want": {
+                "FOO": "bar"
+            },
+            "error": null,
+            "project": "acme",
+            "config": "prd"
+        },
+        {
+            "kind": "doppler_fetch",
+            "name": "doppler_fetch_empty_body",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/configs/config/secrets/download?format=json",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.st.recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": ""
+                }
+            ],
+            "want": [],
+            "error": null,
+            "project": "",
+            "config": ""
+        },
+        {
+            "kind": "doppler_fetch",
+            "name": "doppler_fetch_error_message",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/configs/config/secrets/download?format=json",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.st.recorded"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"messages\":[\"Config not found\"]}"
+                }
+            ],
+            "want": null,
+            "error": "Doppler API error: Config not found",
+            "project": "",
+            "config": ""
+        },
+        {
+            "kind": "doppler_fetch",
+            "name": "doppler_fetch_error_status",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.doppler.com/v3/configs/config/secrets/download?format=json",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer dp.st.recorded"
+                    },
+                    "body": "",
+                    "status": 500,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": ""
+                }
+            ],
+            "want": null,
+            "error": "Doppler API error: HTTP 500",
+            "project": "",
+            "config": ""
+        },
+        {
+            "kind": "infisical_validate",
+            "name": "infisical_validate_ok",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"accessToken\":\"access-recorded\"}"
+                }
+            ],
+            "want": true,
+            "error": null
+        },
+        {
+            "kind": "infisical_validate",
+            "name": "infisical_validate_rejected",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Invalid credentials\"}"
+                }
+            ],
+            "want": false,
+            "error": null
+        },
+        {
+            "kind": "infisical_fetch",
+            "name": "infisical_fetch_v4_merges_imports",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"accessToken\":\"access-recorded\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://infisical.acme.test/api/v4/secrets?projectId=project-1&environment=dev&secretPath=%2F&includeImports=true&expandSecretReferences=true&viewSecretValue=true",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer access-recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"secrets\":[{\"secretKey\":\"OWN_KEY\",\"secretValue\":\"own\"},{\"secretKey\":\"SHARED\",\"secretValue\":\"folder\"},{\"secretKey\":\"COUNT\",\"secretValue\":123},{\"secretKey\":\"NONE\",\"secretValue\":null}],\"imports\":[{\"secrets\":[{\"secretKey\":\"A\",\"secretValue\":\"import1\"},{\"secretKey\":\"SHARED\",\"secretValue\":\"import1\"}]},{\"secrets\":[{\"secretKey\":\"B\",\"secretValue\":\"import2\"},{\"secretKey\":\"SHARED\",\"secretValue\":\"import2\"}]}]}"
+                }
+            ],
+            "want": {
+                "A": "import1",
+                "SHARED": "folder",
+                "B": "import2",
+                "OWN_KEY": "own",
+                "COUNT": "123",
+                "NONE": ""
+            },
+            "error": null,
+            "project_id": "project-1",
+            "environment": "dev",
+            "secret_path": ""
+        },
+        {
+            "kind": "infisical_fetch",
+            "name": "infisical_fetch_v4_path",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"accessToken\":\"access-recorded\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://infisical.acme.test/api/v4/secrets?projectId=project-1&environment=prd&secretPath=%2Fservices%2Fapi&includeImports=true&expandSecretReferences=true&viewSecretValue=true",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer access-recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"secrets\":[]}"
+                }
+            ],
+            "want": [],
+            "error": null,
+            "project_id": "project-1",
+            "environment": "prd",
+            "secret_path": "/services/api"
+        },
+        {
+            "kind": "infisical_fetch",
+            "name": "infisical_fetch_v3_fallback",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"accessToken\":\"access-recorded\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://infisical.acme.test/api/v4/secrets?projectId=project-1&environment=dev&secretPath=%2F&includeImports=true&expandSecretReferences=true&viewSecretValue=true",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer access-recorded"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Not Found\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://infisical.acme.test/api/v3/secrets/raw?workspaceId=project-1&environment=dev&secretPath=%2F&include_imports=true&expandSecretReferences=true&viewSecretValue=true",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer access-recorded"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"secrets\":[{\"secretKey\":\"LEGACY\",\"secretValue\":\"yes\"}]}"
+                }
+            ],
+            "want": {
+                "LEGACY": "yes"
+            },
+            "error": null,
+            "project_id": "project-1",
+            "environment": "dev",
+            "secret_path": ""
+        },
+        {
+            "kind": "infisical_fetch",
+            "name": "infisical_fetch_error_message",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"accessToken\":\"access-recorded\"}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://infisical.acme.test/api/v4/secrets?projectId=project-1&environment=dev&secretPath=%2F&includeImports=true&expandSecretReferences=true&viewSecretValue=true",
+                    "headers": {
+                        "accept": "application/json",
+                        "authorization": "Bearer access-recorded"
+                    },
+                    "body": "",
+                    "status": 400,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Project not found\"}"
+                }
+            ],
+            "want": null,
+            "error": "Infisical API error: Project not found",
+            "project_id": "project-1",
+            "environment": "dev",
+            "secret_path": ""
+        },
+        {
+            "kind": "infisical_fetch",
+            "name": "infisical_fetch_login_error",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 401,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"message\":\"Invalid client secret\"}"
+                }
+            ],
+            "want": null,
+            "error": "Infisical login failed: Invalid client secret",
+            "project_id": "project-1",
+            "environment": "dev",
+            "secret_path": ""
+        },
+        {
+            "kind": "infisical_fetch",
+            "name": "infisical_fetch_login_no_token",
+            "exchanges": [
+                {
+                    "method": "POST",
+                    "url": "https://infisical.acme.test/api/v1/auth/universal-auth/login",
+                    "headers": {
+                        "accept": "application/json",
+                        "content-type": "application/json"
+                    },
+                    "body": "{\"clientId\":\"client-id\",\"clientSecret\":\"client-secret\"}",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"accessToken\":\"\"}"
+                }
+            ],
+            "want": null,
+            "error": "Infisical login failed: HTTP 200",
+            "project_id": "project-1",
+            "environment": "dev",
+            "secret_path": ""
+        },
+        {
+            "kind": "vault_validate",
+            "name": "vault_validate_ok",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://vault.acme.test/v1/auth/token/lookup-self",
+                    "headers": {
+                        "accept": "application/json",
+                        "x-vault-token": "vault-token"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"data\":{\"id\":\"token\"}}"
+                }
+            ],
+            "want": true,
+            "error": null
+        },
+        {
+            "kind": "vault_validate",
+            "name": "vault_validate_rejected",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://vault.acme.test/v1/auth/token/lookup-self",
+                    "headers": {
+                        "accept": "application/json",
+                        "x-vault-token": "vault-token"
+                    },
+                    "body": "",
+                    "status": 403,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"errors\":[\"permission denied\"]}"
+                }
+            ],
+            "want": false,
+            "error": null
+        },
+        {
+            "kind": "vault_fetch",
+            "name": "vault_fetch_typed_values",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://vault.acme.test/v1/secret/data/apps/api",
+                    "headers": {
+                        "accept": "application/json",
+                        "x-vault-token": "vault-token"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"data\":{\"data\":{\"FOO\":\"bar\",\"NUM\":42,\"FLAG\":true,\"MISSING\":null,\"LIST\":[1,2]}}}"
+                }
+            ],
+            "want": {
+                "FOO": "bar",
+                "NUM": "42",
+                "FLAG": "true",
+                "MISSING": "null",
+                "LIST": "[1,2]"
+            },
+            "error": null,
+            "mount": "/secret/",
+            "path": "/apps/api/",
+            "namespace": ""
+        },
+        {
+            "kind": "vault_fetch",
+            "name": "vault_fetch_namespace",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://vault.acme.test/v1/kv/data/apps/api",
+                    "headers": {
+                        "accept": "application/json",
+                        "x-vault-namespace": "admin/team-a",
+                        "x-vault-token": "vault-token"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"data\":{\"data\":{\"FOO\":\"bar\"}}}"
+                }
+            ],
+            "want": {
+                "FOO": "bar"
+            },
+            "error": null,
+            "mount": "kv",
+            "path": "apps/api",
+            "namespace": "admin/team-a"
+        },
+        {
+            "kind": "vault_fetch",
+            "name": "vault_fetch_error_message",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://vault.acme.test/v1/secret/data/missing",
+                    "headers": {
+                        "accept": "application/json",
+                        "x-vault-token": "vault-token"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": "{\"errors\":[\"no handler for route\"]}"
+                }
+            ],
+            "want": null,
+            "error": "Vault API error: no handler for route",
+            "mount": "secret",
+            "path": "missing",
+            "namespace": ""
+        },
+        {
+            "kind": "vault_fetch",
+            "name": "vault_fetch_error_status",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://vault.acme.test/v1/secret/data/apps/api",
+                    "headers": {
+                        "accept": "application/json",
+                        "x-vault-token": "vault-token"
+                    },
+                    "body": "",
+                    "status": 502,
+                    "response_headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "response_body": ""
+                }
+            ],
+            "want": null,
+            "error": "Vault API error: HTTP 502",
+            "mount": "secret",
+            "path": "apps/api",
+            "namespace": ""
+        }
+    ],
+    "settings_rules": [
+        {
+            "name": "doppler_service_token",
+            "provider": "doppler",
+            "token": "dp.st.service",
+            "rules": {}
+        },
+        {
+            "name": "doppler_service_account_token",
+            "provider": "doppler",
+            "token": "dp.sa.account",
+            "rules": {
+                "settings.project": [
+                    "required",
+                    "string"
+                ],
+                "settings.config": [
+                    "required",
+                    "string"
+                ]
+            }
+        },
+        {
+            "name": "doppler_unknown_token",
+            "provider": "doppler",
+            "token": "plain",
+            "rules": {}
+        },
+        {
+            "name": "infisical",
+            "provider": "infisical",
+            "token": "infisical-token",
+            "rules": {
+                "settings.project_id": [
+                    "required",
+                    "string"
+                ],
+                "settings.environment": [
+                    "required",
+                    "string"
+                ],
+                "settings.secret_path": [
+                    "nullable",
+                    "string"
+                ]
+            }
+        },
+        {
+            "name": "vault",
+            "provider": "vault",
+            "token": "vault-token",
+            "rules": {
+                "settings.mount": [
+                    "required",
+                    "string"
+                ],
+                "settings.path": [
+                    "required",
+                    "string"
+                ]
+            }
+        },
+        {
+            "name": "cloudflare",
+            "provider": "cloudflare",
+            "token": "cloudflare-token",
+            "rules": {}
+        }
+    ],
+    "source_summary": [
+        {
+            "provider": "doppler",
+            "settings": {
+                "project": "acme",
+                "config": "prd"
+            },
+            "want": "acme/prd"
+        },
+        {
+            "provider": "doppler",
+            "settings": {
+                "project": "acme"
+            },
+            "want": "acme"
+        },
+        {
+            "provider": "doppler",
+            "settings": {},
+            "want": "token scope"
+        },
+        {
+            "provider": "infisical",
+            "settings": {
+                "project_id": "p1",
+                "environment": "dev"
+            },
+            "want": "p1/dev/"
+        },
+        {
+            "provider": "infisical",
+            "settings": {
+                "project_id": "p1",
+                "environment": "dev",
+                "secret_path": "/api"
+            },
+            "want": "p1/dev/api"
+        },
+        {
+            "provider": "vault",
+            "settings": {
+                "path": "apps/api"
+            },
+            "want": "secret/apps/api"
+        },
+        {
+            "provider": "vault",
+            "settings": {
+                "mount": "kv",
+                "path": "apps/api"
+            },
+            "want": "kv/apps/api"
+        },
+        {
+            "provider": "cloudflare",
+            "settings": {},
+            "want": ""
+        }
+    ]
+}
