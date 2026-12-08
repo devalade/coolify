@@ -120,6 +120,7 @@ Made:
 - 2026-12-07: **Workers run in OpenCode** (`opencode2`) with the model `opencode-go/deepseek-v4.1-flash`, one task per worker. Worker rules are in [`laravel-go-worker-brief.md`](laravel-go-worker-brief.md).
 
 - 2026-12-08: **The shadcn kit is UI SDK** (`@ui-sdk/core`, `@ui-sdk/react`, beta), as used by shadcn's Laravel Go + React starter kit: https://github.com/shadcn/laravel-starter-kits/tree/main/go-react. Components live in `go/resources/js/components/ui`, configured by `go/components.json` (shadcn CLI). Task U-KIT brings them in.
+- 2026-12-08: **API parity gate is record-and-replay.** PHP's HTTP kernel answers each request in-process and the responses are recorded; Go must return the same. No running PHP instance per task. The live `e2e/api` run on both stacks stays in CI as the final check before switching a prefix. Details in the A section of the task board.
 
 Open:
 

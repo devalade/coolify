@@ -151,30 +151,36 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 
 ## A: REST API `/api/v1` (one controller group per task)
 
-Gate for every A task: the e2e spec for that resource passes against PHP and Go, the response matches `openapi.json`, and `e2e/openapi-known-mismatches.json` does not grow. Specs that exist now: projects, environments, applications, deployments, smoke. Every other task writes its spec first.
+Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No running PHP instance is needed.
+
+1. A PHP script in `tests/Fixtures/api/<area>/` seeds a task database (`coolify_aXX`) through the real PHP models with fixed ids, then sends each request through the PHP HTTP kernel in-process and records the request and response (status, JSON body, error body) as a case file.
+2. The Go test seeds the same database with the same script, sends the same requests to the Go router, and must return the same responses. Volatile values (timestamps, generated uuids, tokens) are normalized by the A-00 harness.
+3. Cover per endpoint: success, 401 without a token, 403 for a missing ability, 404 for another team's resource, and the 422 error body.
+4. The live `e2e/api` run against both stacks stays in CI (F-10) as the final check before a prefix is switched to Go. `e2e/openapi-known-mismatches.json` must not grow.
 
 | ID | Controllers | Needs |
 | --- | --- | --- |
-| [ ] A-01 | `OtherController` (version, health, enable/disable API), `TeamController`, `SecurityController` (keys) | F-05, M-01 |
-| [ ] A-02 | `ProjectController` | M-02 |
-| [ ] A-03 | `ServersController` | M-03, E-15 |
-| [ ] A-04 | `ServerProxyController`, `ServerDockerCleanupController`, `ServerDockerRegistriesController`, `ServerLogDrainsController` | A-03, E-14 |
-| [ ] A-05 | `ServerSentinelController`, `SentinelController`, `ServerCloudflareTunnelController`, `ServerImageScanningController` | A-03, E-24 |
-| [ ] A-06 | `ServerTransferController` | E-20 |
-| [ ] A-07 | `ApplicationsController` create and read | M-05, M-06 |
-| [ ] A-08 | `ApplicationsController` update, env vars, start/stop/restart | A-07, E-01 |
-| [ ] A-09 | `DeployController`, `ApplicationPreviewsController` | E-01, E-07 |
-| [ ] A-10 | `DatabasesController` create and read | M-07, M-08 |
-| [ ] A-11 | `DatabasesController` update, actions, backups | A-10, E-12, E-18 |
-| [ ] A-12 | `ServicesController`, `ServiceApplicationsController`, `ServiceDatabasesController` | M-09, E-13 |
-| [ ] A-13 | `ResourcesController`, `DestinationsController`, `TagsController` | M-16 |
-| [ ] A-14 | `ScheduledTasksController`, `VolumeBackupsController` | J-02, E-19 |
-| [ ] A-15 | `SharedEnvironmentVariablesController`, `SecretManagerController` | M-06, X-03 |
-| [ ] A-16 | `S3StoragesController`, `NotificationsController`, `InstanceEmailSettingsController` | M-10, M-13 |
-| [ ] A-17 | `GithubController`, `GitlabController`, `GiteaController` | P-13 |
-| [ ] A-18 | `HetznerController`, `DigitalOceanController`, `VultrController`, `HostingerController`, `CloudProviderTokensController`, `CloudInitScriptsController` | X-01 |
-| [ ] A-19 | `DnsController`, `IntegrationTokensController`, `AuditEventsController`, `VulnerabilitiesController` | E-23, E-21, P-11 |
-| [ ] A-20 | Canvas controllers: `ProjectCanvas`, `EnvironmentCanvas`, `ServerCanvas`, `SharedVariableCanvas`, `TagCanvas` (+ `app/Services/*Canvas.php`) | A-02, A-03 |
+| [ ] A-00 | Record-and-replay harness: PHP recorder (seed, in-process request, case file format), Go replayer and normalizer in `go/tests/api/`, one example case (`GET /api/v1/version`) | F-05, M-01 |
+| [ ] A-01 | `OtherController` (version, health, enable/disable API), `TeamController`, `SecurityController` (keys) | A-00, F-05, M-01 |
+| [ ] A-02 | `ProjectController` | A-00, M-02 |
+| [ ] A-03 | `ServersController` | A-00, M-03, E-15 |
+| [ ] A-04 | `ServerProxyController`, `ServerDockerCleanupController`, `ServerDockerRegistriesController`, `ServerLogDrainsController` | A-00, A-03, E-14 |
+| [ ] A-05 | `ServerSentinelController`, `SentinelController`, `ServerCloudflareTunnelController`, `ServerImageScanningController` | A-00, A-03, E-24 |
+| [ ] A-06 | `ServerTransferController` | A-00, E-20 |
+| [ ] A-07 | `ApplicationsController` create and read | A-00, M-05, M-06 |
+| [ ] A-08 | `ApplicationsController` update, env vars, start/stop/restart | A-00, A-07, E-01 |
+| [ ] A-09 | `DeployController`, `ApplicationPreviewsController` | A-00, E-01, E-07 |
+| [ ] A-10 | `DatabasesController` create and read | A-00, M-07, M-08 |
+| [ ] A-11 | `DatabasesController` update, actions, backups | A-00, A-10, E-12, E-18 |
+| [ ] A-12 | `ServicesController`, `ServiceApplicationsController`, `ServiceDatabasesController` | A-00, M-09, E-13 |
+| [ ] A-13 | `ResourcesController`, `DestinationsController`, `TagsController` | A-00, M-16 |
+| [ ] A-14 | `ScheduledTasksController`, `VolumeBackupsController` | A-00, J-02, E-19 |
+| [ ] A-15 | `SharedEnvironmentVariablesController`, `SecretManagerController` | A-00, M-06, X-03 |
+| [ ] A-16 | `S3StoragesController`, `NotificationsController`, `InstanceEmailSettingsController` | A-00, M-10, M-13 |
+| [ ] A-17 | `GithubController`, `GitlabController`, `GiteaController` | A-00, P-13 |
+| [ ] A-18 | `HetznerController`, `DigitalOceanController`, `VultrController`, `HostingerController`, `CloudProviderTokensController`, `CloudInitScriptsController` | A-00, X-01 |
+| [ ] A-19 | `DnsController`, `IntegrationTokensController`, `AuditEventsController`, `VulnerabilitiesController` | A-00, E-23, E-21, P-11 |
+| [ ] A-20 | Canvas controllers: `ProjectCanvas`, `EnvironmentCanvas`, `ServerCanvas`, `SharedVariableCanvas`, `TagCanvas` (+ `app/Services/*Canvas.php`) | A-00, A-02, A-03 |
 | [ ] A-21 | OpenAPI: generate `openapi.json` from Go and diff with the PHP one | `app/Http/Controllers/Api/OpenApi.php` | all A |
 
 ---
