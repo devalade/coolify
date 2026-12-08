@@ -1,0 +1,3200 @@
+{
+    "parse_image": [
+        {
+            "input": "nginx",
+            "want": {
+                "registry": "",
+                "name": "nginx",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": "nginx:latest",
+                "full_without_tag": "nginx"
+            }
+        },
+        {
+            "input": "nginx:1.25",
+            "want": {
+                "registry": "",
+                "name": "nginx",
+                "tag": "1.25",
+                "hash": false,
+                "full_with_hash": "nginx:1.25",
+                "full_without_tag": "nginx"
+            }
+        },
+        {
+            "input": "docker.io/library/nginx:1.25",
+            "want": {
+                "registry": "docker.io",
+                "name": "library/nginx",
+                "tag": "1.25",
+                "hash": false,
+                "full_with_hash": "docker.io/library/nginx:1.25",
+                "full_without_tag": "docker.io/library/nginx"
+            }
+        },
+        {
+            "input": "ghcr.io/org/app:v1",
+            "want": {
+                "registry": "ghcr.io",
+                "name": "org/app",
+                "tag": "v1",
+                "hash": false,
+                "full_with_hash": "ghcr.io/org/app:v1",
+                "full_without_tag": "ghcr.io/org/app"
+            }
+        },
+        {
+            "input": "registry:5000/app",
+            "want": {
+                "registry": "registry:5000",
+                "name": "app",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": "registry:5000/app:latest",
+                "full_without_tag": "registry:5000/app"
+            }
+        },
+        {
+            "input": "registry:5000/app:tag",
+            "want": {
+                "registry": "registry:5000",
+                "name": "app",
+                "tag": "tag",
+                "hash": false,
+                "full_with_hash": "registry:5000/app:tag",
+                "full_without_tag": "registry:5000/app"
+            }
+        },
+        {
+            "input": "nginx@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "want": {
+                "registry": "",
+                "name": "nginx",
+                "tag": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "hash": true,
+                "full_with_hash": "nginx@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "full_without_tag": "nginx"
+            }
+        },
+        {
+            "input": "nginx:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "want": {
+                "registry": "",
+                "name": "nginx",
+                "tag": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                "hash": true,
+                "full_with_hash": "nginx@sha256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                "full_without_tag": "nginx"
+            }
+        },
+        {
+            "input": "app@sha256:short",
+            "want": {
+                "registry": "",
+                "name": "app@sha256",
+                "tag": "short",
+                "hash": false,
+                "full_with_hash": "app@sha256:short",
+                "full_without_tag": "app@sha256"
+            }
+        },
+        {
+            "input": "",
+            "want": {
+                "registry": "",
+                "name": "",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": ":latest",
+                "full_without_tag": ""
+            }
+        },
+        {
+            "input": "ubuntu",
+            "want": {
+                "registry": "",
+                "name": "ubuntu",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": "ubuntu:latest",
+                "full_without_tag": "ubuntu"
+            }
+        },
+        {
+            "input": "quay.io/foo/bar@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "want": {
+                "registry": "quay.io",
+                "name": "foo/bar",
+                "tag": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": true,
+                "full_with_hash": "quay.io/foo/bar@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+                "full_without_tag": "quay.io/foo/bar"
+            }
+        },
+        {
+            "input": "localhost:5000/foo",
+            "want": {
+                "registry": "localhost:5000",
+                "name": "foo",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": "localhost:5000/foo:latest",
+                "full_without_tag": "localhost:5000/foo"
+            }
+        },
+        {
+            "input": "foo/bar",
+            "want": {
+                "registry": "",
+                "name": "foo/bar",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": "foo/bar:latest",
+                "full_without_tag": "foo/bar"
+            }
+        },
+        {
+            "input": "a:b/c",
+            "want": {
+                "registry": "a:b",
+                "name": "c",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": "a:b/c:latest",
+                "full_without_tag": "a:b/c"
+            }
+        },
+        {
+            "input": ":latest",
+            "want": {
+                "registry": "",
+                "name": "",
+                "tag": "latest",
+                "hash": false,
+                "full_with_hash": ":latest",
+                "full_without_tag": ""
+            }
+        },
+        {
+            "input": "registry:5000",
+            "want": {
+                "registry": "",
+                "name": "registry",
+                "tag": "5000",
+                "hash": false,
+                "full_with_hash": "registry:5000",
+                "full_without_tag": "registry"
+            }
+        }
+    ],
+    "registry_normalize": [
+        {
+            "input": "https://index.docker.io/v1/",
+            "want": "docker.io"
+        },
+        {
+            "input": "http://registry.example.com:5000/path",
+            "want": "registry.example.com:5000"
+        },
+        {
+            "input": "INDEX.DOCKER.IO",
+            "want": "docker.io"
+        },
+        {
+            "input": "registry-1.docker.io",
+            "want": "docker.io"
+        },
+        {
+            "input": "registry.hub.docker.com",
+            "want": "docker.io"
+        },
+        {
+            "input": "docker.io",
+            "want": "docker.io"
+        },
+        {
+            "input": "ghcr.io",
+            "want": "ghcr.io"
+        },
+        {
+            "input": "  Ghcr.IO  ",
+            "want": "ghcr.io"
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "https://",
+            "want": ""
+        },
+        {
+            "input": "localhost:5000",
+            "want": "localhost:5000"
+        },
+        {
+            "input": "user@registry.example.com",
+            "want": "user@registry.example.com"
+        },
+        {
+            "input": "HTTPS://Example.COM/Deep/Path",
+            "want": "example.com"
+        }
+    ],
+    "registry_from_image": [
+        {
+            "input": "nginx",
+            "want": "docker.io"
+        },
+        {
+            "input": "nginx:1.25",
+            "want": "docker.io"
+        },
+        {
+            "input": "docker.io/library/nginx",
+            "want": "docker.io"
+        },
+        {
+            "input": "ghcr.io/org/app:tag",
+            "want": "ghcr.io"
+        },
+        {
+            "input": "localhost/app",
+            "want": "localhost"
+        },
+        {
+            "input": "localhost:5000/app",
+            "want": "localhost:5000"
+        },
+        {
+            "input": "org/app",
+            "want": "docker.io"
+        },
+        {
+            "input": "",
+            "want": "docker.io"
+        },
+        {
+            "input": "  quay.io/a/b  ",
+            "want": "quay.io"
+        },
+        {
+            "input": "index.docker.io/library/x",
+            "want": "docker.io"
+        },
+        {
+            "input": "registry:5000/app",
+            "want": "registry:5000"
+        },
+        {
+            "input": "sub.domain/org/app",
+            "want": "sub.domain"
+        }
+    ],
+    "registry_parse_config": [
+        {
+            "config": null,
+            "want": []
+        },
+        {
+            "config": "",
+            "want": []
+        },
+        {
+            "config": "not json",
+            "want": []
+        },
+        {
+            "config": "[]",
+            "want": []
+        },
+        {
+            "config": "{}",
+            "want": []
+        },
+        {
+            "config": "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"dXNlcjpwYXNz\"},\"ghcr.io\":{\"username\":\"u\",\"password\":\"p\"},\"bad key\":{\"auth\":\"x\"}}}",
+            "want": [
+                {
+                    "registry": "docker.io",
+                    "source": "auths",
+                    "username": "user"
+                },
+                {
+                    "registry": "ghcr.io",
+                    "source": "auths",
+                    "username": "u"
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"auth\":\"dXNlcjpwYXNz\"}},\"credHelpers\":{\"registry.example.com\":\"secretservice\"},\"credsStore\":\"desktop\"}",
+            "want": [
+                {
+                    "registry": "ghcr.io",
+                    "source": "auths",
+                    "username": "user"
+                },
+                {
+                    "registry": "registry.example.com",
+                    "source": "credHelpers",
+                    "username": null
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":null,\"quay.io\":{\"auth\":\"bm9jb2xvbg==\"}}}",
+            "want": [
+                {
+                    "registry": "ghcr.io",
+                    "source": "auths",
+                    "username": null
+                },
+                {
+                    "registry": "quay.io",
+                    "source": "auths",
+                    "username": null
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"GHCR.IO\":{\"username\":\"UPPER\"}}}",
+            "want": [
+                {
+                    "registry": "ghcr.io",
+                    "source": "auths",
+                    "username": "UPPER"
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"a.example.com\":{\"username\":\"only-user\"}}}",
+            "want": [
+                {
+                    "registry": "a.example.com",
+                    "source": "auths",
+                    "username": "only-user"
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"b.example.com\":{\"auth\":\"!!!!\"}}}",
+            "want": [
+                {
+                    "registry": "b.example.com",
+                    "source": "auths",
+                    "username": null
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"c.example.com\":{\"auth\":\"bm9jb2xvbg==\"}}}",
+            "want": [
+                {
+                    "registry": "c.example.com",
+                    "source": "auths",
+                    "username": null
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"d.example.com\":{\"username\":\"has:colon\",\"password\":\"p\"}}}",
+            "want": [
+                {
+                    "registry": "d.example.com",
+                    "source": "auths",
+                    "username": "has:colon"
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"e.example.com\":{\"username\":\"user\",\"password\":\"\"}}}",
+            "want": [
+                {
+                    "registry": "e.example.com",
+                    "source": "auths",
+                    "username": "user"
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"f.example.com\":{\"username\":\"user\",\"password\":\"p\"}},\"credHelpers\":{\"f.example.com\":\"helper\"}}",
+            "want": [
+                {
+                    "registry": "f.example.com",
+                    "source": "auths",
+                    "username": "user"
+                }
+            ]
+        },
+        {
+            "config": "{\"credHelpers\":{\"z.example.com\":\"helper\",\"a.example.com\":\"helper2\"}}",
+            "want": [
+                {
+                    "registry": "a.example.com",
+                    "source": "credHelpers",
+                    "username": null
+                },
+                {
+                    "registry": "z.example.com",
+                    "source": "credHelpers",
+                    "username": null
+                }
+            ]
+        },
+        {
+            "config": "{\"auths\":{\"[2a01:4f8::1]:5000\":{\"auth\":\"dTpw\"}}}",
+            "want": [
+                {
+                    "registry": "[2a01:4f8::1]:5000",
+                    "source": "auths",
+                    "username": "u"
+                }
+            ]
+        }
+    ],
+    "registry_single_config": [
+        {
+            "config": null,
+            "registry": "ghcr.io",
+            "want": {
+                "status": "none",
+                "config": null
+            }
+        },
+        {
+            "config": "not json",
+            "registry": "ghcr.io",
+            "want": {
+                "status": "none",
+                "config": null
+            }
+        },
+        {
+            "config": "{}",
+            "registry": "ghcr.io",
+            "want": {
+                "status": "none",
+                "config": null
+            }
+        },
+        {
+            "config": "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"dXNlcjpwYXNz\"}}}",
+            "registry": "docker.io",
+            "want": {
+                "status": "ok",
+                "config": "eyJhdXRocyI6eyJodHRwczovL2luZGV4LmRvY2tlci5pby92MS8iOnsiYXV0aCI6ImRYTmxjanB3WVhOeiJ9fX0="
+            }
+        },
+        {
+            "config": "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"dXNlcjpwYXNz\"}}}",
+            "registry": "index.docker.io",
+            "want": {
+                "status": "ok",
+                "config": "eyJhdXRocyI6eyJodHRwczovL2luZGV4LmRvY2tlci5pby92MS8iOnsiYXV0aCI6ImRYTmxjanB3WVhOeiJ9fX0="
+            }
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"username\":\"u\",\"password\":\"p\"}}}",
+            "registry": "GHCR.IO",
+            "want": {
+                "status": "ok",
+                "config": "eyJhdXRocyI6eyJnaGNyLmlvIjp7ImF1dGgiOiJkVHB3In19fQ=="
+            }
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"username\":\"u\",\"password\":\"p\"}}}",
+            "registry": "quay.io",
+            "want": {
+                "status": "none",
+                "config": null
+            }
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"auth\":\"dXNlcjpwYXNz\"}},\"credsStore\":\"desktop\"}",
+            "registry": "ghcr.io",
+            "want": {
+                "status": "helper",
+                "config": null
+            }
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"auth\":\"dXNlcjpwYXNz\"}},\"credHelpers\":{\"ghcr.io\":\"helper\"}}",
+            "registry": "ghcr.io",
+            "want": {
+                "status": "helper",
+                "config": null
+            }
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"auth\":\"!!!!\"}}}",
+            "registry": "ghcr.io",
+            "want": {
+                "status": "none",
+                "config": null
+            }
+        },
+        {
+            "config": "{\"auths\":{\"ghcr.io\":{\"auth\":\"bm9jb2xvbg==\"}}}",
+            "registry": "ghcr.io",
+            "want": {
+                "status": "none",
+                "config": null
+            }
+        }
+    ],
+    "parse_engine_version": [
+        {
+            "input": null,
+            "want": null
+        },
+        {
+            "input": "",
+            "want": null
+        },
+        {
+            "input": "   ",
+            "want": null
+        },
+        {
+            "input": "27.1.2",
+            "want": "27.1.2"
+        },
+        {
+            "input": "Docker version 27.1.2, build abc",
+            "want": "27.1.2"
+        },
+        {
+            "input": "27",
+            "want": null
+        },
+        {
+            "input": "v27.1",
+            "want": "27.1.0"
+        },
+        {
+            "input": "garbage",
+            "want": null
+        },
+        {
+            "input": "1.2.3.4",
+            "want": "1.2.3"
+        },
+        {
+            "input": " 28.0 ",
+            "want": "28.0.0"
+        },
+        {
+            "input": "0.0.0",
+            "want": "0.0.0"
+        },
+        {
+            "input": "Docker version 28.0.0-rc.1",
+            "want": "28.0.0"
+        }
+    ],
+    "engine_version_from_json": [
+        {
+            "input": null,
+            "want": null
+        },
+        {
+            "input": "",
+            "want": null
+        },
+        {
+            "input": "  ",
+            "want": null
+        },
+        {
+            "input": "not json",
+            "want": null
+        },
+        {
+            "input": "{}",
+            "want": null
+        },
+        {
+            "input": "[]",
+            "want": null
+        },
+        {
+            "input": "{\"Server\":{\"Version\":\"27.1.2\"}}",
+            "want": "27.1.2"
+        },
+        {
+            "input": "{\"Server\":{\"Version\":null}}",
+            "want": null
+        },
+        {
+            "input": "{\"Server\":{\"Version\":27}}",
+            "want": null
+        },
+        {
+            "input": "{\"Server\":{\"Version\":\"28.0.0-beta\"}}",
+            "want": "28.0.0"
+        }
+    ],
+    "stop_timeout_option": [
+        {
+            "input": null,
+            "want": "--time"
+        },
+        {
+            "input": "",
+            "want": "--time"
+        },
+        {
+            "input": "27.1",
+            "want": "--time"
+        },
+        {
+            "input": "28.0.0",
+            "want": "--timeout"
+        },
+        {
+            "input": "28.0",
+            "want": "--timeout"
+        },
+        {
+            "input": "29.1.2",
+            "want": "--timeout"
+        },
+        {
+            "input": "28.0.0-beta",
+            "want": "--timeout"
+        },
+        {
+            "input": "garbage",
+            "want": "--time"
+        },
+        {
+            "input": "27.10.0",
+            "want": "--time"
+        }
+    ],
+    "check_minimum_version": [
+        {
+            "version": "23.0.1",
+            "minimum": "24.0",
+            "want": null
+        },
+        {
+            "version": "24.0",
+            "minimum": "24.0",
+            "want": "24.0"
+        },
+        {
+            "version": "27.1",
+            "minimum": "24.0",
+            "want": "27.1"
+        },
+        {
+            "version": "",
+            "minimum": "24.0",
+            "want": null
+        },
+        {
+            "version": "garbage",
+            "minimum": "24.0",
+            "want": null
+        },
+        {
+            "version": "30.1.2",
+            "minimum": "24.0",
+            "want": "30.1.2"
+        }
+    ],
+    "escape_shell_value": [
+        {
+            "input": "abc",
+            "want": "'abc'"
+        },
+        {
+            "input": "",
+            "want": "''"
+        },
+        {
+            "input": "a'b",
+            "want": "'a'\\''b'"
+        },
+        {
+            "input": "a b",
+            "want": "'a b'"
+        },
+        {
+            "input": "a\"b",
+            "want": "'a\"b'"
+        },
+        {
+            "input": "a$b",
+            "want": "'a$b'"
+        },
+        {
+            "input": "a\nb",
+            "want": "'a\nb'"
+        },
+        {
+            "input": "é",
+            "want": "'é'"
+        },
+        {
+            "input": "a;rm -rf /",
+            "want": "'a;rm -rf /'"
+        }
+    ],
+    "docker_stop_command": [
+        {
+            "timeout": 10,
+            "containers": "abc",
+            "version": null,
+            "want": "docker stop --time=10 abc"
+        },
+        {
+            "timeout": 10,
+            "containers": "abc",
+            "version": "27.1",
+            "want": "docker stop --time=10 abc"
+        },
+        {
+            "timeout": 30,
+            "containers": "'a' 'b'",
+            "version": "28.1.0",
+            "want": "docker stop --timeout=30 'a' 'b'"
+        },
+        {
+            "timeout": 0,
+            "containers": "x",
+            "version": "garbage",
+            "want": "docker stop --time=0 x"
+        }
+    ],
+    "docker_remove_with_timeout": [
+        {
+            "container": "abc",
+            "timeout": 60,
+            "killAfter": 10,
+            "want": "bash -c 'if command -v timeout >/dev/null 2>&1; then output=$(timeout -k 10s 60s docker rm -f '\\''abc'\\'' 2>&1); exit_code=$?; else output='\\'''\\''; exit_code=124; fi; if [ \"$exit_code\" -eq 124 ]; then echo '\\''__COOLIFY_CONTAINER_REMOVE_TIMEOUT__'\\''; elif [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -q '\\''No such container:'\\''; then exit 0; elif [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "container": "a'b",
+            "timeout": 30,
+            "killAfter": 5,
+            "want": "bash -c 'if command -v timeout >/dev/null 2>&1; then output=$(timeout -k 5s 30s docker rm -f '\\''a'\\''\\'\\'''\\''b'\\'' 2>&1); exit_code=$?; else output='\\'''\\''; exit_code=124; fi; if [ \"$exit_code\" -eq 124 ]; then echo '\\''__COOLIFY_CONTAINER_REMOVE_TIMEOUT__'\\''; elif [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -q '\\''No such container:'\\''; then exit 0; elif [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "container": "",
+            "timeout": 1,
+            "killAfter": 1,
+            "want": "bash -c 'if command -v timeout >/dev/null 2>&1; then output=$(timeout -k 1s 1s docker rm -f '\\'''\\'' 2>&1); exit_code=$?; else output='\\'''\\''; exit_code=124; fi; if [ \"$exit_code\" -eq 124 ]; then echo '\\''__COOLIFY_CONTAINER_REMOVE_TIMEOUT__'\\''; elif [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -q '\\''No such container:'\\''; then exit 0; elif [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        }
+    ],
+    "docker_remove_command": [
+        {
+            "container": "abc",
+            "want": "bash -c 'output=$(docker rm -f '\\''abc'\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''No such container:'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "container": "a'b",
+            "want": "bash -c 'output=$(docker rm -f '\\''a'\\''\\'\\'''\\''b'\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''No such container:'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "container": "",
+            "want": "bash -c 'output=$(docker rm -f '\\'''\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''No such container:'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        }
+    ],
+    "docker_ignore_error": [
+        {
+            "command": "docker rm -f abc",
+            "ignoredError": "No such container:",
+            "want": "bash -c 'output=$(docker rm -f abc 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''No such container:'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "command": "docker network rm net",
+            "ignoredError": "network .* not found",
+            "want": "bash -c 'output=$(docker network rm net 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''network .* not found'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "command": "echo 'hi'",
+            "ignoredError": "a'b",
+            "want": "bash -c 'output=$(echo '\\''hi'\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''a'\\''\\'\\'''\\''b'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        }
+    ],
+    "docker_network_remove": [
+        {
+            "network": "net",
+            "want": "bash -c 'output=$(docker network rm '\\''net'\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''network .* not found'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "network": "a'b",
+            "want": "bash -c 'output=$(docker network rm '\\''a'\\''\\'\\'''\\''b'\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''network .* not found'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        },
+        {
+            "network": "",
+            "want": "bash -c 'output=$(docker network rm '\\'''\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''network .* not found'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+        }
+    ],
+    "docker_readonly_mount": [
+        {
+            "source": "/host/config.yml",
+            "target": "/app/config.yml",
+            "want": "--mount 'type=bind,source=/host/config.yml,target=/app/config.yml,readonly'"
+        },
+        {
+            "source": "/a b/x'y",
+            "target": "/target",
+            "want": "--mount 'type=bind,source=/a b/x'\\''y,target=/target,readonly'"
+        }
+    ],
+    "compose_project_mounts": [
+        {
+            "project": "proj",
+            "want": "docker ps -aq --filter 'label=com.docker.compose.project=proj' | xargs -r docker inspect --format '{\"name\":{{json .Name}},\"service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"imageVolumes\":{{json .Config.Volumes}},\"mounts\":{{json .Mounts}}}' 2>/dev/null || true"
+        },
+        {
+            "project": "a'b",
+            "want": "docker ps -aq --filter 'label=com.docker.compose.project=a'\\''b' | xargs -r docker inspect --format '{\"name\":{{json .Name}},\"service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"imageVolumes\":{{json .Config.Volumes}},\"mounts\":{{json .Mounts}}}' 2>/dev/null || true"
+        },
+        {
+            "project": "",
+            "want": "docker ps -aq --filter 'label=com.docker.compose.project=' | xargs -r docker inspect --format '{\"name\":{{json .Name}},\"service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"imageVolumes\":{{json .Config.Volumes}},\"mounts\":{{json .Mounts}}}' 2>/dev/null || true"
+        }
+    ],
+    "execute_in_docker": [
+        {
+            "container": "abc",
+            "command": "echo hi",
+            "want": "docker exec abc bash -c 'echo hi'"
+        },
+        {
+            "container": "abc",
+            "command": "echo 'hi'",
+            "want": "docker exec abc bash -c 'echo '\\''hi'\\'''"
+        },
+        {
+            "container": "",
+            "command": "a'b",
+            "want": "docker exec  bash -c 'a'\\''b'"
+        }
+    ],
+    "docker_config_prefix": [
+        {
+            "nonRoot": false,
+            "want": ""
+        },
+        {
+            "nonRoot": true,
+            "want": "DOCKER_CONTEXT=default DOCKER_CONFIG=\"$(find \"$HOME/.docker/config.json\" -maxdepth 0 -exec dirname {} \\; 2>/dev/null)\" "
+        }
+    ],
+    "build_container_status_command": [
+        {
+            "swarm": false,
+            "container": "abc",
+            "want": "timeout -k 5s 20s docker inspect --format '{{json .}}' 'abc'"
+        },
+        {
+            "swarm": true,
+            "container": "web",
+            "want": "timeout -k 5s 20s docker service ls --filter 'name=web' --format '{{json .}}' "
+        },
+        {
+            "swarm": false,
+            "container": "a'b",
+            "want": "timeout -k 5s 20s docker inspect --format '{{json .}}' 'a'\\''b'"
+        }
+    ],
+    "container_logs_command": [
+        {
+            "swarm": false,
+            "container": "abc",
+            "lines": 100,
+            "timestamps": false,
+            "want": "timeout -k 5s 30s docker logs -n 100 'abc' 2>&1"
+        },
+        {
+            "swarm": true,
+            "container": "abc",
+            "lines": 50,
+            "timestamps": true,
+            "want": "timeout -k 5s 30s docker service logs -n 50 --timestamps 'abc' 2>&1"
+        },
+        {
+            "swarm": false,
+            "container": "a'b",
+            "lines": "all",
+            "timestamps": false,
+            "want": "timeout -k 5s 30s docker logs -n all 'a'\\''b' 2>&1"
+        },
+        {
+            "swarm": false,
+            "container": "abc",
+            "lines": 0,
+            "timestamps": false,
+            "want": "timeout -k 5s 30s docker logs -n 0 'abc' 2>&1"
+        }
+    ],
+    "normalize_log_lines": [
+        {
+            "label": "0",
+            "input": "all",
+            "want": "all"
+        },
+        {
+            "label": "1",
+            "input": "all",
+            "want": "all"
+        },
+        {
+            "label": "2",
+            "input": -1,
+            "want": "all"
+        },
+        {
+            "label": "3",
+            "input": "-1",
+            "want": "all"
+        },
+        {
+            "label": "4",
+            "input": 0,
+            "want": 0
+        },
+        {
+            "label": "5",
+            "input": 100,
+            "want": 100
+        },
+        {
+            "label": "6",
+            "input": 10001,
+            "want": 10000
+        },
+        {
+            "label": "7",
+            "input": "5000",
+            "want": 5000
+        },
+        {
+            "label": "8",
+            "input": "abc",
+            "want": 100
+        },
+        {
+            "label": "9",
+            "input": null,
+            "want": 100
+        },
+        {
+            "label": "10",
+            "input": true,
+            "want": 1
+        },
+        {
+            "label": "11",
+            "input": false,
+            "want": 100
+        },
+        {
+            "label": "12",
+            "input": 1.5,
+            "want": 100
+        },
+        {
+            "label": "13",
+            "input": 2.0,
+            "want": 2
+        },
+        {
+            "label": "14",
+            "input": " 7 ",
+            "want": 7
+        },
+        {
+            "label": "15",
+            "input": "+7",
+            "want": 7
+        },
+        {
+            "label": "16",
+            "input": "-2",
+            "want": 100
+        },
+        {
+            "label": "17",
+            "input": "",
+            "want": 100
+        },
+        {
+            "label": "18",
+            "input": "0",
+            "want": 0
+        },
+        {
+            "label": "19",
+            "input": "-1abc",
+            "want": 100
+        }
+    ],
+    "parse_log_timestamp": [
+        {
+            "label": "0",
+            "input": null,
+            "want": false
+        },
+        {
+            "label": "1",
+            "input": true,
+            "want": true
+        },
+        {
+            "label": "2",
+            "input": false,
+            "want": false
+        },
+        {
+            "label": "3",
+            "input": 1,
+            "want": true
+        },
+        {
+            "label": "4",
+            "input": 0,
+            "want": false
+        },
+        {
+            "label": "5",
+            "input": 2,
+            "want": false
+        },
+        {
+            "label": "6",
+            "input": "1",
+            "want": true
+        },
+        {
+            "label": "7",
+            "input": "0",
+            "want": false
+        },
+        {
+            "label": "8",
+            "input": "true",
+            "want": true
+        },
+        {
+            "label": "9",
+            "input": "TRUE",
+            "want": true
+        },
+        {
+            "label": "10",
+            "input": "True",
+            "want": true
+        },
+        {
+            "label": "11",
+            "input": "false",
+            "want": false
+        },
+        {
+            "label": "12",
+            "input": "on",
+            "want": true
+        },
+        {
+            "label": "13",
+            "input": "off",
+            "want": false
+        },
+        {
+            "label": "14",
+            "input": "yes",
+            "want": true
+        },
+        {
+            "label": "15",
+            "input": "no",
+            "want": false
+        },
+        {
+            "label": "16",
+            "input": "",
+            "want": false
+        },
+        {
+            "label": "17",
+            "input": "maybe",
+            "want": false
+        },
+        {
+            "label": "18",
+            "input": " true ",
+            "want": true
+        },
+        {
+            "label": "19",
+            "input": "y",
+            "want": false
+        },
+        {
+            "label": "20",
+            "input": "n",
+            "want": false
+        }
+    ],
+    "escape_env_variables": [
+        {
+            "input": "abc",
+            "want": "abc"
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "a\\b",
+            "want": "a\\\\b"
+        },
+        {
+            "input": "a\rb",
+            "want": "a\\rb"
+        },
+        {
+            "input": "a\tb",
+            "want": "a\\tb"
+        },
+        {
+            "input": "a\u000b",
+            "want": "a\u000b"
+        },
+        {
+            "input": "a\"b",
+            "want": "a\\\"b"
+        },
+        {
+            "input": "a'b",
+            "want": "a\\'b"
+        }
+    ],
+    "escape_dollar_sign": [
+        {
+            "input": "abc",
+            "want": "abc"
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "$HOME",
+            "want": "$$HOME"
+        },
+        {
+            "input": "a$$b",
+            "want": "a$$$$b"
+        },
+        {
+            "input": "${X}",
+            "want": "$${X}"
+        }
+    ],
+    "escape_bash_env": [
+        {
+            "input": null,
+            "want": "''"
+        },
+        {
+            "input": "",
+            "want": "''"
+        },
+        {
+            "input": "abc",
+            "want": "'abc'"
+        },
+        {
+            "input": "a'b",
+            "want": "'a'\\''b'"
+        },
+        {
+            "input": "a b",
+            "want": "'a b'"
+        },
+        {
+            "input": "a\nb",
+            "want": "'a\nb'"
+        }
+    ],
+    "escape_compose_env_file": [
+        {
+            "input": null,
+            "allowInterpolation": false,
+            "want": "\"\""
+        },
+        {
+            "input": null,
+            "allowInterpolation": true,
+            "want": "\"\""
+        },
+        {
+            "input": "",
+            "allowInterpolation": false,
+            "want": "\"\""
+        },
+        {
+            "input": "",
+            "allowInterpolation": true,
+            "want": "\"\""
+        },
+        {
+            "input": "abc",
+            "allowInterpolation": false,
+            "want": "\"abc\""
+        },
+        {
+            "input": "abc",
+            "allowInterpolation": true,
+            "want": "\"abc\""
+        },
+        {
+            "input": "a\"b",
+            "allowInterpolation": false,
+            "want": "\"a\\\"b\""
+        },
+        {
+            "input": "a\"b",
+            "allowInterpolation": true,
+            "want": "\"a\\\"b\""
+        },
+        {
+            "input": "a\\b",
+            "allowInterpolation": false,
+            "want": "\"a\\\\b\""
+        },
+        {
+            "input": "a\\b",
+            "allowInterpolation": true,
+            "want": "\"a\\\\b\""
+        },
+        {
+            "input": "$VAR",
+            "allowInterpolation": false,
+            "want": "\"\\$VAR\""
+        },
+        {
+            "input": "$VAR",
+            "allowInterpolation": true,
+            "want": "\"$VAR\""
+        },
+        {
+            "input": "${VAR}",
+            "allowInterpolation": false,
+            "want": "\"\\${VAR}\""
+        },
+        {
+            "input": "${VAR}",
+            "allowInterpolation": true,
+            "want": "\"${VAR}\""
+        },
+        {
+            "input": "a'b",
+            "allowInterpolation": false,
+            "want": "\"a'b\""
+        },
+        {
+            "input": "a'b",
+            "allowInterpolation": true,
+            "want": "\"a'b\""
+        }
+    ],
+    "escape_bash_double": [
+        {
+            "input": null,
+            "want": "\"\""
+        },
+        {
+            "input": "",
+            "want": "\"\""
+        },
+        {
+            "input": "abc",
+            "want": "\"abc\""
+        },
+        {
+            "input": "a\"b",
+            "want": "\"a\\\"b\""
+        },
+        {
+            "input": "a\\b",
+            "want": "\"a\\\\b\""
+        },
+        {
+            "input": "$VAR",
+            "want": "\"$VAR\""
+        },
+        {
+            "input": "${VAR}",
+            "want": "\"${VAR}\""
+        },
+        {
+            "input": "$1",
+            "want": "\"$1\""
+        },
+        {
+            "input": "$$",
+            "want": "\"\\$\\$\""
+        },
+        {
+            "input": "$&",
+            "want": "\"\\$&\""
+        },
+        {
+            "input": "`cmd`",
+            "want": "\"\\`cmd\\`\""
+        },
+        {
+            "input": "path\\to\\file",
+            "want": "\"path\\\\to\\\\file\""
+        },
+        {
+            "input": "\\$HOME",
+            "want": "\"\\\\$HOME\""
+        },
+        {
+            "input": "a$'b",
+            "want": "\"a\\$'b\""
+        },
+        {
+            "input": "a$%b",
+            "want": "\"a\\$%b\""
+        },
+        {
+            "input": "a$(id)",
+            "want": "\"a\\$(id)\""
+        }
+    ],
+    "inject_compose_flags": [
+        {
+            "command": "docker compose build",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose -f ./cid/docker-compose.yml --env-file .env build"
+        },
+        {
+            "command": "docker compose -f x build",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose --env-file .env -f x build"
+        },
+        {
+            "command": "docker compose --file=x up",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose --env-file .env --file=x up"
+        },
+        {
+            "command": "docker compose -fx up",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose -f ./cid/docker-compose.yml --env-file .env -fx up"
+        },
+        {
+            "command": "docker compose --env-file=.env up",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose -f ./cid/docker-compose.yml --env-file=.env up"
+        },
+        {
+            "command": "echo docker compose build",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "echo docker compose -f ./cid/docker-compose.yml --env-file .env build"
+        },
+        {
+            "command": "docker  compose build",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose -f ./cid/docker-compose.yml --env-file .env build"
+        },
+        {
+            "command": "docker-compose up",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker-compose up"
+        },
+        {
+            "command": "docker compose -fromx build",
+            "composePath": "./cid/docker-compose.yml",
+            "envPath": ".env",
+            "want": "docker compose -f ./cid/docker-compose.yml --env-file .env -fromx build"
+        }
+    ],
+    "inject_build_args": [
+        {
+            "command": "docker compose build",
+            "buildArgs": "--build-arg A --build-arg B",
+            "want": "docker compose build --build-arg A --build-arg B"
+        },
+        {
+            "command": "docker compose -f f.yml build --no-cache",
+            "buildArgs": "--build-arg A",
+            "want": "docker compose -f f.yml build --build-arg A --no-cache"
+        },
+        {
+            "command": "docker buildx build --platform linux/amd64",
+            "buildArgs": "--build-arg A",
+            "want": "docker buildx build --build-arg A --platform linux/amd64"
+        },
+        {
+            "command": "docker builder build",
+            "buildArgs": "--build-arg A",
+            "want": "docker builder build --build-arg A"
+        },
+        {
+            "command": "docker compose push",
+            "buildArgs": "--build-arg A",
+            "want": "docker compose push"
+        },
+        {
+            "command": "docker build",
+            "buildArgs": "--build-arg A",
+            "want": "docker build --build-arg A"
+        },
+        {
+            "command": "docker compose build && docker compose push",
+            "buildArgs": "--build-arg A",
+            "want": "docker compose build --build-arg A && docker compose push"
+        },
+        {
+            "command": "",
+            "buildArgs": "--build-arg A",
+            "want": ""
+        },
+        {
+            "command": "docker compose build",
+            "buildArgs": "",
+            "want": "docker compose build"
+        },
+        {
+            "command": "docker compose build",
+            "buildArgs": "0",
+            "want": "docker compose build"
+        },
+        {
+            "command": "docker compose buildx build",
+            "buildArgs": "--build-arg A",
+            "want": "docker compose buildx build --build-arg A"
+        }
+    ],
+    "railpack_builder_locked": [
+        {
+            "command": "docker compose build",
+            "want": "exec 9>/root/.docker/buildx/coolify-railpack.lock; if flock -s 9; then :; else exit $?; fi; docker compose build; status=$?; if flock -n -x 9; then DOCKER_CONFIG=/root/.docker docker buildx stop coolify-railpack >/dev/null 2>&1; fi; exit $status"
+        },
+        {
+            "command": "a'b && c",
+            "want": "exec 9>/root/.docker/buildx/coolify-railpack.lock; if flock -s 9; then :; else exit $?; fi; a'b && c; status=$?; if flock -n -x 9; then DOCKER_CONFIG=/root/.docker docker buildx stop coolify-railpack >/dev/null 2>&1; fi; exit $status"
+        }
+    ],
+    "railpack_builder_bootstrap": [
+        {
+            "want": "exec 8>/root/.docker/buildx/coolify-railpack-bootstrap.lock; flock -x 8; DOCKER_CONFIG=/root/.docker docker buildx inspect --bootstrap coolify-railpack >/dev/null 2>&1; flock -u 8"
+        }
+    ],
+    "railpack_builder_prune": [
+        {
+            "want": "if DOCKER_CONFIG=/root/.docker docker buildx inspect coolify-railpack >/dev/null 2>&1; then exec 8>/root/.docker/buildx/coolify-railpack-bootstrap.lock; flock -x 8; DOCKER_CONFIG=/root/.docker docker buildx inspect --bootstrap coolify-railpack >/dev/null 2>&1; flock -u 8; DOCKER_CONFIG=/root/.docker docker buildx prune --builder coolify-railpack -af; fi"
+        }
+    ],
+    "railpack_buildx_volume": [
+        {
+            "isDev": false,
+            "isLocalhost": false,
+            "want": "$HOME/.docker/buildx"
+        },
+        {
+            "isDev": true,
+            "isLocalhost": true,
+            "want": "coolify-buildx"
+        },
+        {
+            "isDev": true,
+            "isLocalhost": false,
+            "want": "$HOME/.docker/buildx"
+        },
+        {
+            "isDev": false,
+            "isLocalhost": true,
+            "want": "$HOME/.docker/buildx"
+        }
+    ],
+    "railpack_builder_helper": [
+        {
+            "volume": "$HOME/.docker/buildx",
+            "image": "helper:1",
+            "command": "docker build",
+            "want": "docker run --rm -v $HOME/.docker/buildx:/root/.docker/buildx -v /var/run/docker.sock:/var/run/docker.sock helper:1 bash -c 'exec 9>/root/.docker/buildx/coolify-railpack.lock; if flock -s 9; then :; else exit $?; fi; docker build; status=$?; if flock -n -x 9; then DOCKER_CONFIG=/root/.docker docker buildx stop coolify-railpack >/dev/null 2>&1; fi; exit $status' 2>/dev/null || true"
+        },
+        {
+            "volume": "coolify-buildx",
+            "image": "helper:2",
+            "command": "a'b",
+            "want": "docker run --rm -v coolify-buildx:/root/.docker/buildx -v /var/run/docker.sock:/var/run/docker.sock helper:2 bash -c 'exec 9>/root/.docker/buildx/coolify-railpack.lock; if flock -s 9; then :; else exit $?; fi; a'b; status=$?; if flock -n -x 9; then DOCKER_CONFIG=/root/.docker docker buildx stop coolify-railpack >/dev/null 2>&1; fi; exit $status' 2>/dev/null || true"
+        }
+    ],
+    "parse_container_json": [
+        {
+            "input": "",
+            "want": []
+        },
+        {
+            "input": "\n",
+            "want": []
+        },
+        {
+            "input": "   \n",
+            "want": []
+        },
+        {
+            "input": "{\"ID\":\"a\"}",
+            "want": [
+                {
+                    "ID": "a"
+                }
+            ]
+        },
+        {
+            "input": "{\"ID\":\"a\"}\n{\"ID\":\"b\"}",
+            "want": [
+                {
+                    "ID": "a"
+                },
+                {
+                    "ID": "b"
+                }
+            ]
+        },
+        {
+            "input": "0",
+            "want": []
+        },
+        {
+            "input": "{\"a\":1}\nnot json",
+            "want": []
+        },
+        {
+            "input": "{\"Name\":\"x\",\"Ports\":[{\"PublicPort\":80}]}",
+            "want": [
+                {
+                    "Name": "x",
+                    "Ports": [
+                        {
+                            "PublicPort": 80
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "parse_labels": [
+        {
+            "input": "a=b,c=d",
+            "want": {
+                "a": "b",
+                "c": "d"
+            }
+        },
+        {
+            "input": "a=b\nc=d",
+            "want": {
+                "a": "b"
+            }
+        },
+        {
+            "input": "a",
+            "want": {}
+        },
+        {
+            "input": "a=b=c",
+            "want": {
+                "a": "b=c"
+            }
+        },
+        {
+            "input": "=v",
+            "want": {
+                "": "v"
+            }
+        },
+        {
+            "input": "a=b,",
+            "want": {
+                "a": "b"
+            }
+        },
+        {
+            "input": "a=b, c=d",
+            "want": {
+                "a": "b",
+                " c": "d"
+            }
+        },
+        {
+            "input": "coolify.name=my app,coolify.managed=true",
+            "want": {
+                "coolify.name": "my app",
+                "coolify.managed": "true"
+            }
+        }
+    ],
+    "parse_env": [
+        {
+            "input": "",
+            "want": {}
+        },
+        {
+            "input": "not json",
+            "want": {}
+        },
+        {
+            "input": "[]",
+            "want": {}
+        },
+        {
+            "input": "[{\"Config\":{\"Env\":[\"A=1\",\"B=x=y\"]}}]",
+            "want": {
+                "A": "1",
+                "B": "x=y"
+            }
+        },
+        {
+            "input": "[{\"Config\":{}}]",
+            "want": {}
+        },
+        {
+            "input": "[{\"Config\":{\"Env\":[\"A=1\"]}},{\"Config\":{\"Env\":[\"B=2\"]}}]",
+            "want": {
+                "A": "1"
+            }
+        },
+        {
+            "input": "{\"Config\":{\"Env\":[\"A=1\"]}}",
+            "want": {}
+        }
+    ],
+    "compose_volume_targets": [
+        {
+            "input": [],
+            "want": []
+        },
+        {
+            "input": [
+                "/data"
+            ],
+            "want": [
+                "/data"
+            ]
+        },
+        {
+            "input": [
+                "vol:/data:ro"
+            ],
+            "want": [
+                "/data"
+            ]
+        },
+        {
+            "input": [
+                "${DATA:-/data}:/x"
+            ],
+            "want": [
+                "/x"
+            ]
+        },
+        {
+            "input": [
+                "a:b:c,ro"
+            ],
+            "want": null
+        },
+        {
+            "input": [
+                "/data/"
+            ],
+            "want": [
+                "/data"
+            ]
+        },
+        {
+            "input": [
+                "/"
+            ],
+            "want": [
+                "/"
+            ]
+        },
+        {
+            "input": [
+                "relative/path"
+            ],
+            "want": null
+        },
+        {
+            "input": [
+                {
+                    "target": "/var/lib",
+                    "source": "x"
+                }
+            ],
+            "want": [
+                "/var/lib"
+            ]
+        },
+        {
+            "input": [
+                {
+                    "target": "/a/"
+                }
+            ],
+            "want": [
+                "/a"
+            ]
+        },
+        {
+            "input": [
+                {
+                    "source": "x"
+                }
+            ],
+            "want": null
+        },
+        {
+            "input": [
+                "/data",
+                "bad"
+            ],
+            "want": null
+        },
+        {
+            "input": "notarray",
+            "want": []
+        },
+        {
+            "input": [
+                123
+            ],
+            "want": null
+        },
+        {
+            "input": [
+                null
+            ],
+            "want": null
+        },
+        {
+            "input": [
+                {
+                    "target": 5
+                }
+            ],
+            "want": null
+        }
+    ],
+    "compose_removed_volumes": [
+        {
+            "mounts": "{\"name\":\"/proj-db-1\",\"service\":\"db\",\"imageVolumes\":{\"/var/lib/postgresql/data\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"uuid_dbdata\",\"Destination\":\"/var/lib/postgresql/data\"},{\"Type\":\"bind\",\"Name\":\"\",\"Destination\":\"/data\"}]}\n{\"name\":\"/proj-app-1\",\"service\":\"app\",\"imageVolumes\":{\"/data\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"other_vol\",\"Destination\":\"/data\"}]}\nnot json\n{\"name\":\"/proj-x-1\",\"service\":\"missing\",\"imageVolumes\":{\"/x\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"uuid_x\",\"Destination\":\"/x\"}]}\n{\"name\":\"/proj-y-1\",\"service\":\"y\",\"imageVolumes\":{\"/y\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"uuid_y\",\"Destination\":\"/y\"}]}\n{\"name\":\"/proj-z-1\",\"service\":\"z\",\"imageVolumes\":{\"/z\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"uuid_z\",\"Destination\":\"/z/\"}]}",
+            "services": {
+                "db": {
+                    "volumes": []
+                },
+                "app": {
+                    "volumes": []
+                },
+                "y": {
+                    "volumes": [
+                        "${UNKNOWN}:/y"
+                    ]
+                },
+                "z": {
+                    "volumes": [
+                        "zdata:/z"
+                    ]
+                }
+            },
+            "uuid": "uuid",
+            "storage": [],
+            "want": {
+                "proj-db-1": "uuid_dbdata"
+            }
+        },
+        {
+            "mounts": "{\"name\":\"/p-db-1\",\"service\":\"db\",\"imageVolumes\":{\"/data\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"uuid_data\",\"Destination\":\"/data/\"}]}\r\n{\"name\":\"/p-db-2\",\"service\":\"db\",\"imageVolumes\":{\"/data\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"uuid_data\",\"Destination\":\"/data\"}]}\r\n{\"name\":\"/p-other-1\",\"service\":\"other\",\"imageVolumes\":{\"/data\":{}},\"mounts\":[{\"Type\":\"volume\",\"Name\":\"nodash_name\",\"Destination\":\"/data\"}]}",
+            "services": {
+                "db": {
+                    "volumes": []
+                }
+            },
+            "uuid": "uuid",
+            "storage": [
+                "uuid_data"
+            ],
+            "want": {}
+        }
+    ],
+    "dockerfile_port": [
+        {
+            "input": "",
+            "want": null
+        },
+        {
+            "input": "FROM x\nEXPOSE 3000",
+            "want": 3000
+        },
+        {
+            "input": "expose 80",
+            "want": null
+        },
+        {
+            "input": "  EXPOSE   8080/tcp  ",
+            "want": 8080
+        },
+        {
+            "input": "EXPOSE 0",
+            "want": 0
+        },
+        {
+            "input": "EXPOSE 00",
+            "want": 0
+        },
+        {
+            "input": "EXPOSE $PORT",
+            "want": 0
+        },
+        {
+            "input": "EXPOSE 80\nEXPOSE 90",
+            "want": 80
+        },
+        {
+            "input": "EXPOSE",
+            "want": 0
+        },
+        {
+            "input": "EXPOSE 27017 5432",
+            "want": 27017
+        },
+        {
+            "input": "\tEXPOSE\t5432",
+            "want": 5432
+        },
+        {
+            "input": "FROM x\nRUN echo EXPOSE 1",
+            "want": null
+        }
+    ],
+    "first_compose_port": [
+        {
+            "service": {
+                "expose": [
+                    8080
+                ]
+            },
+            "want": 8080
+        },
+        {
+            "service": {
+                "ports": [
+                    "8080:80"
+                ]
+            },
+            "want": 80
+        },
+        {
+            "service": {
+                "ports": [
+                    "127.0.0.1:5432:5432"
+                ]
+            },
+            "want": 5432
+        },
+        {
+            "service": {
+                "ports": [
+                    "80/udp",
+                    "8080:80/tcp"
+                ]
+            },
+            "want": 80
+        },
+        {
+            "service": {
+                "ports": [
+                    {
+                        "target": 3000,
+                        "published": 3000
+                    }
+                ]
+            },
+            "want": 3000
+        },
+        {
+            "service": {
+                "ports": [
+                    {
+                        "target": 3000,
+                        "protocol": "udp"
+                    },
+                    {
+                        "target": 3001,
+                        "protocol": "tcp"
+                    }
+                ]
+            },
+            "want": 3001
+        },
+        {
+            "service": {
+                "ports": [
+                    0,
+                    65536,
+                    65535
+                ]
+            },
+            "want": 65535
+        },
+        {
+            "service": {
+                "ports": [
+                    "$PORT",
+                    "abc:80"
+                ]
+            },
+            "want": 80
+        },
+        {
+            "service": {
+                "ports": [
+                    {
+                        "target": "8080"
+                    }
+                ]
+            },
+            "want": 8080
+        },
+        {
+            "service": {},
+            "want": null
+        }
+    ],
+    "compose_service_ports": [
+        {
+            "compose": null,
+            "service": "web",
+            "want": []
+        },
+        {
+            "compose": "",
+            "service": "web",
+            "want": []
+        },
+        {
+            "compose": "services: {}",
+            "service": "web",
+            "want": []
+        },
+        {
+            "compose": "services:\n  web:\n    ports:\n      - 8080:80\n      - 8443:443",
+            "service": "web",
+            "want": [
+                80,
+                443
+            ]
+        },
+        {
+            "compose": "services:\n  web:\n    expose:\n      - 3000\n    ports:\n      - '3001:3001'\n      - 3000",
+            "service": "web",
+            "want": [
+                3000,
+                3001
+            ]
+        },
+        {
+            "compose": "services:\n  web:\n    ports: '5000:5000'",
+            "service": "web",
+            "want": [
+                5000
+            ]
+        },
+        {
+            "compose": "services:\n  web:\n    ports:\n      - target: 7000\n        protocol: udp",
+            "service": "web",
+            "want": []
+        },
+        {
+            "compose": "not: [valid",
+            "service": "web",
+            "want": []
+        },
+        {
+            "compose": "services:\n  web:\n    image: nginx",
+            "service": "db",
+            "want": []
+        }
+    ],
+    "compose_service_port": [
+        {
+            "compose": null,
+            "service": "web",
+            "want": null
+        },
+        {
+            "compose": "services:\n  web:\n    ports:\n      - 8080:80\n      - 8443:443",
+            "service": "web",
+            "want": 80
+        },
+        {
+            "compose": "services:\n  web:\n    ports:\n      - target: 7000\n        protocol: udp",
+            "service": "web",
+            "want": null
+        },
+        {
+            "compose": "services:\n  web:\n    image: nginx",
+            "service": "db",
+            "want": null
+        }
+    ],
+    "strip_custom_fields": [
+        {
+            "input": {},
+            "want": {}
+        },
+        {
+            "input": {
+                "services": []
+            },
+            "want": {
+                "services": []
+            }
+        },
+        {
+            "input": {
+                "services": {
+                    "web": {
+                        "image": "nginx",
+                        "exclude_from_hc": true
+                    }
+                }
+            },
+            "want": {
+                "services": {
+                    "web": {
+                        "image": "nginx"
+                    }
+                }
+            }
+        },
+        {
+            "input": {
+                "services": {
+                    "web": {
+                        "volumes": [
+                            "db:/data",
+                            {
+                                "type": "bind",
+                                "source": "./x",
+                                "target": "/x",
+                                "content": "hello",
+                                "isDirectory": true,
+                                "is_directory": false
+                            }
+                        ]
+                    }
+                }
+            },
+            "want": {
+                "services": {
+                    "web": {
+                        "volumes": [
+                            "db:/data",
+                            {
+                                "type": "bind",
+                                "source": "./x",
+                                "target": "/x"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "input": {
+                "services": {
+                    "db": {
+                        "volumes": [
+                            "data:/var/lib/data"
+                        ]
+                    },
+                    "web": {
+                        "image": "nginx",
+                        "exclude_from_hc": false
+                    }
+                }
+            },
+            "want": {
+                "services": {
+                    "db": {
+                        "volumes": [
+                            "data:/var/lib/data"
+                        ]
+                    },
+                    "web": {
+                        "image": "nginx"
+                    }
+                }
+            }
+        }
+    ],
+    "docker_run_compose": [
+        {
+            "input": null,
+            "want": {}
+        },
+        {
+            "input": "",
+            "want": {}
+        },
+        {
+            "input": "--cap-add=NET_ADMIN --cap-add SYS_TIME",
+            "want": {
+                "cap_add": [
+                    "NET_ADMIN",
+                    "SYS_TIME"
+                ]
+            }
+        },
+        {
+            "input": "--cap-drop ALL",
+            "want": {
+                "cap_drop": [
+                    "ALL"
+                ]
+            }
+        },
+        {
+            "input": "--privileged",
+            "want": {
+                "privileged": true
+            }
+        },
+        {
+            "input": "--privileged=false",
+            "want": {
+                "privileged": false
+            }
+        },
+        {
+            "input": "--init",
+            "want": {
+                "init": true
+            }
+        },
+        {
+            "input": "--init=false --read-only",
+            "want": {
+                "init": false,
+                "read_only": true
+            }
+        },
+        {
+            "input": "--pids-limit 100",
+            "want": {
+                "pids_limit": 100
+            }
+        },
+        {
+            "input": "--pids-limit -1",
+            "want": {
+                "pids_limit": -1
+            }
+        },
+        {
+            "input": "--shm-size=1g --hostname foo --runtime nvidia",
+            "want": {
+                "shm_size": "1g",
+                "hostname": "foo",
+                "runtime": "nvidia"
+            }
+        },
+        {
+            "input": "--add-host a:1.2.3.4 --add-host b:::1",
+            "want": {
+                "extra_hosts": [
+                    "a:1.2.3.4",
+                    "b:::1"
+                ]
+            }
+        },
+        {
+            "input": "--ulimit nofile=1024:2048 --ulimit nproc=100",
+            "want": {
+                "ulimits": {
+                    "nofile": {
+                        "soft": "1024",
+                        "hard": "2048"
+                    },
+                    "nproc": "100"
+                }
+            }
+        },
+        {
+            "input": "--gpus all",
+            "want": {
+                "deploy": {
+                    "resources": {
+                        "reservations": {
+                            "devices": [
+                                {
+                                    "driver": "nvidia",
+                                    "capabilities": [
+                                        "gpu"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "input": "--gpus 2",
+            "want": {
+                "deploy": {
+                    "resources": {
+                        "reservations": {
+                            "devices": [
+                                {
+                                    "driver": "nvidia",
+                                    "capabilities": [
+                                        "gpu"
+                                    ],
+                                    "count": 2
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "input": "--gpus \"device=0,1\"",
+            "want": {
+                "deploy": {
+                    "resources": {
+                        "reservations": {
+                            "devices": [
+                                {
+                                    "driver": "nvidia",
+                                    "capabilities": [
+                                        "gpu"
+                                    ],
+                                    "device_ids": [
+                                        "0",
+                                        "1"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "input": "--entrypoint \"/bin/sh\"",
+            "want": {
+                "entrypoint": "/bin/sh"
+            }
+        },
+        {
+            "input": "--entrypoint /bin/sh",
+            "want": {
+                "entrypoint": "/bin/sh"
+            }
+        },
+        {
+            "input": "--entrypoint \"python -c \\\"print('hi')\\\"\"",
+            "want": {
+                "entrypoint": "python -c \"print('hi')\""
+            }
+        },
+        {
+            "input": "--security-opt seccomp=/etc/profile.json --security-opt no-new-privileges",
+            "want": {
+                "security_opt": [
+                    "seccomp=/etc/profile.json",
+                    "no-new-privileges"
+                ]
+            }
+        },
+        {
+            "input": "--sysctl net.ipv4.ip_forward=1",
+            "want": {
+                "sysctls": [
+                    "net.ipv4.ip_forward=1"
+                ]
+            }
+        },
+        {
+            "input": "--device /dev/fuse",
+            "want": {
+                "devices": [
+                    "/dev/fuse"
+                ]
+            }
+        },
+        {
+            "input": "--tmpfs /tmp:rw",
+            "want": {
+                "tmpfs": [
+                    "/tmp:rw"
+                ]
+            }
+        },
+        {
+            "input": "-it",
+            "want": {
+                "stdin_open": true,
+                "tty": true
+            }
+        },
+        {
+            "input": "-dit",
+            "want": {
+                "stdin_open": true,
+                "tty": true
+            }
+        },
+        {
+            "input": "--interactive --tty",
+            "want": {
+                "stdin_open": true,
+                "tty": true
+            }
+        },
+        {
+            "input": "--network host",
+            "want": {}
+        },
+        {
+            "input": "--hostname=myhost",
+            "want": {
+                "hostname": "myhost"
+            }
+        },
+        {
+            "input": "--dns 8.8.8.8 --dns 1.1.1.1",
+            "want": {
+                "dns": [
+                    "8.8.8.8",
+                    "1.1.1.1"
+                ]
+            }
+        },
+        {
+            "input": "--ip 10.0.0.5 --ip6 ::1",
+            "want": {
+                "ip": [
+                    "10.0.0.5"
+                ],
+                "ip6": [
+                    "::1"
+                ]
+            }
+        },
+        {
+            "input": "--memory 1g --cpus 2",
+            "want": {}
+        },
+        {
+            "input": "--cap-add \"NET_ADMIN\"",
+            "want": {
+                "cap_add": [
+                    "NET_ADMIN"
+                ]
+            }
+        },
+        {
+            "input": "--env \"A=b c\" --network=host",
+            "want": {}
+        }
+    ],
+    "unsupported_run_options": [
+        {
+            "input": null,
+            "want": []
+        },
+        {
+            "input": "",
+            "want": []
+        },
+        {
+            "input": "--cap-add=NET_ADMIN --cap-add SYS_TIME",
+            "want": []
+        },
+        {
+            "input": "--cap-drop ALL",
+            "want": []
+        },
+        {
+            "input": "--privileged",
+            "want": []
+        },
+        {
+            "input": "--privileged=false",
+            "want": []
+        },
+        {
+            "input": "--init",
+            "want": []
+        },
+        {
+            "input": "--init=false --read-only",
+            "want": []
+        },
+        {
+            "input": "--pids-limit 100",
+            "want": []
+        },
+        {
+            "input": "--pids-limit -1",
+            "want": []
+        },
+        {
+            "input": "--shm-size=1g --hostname foo --runtime nvidia",
+            "want": []
+        },
+        {
+            "input": "--add-host a:1.2.3.4 --add-host b:::1",
+            "want": []
+        },
+        {
+            "input": "--ulimit nofile=1024:2048 --ulimit nproc=100",
+            "want": []
+        },
+        {
+            "input": "--gpus all",
+            "want": []
+        },
+        {
+            "input": "--gpus 2",
+            "want": []
+        },
+        {
+            "input": "--gpus \"device=0,1\"",
+            "want": []
+        },
+        {
+            "input": "--entrypoint \"/bin/sh\"",
+            "want": []
+        },
+        {
+            "input": "--entrypoint /bin/sh",
+            "want": []
+        },
+        {
+            "input": "--entrypoint \"python -c \\\"print('hi')\\\"\"",
+            "want": []
+        },
+        {
+            "input": "--security-opt seccomp=/etc/profile.json --security-opt no-new-privileges",
+            "want": []
+        },
+        {
+            "input": "--sysctl net.ipv4.ip_forward=1",
+            "want": []
+        },
+        {
+            "input": "--device /dev/fuse",
+            "want": []
+        },
+        {
+            "input": "--tmpfs /tmp:rw",
+            "want": []
+        },
+        {
+            "input": "-it",
+            "want": []
+        },
+        {
+            "input": "-dit",
+            "want": []
+        },
+        {
+            "input": "--interactive --tty",
+            "want": []
+        },
+        {
+            "input": "--network host",
+            "want": [
+                "--network"
+            ]
+        },
+        {
+            "input": "--hostname=myhost",
+            "want": []
+        },
+        {
+            "input": "--dns 8.8.8.8 --dns 1.1.1.1",
+            "want": []
+        },
+        {
+            "input": "--ip 10.0.0.5 --ip6 ::1",
+            "want": []
+        },
+        {
+            "input": "--memory 1g --cpus 2",
+            "want": [
+                "--memory",
+                "--cpus"
+            ]
+        },
+        {
+            "input": "--cap-add \"NET_ADMIN\"",
+            "want": []
+        },
+        {
+            "input": "--env \"A=b c\" --network=host",
+            "want": [
+                "--env",
+                "--network"
+            ]
+        }
+    ],
+    "seccomp_mount_flags": [
+        {
+            "input": null,
+            "want": ""
+        },
+        {
+            "input": "",
+            "want": ""
+        },
+        {
+            "input": "--security-opt seccomp=/etc/x.json",
+            "want": "--mount 'type=bind,source=/etc/x.json,target=/etc/x.json,readonly'"
+        },
+        {
+            "input": "--security-opt seccomp=/etc/../secret.json",
+            "want": ""
+        },
+        {
+            "input": "--security-opt seccomp=relative.json",
+            "want": ""
+        },
+        {
+            "input": "--security-opt seccomp:/etc/a.json --security-opt seccomp=/etc/b.json",
+            "want": "--mount 'type=bind,source=/etc/a.json,target=/etc/a.json,readonly' --mount 'type=bind,source=/etc/b.json,target=/etc/b.json,readonly'"
+        },
+        {
+            "input": "--security-opt seccomp=/etc/a b.json",
+            "want": "--mount 'type=bind,source=/etc/a,target=/etc/a,readonly'"
+        }
+    ],
+    "container_owner_uuid": [
+        {
+            "labels": {
+                "coolify.applicationUuid": "uuid-1"
+            },
+            "type": "application",
+            "want": "uuid-1"
+        },
+        {
+            "labels": {
+                "coolify.applicationId": "5",
+                "com.docker.compose.project": "proj-uuid"
+            },
+            "type": "application",
+            "want": "proj-uuid"
+        },
+        {
+            "labels": {
+                "coolify.applicationId": "5",
+                "com.docker.stack.namespace": "stack-uuid"
+            },
+            "type": "application",
+            "want": "stack-uuid"
+        },
+        {
+            "labels": {
+                "coolify.applicationUuid": "",
+                "coolify.applicationId": "5"
+            },
+            "type": "application",
+            "want": null
+        },
+        {
+            "labels": {
+                "coolify.applicationUuid": "   "
+            },
+            "type": "application",
+            "want": null
+        },
+        {
+            "labels": {
+                "coolify.applicationId": "5"
+            },
+            "type": "application",
+            "want": null
+        },
+        {
+            "labels": {
+                "coolify.serviceUuid": "svc-uuid"
+            },
+            "type": "service",
+            "want": "svc-uuid"
+        },
+        {
+            "labels": {
+                "coolify.databaseUuid": "db-uuid"
+            },
+            "type": "database",
+            "want": "db-uuid"
+        },
+        {
+            "labels": {},
+            "type": "application",
+            "want": null
+        }
+    ],
+    "is_container_of_type": [
+        {
+            "labels": {
+                "coolify.applicationUuid": "u"
+            },
+            "type": "application",
+            "want": true
+        },
+        {
+            "labels": {
+                "coolify.applicationId": "5"
+            },
+            "type": "application",
+            "want": true
+        },
+        {
+            "labels": {
+                "coolify.applicationUuid": ""
+            },
+            "type": "application",
+            "want": false
+        },
+        {
+            "labels": {
+                "coolify.serviceId": "5"
+            },
+            "type": "service",
+            "want": true
+        },
+        {
+            "labels": {
+                "coolify.databaseUuid": "u"
+            },
+            "type": "database",
+            "want": true
+        },
+        {
+            "labels": {},
+            "type": "database",
+            "want": false
+        }
+    ],
+    "docker_ps_by_owner": [
+        {
+            "type": "application",
+            "uuid": "uuid-1",
+            "extraFilters": [],
+            "format": "{{json .}}",
+            "all": true,
+            "legacyFilters": null,
+            "want": [
+                "docker ps -a --filter 'label=coolify.applicationUuid=uuid-1' --format '{{json .}}'",
+                "docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=uuid-1' --format '{{json .}}'",
+                "docker ps -a --filter 'label=coolify.applicationId' --filter 'name=uuid-1' --format '{{json .}}'"
+            ]
+        },
+        {
+            "type": "service",
+            "uuid": "uuid-2",
+            "extraFilters": [
+                "label=coolify.pullRequestId=0"
+            ],
+            "format": "{{json .}}",
+            "all": false,
+            "legacyFilters": null,
+            "want": [
+                "docker ps --filter 'label=coolify.serviceUuid=uuid-2' --filter 'label=coolify.pullRequestId=0' --format '{{json .}}'",
+                "docker ps --filter 'label=coolify.serviceId' --filter 'label=com.docker.compose.project=uuid-2' --filter 'label=coolify.pullRequestId=0' --format '{{json .}}'"
+            ]
+        },
+        {
+            "type": "database",
+            "uuid": "uuid-3",
+            "extraFilters": [],
+            "format": "{{.ID}}",
+            "all": true,
+            "legacyFilters": [],
+            "want": [
+                "docker ps -a --filter 'label=coolify.databaseUuid=uuid-3' --format '{{.ID}}'",
+                "docker ps -a --filter 'label=coolify.databaseId' --filter 'label=com.docker.compose.project=uuid-3' --format '{{.ID}}'"
+            ]
+        },
+        {
+            "type": "application",
+            "uuid": "a b",
+            "extraFilters": [
+                "label=x=y z"
+            ],
+            "format": "{{json .}}",
+            "all": true,
+            "legacyFilters": [
+                "label=legacy"
+            ],
+            "want": [
+                "docker ps -a --filter 'label=coolify.applicationUuid=a b' --filter 'label=x=y z' --format '{{json .}}'",
+                "docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=a b' --filter 'label=legacy' --format '{{json .}}'",
+                "docker ps -a --filter 'label=coolify.applicationId' --filter 'name=a b' --filter 'label=legacy' --format '{{json .}}'"
+            ]
+        }
+    ],
+    "container_ids_by_owner": [
+        {
+            "type": "application",
+            "uuid": "uuid-1",
+            "extraFilters": [],
+            "all": true,
+            "legacyFilters": null,
+            "want": "container_ids=$({ docker ps -a --filter 'label=coolify.applicationUuid=uuid-1' --format '{{.ID}}'; docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=uuid-1' --format '{{.ID}}'; docker ps -a --filter 'label=coolify.applicationId' --filter 'name=uuid-1' --format '{{.ID}}'; } | sort -u)"
+        },
+        {
+            "type": "service",
+            "uuid": "uuid-2",
+            "extraFilters": [
+                "label=x"
+            ],
+            "all": false,
+            "legacyFilters": [],
+            "want": "container_ids=$({ docker ps --filter 'label=coolify.serviceUuid=uuid-2' --filter 'label=x' --format '{{.ID}}'; docker ps --filter 'label=coolify.serviceId' --filter 'label=com.docker.compose.project=uuid-2' --format '{{.ID}}'; } | sort -u)"
+        },
+        {
+            "type": "database",
+            "uuid": "uuid-3",
+            "extraFilters": [],
+            "all": true,
+            "legacyFilters": [
+                "label=legacy"
+            ],
+            "want": "container_ids=$({ docker ps -a --filter 'label=coolify.databaseUuid=uuid-3' --format '{{.ID}}'; docker ps -a --filter 'label=coolify.databaseId' --filter 'label=com.docker.compose.project=uuid-3' --filter 'label=legacy' --format '{{.ID}}'; } | sort -u)"
+        }
+    ],
+    "filter_sub_containers": [
+        {
+            "containers": [
+                {
+                    "ID": "a",
+                    "Labels": "coolify.name=web,coolify.managed=true"
+                },
+                {
+                    "ID": "b",
+                    "Labels": {
+                        "coolify.name": "db"
+                    }
+                },
+                {
+                    "ID": "c",
+                    "Labels": "coolify.name=web"
+                },
+                {
+                    "ID": "d"
+                },
+                {
+                    "ID": "e",
+                    "Labels": "coolify.name=web2"
+                }
+            ],
+            "name": "web",
+            "want": [
+                {
+                    "ID": "a",
+                    "Labels": "coolify.name=web,coolify.managed=true"
+                },
+                {
+                    "ID": "c",
+                    "Labels": "coolify.name=web"
+                }
+            ]
+        },
+        {
+            "containers": [
+                {
+                    "ID": "a",
+                    "Labels": "coolify.name=web,coolify.managed=true"
+                },
+                {
+                    "ID": "b",
+                    "Labels": {
+                        "coolify.name": "db"
+                    }
+                },
+                {
+                    "ID": "c",
+                    "Labels": "coolify.name=web"
+                },
+                {
+                    "ID": "d"
+                },
+                {
+                    "ID": "e",
+                    "Labels": "coolify.name=web2"
+                }
+            ],
+            "name": "db",
+            "want": [
+                {
+                    "ID": "b",
+                    "Labels": {
+                        "coolify.name": "db"
+                    }
+                }
+            ]
+        },
+        {
+            "containers": [
+                {
+                    "ID": "a",
+                    "Labels": "coolify.name=web,coolify.managed=true"
+                },
+                {
+                    "ID": "b",
+                    "Labels": {
+                        "coolify.name": "db"
+                    }
+                },
+                {
+                    "ID": "c",
+                    "Labels": "coolify.name=web"
+                },
+                {
+                    "ID": "d"
+                },
+                {
+                    "ID": "e",
+                    "Labels": "coolify.name=web2"
+                }
+            ],
+            "name": "missing",
+            "want": []
+        }
+    ],
+    "select_serving_container": [
+        {
+            "containers": [
+                {
+                    "State": "running",
+                    "Status": "Up 2 minutes (healthy)",
+                    "CreatedAt": "2024-01-02 03:04:05 +0000 UTC"
+                },
+                {
+                    "State": "running",
+                    "Status": "Up 1 minute (health: starting)",
+                    "CreatedAt": "2024-01-02 04:04:05 +0000 UTC"
+                },
+                {
+                    "State": "exited",
+                    "Status": "Exited (0)",
+                    "CreatedAt": "2024-01-02 05:04:05 +0000 UTC"
+                }
+            ],
+            "want": {
+                "State": "running",
+                "Status": "Up 2 minutes (healthy)",
+                "CreatedAt": "2024-01-02 03:04:05 +0000 UTC"
+            }
+        },
+        {
+            "containers": [
+                {
+                    "State": "running",
+                    "Status": "Up 2 minutes",
+                    "CreatedAt": "2024-01-02 03:04:05 +0000 UTC"
+                },
+                {
+                    "State": "running",
+                    "Status": "Up 3 minutes",
+                    "CreatedAt": "2024-01-02 04:04:05 +0000 UTC"
+                }
+            ],
+            "want": {
+                "State": "running",
+                "Status": "Up 3 minutes",
+                "CreatedAt": "2024-01-02 04:04:05 +0000 UTC"
+            }
+        },
+        {
+            "containers": [
+                {
+                    "State": "running",
+                    "Status": "Up (unhealthy)",
+                    "CreatedAt": "2024-01-02 05:04:05 +0000 UTC"
+                },
+                {
+                    "State": "running",
+                    "Status": "Up",
+                    "CreatedAt": "2024-01-02 04:04:05 +0000 UTC"
+                }
+            ],
+            "want": {
+                "State": "running",
+                "Status": "Up",
+                "CreatedAt": "2024-01-02 04:04:05 +0000 UTC"
+            }
+        },
+        {
+            "containers": [
+                {
+                    "State": "running",
+                    "Status": "Up",
+                    "CreatedAt": "not a date"
+                }
+            ],
+            "want": {
+                "State": "running",
+                "Status": "Up",
+                "CreatedAt": "not a date"
+            }
+        },
+        {
+            "containers": [
+                {
+                    "State": "exited"
+                }
+            ],
+            "want": null
+        },
+        {
+            "containers": [],
+            "want": null
+        }
+    ],
+    "generated_container_name": [
+        {
+            "consistent": false,
+            "customInternalName": null,
+            "customPrefix": null,
+            "pullRequestId": 0,
+            "want": "app-uuid-20240506T070809"
+        },
+        {
+            "consistent": true,
+            "customInternalName": "custom-internal",
+            "customPrefix": "custom-prefix",
+            "pullRequestId": 0,
+            "want": "custom-internal"
+        },
+        {
+            "consistent": true,
+            "customInternalName": null,
+            "customPrefix": null,
+            "pullRequestId": 0,
+            "want": "app-uuid"
+        },
+        {
+            "consistent": false,
+            "customInternalName": null,
+            "customPrefix": "prefix",
+            "pullRequestId": 12,
+            "want": "app-uuid-pr-12"
+        },
+        {
+            "consistent": true,
+            "customInternalName": "",
+            "customPrefix": "prefix",
+            "pullRequestId": 7,
+            "want": "app-uuid-pr-7"
+        }
+    ],
+    "is_generated_container_name": [
+        {
+            "input": "app-20240102T030405",
+            "want": true
+        },
+        {
+            "input": "app-202401020304",
+            "want": true
+        },
+        {
+            "input": "app-2024",
+            "want": false
+        },
+        {
+            "input": "app-20240102T03040",
+            "want": false
+        },
+        {
+            "input": "x-1234567890123",
+            "want": false
+        },
+        {
+            "input": "-20240102T030405",
+            "want": true
+        },
+        {
+            "input": "20240102T030405",
+            "want": false
+        },
+        {
+            "input": "",
+            "want": false
+        }
+    ],
+    "is_database_image": [
+        {
+            "image": null,
+            "serviceConfig": null,
+            "want": false
+        },
+        {
+            "image": "postgres",
+            "serviceConfig": null,
+            "want": true
+        },
+        {
+            "image": "docker.io/library/postgres:16",
+            "serviceConfig": null,
+            "want": true
+        },
+        {
+            "image": "postgres:16-alpine",
+            "serviceConfig": null,
+            "want": true
+        },
+        {
+            "image": "ghcr.io/postgrest/postgrest",
+            "serviceConfig": null,
+            "want": false
+        },
+        {
+            "image": "postgrest/postgrest",
+            "serviceConfig": null,
+            "want": false
+        },
+        {
+            "image": "supertokens/supertokens-postgresql",
+            "serviceConfig": {
+                "ports": [
+                    "3567:3567"
+                ]
+            },
+            "want": false
+        },
+        {
+            "image": "supertokens/supertokens-postgresql",
+            "serviceConfig": {
+                "environment": [
+                    "POSTGRES_PASSWORD=x"
+                ],
+                "ports": [
+                    "5432:5432"
+                ]
+            },
+            "want": false
+        },
+        {
+            "image": "mysql",
+            "serviceConfig": {
+                "depends_on": {
+                    "db": {
+                        "condition": "service_started"
+                    }
+                }
+            },
+            "want": true
+        },
+        {
+            "image": "redis",
+            "serviceConfig": {
+                "healthcheck": {
+                    "test": [
+                        "CMD",
+                        "curl",
+                        "-f",
+                        "http://localhost"
+                    ]
+                }
+            },
+            "want": false
+        },
+        {
+            "image": "redis",
+            "serviceConfig": {
+                "healthcheck": {
+                    "test": [
+                        "CMD",
+                        "redis-cli",
+                        "ping"
+                    ]
+                },
+                "ports": [
+                    "6379:6379"
+                ]
+            },
+            "want": true
+        },
+        {
+            "image": "myapp",
+            "serviceConfig": null,
+            "want": false
+        },
+        {
+            "image": "supabase/postgres",
+            "serviceConfig": {
+                "environment": [
+                    "APP_NAME=x"
+                ],
+                "depends_on": {
+                    "db": []
+                }
+            },
+            "want": true
+        },
+        {
+            "image": "timescaledb/timescaledb",
+            "serviceConfig": null,
+            "want": true
+        },
+        {
+            "image": "influxdb:1.8",
+            "serviceConfig": null,
+            "want": true
+        },
+        {
+            "image": "node:20",
+            "serviceConfig": {
+                "ports": [
+                    "3306:3306"
+                ]
+            },
+            "want": false
+        },
+        {
+            "image": "postgres",
+            "serviceConfig": {
+                "environment": [
+                    "SERVICE_FQDN_POSTGRES=db"
+                ],
+                "depends_on": {
+                    "postgres": []
+                }
+            },
+            "want": false
+        }
+    ]
+}
