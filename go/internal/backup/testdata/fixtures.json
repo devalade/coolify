@@ -1,0 +1,1051 @@
+{
+    "compression": [
+        {
+            "configured": null,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": "",
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 0,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 25,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 50,
+            "want_percentage": 50,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 50 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 75,
+            "want_percentage": 75,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 75 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 100,
+            "want_percentage": 100,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 100 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": "50",
+            "want_percentage": 50,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 50 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": " 75 ",
+            "want_percentage": 75,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 75 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": "abc",
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 24,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 101,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": -25,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        },
+        {
+            "configured": 1000,
+            "want_percentage": 25,
+            "want_command": "if command -v pigz >/dev/null 2>&1; then printf 'pigz -3 -p %s' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf 'gzip -3'; fi"
+        }
+    ],
+    "extensions": [
+        {
+            "name": "backup.sql",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.SQL",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.sql.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.zip",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.tar",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.tar.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.tgz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.dump",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.bak",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.bson",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.bson.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.archive",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.archive.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.bz2",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.xz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.dmp",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.db",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.db.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.sqlite",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.sqlite.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.sqlite3",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.sqlite3.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.php.bak",
+            "want_allowed": false
+        },
+        {
+            "name": "backup.php.sql",
+            "want_allowed": false
+        },
+        {
+            "name": "backup.sh.gz",
+            "want_allowed": false
+        },
+        {
+            "name": "backup.sql.exe",
+            "want_allowed": false
+        },
+        {
+            "name": "backup.sql.gz.exe",
+            "want_allowed": false
+        },
+        {
+            "name": "backup",
+            "want_allowed": false
+        },
+        {
+            "name": "",
+            "want_allowed": false
+        },
+        {
+            "name": ".sql",
+            "want_allowed": false
+        },
+        {
+            "name": ".backup.sql",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.tar.GZ",
+            "want_allowed": true
+        },
+        {
+            "name": "my.backup.tar.gz",
+            "want_allowed": true
+        },
+        {
+            "name": "backup.txt",
+            "want_allowed": false
+        },
+        {
+            "name": "backup.js",
+            "want_allowed": false
+        }
+    ],
+    "uploads": [
+        {
+            "name": "backup.sql",
+            "content": "U0VMRUNUIDE7Cg==",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.sql",
+            "content": "AAFiaW5hcnk=",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.sql.gz",
+            "content": "H4sIAHJlc3Q=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.sql.gz",
+            "content": "U0VMRUNUIDE7",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.zip",
+            "content": "UEsDBHJlc3Q=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.zip",
+            "content": "UEsFBnJlc3Q=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.zip",
+            "content": "bm90IGEgemlw",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.tar",
+            "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1c3RhcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.tar",
+            "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.dump",
+            "content": "UEdETVByZXN0",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.bak",
+            "content": "cGxhaW4gdGV4dAo=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.bak",
+            "content": "AGJpbmFyeQ==",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.bson",
+            "content": "FAAAAHh4eHh4eHh4eHh4eHh4eHg=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.bson",
+            "content": "ZAAAAHh4eHh4eA==",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.bson",
+            "content": "BAAAAHh4eHh4eA==",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.bson",
+            "content": "YWJj",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.db",
+            "content": "U1FMaXRlIGZvcm1hdCAzAHJlc3Q=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.sqlite",
+            "content": "bm90IHNxbGl0ZQ==",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.bz2",
+            "content": "QlpoOXJlc3Q=",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.xz",
+            "content": "/Td6WFoAcmVzdA==",
+            "max_bytes": 1024,
+            "want": true
+        },
+        {
+            "name": "backup.sql",
+            "content": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQ==",
+            "max_bytes": 10,
+            "want": false
+        },
+        {
+            "name": "backup.php.bak",
+            "content": "U0VMRUNUIDE7Cg==",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.sh.gz",
+            "content": "H4tyZXN0",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup.txt",
+            "content": "dGV4dA==",
+            "max_bytes": 1024,
+            "want": false
+        },
+        {
+            "name": "backup",
+            "content": "dGV4dA==",
+            "max_bytes": 1024,
+            "want": false
+        }
+    ],
+    "sql_contains": [
+        {
+            "sql": "SELECT 1;\n",
+            "want": false
+        },
+        {
+            "sql": "INSERT INTO notes VALUES ('how to program');",
+            "want": true
+        },
+        {
+            "sql": "COPY t FROM stdin;\n1\thow to program\n\\.\n",
+            "want": false
+        },
+        {
+            "sql": "COPY t FROM stdin;\n1\t\\.\n\\.\n2\tto program\n",
+            "want": true
+        },
+        {
+            "sql": "\\! id\n",
+            "want": true
+        },
+        {
+            "sql": "SELECT 1;\n\\! id\n",
+            "want": true
+        },
+        {
+            "sql": "\\\\! no\n",
+            "want": false
+        },
+        {
+            "sql": "\\\\\\! yes\n",
+            "want": true
+        },
+        {
+            "sql": "\\o /tmp/out | sh\n",
+            "want": true
+        },
+        {
+            "sql": "\\o /tmp/out\n",
+            "want": false
+        },
+        {
+            "sql": "\\copy t from program 'id'\n",
+            "want": true
+        },
+        {
+            "sql": "\\copy t from 'file'\n",
+            "want": false
+        },
+        {
+            "sql": "\\setenv FOO bar\n",
+            "want": true
+        },
+        {
+            "sql": "\\e\n",
+            "want": true
+        },
+        {
+            "sql": "\\i file.sql\n",
+            "want": true
+        },
+        {
+            "sql": "\\include_relative x\n",
+            "want": true
+        },
+        {
+            "sql": "SELECT 'to' 'program';",
+            "want": false
+        },
+        {
+            "sql": "SELECT * FROM program;",
+            "want": true
+        },
+        {
+            "sql": "SELECT * FROM /* x */ program;",
+            "want": true
+        },
+        {
+            "sql": "SELECT * FROM -- x\n program;",
+            "want": true
+        },
+        {
+            "sql": "SELECT * FROM --x\nprogram;",
+            "want": true
+        },
+        {
+            "sql": "-- to program\nSELECT 1;",
+            "want": true
+        },
+        {
+            "sql": "lo_import('/tmp/x');",
+            "want": true
+        },
+        {
+            "sql": "lo_export('/tmp/x');",
+            "want": true
+        },
+        {
+            "sql": "ALTER SYSTEM SET x = 1;",
+            "want": true
+        },
+        {
+            "sql": "ALTER TABLE x SET y;",
+            "want": false
+        },
+        {
+            "sql": "PGDMPrest",
+            "want": false
+        },
+        {
+            "sql": "\\w /tmp/x `id`\n",
+            "want": true
+        },
+        {
+            "sql": "COPY t FROM stdin;\n\\! boom\n\\.\nSELECT 1;",
+            "want": false
+        },
+        {
+            "sql": "copy t to program 'x';",
+            "want": true
+        },
+        {
+            "sql": "COPY t FROM stdin;\n1\n",
+            "want": false
+        },
+        {
+            "sql": "\\gx | cat\n",
+            "want": true
+        },
+        {
+            "sql": "\\write /tmp/x | cat\n",
+            "want": true
+        },
+        {
+            "sql": "SELECT * FROM\tprogram;",
+            "want": true
+        },
+        {
+            "sql": "SELECT * FROM to program;",
+            "want": true
+        },
+        {
+            "sql": "ALTER SYSTEM RESET x;",
+            "want": true
+        },
+        {
+            "sql": "ALTER  SYSTEM\n\n\rSET x = 1;",
+            "want": true
+        },
+        {
+            "sql": "SELECT 1 FROM x TO program;",
+            "want": true
+        },
+        {
+            "sql": "SELECT 1 FROM nonexistent;",
+            "want": false
+        },
+        {
+            "sql": "\\out /tmp/x | cat\n",
+            "want": true
+        },
+        {
+            "sql": "\\!id\n",
+            "want": true
+        },
+        {
+            "sql": "\\!",
+            "want": true
+        },
+        {
+            "sql": "\\copy t TO stdout;",
+            "want": false
+        },
+        {
+            "sql": "\\pset format unaligned",
+            "want": false
+        }
+    ],
+    "sql_files": [
+        {
+            "name": "backup.sql",
+            "content": "U0VMRUNUIDE7Cg==",
+            "gzip": false,
+            "want": false
+        },
+        {
+            "name": "backup.sql",
+            "content": "U0VMRUNUICogRlJPTSBgeGA7Cg==",
+            "gzip": false,
+            "want": false
+        },
+        {
+            "name": "backup.sql",
+            "content": "RlJPTSBQUk9HUkFNICdpZCc7Cg==",
+            "gzip": false,
+            "want": true
+        },
+        {
+            "name": "backup.sql.gz",
+            "content": "H4sIAAAAAAAAE3ML8vdVCAjydw9y9FVQz0xRt+YCAM1hzY4TAAAA",
+            "gzip": true,
+            "want": true
+        },
+        {
+            "name": "backup.sql.gz",
+            "content": "H4sIAAAAAAAAE3P2D4hUKFFwC/L3VSguScnMs+Yy5MzIL1coyVcoKMpPL0rM5YrR4wIATVL9WycAAAA=",
+            "gzip": true,
+            "want": false
+        },
+        {
+            "name": "backup.sql",
+            "content": "Q09QWSB0IEZST00gc3RkaW47CjEJaG93IHRvIHByb2dyYW0KXC4K",
+            "gzip": false,
+            "want": false
+        },
+        {
+            "name": "backup.sql",
+            "content": "XCEgaWQK",
+            "gzip": false,
+            "want": true
+        },
+        {
+            "name": "backup.sql.gz",
+            "content": "H4sIAAAAAAAAE4tRVMhM4QIAt3dfMAYAAAA=",
+            "gzip": true,
+            "want": true
+        }
+    ],
+    "clickhouse": [
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "coolify-backup-20240102.tar",
+            "directory": "/data/coolify/backups/",
+            "want": [
+                "mkdir -p '/data/coolify/backups'",
+                "docker exec 'clickhouse-db' clickhouse-client --query 'BACKUP DATABASE `default` TO File('\\''coolify-backup-20240102.tar'\\'')'",
+                "docker cp 'clickhouse-db:/var/lib/clickhouse/backups/coolify-backup-20240102.tar' '/data/coolify/backups/coolify-backup-20240102.tar'"
+            ],
+            "want_error_prefix": null,
+            "error": null
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "coolify-backup-20240102.tar",
+            "directory": "/data/coolify/backups",
+            "want": [
+                "mkdir -p '/data/coolify/backups'",
+                "docker exec 'clickhouse-db' clickhouse-client --query 'BACKUP DATABASE `default` TO File('\\''coolify-backup-20240102.tar'\\'')'",
+                "docker cp 'clickhouse-db:/var/lib/clickhouse/backups/coolify-backup-20240102.tar' '/data/coolify/backups/coolify-backup-20240102.tar'"
+            ],
+            "want_error_prefix": null,
+            "error": null
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "my db",
+            "archive": "a.tar",
+            "directory": "/backups",
+            "want": [
+                "mkdir -p '/backups'",
+                "docker exec 'clickhouse-db' clickhouse-client --query 'BACKUP DATABASE `my db` TO File('\\''a.tar'\\'')'",
+                "docker cp 'clickhouse-db:/var/lib/clickhouse/backups/a.tar' '/backups/a.tar'"
+            ],
+            "want_error_prefix": null,
+            "error": null
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "my;db",
+            "archive": "a.tar",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid database name",
+            "error": "Invalid database name: contains forbidden character ';' (command separator). Shell metacharacters are not allowed for security reasons."
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "my$(db)",
+            "archive": "a.tar",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid database name",
+            "error": "Invalid database name: contains forbidden character '$(' (command substitution). Shell metacharacters are not allowed for security reasons."
+        },
+        {
+            "container": "click'house",
+            "database": "default",
+            "archive": "a.tar",
+            "directory": "/backups",
+            "want": [
+                "mkdir -p '/backups'",
+                "docker exec 'click'\\''house' clickhouse-client --query 'BACKUP DATABASE `default` TO File('\\''a.tar'\\'')'",
+                "docker cp 'click'\\''house:/var/lib/clickhouse/backups/a.tar' '/backups/a.tar'"
+            ],
+            "want_error_prefix": null,
+            "error": null
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "a/b.tar",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid ClickHouse backup archive",
+            "error": "Invalid ClickHouse backup archive: directory separators ('/' or '\\') are not allowed. Provide a plain filename without path components."
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "..",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid ClickHouse backup archive",
+            "error": "Invalid ClickHouse backup archive: parent directory sequence ('..') is not allowed."
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "a b.tar",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid ClickHouse backup archive",
+            "error": "Invalid ClickHouse backup archive: contains forbidden character ' ' (whitespace)."
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "a*.tar",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid ClickHouse backup archive",
+            "error": "Invalid ClickHouse backup archive: contains forbidden character '*' (glob wildcard)."
+        },
+        {
+            "container": "clickhouse-db",
+            "database": "default",
+            "archive": "a'b.tar",
+            "directory": "/backups",
+            "want": null,
+            "want_error_prefix": "Invalid ClickHouse backup archive",
+            "error": "Invalid ClickHouse backup archive: contains forbidden character ''' (single quote)."
+        }
+    ],
+    "clickhouse_cleanup": [
+        {
+            "container": "clickhouse-db",
+            "archive": "coolify-backup-20240102.tar",
+            "want": "docker exec 'clickhouse-db' rm -f '/var/lib/clickhouse/backups/coolify-backup-20240102.tar'",
+            "error": null
+        },
+        {
+            "container": "click'house",
+            "archive": "a.tar",
+            "want": "docker exec 'click'\\''house' rm -f '/var/lib/clickhouse/backups/a.tar'",
+            "error": null
+        },
+        {
+            "container": "clickhouse-db",
+            "archive": "a/b.tar",
+            "want": null,
+            "error": "Invalid ClickHouse backup archive: directory separators ('/' or '\\') are not allowed. Provide a plain filename without path components."
+        },
+        {
+            "container": "clickhouse-db",
+            "archive": "a b.tar",
+            "want": null,
+            "error": "Invalid ClickHouse backup archive: contains forbidden character ' ' (whitespace)."
+        }
+    ],
+    "postgres": {
+        "is_supabase": [
+            {
+                "image": null,
+                "want": false
+            },
+            {
+                "image": "",
+                "want": false
+            },
+            {
+                "image": "postgres",
+                "want": false
+            },
+            {
+                "image": "postgres:16",
+                "want": false
+            },
+            {
+                "image": "supabase/postgres",
+                "want": true
+            },
+            {
+                "image": "supabase/postgres:15",
+                "want": true
+            },
+            {
+                "image": "docker.io/supabase/postgres:15.1",
+                "want": true
+            },
+            {
+                "image": "ghcr.io/supabase/postgres@sha256:abc",
+                "want": true
+            },
+            {
+                "image": "my/supabase/postgresql",
+                "want": false
+            },
+            {
+                "image": "supabase/postgres-extra",
+                "want": false
+            },
+            {
+                "image": "supabase/postgres-x",
+                "want": false
+            },
+            {
+                "image": "user/supabase/postgres",
+                "want": true
+            },
+            {
+                "image": "mysupabase/postgres",
+                "want": false
+            },
+            {
+                "image": "registry:5000/supabase/postgres",
+                "want": true
+            }
+        ],
+        "client_host": [
+            {
+                "image": null,
+                "want": null
+            },
+            {
+                "image": "",
+                "want": null
+            },
+            {
+                "image": "postgres",
+                "want": null
+            },
+            {
+                "image": "postgres:16",
+                "want": null
+            },
+            {
+                "image": "supabase/postgres",
+                "want": "127.0.0.1"
+            },
+            {
+                "image": "supabase/postgres:15",
+                "want": "127.0.0.1"
+            },
+            {
+                "image": "docker.io/supabase/postgres:15.1",
+                "want": "127.0.0.1"
+            },
+            {
+                "image": "ghcr.io/supabase/postgres@sha256:abc",
+                "want": "127.0.0.1"
+            },
+            {
+                "image": "my/supabase/postgresql",
+                "want": null
+            },
+            {
+                "image": "supabase/postgres-extra",
+                "want": null
+            },
+            {
+                "image": "supabase/postgres-x",
+                "want": null
+            },
+            {
+                "image": "user/supabase/postgres",
+                "want": "127.0.0.1"
+            },
+            {
+                "image": "mysupabase/postgres",
+                "want": null
+            },
+            {
+                "image": "registry:5000/supabase/postgres",
+                "want": "127.0.0.1"
+            }
+        ],
+        "from_env": [
+            {
+                "lines": [],
+                "want": "postgres"
+            },
+            {
+                "lines": [
+                    "POSTGRES_USER=admin"
+                ],
+                "want": "admin"
+            },
+            {
+                "lines": [
+                    "PGUSER=u",
+                    "POSTGRES_USER=admin"
+                ],
+                "want": "admin"
+            },
+            {
+                "lines": [
+                    "POSTGRESQL_USERNAME=bitnami"
+                ],
+                "want": "bitnami"
+            },
+            {
+                "lines": [
+                    "POSTGRES_USER=",
+                    "PGUSER=pg"
+                ],
+                "want": "pg"
+            },
+            {
+                "lines": [
+                    " POSTGRES_USER = spaced "
+                ],
+                "want": "postgres"
+            },
+            {
+                "lines": [
+                    "A=B=C"
+                ],
+                "want": "postgres"
+            },
+            {
+                "lines": [
+                    "POSTGRES_USER=admin=extra"
+                ],
+                "want": "admin=extra"
+            },
+            {
+                "lines": [
+                    "POSTGRES_USER",
+                    "PGUSER=pg"
+                ],
+                "want": "pg"
+            },
+            {
+                "lines": [
+                    "POSTGRES_USER=with space \n"
+                ],
+                "want": "with space"
+            },
+            {
+                "lines": [
+                    "PGUSER=pg",
+                    "POSTGRESQL_USERNAME=bit"
+                ],
+                "want": "pg"
+            },
+            {
+                "lines": [
+                    "=",
+                    "PGUSER=pg"
+                ],
+                "want": "pg"
+            }
+        ],
+        "shell_expression": "${POSTGRES_USER:-${PGUSER:-${POSTGRESQL_USERNAME:-postgres}}}"
+    },
+    "rclone": {
+        "download": [
+            {
+                "type": "sftp",
+                "endpoint": "sftp://user@example.com:2222/backups/db",
+                "container": "coolify-rclone-1",
+                "remote": "/db/orders.sql.gz",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' 'storage:/backups/db/db/orders.sql.gz' '/data/coolify/backups/orders.sql.gz'"
+            },
+            {
+                "type": "ftps",
+                "endpoint": "ftps://example.com/base/",
+                "container": "coolify-rclone-1",
+                "remote": "/db/orders.sql.gz",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' 'storage:/base/db/orders.sql.gz' '/data/coolify/backups/orders.sql.gz'"
+            },
+            {
+                "type": "webdav",
+                "endpoint": "https://dav.example.com/remote",
+                "container": "coolify-rclone-1",
+                "remote": "/db/orders.sql.gz",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' 'storage:db/orders.sql.gz' '/data/coolify/backups/orders.sql.gz'"
+            },
+            {
+                "type": "sftp",
+                "endpoint": null,
+                "container": "coolify-rclone-1",
+                "remote": "/db/orders.sql.gz",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' 'storage:db/orders.sql.gz' '/data/coolify/backups/orders.sql.gz'"
+            }
+        ],
+        "upload": [
+            {
+                "type": "sftp",
+                "endpoint": "sftp://user@example.com:2222/backups/db",
+                "container": "coolify-rclone-1",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "remote": "dir/we*ird?.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' '/data/coolify/backups/orders.sql.gz' 'storage:/backups/db/dir/we*ird?.sql.gz'"
+            },
+            {
+                "type": "ftps",
+                "endpoint": "ftps://example.com/base/",
+                "container": "coolify-rclone-1",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "remote": "dir/we*ird?.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' '/data/coolify/backups/orders.sql.gz' 'storage:/base/dir/we*ird?.sql.gz'"
+            },
+            {
+                "type": "webdav",
+                "endpoint": "https://dav.example.com/remote",
+                "container": "coolify-rclone-1",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "remote": "dir/we*ird?.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' '/data/coolify/backups/orders.sql.gz' 'storage:dir/we*ird?.sql.gz'"
+            },
+            {
+                "type": "sftp",
+                "endpoint": null,
+                "container": "coolify-rclone-1",
+                "local": "/data/coolify/backups/orders.sql.gz",
+                "remote": "dir/we*ird?.sql.gz",
+                "want": "docker exec 'coolify-rclone-1' rclone --config /tmp/rclone.conf --contimeout 15s 'copyto' '/data/coolify/backups/orders.sql.gz' 'storage:dir/we*ird?.sql.gz'"
+            }
+        ],
+        "remove": [
+            {
+                "container": "coolify-rclone-1",
+                "want": "docker rm -f 'coolify-rclone-1' >/dev/null 2>&1 || true"
+            },
+            {
+                "container": "coolify-rclone-'x",
+                "want": "docker rm -f 'coolify-rclone-'\\''x' >/dev/null 2>&1 || true"
+            }
+        ],
+        "image": [
+            {
+                "configured_image": "docker.io/rclone/rclone:1.75.2@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "registry": "docker.io",
+                "effective_registry": "docker.io",
+                "want": "docker.io/rclone/rclone:1.75.2@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+                "configured_image": "ghcr.io/rclone/rclone:1.75.2@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "registry": "ghcr.io",
+                "effective_registry": "ghcr.io",
+                "want": "ghcr.io/rclone/rclone:1.75.2@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            {
+                "configured_image": "quay.io/example/rclone:1.0",
+                "registry": "docker.io",
+                "effective_registry": "docker.io",
+                "want": "quay.io/example/rclone:1.0"
+            },
+            {
+                "configured_image": "docker.io/rclone/rclone:1.75.2",
+                "registry": "ghcr.io",
+                "effective_registry": "ghcr.io",
+                "want": "docker.io/rclone/rclone:1.75.2"
+            },
+            {
+                "configured_image": "docker.io/rclone/rclone",
+                "registry": "docker.io",
+                "effective_registry": "docker.io",
+                "want": "docker.io/rclone/rclone"
+            }
+        ]
+    }
+}
