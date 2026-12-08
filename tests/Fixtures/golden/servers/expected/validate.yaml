@@ -1,0 +1,48 @@
+operation: server.validate
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+  - via: batch
+    host: golden-server
+    script: 'command -v git'
+  - via: batch
+    host: golden-server
+    script: 'command -v curl'
+  - via: batch
+    host: golden-server
+    script: 'command -v jq'
+  - via: batch
+    host: golden-server
+    script: 'command -v docker'
+  - via: batch
+    host: golden-server
+    script: 'docker version'
+  - via: batch
+    host: golden-server
+    script: |-
+      sh -c 'net='\''coolify'\''
+      docker network inspect "$net" >/dev/null 2>&1 && exit 0
+      if docker network create --attachable --ipv6 "$net" >/dev/null 2>&1; then
+          case "$(docker network inspect --format '\''{{range .IPAM.Config}}{{.Gateway}} {{end}}'\'' "$net" 2>/dev/null)" in
+              */*) docker network rm "$net" >/dev/null 2>&1 && docker network create --attachable "$net" >/dev/null ;;
+          esac
+      else
+          docker network create --attachable "$net" >/dev/null
+      fi
+      exit 0'
+  - via: batch
+    host: golden-server
+    script: 'docker compose version'
+  - via: batch
+    host: golden-server
+    script: 'docker version --format json'
+  - via: batch
+    host: golden-server
+    script: 'docker compose version --short'
+files: []
+http: []
+error: null

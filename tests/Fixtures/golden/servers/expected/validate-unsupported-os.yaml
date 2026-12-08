@@ -1,0 +1,11 @@
+operation: server.validate
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+files: []
+http: []
+error: 'Server OS type is not supported. See the supported operating systems. Amazon Linux 2 reached its end of life: use Amazon Linux 2023.'

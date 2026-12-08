@@ -1,0 +1,8 @@
+operation: server.install
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+files: []
+http: []
+error: 'Server is not reachable. Please validate your configuration and connection. Check this documentation for further help. Error: ssh: connect to host 10.0.0.1 port 22: Connection refused'
