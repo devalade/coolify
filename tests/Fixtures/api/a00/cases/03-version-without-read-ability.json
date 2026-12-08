@@ -1,0 +1,22 @@
+{
+    "area": "a00",
+    "sequence": 3,
+    "name": "version-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/version",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a00-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

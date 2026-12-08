@@ -1,0 +1,20 @@
+{
+    "area": "a00",
+    "sequence": 1,
+    "name": "version-valid-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/version",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a00-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": "4.0.0-a00",
+        "body_format": "text"
+    }
+}
