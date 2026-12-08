@@ -5,4 +5,5 @@ var All = []any{
 	UpdateStripeCustomerEmail{},
 	SubscriptionCheckoutReminder{},
 	SubscriptionInvoiceFailed{},
+	ServerCloudProviderStatusCheck{},
 }
