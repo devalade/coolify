@@ -25,23 +25,6 @@ func (t BackupTrigger) Label() string {
 	}
 }
 
-// TelegramButton is one button under a Telegram message.
-type TelegramButton struct {
-	Text string `json:"text"`
-	URL  string `json:"url"`
-}
-
-// TelegramPayload is the message Coolify sends to a team's Telegram chat. The
-// Telegram channel of N-04 delivers it.
-type TelegramPayload struct {
-	Message string           `json:"message"`
-	Buttons []TelegramButton `json:"buttons,omitempty"`
-}
-
-// WebhookPayload is the JSON body Coolify posts to a team's custom webhook. The
-// webhook channel of N-04 delivers it.
-type WebhookPayload map[string]any
-
 // VolumeBackupRecoveryFailureReason is why a storage backup recovery failed,
 // named for the reader from the category VolumeBackupRecoveryJob recorded.
 func VolumeBackupRecoveryFailureReason(category string) string {

@@ -48,7 +48,7 @@ type n08Fixture struct {
 // TestNotificationChannelsMatchPHP is the N-08 gate. It builds every
 // notification with the real PHP code once, then checks that the Go port builds
 // the same message on the same channels.
-func TestNotificationChannelsMatchPHP(t *testing.T) {
+func TestN08NotificationChannelsMatchPHP(t *testing.T) {
 	fixture := n08LoadFixture(t)
 	recipient := n08AllChannelsRecipient()
 

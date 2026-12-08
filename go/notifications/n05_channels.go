@@ -7,24 +7,6 @@ import (
 	"app/models"
 )
 
-// TelegramMessage is the text and inline buttons of a Telegram notification.
-// Buttons holds TelegramButton values; ContainerRestarted nests them one level
-// deeper in PHP, so its value is [][]TelegramButton.
-type TelegramMessage struct {
-	Message string `json:"message"`
-	Buttons any    `json:"buttons,omitempty"`
-}
-
-// TelegramButton is one inline button under a Telegram message.
-type TelegramButton struct {
-	Text string `json:"text"`
-	URL  string `json:"url"`
-}
-
-// WebhookPayload is the JSON body of a custom webhook. Its keys differ per
-// notification, as PHP's toWebhook() arrays do.
-type WebhookPayload map[string]any
-
 // n05ChannelMessage is one channel's message of a notification.
 type n05ChannelMessage struct {
 	Channel models.NotificationChannel

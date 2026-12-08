@@ -37,7 +37,7 @@ func (n GeneralNotification) Messages(recipient *Recipient) (notification.Messag
 		case models.NotificationChannelDiscord:
 			return NewDiscordMessage(title, n.Message, discordColor)
 		case models.NotificationChannelTelegram:
-			return TelegramMessage{Message: n.Message}
+			return TelegramMessage{Text: n.Message}
 		case models.NotificationChannelSlack:
 			return SlackMessage{Title: title, Description: n.Message, Color: slackColor}
 		case models.NotificationChannelPushover:

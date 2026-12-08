@@ -59,7 +59,7 @@ func (n ApiTokenExpiringNotification) Messages(recipient *Recipient) (notificati
 				AddField("Manage tokens", fmt.Sprintf("[Open API Tokens](%s)", n.ManageURL), false)
 		case models.NotificationChannelTelegram:
 			return TelegramMessage{
-				Message: telegram,
+				Text:    telegram,
 				Buttons: []TelegramButton{{Text: "Manage API tokens", URL: n.ManageURL}},
 			}
 		case models.NotificationChannelSlack:
@@ -146,7 +146,7 @@ func (n ApiTokenFailingNotification) Messages(recipient *Recipient) (notificatio
 				AddField("Manage tokens", fmt.Sprintf("[Open API Tokens](%s)", n.ManageURL), false)
 		case models.NotificationChannelTelegram:
 			return TelegramMessage{
-				Message: telegram,
+				Text:    telegram,
 				Buttons: []TelegramButton{{Text: "Manage API tokens", URL: n.ManageURL}},
 			}
 		case models.NotificationChannelSlack:

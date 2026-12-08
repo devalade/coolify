@@ -67,7 +67,7 @@ func (n DockerCleanupFailed) Slack() SlackMessage {
 
 func (n DockerCleanupFailed) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: [ACTION REQUIRED] Docker cleanup job failed on %s!\n\n%s", n.server.Name, n.message),
+		Text: fmt.Sprintf("Coolify: [ACTION REQUIRED] Docker cleanup job failed on %s!\n\n%s", n.server.Name, n.message),
 	}
 }
 
@@ -138,7 +138,7 @@ func (n DockerCleanupSuccess) Slack() SlackMessage {
 
 func (n DockerCleanupSuccess) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: Docker cleanup job succeeded on %s!\n\n%s", n.server.Name, n.message),
+		Text: fmt.Sprintf("Coolify: Docker cleanup job succeeded on %s!\n\n%s", n.server.Name, n.message),
 	}
 }
 
@@ -204,7 +204,7 @@ func (n ForceDisabled) Slack() SlackMessage {
 
 func (n ForceDisabled) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: Server (%s) disabled because it is not paid!\n All automations and integrations are stopped.\nPlease update your subscription to enable the server again [here](https://app.coolify.io/subscription).", n.server.Name),
+		Text: fmt.Sprintf("Coolify: Server (%s) disabled because it is not paid!\n All automations and integrations are stopped.\nPlease update your subscription to enable the server again [here](https://app.coolify.io/subscription).", n.server.Name),
 	}
 }
 
@@ -268,7 +268,7 @@ func (n ForceEnabled) Slack() SlackMessage {
 }
 
 func (n ForceEnabled) Telegram() TelegramMessage {
-	return TelegramMessage{Message: fmt.Sprintf("Coolify: Server (%s) enabled again!", n.server.Name)}
+	return TelegramMessage{Text: fmt.Sprintf("Coolify: Server (%s) enabled again!", n.server.Name)}
 }
 
 func (n ForceEnabled) Pushover() PushoverMessage {
@@ -344,7 +344,7 @@ func (n HetznerDeletionFailed) Slack() SlackMessage {
 
 func (n HetznerDeletionFailed) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: [ACTION REQUIRED] Failed to delete Hetzner server #%d from Hetzner Cloud.\n\nError: %s\n\nThe server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.", n.hetznerServerID, n.errorMessage),
+		Text: fmt.Sprintf("Coolify: [ACTION REQUIRED] Failed to delete Hetzner server #%d from Hetzner Cloud.\n\nError: %s\n\nThe server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.", n.hetznerServerID, n.errorMessage),
 	}
 }
 
@@ -451,7 +451,7 @@ func (n HighDiskUsage) Slack() SlackMessage {
 
 func (n HighDiskUsage) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: Server '%s' high disk usage detected!\nDisk usage: %d%%. Threshold: %d%%.\nPlease cleanup your disk to prevent data-loss.\nHere are some tips: https://coolify.io/docs/knowledge-base/server/automated-cleanup.", n.server.Name, n.diskUsage, n.threshold),
+		Text: fmt.Sprintf("Coolify: Server '%s' high disk usage detected!\nDisk usage: %d%%. Threshold: %d%%.\nPlease cleanup your disk to prevent data-loss.\nHere are some tips: https://coolify.io/docs/knowledge-base/server/automated-cleanup.", n.server.Name, n.diskUsage, n.threshold),
 	}
 }
 
@@ -526,7 +526,7 @@ func (n HostKeyChanged) Slack() SlackMessage {
 
 func (n HostKeyChanged) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: "Coolify: " + n.n07Text(),
+		Text:    "Coolify: " + n.n07Text(),
 		Buttons: []TelegramButton{{Text: "Check the new key", URL: n.n07URL()}},
 	}
 }
@@ -609,7 +609,7 @@ func (n Reachable) Slack() SlackMessage {
 
 func (n Reachable) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: Server '%s' revived. All automations & integrations are turned on again!", n.server.Name),
+		Text: fmt.Sprintf("Coolify: Server '%s' revived. All automations & integrations are turned on again!", n.server.Name),
 	}
 }
 
@@ -680,7 +680,7 @@ func (n Unreachable) Slack() SlackMessage {
 
 func (n Unreachable) Telegram() TelegramMessage {
 	return TelegramMessage{
-		Message: fmt.Sprintf("Coolify: Your server '%s' is unreachable. All automations & integrations are turned off! Please check your server! IMPORTANT: We automatically try to revive your server and turn on all automations & integrations.", n.server.Name),
+		Text: fmt.Sprintf("Coolify: Your server '%s' is unreachable. All automations & integrations are turned off! Please check your server! IMPORTANT: We automatically try to revive your server and turn on all automations & integrations.", n.server.Name),
 	}
 }
 

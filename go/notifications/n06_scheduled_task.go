@@ -163,8 +163,8 @@ func (n ScheduledTaskFailed) Slack() SlackMessage {
 
 // Telegram builds the message without buttons, as the PHP notification builds
 // them and then returns only the message.
-func (n ScheduledTaskFailed) Telegram() TelegramPayload {
-	return TelegramPayload{Message: fmt.Sprintf(
+func (n ScheduledTaskFailed) Telegram() TelegramMessage {
+	return TelegramMessage{Text: fmt.Sprintf(
 		"Coolify: %s\n\n%s\n\nOutput: %s",
 		n.n06Title(),
 		n.n06StreakSummary(),
@@ -283,8 +283,8 @@ func (n ScheduledTaskSucceeded) Slack() SlackMessage {
 
 // Telegram builds the message without buttons, as the PHP notification builds
 // them and then returns only the message.
-func (n ScheduledTaskSucceeded) Telegram() TelegramPayload {
-	return TelegramPayload{Message: fmt.Sprintf("Coolify: Scheduled task (%s) succeeded.", n.Task.Name)}
+func (n ScheduledTaskSucceeded) Telegram() TelegramMessage {
+	return TelegramMessage{Text: fmt.Sprintf("Coolify: Scheduled task (%s) succeeded.", n.Task.Name)}
 }
 
 func (n ScheduledTaskSucceeded) Pushover() PushoverMessage {

@@ -59,7 +59,7 @@ func (n TestNotification) Messages(recipient *Recipient) (notification.Messages,
 			}
 
 			return TelegramMessage{
-				Message: "Coolify: This is a test Telegram notification from Coolify.",
+				Text:    "Coolify: This is a test Telegram notification from Coolify.",
 				Buttons: []TelegramButton{{Text: "Go to your dashboard", URL: url}},
 			}
 		case models.NotificationChannelSlack:

@@ -108,7 +108,7 @@ func (n ExploitedProblemFound) Messages(recipient *Recipient) (notification.Mess
 				return "Coolify: " + title + "\n\n" + name + ": " + sentence
 			}, vulnerabilityDigestTelegramLimit)
 
-			return TelegramMessage{Message: message, Buttons: n.buttons()}
+			return TelegramMessage{Text: message, Buttons: n.buttons()}
 		case models.NotificationChannelSlack:
 			description := n.fit(func(name, sentence string) string {
 				escaped := n08SlackText(name)
@@ -341,7 +341,7 @@ func (n VulnerabilityDigest) Messages(recipient *Recipient) (notification.Messag
 			}, n08PlainText, vulnerabilityDigestTelegramLimit-utf8.RuneCountInString(prefix))
 
 			return TelegramMessage{
-				Message: prefix + strings.Join(lines, "\n"),
+				Text:    prefix + strings.Join(lines, "\n"),
 				Buttons: []TelegramButton{{Text: VulnerabilityDigestButton, URL: n.TeamURL}},
 			}
 		case models.NotificationChannelSlack:

@@ -58,8 +58,8 @@ func (n ScheduledJobRecovered) Slack() SlackMessage {
 	return SlackMessage{Title: n.Title, Description: description, Color: SlackSuccessColor()}
 }
 
-func (n ScheduledJobRecovered) Telegram() TelegramPayload {
-	return TelegramPayload{Message: "Coolify: " + n.Title + "\n\nThe last run succeeded after failed runs."}
+func (n ScheduledJobRecovered) Telegram() TelegramMessage {
+	return TelegramMessage{Text: "Coolify: " + n.Title + "\n\nThe last run succeeded after failed runs."}
 }
 
 func (n ScheduledJobRecovered) Pushover() PushoverMessage {

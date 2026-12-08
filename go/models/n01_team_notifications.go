@@ -117,19 +117,33 @@ func LoadTeamNotificationSettings(ctx context.Context, teamID int64) (TeamNotifi
 
 // For returns the settings of one channel.
 func (s TeamNotificationSettings) For(channel NotificationChannel) NotificationTypeSettings {
+	// A team without a row for a channel has a nil pointer here. Returning it
+	// as the interface would make a non-nil interface around nil.
 	switch channel {
 	case NotificationChannelEmail:
-		return s.Email
+		if s.Email != nil {
+			return s.Email
+		}
 	case NotificationChannelDiscord:
-		return s.Discord
+		if s.Discord != nil {
+			return s.Discord
+		}
 	case NotificationChannelSlack:
-		return s.Slack
+		if s.Slack != nil {
+			return s.Slack
+		}
 	case NotificationChannelTelegram:
-		return s.Telegram
+		if s.Telegram != nil {
+			return s.Telegram
+		}
 	case NotificationChannelPushover:
-		return s.Pushover
+		if s.Pushover != nil {
+			return s.Pushover
+		}
 	case NotificationChannelWebhook:
-		return s.Webhook
+		if s.Webhook != nil {
+			return s.Webhook
+		}
 	}
 
 	return nil

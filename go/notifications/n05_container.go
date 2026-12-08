@@ -81,12 +81,12 @@ func (n ContainerRestarted) ToDiscord() DiscordMessage {
 	return message
 }
 
-// ToTelegram is the restart text. PHP nests the buttons one level deeper here
-// than its other notifications build them, so the shape is kept.
+// ToTelegram is the restart text. PHP nests these buttons one level too deep,
+// so its channel cannot read them; Go sends a flat list like the others.
 func (n ContainerRestarted) ToTelegram() TelegramMessage {
-	message := TelegramMessage{Message: "Coolify: A resource (" + n.Name + ") has been restarted automatically on " + n.Server.Name}
+	message := TelegramMessage{Text: "Coolify: A resource (" + n.Name + ") has been restarted automatically on " + n.Server.Name}
 	if n.hasURL() {
-		message.Buttons = [][]TelegramButton{{{Text: "Check Proxy in Coolify", URL: *n.URL}}}
+		message.Buttons = []TelegramButton{{Text: "Check Proxy in Coolify", URL: *n.URL}}
 	}
 
 	return message

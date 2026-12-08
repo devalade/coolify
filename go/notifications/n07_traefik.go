@@ -78,7 +78,7 @@ func (n TraefikVersionOutdated) Telegram() TelegramMessage {
 		message += "\n\n📖 For minor version upgrades: Read the Traefik changelog before upgrading to understand breaking changes and new features."
 	}
 
-	return TelegramMessage{Message: message, Buttons: []TelegramButton{}}
+	return TelegramMessage{Text: message}
 }
 
 func (n TraefikVersionOutdated) Pushover() PushoverMessage {

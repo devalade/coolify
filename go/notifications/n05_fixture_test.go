@@ -203,7 +203,15 @@ func TestApplicationAndContainerNotificationsMatchPHP(t *testing.T) {
 	t.Run("container restarted", func(t *testing.T) {
 		resource := notifications.Subject{Type: `App\Models\Application`, ID: 1}
 		n := notifications.NewContainerRestarted("shop-container", n05Server(), n05StringPtr("https://coolify.example.com/project/project-uuid/environment/environment-uuid/application/application-uuid"), &resource)
-		n05Compare(t, scenarios["container_restarted"], n.ToDiscord(), n.ToSlack(), n.ToTelegram(), n.ToPushover(), n.ToWebhook(), n.ToMail())
+		// PHP nests this notification's Telegram buttons one level too deep, so its
+		// channel cannot read them. Go sends a flat, working button list instead.
+		want := scenarios["container_restarted"]
+		if rows, ok := want.Telegram["buttons"].([]any); ok && len(rows) == 1 {
+			if row, ok := rows[0].([]any); ok {
+				want.Telegram["buttons"] = row
+			}
+		}
+		n05Compare(t, want, n.ToDiscord(), n.ToSlack(), n.ToTelegram(), n.ToPushover(), n.ToWebhook(), n.ToMail())
 	})
 
 	t.Run("container restarted without a link", func(t *testing.T) {

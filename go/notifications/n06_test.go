@@ -32,7 +32,7 @@ type n06CaseSnapshot struct {
 	Mail     n06MailSnapshot               `json:"mail"`
 	Discord  n06DiscordSnapshot            `json:"discord"`
 	Slack    n06SlackSnapshot              `json:"slack"`
-	Telegram notifications.TelegramPayload `json:"telegram"`
+	Telegram notifications.TelegramMessage `json:"telegram"`
 	Pushover n06PushoverSnapshot           `json:"pushover"`
 	Webhook  notifications.WebhookPayload  `json:"webhook"`
 }
@@ -294,7 +294,7 @@ func n06Snapshot(t *testing.T, n notifications.TeamNotification, settings models
 			}
 		case notifications.SlackMessage:
 			snapshot.Slack = n06SlackSnapshot{Title: message.Title, Description: message.Description, Color: message.Color}
-		case notifications.TelegramPayload:
+		case notifications.TelegramMessage:
 			snapshot.Telegram = message
 		case notifications.PushoverMessage:
 			buttons := make([]n06Button, len(message.Buttons))

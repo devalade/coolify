@@ -9,22 +9,6 @@ import (
 	"app/models"
 )
 
-// TelegramMessage is the text and the inline buttons of a Telegram
-// notification, as the array a PHP notification returns from toTelegram().
-type TelegramMessage struct {
-	Message string           `json:"message"`
-	Buttons []TelegramButton `json:"buttons,omitempty"`
-}
-
-// TelegramButton is one inline button of a Telegram message.
-type TelegramButton struct {
-	Text string `json:"text"`
-	URL  string `json:"url"`
-}
-
-// WebhookPayload is the JSON body Coolify posts to a team's custom webhook.
-type WebhookPayload map[string]any
-
 // n07ServerMessage is the server a notification reports and the instance base
 // URL its links use, so building a message never queries the database.
 type n07ServerMessage struct {

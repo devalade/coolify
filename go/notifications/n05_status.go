@@ -135,7 +135,7 @@ func (n StatusChanged) ToDiscord() DiscordMessage {
 // ToTelegram is the stopped text and its resource button.
 func (n StatusChanged) ToTelegram() TelegramMessage {
 	return TelegramMessage{
-		Message: "Coolify: " + n.ResourceName + " has stopped.",
+		Text:    "Coolify: " + n.ResourceName + " has stopped.",
 		Buttons: []TelegramButton{{Text: "Open Resource in Coolify", URL: n.ResourceURL}},
 	}
 }
@@ -269,7 +269,7 @@ func (n RestartLimitReached) ToDiscord() DiscordMessage {
 // ToTelegram is the restart limit text and its resource button.
 func (n RestartLimitReached) ToTelegram() TelegramMessage {
 	return TelegramMessage{
-		Message: "Coolify: " + n.ResourceName + " has been stopped after " + strconv.Itoa(n.RestartCount) + " restarts (limit: " + strconv.Itoa(n.MaxRestartCount) + ").",
+		Text:    "Coolify: " + n.ResourceName + " has been stopped after " + strconv.Itoa(n.RestartCount) + " restarts (limit: " + strconv.Itoa(n.MaxRestartCount) + ").",
 		Buttons: []TelegramButton{{Text: "Open Resource in Coolify", URL: n.ResourceURL}},
 	}
 }

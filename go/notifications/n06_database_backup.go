@@ -149,8 +149,8 @@ func (n DatabaseBackupFailed) Slack() SlackMessage {
 	}
 }
 
-func (n DatabaseBackupFailed) Telegram() TelegramPayload {
-	return TelegramPayload{Message: fmt.Sprintf(
+func (n DatabaseBackupFailed) Telegram() TelegramMessage {
+	return TelegramMessage{Text: fmt.Sprintf(
 		"Coolify: Database backup for %s (db:%s) with frequency of %s was FAILED.\nTrigger: %s\n\nReason:\n%s",
 		n.Backup.Database.Name,
 		n.DatabaseType,
@@ -263,8 +263,8 @@ func (n DatabaseBackupMissing) Slack() SlackMessage {
 	}
 }
 
-func (n DatabaseBackupMissing) Telegram() TelegramPayload {
-	return TelegramPayload{Message: "Coolify: " + n.n06Description()}
+func (n DatabaseBackupMissing) Telegram() TelegramMessage {
+	return TelegramMessage{Text: "Coolify: " + n.n06Description()}
 }
 
 func (n DatabaseBackupMissing) Pushover() PushoverMessage {
@@ -349,8 +349,8 @@ func (n DatabaseBackupSucceeded) Slack() SlackMessage {
 	}
 }
 
-func (n DatabaseBackupSucceeded) Telegram() TelegramPayload {
-	return TelegramPayload{Message: fmt.Sprintf(
+func (n DatabaseBackupSucceeded) Telegram() TelegramMessage {
+	return TelegramMessage{Text: fmt.Sprintf(
 		"Coolify: Database backup for %s (db:%s) with frequency of %s was successful.\nTrigger: %s",
 		n.Backup.Database.Name,
 		n.DatabaseType,
@@ -494,7 +494,7 @@ func (n DatabaseBackupS3Warning) Slack() SlackMessage {
 	}
 }
 
-func (n DatabaseBackupS3Warning) Telegram() TelegramPayload {
+func (n DatabaseBackupS3Warning) Telegram() TelegramMessage {
 	message := fmt.Sprintf(
 		"Coolify: Database backup for %s (db:%s) with frequency of %s succeeded locally but failed to upload to the backup storage.\nTrigger: %s\n\nStorage Error:\n%s",
 		n.Backup.Database.Name,
@@ -507,7 +507,7 @@ func (n DatabaseBackupS3Warning) Telegram() TelegramPayload {
 		message += "\n\nCheck Storage Configuration: " + url
 	}
 
-	return TelegramPayload{Message: message}
+	return TelegramMessage{Text: message}
 }
 
 func (n DatabaseBackupS3Warning) Pushover() PushoverMessage {

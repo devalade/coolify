@@ -126,7 +126,7 @@ func (n ServerPatchCheck) Telegram() TelegramMessage {
 		message += fmt.Sprintf("• Error: %s\n\n", n.data.Error)
 
 		return TelegramMessage{
-			Message: message,
+			Text:    message,
 			Buttons: []TelegramButton{{Text: "Manage Server", URL: n.n07PatchURL()}},
 		}
 	}
@@ -148,7 +148,7 @@ func (n ServerPatchCheck) Telegram() TelegramMessage {
 	}
 
 	return TelegramMessage{
-		Message: message,
+		Text:    message,
 		Buttons: []TelegramButton{{Text: "Manage Server Patches", URL: n.n07PatchURL()}},
 	}
 }

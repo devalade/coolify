@@ -134,8 +134,8 @@ func (n VolumeBackupFailed) Slack() SlackMessage {
 	return SlackMessage{Title: "Storage backup failed", Description: description, Color: SlackErrorColor()}
 }
 
-func (n VolumeBackupFailed) Telegram() TelegramPayload {
-	payload := TelegramPayload{Message: fmt.Sprintf(
+func (n VolumeBackupFailed) Telegram() TelegramMessage {
+	payload := TelegramMessage{Text: fmt.Sprintf(
 		"Coolify: %s\n\nFrequency: %s\n\nReason:\n%s",
 		n.n06Summary(),
 		n.Backup.Frequency,
@@ -244,8 +244,8 @@ func (n VolumeBackupMissing) Slack() SlackMessage {
 	return SlackMessage{Title: "Scheduled storage backup missing", Description: description, Color: SlackErrorColor()}
 }
 
-func (n VolumeBackupMissing) Telegram() TelegramPayload {
-	payload := TelegramPayload{Message: "Coolify: " + n.n06Summary()}
+func (n VolumeBackupMissing) Telegram() TelegramMessage {
+	payload := TelegramMessage{Text: "Coolify: " + n.n06Summary()}
 	if n.Backup.URL != "" {
 		payload.Buttons = []TelegramButton{{Text: n06VolumeBackupResourceButtonLabel, URL: n.Backup.URL}}
 	}
@@ -441,8 +441,8 @@ func (n VolumeBackupSucceeded) Slack() SlackMessage {
 	return SlackMessage{Title: n.n06Title(), Description: description, Color: color}
 }
 
-func (n VolumeBackupSucceeded) Telegram() TelegramPayload {
-	payload := TelegramPayload{Message: fmt.Sprintf(
+func (n VolumeBackupSucceeded) Telegram() TelegramMessage {
+	payload := TelegramMessage{Text: fmt.Sprintf(
 		"Coolify: %s\n\nFrequency: %s",
 		n.n06Summary(),
 		n.Backup.Frequency,
@@ -571,8 +571,8 @@ func (n VolumeBackupRecoveryFailed) Slack() SlackMessage {
 	}
 }
 
-func (n VolumeBackupRecoveryFailed) Telegram() TelegramPayload {
-	payload := TelegramPayload{Message: "Coolify: [ACTION REQUIRED] " + n.n06Summary()}
+func (n VolumeBackupRecoveryFailed) Telegram() TelegramMessage {
+	payload := TelegramMessage{Text: "Coolify: [ACTION REQUIRED] " + n.n06Summary()}
 	if n.URL != "" {
 		payload.Buttons = []TelegramButton{{Text: n06VolumeBackupResourceButtonLabel, URL: n.URL}}
 	}

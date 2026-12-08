@@ -9,34 +9,19 @@ import (
 	"app/models"
 )
 
-// TelegramButton is one button under a Telegram message.
-type TelegramButton struct {
-	Text string `json:"text"`
-	URL  string `json:"url"`
-}
-
-// TelegramMessage is a message for the Telegram channel: the text and the
-// buttons below it, as PHP's toTelegram() returns them. A notification without
-// buttons leaves them nil, so the payload has no buttons key as PHP's array has
-// none.
-type TelegramMessage struct {
-	Message string           `json:"message"`
-	Buttons []TelegramButton `json:"buttons"`
-}
-
 // MarshalJSON writes the message without a buttons key when the notification
 // named no buttons, and with an empty list when it named none on purpose.
 func (m TelegramMessage) MarshalJSON() ([]byte, error) {
 	if m.Buttons == nil {
 		return json.Marshal(struct {
 			Message string `json:"message"`
-		}{Message: m.Message})
+		}{Message: m.Text})
 	}
 
 	return json.Marshal(struct {
 		Message string           `json:"message"`
 		Buttons []TelegramButton `json:"buttons"`
-	}{Message: m.Message, Buttons: m.Buttons})
+	}{Message: m.Text, Buttons: m.Buttons})
 }
 
 // WebhookMessage is the JSON body of a custom webhook notification, as PHP's

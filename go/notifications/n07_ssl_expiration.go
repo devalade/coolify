@@ -68,7 +68,7 @@ func (n SslExpiration) Telegram() TelegramMessage {
 		buttons = append(buttons, TelegramButton{Text: "View " + link.Name, URL: link.URL})
 	}
 
-	return TelegramMessage{Message: message, Buttons: buttons}
+	return TelegramMessage{Text: message, Buttons: buttons}
 }
 
 func (n SslExpiration) Pushover() PushoverMessage {

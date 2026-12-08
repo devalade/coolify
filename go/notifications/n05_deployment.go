@@ -180,7 +180,7 @@ func (n DeploymentFailed) ToTelegram() TelegramMessage {
 	}
 
 	return TelegramMessage{
-		Message: message,
+		Text:    message,
 		Buttons: []TelegramButton{{Text: "Deployment logs", URL: n.DeploymentURL}},
 	}
 }
@@ -365,7 +365,7 @@ func (n DeploymentSuccess) ToTelegram() TelegramMessage {
 	}
 	buttons = append(buttons, TelegramButton{Text: "Deployment logs", URL: n.DeploymentURL})
 
-	return TelegramMessage{Message: message, Buttons: buttons}
+	return TelegramMessage{Text: message, Buttons: buttons}
 }
 
 // ToPushover is the success push.
