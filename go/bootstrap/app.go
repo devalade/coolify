@@ -18,6 +18,7 @@ import (
 	"app/listeners"
 	"app/middleware"
 	"app/models"
+	"app/notifications"
 	"app/resources"
 	"app/routes"
 	"app/services"
@@ -66,6 +67,8 @@ func Options() laravel.Options {
 		Schedule:  commands.Schedule,
 		Listeners: listeners.All,
 		Jobs:      jobs.All,
+
+		NotificationChannels: notifications.DiscordSlackChannels(),
 
 		Services: laravel.BuildServices(services.New),
 	}
