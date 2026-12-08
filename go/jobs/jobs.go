@@ -6,4 +6,8 @@ var All = []any{
 	SubscriptionCheckoutReminder{},
 	SubscriptionInvoiceFailed{},
 	ServerCloudProviderStatusCheck{},
+	ProvisionGithubRunner{},
+	CleanupGithubRunner{},
+	DeregisterGithubRunner{},
+	ReconcileGithubRunners{},
 }

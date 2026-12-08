@@ -1,0 +1,272 @@
+{
+    "dind": {
+        "execution_uuid": "abc123",
+        "docker_mode": "dind",
+        "allow_pull_requests": false,
+        "runner_image": null,
+        "cpu_limit": "2",
+        "memory_limit": "4g",
+        "user": "root",
+        "name": "coolify-runner-abc123",
+        "dind_name": "coolify-runner-abc123-dind",
+        "uses_dind": true,
+        "prepare": [
+            "docker network create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123",
+            "docker pull 'ghcr.io/actions/actions-runner:latest' || docker image inspect 'ghcr.io/actions/actions-runner:latest' > /dev/null",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-sock",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-work",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-externals",
+            "docker image inspect 'docker:29.8-dind' > /dev/null 2>&1 || docker pull 'docker:29.8-dind'",
+            "docker run -d --privileged --name coolify-runner-abc123-dind --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'docker:29.8-dind' dockerd --host=unix:///var/run/docker.sock --group=123"
+        ],
+        "docker_ready": "docker exec coolify-runner-abc123-dind docker version --format '{{.Server.Version}}'",
+        "start": [
+            "mkdir -p /data/coolify/github-runners",
+            "sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | base64 -d | tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "rm -f /data/coolify/github-runners/abc123.env"
+        ],
+        "cleanup": [
+            "docker rm -f -v coolify-runner-abc123 coolify-runner-abc123-dind > /dev/null 2>&1 || true",
+            "docker volume rm coolify-runner-abc123-sock coolify-runner-abc123-work coolify-runner-abc123-externals > /dev/null 2>&1 || true",
+            "docker network rm coolify-runner-abc123 > /dev/null 2>&1 || true",
+            "rm -f /data/coolify/github-runners/abc123.env /data/coolify/github-runners/abc123-job-started.sh"
+        ],
+        "list": "docker ps -a --filter label=coolify.githubRunner=true --format '{{.Label \"coolify.githubRunnerExecution\"}} {{.Names}} {{.State}}'",
+        "hook": "#!/bin/bash\ncase \"${GITHUB_EVENT_NAME:-}\" in\n  pull_request|pull_request_target|pull_request_review|pull_request_review_comment|\"\")\n    echo \"::error::This Coolify runner does not run pull request jobs. Allow pull request jobs in the GitHub runner settings of the server to run them.\"\n    exit 1\n    ;;\nesac\nexit 0\n",
+        "hook_sudo_commands": [
+            "sudo mkdir -p /data/coolify/github-runners && sudo find /data/coolify/github-runners -user root -exec chown -h root:root {} + && sudo chmod o-rwx /data/coolify/github-runners",
+            "sudo sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | sudo base64 -d | sudo tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "sudo chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "sudo docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "sudo docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "sudo rm -f /data/coolify/github-runners/abc123.env"
+        ]
+    },
+    "sysbox": {
+        "execution_uuid": "abc123",
+        "docker_mode": "sysbox",
+        "allow_pull_requests": false,
+        "runner_image": null,
+        "cpu_limit": "2",
+        "memory_limit": "4g",
+        "user": "root",
+        "name": "coolify-runner-abc123",
+        "dind_name": "coolify-runner-abc123-dind",
+        "uses_dind": true,
+        "prepare": [
+            "docker network create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123",
+            "docker pull 'ghcr.io/actions/actions-runner:latest' || docker image inspect 'ghcr.io/actions/actions-runner:latest' > /dev/null",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-sock",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-work",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-externals",
+            "docker image inspect 'docker:29.8-dind' > /dev/null 2>&1 || docker pull 'docker:29.8-dind'",
+            "docker run -d --runtime=sysbox-runc --name coolify-runner-abc123-dind --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'docker:29.8-dind' dockerd --host=unix:///var/run/docker.sock --group=123"
+        ],
+        "docker_ready": "docker exec coolify-runner-abc123-dind docker version --format '{{.Server.Version}}'",
+        "start": [
+            "mkdir -p /data/coolify/github-runners",
+            "sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | base64 -d | tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "rm -f /data/coolify/github-runners/abc123.env"
+        ],
+        "cleanup": [
+            "docker rm -f -v coolify-runner-abc123 coolify-runner-abc123-dind > /dev/null 2>&1 || true",
+            "docker volume rm coolify-runner-abc123-sock coolify-runner-abc123-work coolify-runner-abc123-externals > /dev/null 2>&1 || true",
+            "docker network rm coolify-runner-abc123 > /dev/null 2>&1 || true",
+            "rm -f /data/coolify/github-runners/abc123.env /data/coolify/github-runners/abc123-job-started.sh"
+        ],
+        "list": "docker ps -a --filter label=coolify.githubRunner=true --format '{{.Label \"coolify.githubRunnerExecution\"}} {{.Names}} {{.State}}'",
+        "hook": "#!/bin/bash\ncase \"${GITHUB_EVENT_NAME:-}\" in\n  pull_request|pull_request_target|pull_request_review|pull_request_review_comment|\"\")\n    echo \"::error::This Coolify runner does not run pull request jobs. Allow pull request jobs in the GitHub runner settings of the server to run them.\"\n    exit 1\n    ;;\nesac\nexit 0\n",
+        "hook_sudo_commands": [
+            "sudo mkdir -p /data/coolify/github-runners && sudo find /data/coolify/github-runners -user root -exec chown -h root:root {} + && sudo chmod o-rwx /data/coolify/github-runners",
+            "sudo sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | sudo base64 -d | sudo tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "sudo chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "sudo docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "sudo docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "sudo rm -f /data/coolify/github-runners/abc123.env"
+        ]
+    },
+    "none": {
+        "execution_uuid": "abc123",
+        "docker_mode": "none",
+        "allow_pull_requests": false,
+        "runner_image": null,
+        "cpu_limit": null,
+        "memory_limit": null,
+        "user": "root",
+        "name": "coolify-runner-abc123",
+        "dind_name": "coolify-runner-abc123-dind",
+        "uses_dind": false,
+        "prepare": [
+            "docker network create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123",
+            "docker pull 'ghcr.io/actions/actions-runner:latest' || docker image inspect 'ghcr.io/actions/actions-runner:latest' > /dev/null"
+        ],
+        "docker_ready": "docker exec coolify-runner-abc123-dind docker version --format '{{.Server.Version}}'",
+        "start": [
+            "mkdir -p /data/coolify/github-runners",
+            "sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | base64 -d | tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "rm -f /data/coolify/github-runners/abc123.env"
+        ],
+        "cleanup": [
+            "docker rm -f -v coolify-runner-abc123 coolify-runner-abc123-dind > /dev/null 2>&1 || true",
+            "docker volume rm coolify-runner-abc123-sock coolify-runner-abc123-work coolify-runner-abc123-externals > /dev/null 2>&1 || true",
+            "docker network rm coolify-runner-abc123 > /dev/null 2>&1 || true",
+            "rm -f /data/coolify/github-runners/abc123.env /data/coolify/github-runners/abc123-job-started.sh"
+        ],
+        "list": "docker ps -a --filter label=coolify.githubRunner=true --format '{{.Label \"coolify.githubRunnerExecution\"}} {{.Names}} {{.State}}'",
+        "hook": "#!/bin/bash\ncase \"${GITHUB_EVENT_NAME:-}\" in\n  pull_request|pull_request_target|pull_request_review|pull_request_review_comment|\"\")\n    echo \"::error::This Coolify runner does not run pull request jobs. Allow pull request jobs in the GitHub runner settings of the server to run them.\"\n    exit 1\n    ;;\nesac\nexit 0\n",
+        "hook_sudo_commands": [
+            "sudo mkdir -p /data/coolify/github-runners && sudo find /data/coolify/github-runners -user root -exec chown -h root:root {} + && sudo chmod o-rwx /data/coolify/github-runners",
+            "sudo sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | sudo base64 -d | sudo tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "sudo chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "sudo docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "sudo rm -f /data/coolify/github-runners/abc123.env"
+        ]
+    },
+    "none-pull-requests": {
+        "execution_uuid": "abc123",
+        "docker_mode": "none",
+        "allow_pull_requests": true,
+        "runner_image": null,
+        "cpu_limit": null,
+        "memory_limit": null,
+        "user": "root",
+        "name": "coolify-runner-abc123",
+        "dind_name": "coolify-runner-abc123-dind",
+        "uses_dind": false,
+        "prepare": [
+            "docker network create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123",
+            "docker pull 'ghcr.io/actions/actions-runner:latest' || docker image inspect 'ghcr.io/actions/actions-runner:latest' > /dev/null"
+        ],
+        "docker_ready": "docker exec coolify-runner-abc123-dind docker version --format '{{.Server.Version}}'",
+        "start": [
+            "mkdir -p /data/coolify/github-runners",
+            "sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --env-file /data/coolify/github-runners/abc123.env 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "rm -f /data/coolify/github-runners/abc123.env"
+        ],
+        "cleanup": [
+            "docker rm -f -v coolify-runner-abc123 coolify-runner-abc123-dind > /dev/null 2>&1 || true",
+            "docker volume rm coolify-runner-abc123-sock coolify-runner-abc123-work coolify-runner-abc123-externals > /dev/null 2>&1 || true",
+            "docker network rm coolify-runner-abc123 > /dev/null 2>&1 || true",
+            "rm -f /data/coolify/github-runners/abc123.env /data/coolify/github-runners/abc123-job-started.sh"
+        ],
+        "list": "docker ps -a --filter label=coolify.githubRunner=true --format '{{.Label \"coolify.githubRunnerExecution\"}} {{.Names}} {{.State}}'",
+        "hook": "#!/bin/bash\ncase \"${GITHUB_EVENT_NAME:-}\" in\n  pull_request|pull_request_target|pull_request_review|pull_request_review_comment|\"\")\n    echo \"::error::This Coolify runner does not run pull request jobs. Allow pull request jobs in the GitHub runner settings of the server to run them.\"\n    exit 1\n    ;;\nesac\nexit 0\n",
+        "hook_sudo_commands": [
+            "sudo mkdir -p /data/coolify/github-runners && sudo find /data/coolify/github-runners -user root -exec chown -h root:root {} + && sudo chmod o-rwx /data/coolify/github-runners",
+            "sudo sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "sudo docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --env-file /data/coolify/github-runners/abc123.env 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "sudo rm -f /data/coolify/github-runners/abc123.env"
+        ]
+    },
+    "custom-image": {
+        "execution_uuid": "abc123",
+        "docker_mode": "dind",
+        "allow_pull_requests": false,
+        "runner_image": "ghcr.io/acme/runner:1.0",
+        "cpu_limit": "2",
+        "memory_limit": "4g",
+        "user": "root",
+        "name": "coolify-runner-abc123",
+        "dind_name": "coolify-runner-abc123-dind",
+        "uses_dind": true,
+        "prepare": [
+            "docker network create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123",
+            "docker pull 'ghcr.io/acme/runner:1.0' || docker image inspect 'ghcr.io/acme/runner:1.0' > /dev/null",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-sock",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-work",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-externals",
+            "docker image inspect 'docker:29.8-dind' > /dev/null 2>&1 || docker pull 'docker:29.8-dind'",
+            "docker run -d --privileged --name coolify-runner-abc123-dind --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'docker:29.8-dind' dockerd --host=unix:///var/run/docker.sock --group=123"
+        ],
+        "docker_ready": "docker exec coolify-runner-abc123-dind docker version --format '{{.Server.Version}}'",
+        "start": [
+            "mkdir -p /data/coolify/github-runners",
+            "sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | base64 -d | tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/acme/runner:1.0' /home/runner/run.sh",
+            "rm -f /data/coolify/github-runners/abc123.env"
+        ],
+        "cleanup": [
+            "docker rm -f -v coolify-runner-abc123 coolify-runner-abc123-dind > /dev/null 2>&1 || true",
+            "docker volume rm coolify-runner-abc123-sock coolify-runner-abc123-work coolify-runner-abc123-externals > /dev/null 2>&1 || true",
+            "docker network rm coolify-runner-abc123 > /dev/null 2>&1 || true",
+            "rm -f /data/coolify/github-runners/abc123.env /data/coolify/github-runners/abc123-job-started.sh"
+        ],
+        "list": "docker ps -a --filter label=coolify.githubRunner=true --format '{{.Label \"coolify.githubRunnerExecution\"}} {{.Names}} {{.State}}'",
+        "hook": "#!/bin/bash\ncase \"${GITHUB_EVENT_NAME:-}\" in\n  pull_request|pull_request_target|pull_request_review|pull_request_review_comment|\"\")\n    echo \"::error::This Coolify runner does not run pull request jobs. Allow pull request jobs in the GitHub runner settings of the server to run them.\"\n    exit 1\n    ;;\nesac\nexit 0\n",
+        "hook_sudo_commands": [
+            "sudo mkdir -p /data/coolify/github-runners && sudo find /data/coolify/github-runners -user root -exec chown -h root:root {} + && sudo chmod o-rwx /data/coolify/github-runners",
+            "sudo sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | sudo base64 -d | sudo tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "sudo chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "sudo docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "sudo docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/acme/runner:1.0' /home/runner/run.sh",
+            "sudo rm -f /data/coolify/github-runners/abc123.env"
+        ]
+    },
+    "non-root": {
+        "execution_uuid": "abc123",
+        "docker_mode": "dind",
+        "allow_pull_requests": false,
+        "runner_image": null,
+        "cpu_limit": "2",
+        "memory_limit": "4g",
+        "user": "ubuntu",
+        "name": "coolify-runner-abc123",
+        "dind_name": "coolify-runner-abc123-dind",
+        "uses_dind": true,
+        "prepare": [
+            "docker network create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123",
+            "DOCKER_CONTEXT=default DOCKER_CONFIG=\"$(find \"$HOME/.docker/config.json\" -maxdepth 0 -exec dirname {} \\; 2>/dev/null)\" docker pull 'ghcr.io/actions/actions-runner:latest' || docker image inspect 'ghcr.io/actions/actions-runner:latest' > /dev/null",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-sock",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-work",
+            "docker volume create --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 coolify-runner-abc123-externals",
+            "docker image inspect 'docker:29.8-dind' > /dev/null 2>&1 || docker pull 'docker:29.8-dind'",
+            "docker run -d --privileged --name coolify-runner-abc123-dind --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'docker:29.8-dind' dockerd --host=unix:///var/run/docker.sock --group=123"
+        ],
+        "docker_ready": "docker exec coolify-runner-abc123-dind docker version --format '{{.Server.Version}}'",
+        "start": [
+            "mkdir -p /data/coolify/github-runners",
+            "sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | base64 -d | tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "rm -f /data/coolify/github-runners/abc123.env"
+        ],
+        "cleanup": [
+            "docker rm -f -v coolify-runner-abc123 coolify-runner-abc123-dind > /dev/null 2>&1 || true",
+            "docker volume rm coolify-runner-abc123-sock coolify-runner-abc123-work coolify-runner-abc123-externals > /dev/null 2>&1 || true",
+            "docker network rm coolify-runner-abc123 > /dev/null 2>&1 || true",
+            "rm -f /data/coolify/github-runners/abc123.env /data/coolify/github-runners/abc123-job-started.sh"
+        ],
+        "list": "docker ps -a --filter label=coolify.githubRunner=true --format '{{.Label \"coolify.githubRunnerExecution\"}} {{.Names}} {{.State}}'",
+        "hook": "#!/bin/bash\ncase \"${GITHUB_EVENT_NAME:-}\" in\n  pull_request|pull_request_target|pull_request_review|pull_request_review_comment|\"\")\n    echo \"::error::This Coolify runner does not run pull request jobs. Allow pull request jobs in the GitHub runner settings of the server to run them.\"\n    exit 1\n    ;;\nesac\nexit 0\n",
+        "hook_sudo_commands": [
+            "sudo mkdir -p /data/coolify/github-runners && sudo find /data/coolify/github-runners -user root -exec chown -h ubuntu:ubuntu {} + && sudo chmod o-rwx /data/coolify/github-runners",
+            "sudo sh -c 'umask 077 && rm -f /data/coolify/github-runners/abc123.env && echo QUNUSU9OU19SVU5ORVJfSU5QVVRfSklUQ09ORklHPVNFQ1JFVC1KSVQK | base64 -d > /data/coolify/github-runners/abc123.env'",
+            "echo IyEvYmluL2Jhc2gKY2FzZSAiJHtHSVRIVUJfRVZFTlRfTkFNRTotfSIgaW4KICBwdWxsX3JlcXVlc3R8cHVsbF9yZXF1ZXN0X3RhcmdldHxwdWxsX3JlcXVlc3RfcmV2aWV3fHB1bGxfcmVxdWVzdF9yZXZpZXdfY29tbWVudHwiIikKICAgIGVjaG8gIjo6ZXJyb3I6OlRoaXMgQ29vbGlmeSBydW5uZXIgZG9lcyBub3QgcnVuIHB1bGwgcmVxdWVzdCBqb2JzLiBBbGxvdyBwdWxsIHJlcXVlc3Qgam9icyBpbiB0aGUgR2l0SHViIHJ1bm5lciBzZXR0aW5ncyBvZiB0aGUgc2VydmVyIHRvIHJ1biB0aGVtLiIKICAgIGV4aXQgMQogICAgOzsKZXNhYwpleGl0IDAK | sudo base64 -d | sudo tee /data/coolify/github-runners/abc123-job-started.sh > /dev/null",
+            "sudo chmod 644 /data/coolify/github-runners/abc123-job-started.sh",
+            "sudo docker exec coolify-runner-abc123-dind chown 1001:123 /home/runner/_work",
+            "sudo docker run -d --name coolify-runner-abc123 --network coolify-runner-abc123 --label coolify.githubRunner=true --label coolify.githubRunnerExecution=abc123 --pids-limit 4096 --cpus '2' --memory '4g' --memory-swap '4g' --env-file /data/coolify/github-runners/abc123.env -v /data/coolify/github-runners/abc123-job-started.sh:/home/runner/coolify-job-started.sh:ro -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/runner/coolify-job-started.sh -e DOCKER_HOST=unix:///var/run/docker.sock -e RUNNER_WAIT_FOR_DOCKER_IN_SECONDS=120 -v coolify-runner-abc123-sock:/var/run -v coolify-runner-abc123-work:/home/runner/_work -v coolify-runner-abc123-externals:/home/runner/externals 'ghcr.io/actions/actions-runner:latest' /home/runner/run.sh",
+            "sudo rm -f /data/coolify/github-runners/abc123.env"
+        ]
+    }
+}
