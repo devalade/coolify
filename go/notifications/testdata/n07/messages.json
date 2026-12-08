@@ -1,0 +1,1242 @@
+{
+    "timestamp": 1765102272,
+    "app_url": "https://coolify.example.com",
+    "notifications": {
+        "docker_cleanup_failed": {
+            "event": "docker_cleanup_failure",
+            "throttle": {
+                "name": "App\\Notifications\\Server\\DockerCleanupFailed",
+                "subject_type": "App\\Models\\Server",
+                "subject_id": 7,
+                "interval_minutes": 1440
+            },
+            "mail": {
+                "subject": "Coolify: [ACTION REQUIRED] Docker cleanup job failed on production",
+                "view": "emails.docker-cleanup-failed",
+                "data": {
+                    "name": "production",
+                    "text": "Cleaned up 1.2GB of unused images.",
+                    "reminder": "While it keeps failing, you get at most one notification each day."
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":cross_mark: Coolify: [ACTION REQUIRED] Docker cleanup job failed on production",
+                        "description": "Cleaned up 1.2GB of unused images.",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: [ACTION REQUIRED] Docker cleanup job failed",
+                "description": "Docker cleanup job failed on 'production'!\n\nCleaned up 1.2GB of unused images.",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "Coolify: [ACTION REQUIRED] Docker cleanup job failed on production!\n\nCleaned up 1.2GB of unused images."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Docker cleanup job failed",
+                "message": "[ACTION REQUIRED] Docker cleanup job failed on production!\n\nCleaned up 1.2GB of unused images.",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Docker cleanup job failed",
+                "event": "docker_cleanup_failed",
+                "server_name": "production",
+                "server_uuid": "srv-production-uuid",
+                "error_message": "Cleaned up 1.2GB of unused images.",
+                "url": "https://coolify.example.com/server/srv-production-uuid"
+            }
+        },
+        "docker_cleanup_success": {
+            "event": "docker_cleanup_success",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Docker cleanup job succeeded on production",
+                "view": "emails.docker-cleanup-success",
+                "data": {
+                    "name": "production",
+                    "text": "Cleaned up 4.5GB of unused images, containers and volumes."
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":white_check_mark: Coolify: Docker cleanup job succeeded on production",
+                        "description": "Cleaned up 4.5GB of unused images, containers and volumes.",
+                        "color": 10616741,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: Docker cleanup job succeeded",
+                "description": "Docker cleanup job succeeded on 'production'!\n\nCleaned up 4.5GB of unused images, containers and volumes.",
+                "color": "#00ff00"
+            },
+            "telegram": {
+                "message": "Coolify: Docker cleanup job succeeded on production!\n\nCleaned up 4.5GB of unused images, containers and volumes."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "✅  Docker cleanup job succeeded",
+                "message": "Docker cleanup job succeeded on production!\n\nCleaned up 4.5GB of unused images, containers and volumes.",
+                "html": 1
+            },
+            "webhook": {
+                "success": true,
+                "message": "Docker cleanup job succeeded",
+                "event": "docker_cleanup_success",
+                "server_name": "production",
+                "server_uuid": "srv-production-uuid",
+                "cleanup_message": "Cleaned up 4.5GB of unused images, containers and volumes.",
+                "url": "https://coolify.example.com/server/srv-production-uuid"
+            }
+        },
+        "force_disabled": {
+            "event": "server_force_disabled",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Server (staging) disabled because it is not paid!",
+                "view": "emails.server-force-disabled",
+                "data": {
+                    "name": "staging"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":cross_mark: Server disabled",
+                        "description": "Server (staging) disabled because it is not paid!",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Please update your subscription to enable the server again!",
+                                "value": "[Link](https://app.coolify.io/subscription)",
+                                "inline": false
+                            },
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Server disabled",
+                "description": "Server (staging) disabled because it is not paid!\nAll automations and integrations are stopped.\n\nPlease update your subscription to enable the server again: https://app.coolify.io/subscription",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "Coolify: Server (staging) disabled because it is not paid!\n All automations and integrations are stopped.\nPlease update your subscription to enable the server again [here](https://app.coolify.io/subscription)."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Server disabled",
+                "message": "Server (staging) disabled because it is not paid!\n All automations and integrations are stopped.<br/>Please update your subscription to enable the server again [here](https://app.coolify.io/subscription).",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Server (staging) disabled because it is not paid! All automations and integrations are stopped.",
+                "event": "server_force_disabled",
+                "server_name": "staging",
+                "server_uuid": "srv-staging-uuid",
+                "url": "https://coolify.example.com/server/srv-staging-uuid"
+            }
+        },
+        "force_enabled": {
+            "event": "server_force_enabled",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Server (staging) enabled again!",
+                "view": "emails.server-force-enabled",
+                "data": {
+                    "name": "staging"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":white_check_mark: Server enabled",
+                        "description": "Server 'staging' enabled again!",
+                        "color": 10616741,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Server enabled",
+                "description": "Server 'staging' enabled again!",
+                "color": "#00ff00"
+            },
+            "telegram": {
+                "message": "Coolify: Server (staging) enabled again!"
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "✅  Server enabled",
+                "message": "Server (staging) enabled again!",
+                "html": 1
+            },
+            "webhook": {
+                "success": true,
+                "message": "Server (staging) enabled again!",
+                "event": "server_force_enabled",
+                "server_name": "staging",
+                "server_uuid": "srv-staging-uuid",
+                "url": "https://coolify.example.com/server/srv-staging-uuid"
+            }
+        },
+        "hetzner_deletion_failed": {
+            "event": "hetzner_deletion_failure",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: [ACTION REQUIRED] Failed to delete Hetzner server #12345678",
+                "view": "emails.hetzner-deletion-failed",
+                "data": {
+                    "hetznerServerId": 12345678,
+                    "errorMessage": "Hetzner API returned 503 Service Unavailable."
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":cross_mark: Coolify: [ACTION REQUIRED] Failed to delete Hetzner server",
+                        "description": "Failed to delete Hetzner server #12345678 from Hetzner Cloud.\n\n**Error:** Hetzner API returned 503 Service Unavailable.\n\nThe server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: [ACTION REQUIRED] Hetzner Server Deletion Failed",
+                "description": "Failed to delete Hetzner server #12345678 from Hetzner Cloud.\n\nError: Hetzner API returned 503 Service Unavailable.\n\nThe server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed.",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "Coolify: [ACTION REQUIRED] Failed to delete Hetzner server #12345678 from Hetzner Cloud.\n\nError: Hetzner API returned 503 Service Unavailable.\n\nThe server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check your Hetzner Cloud console and manually delete the server if needed."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Hetzner Server Deletion Failed",
+                "message": "[ACTION REQUIRED] Failed to delete Hetzner server #12345678.\n\nError: Hetzner API returned 503 Service Unavailable.\n\nThe server has been removed from Coolify, but may still exist in your Hetzner Cloud account. Please check and manually delete if needed.",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "[ACTION REQUIRED] Failed to delete Hetzner server #12345678 from Hetzner Cloud. The server has been removed from Coolify, but may still exist in your Hetzner Cloud account.",
+                "event": "hetzner_deletion_failed",
+                "hetzner_server_id": 12345678,
+                "error": "Hetzner API returned 503 Service Unavailable.",
+                "url": "https://coolify.example.com/servers"
+            }
+        },
+        "high_disk_usage": {
+            "event": "server_disk_usage",
+            "throttle": {
+                "name": "App\\Notifications\\Server\\HighDiskUsage",
+                "subject_type": "App\\Models\\Server",
+                "subject_id": 7,
+                "interval_minutes": 1440
+            },
+            "mail": {
+                "subject": "Coolify: Server (production) high disk usage detected!",
+                "view": "emails.high-disk-usage",
+                "data": {
+                    "name": "production",
+                    "disk_usage": 92,
+                    "threshold": 80
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":cross_mark: High disk usage detected",
+                        "description": "Server 'production' high disk usage detected!",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Disk usage",
+                                "value": "92%",
+                                "inline": true
+                            },
+                            {
+                                "name": "Threshold",
+                                "value": "80%",
+                                "inline": true
+                            },
+                            {
+                                "name": "What to do?",
+                                "value": "[Link](https://coolify.io/docs/knowledge-base/server/automated-cleanup)",
+                                "inline": true
+                            },
+                            {
+                                "name": "Change Settings",
+                                "value": "[Threshold](https://coolify.example.com/server/srv-production-uuid#advanced) | [Notification](https://coolify.example.com/notifications/discord)",
+                                "inline": false
+                            },
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ],
+                "content": "@here"
+            },
+            "slack": {
+                "title": "High disk usage detected",
+                "description": "Server 'production' high disk usage detected!\nDisk usage: 92%\nThreshold: 80%\n\nPlease cleanup your disk to prevent data-loss.\nTips for cleanup: https://coolify.io/docs/knowledge-base/server/automated-cleanup\nChange settings:\n- Threshold: https://coolify.example.com/server/srv-production-uuid#advanced\n- Notifications: https://coolify.example.com/notifications/slack",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "Coolify: Server 'production' high disk usage detected!\nDisk usage: 92%. Threshold: 80%.\nPlease cleanup your disk to prevent data-loss.\nHere are some tips: https://coolify.io/docs/knowledge-base/server/automated-cleanup."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "⚠️ High disk usage detected",
+                "message": "Server 'production' high disk usage detected!<br/><br/><b>Disk usage:</b> 92%.<br/><b>Threshold:</b> 80%.<br/>Please cleanup your disk to prevent data-loss.&nbsp;<a href=''>Click here</a>&nbsp;<a href=''>Click here</a>",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "High disk usage detected",
+                "event": "high_disk_usage",
+                "server_name": "production",
+                "server_uuid": "srv-production-uuid",
+                "disk_usage": 92,
+                "threshold": 80,
+                "url": "https://coolify.example.com/server/srv-production-uuid"
+            }
+        },
+        "host_key_changed": {
+            "event": "server_unreachable",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: The SSH host key of your server (production) changed.",
+                "view": "emails.server-host-key-changed",
+                "data": {
+                    "name": "production",
+                    "text": "The SSH host key of your server 'production' does not match the key that Coolify trusts. This occurs when the server was reinstalled, or when another machine answers at its address. Compare the new key with the key on the server, then trust it or reset it.",
+                    "url": "https://coolify.example.com/server/srv-production-uuid/security#server-host-key-section"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":warning: SSH host key changed",
+                        "description": "The SSH host key of your server 'production' does not match the key that Coolify trusts. This occurs when the server was reinstalled, or when another machine answers at its address. Compare the new key with the key on the server, then trust it or reset it.",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Check the new key",
+                                "value": "[Link](https://coolify.example.com/server/srv-production-uuid/security#server-host-key-section)",
+                                "inline": false
+                            },
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "SSH host key changed",
+                "description": "The SSH host key of your server 'production' does not match the key that Coolify trusts. This occurs when the server was reinstalled, or when another machine answers at its address. Compare the new key with the key on the server, then trust it or reset it.\n\nCheck the new key: https://coolify.example.com/server/srv-production-uuid/security#server-host-key-section",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "Coolify: The SSH host key of your server 'production' does not match the key that Coolify trusts. This occurs when the server was reinstalled, or when another machine answers at its address. Compare the new key with the key on the server, then trust it or reset it.",
+                "buttons": [
+                    {
+                        "text": "Check the new key",
+                        "url": "https://coolify.example.com/server/srv-production-uuid/security#server-host-key-section"
+                    }
+                ]
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ SSH host key changed",
+                "message": "The SSH host key of your server 'production' does not match the key that Coolify trusts. This occurs when the server was reinstalled, or when another machine answers at its address. Compare the new key with the key on the server, then trust it or reset it.&nbsp;<a href='https://coolify.example.com/server/srv-production-uuid/security#server-host-key-section'>Check the new key</a>",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "SSH host key changed",
+                "event": "server_ssh_host_key_changed",
+                "server_name": "production",
+                "server_uuid": "srv-production-uuid",
+                "url": "https://coolify.example.com/server/srv-production-uuid/security#server-host-key-section"
+            }
+        },
+        "reachable": {
+            "event": "server_reachable",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Server (staging) revived.",
+                "view": "emails.server-revived",
+                "data": {
+                    "name": "staging"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":white_check_mark: Server 'staging' revived",
+                        "description": "All automations & integrations are turned on again!",
+                        "color": 10616741,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Server revived",
+                "description": "Server 'staging' revived.\nAll automations & integrations are turned on again!",
+                "color": "#00ff00"
+            },
+            "telegram": {
+                "message": "Coolify: Server 'staging' revived. All automations & integrations are turned on again!"
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "✅  Server revived",
+                "message": "Server 'staging' revived. All automations & integrations are turned on again!",
+                "html": 1
+            },
+            "webhook": {
+                "success": true,
+                "message": "Server revived",
+                "event": "server_reachable",
+                "server_name": "staging",
+                "server_uuid": "srv-staging-uuid",
+                "url": "https://coolify.example.com/server/srv-staging-uuid"
+            }
+        },
+        "unreachable": {
+            "event": "server_unreachable",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Your server (staging) is unreachable.",
+                "view": "emails.server-lost-connection",
+                "data": {
+                    "name": "staging"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":cross_mark: Server unreachable",
+                        "description": "Your server 'staging' is unreachable.",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "IMPORTANT",
+                                "value": "We automatically try to revive your server and turn on all automations & integrations.",
+                                "inline": false
+                            },
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Server unreachable",
+                "description": "Your server 'staging' is unreachable.\nAll automations & integrations are turned off!\n\n*IMPORTANT:* We automatically try to revive your server and turn on all automations & integrations.",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "Coolify: Your server 'staging' is unreachable. All automations & integrations are turned off! Please check your server! IMPORTANT: We automatically try to revive your server and turn on all automations & integrations."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Server unreachable",
+                "message": "Your server 'staging' is unreachable.<br/>All automations & integrations are turned off!<br/><br/><b>IMPORTANT:</b> We automatically try to revive your server and turn on all automations & integrations.",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Server unreachable",
+                "event": "server_unreachable",
+                "server_name": "staging",
+                "server_uuid": "srv-staging-uuid",
+                "url": "https://coolify.example.com/server/srv-staging-uuid"
+            }
+        },
+        "server_patch": {
+            "event": "server_patch",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: [ACTION REQUIRED] 7 server patches available on patched (3 security)",
+                "view": "emails.server-patches",
+                "data": {
+                    "name": "patched",
+                    "total_updates": 7,
+                    "updates": [
+                        {
+                            "package": "docker-ce",
+                            "current_version": "5:27.3.1",
+                            "new_version": "5:27.4.0",
+                            "architecture": "amd64",
+                            "repository": "docker",
+                            "security": false,
+                            "risk": "docker"
+                        },
+                        {
+                            "package": "linux-image-generic",
+                            "current_version": "6.8.0-45",
+                            "new_version": "6.8.0-47",
+                            "architecture": "amd64",
+                            "repository": "ubuntu-security",
+                            "security": true,
+                            "risk": "kernel"
+                        },
+                        {
+                            "package": "openssl",
+                            "current_version": "3.0.2-0ubuntu1.15",
+                            "new_version": "3.0.2-0ubuntu1.16",
+                            "architecture": "amd64",
+                            "repository": "ubuntu-security",
+                            "security": true,
+                            "risk": "system"
+                        },
+                        {
+                            "package": "curl",
+                            "current_version": "7.81.0-1ubuntu1.15",
+                            "new_version": "7.81.0-1ubuntu1.16",
+                            "architecture": "amd64",
+                            "repository": "ubuntu-security",
+                            "security": true,
+                            "risk": "system"
+                        },
+                        {
+                            "package": "vim",
+                            "current_version": "8.2.1",
+                            "new_version": "8.2.2",
+                            "architecture": "amd64",
+                            "repository": "ubuntu",
+                            "security": false,
+                            "risk": null
+                        },
+                        {
+                            "package": "git",
+                            "current_version": "1:2.34.1",
+                            "new_version": "1:2.34.2",
+                            "architecture": "amd64",
+                            "repository": "ubuntu",
+                            "security": false,
+                            "risk": null
+                        },
+                        {
+                            "package": "nginx",
+                            "current_version": "1.18.0",
+                            "new_version": "1.18.1",
+                            "architecture": "amd64",
+                            "repository": "ubuntu",
+                            "security": false,
+                            "risk": null
+                        }
+                    ],
+                    "security_updates": 3,
+                    "automatic_security_updates_time": "04:30",
+                    "reboot_required": true,
+                    "osId": "ubuntu",
+                    "package_manager": "apt",
+                    "server_url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":warning: Coolify: [ACTION REQUIRED] Server patches available on patched",
+                        "description": "**7 package updates** available for server patched\n\n**Summary:**\n• OS: Ubuntu\n• Package Manager: apt\n• Total Updates: 7\n• Security Updates: 3\n• Other Updates: 4\n• Automatic security updates are configured to install security updates every day at 04:30 (server time). Other updates are not installed automatically.\n\n**Sample Updates:**\n• docker-ce: 5:27.3.1 → 5:27.4.0\n• linux-image-generic: 6.8.0-45 → 6.8.0-47\n• openssl: 3.0.2-0ubuntu1.15 → 3.0.2-0ubuntu1.16\n• curl: 7.81.0-1ubuntu1.15 → 7.81.0-1ubuntu1.16\n• vim: 8.2.1 → 8.2.2\n• ... and 2 more packages\n\n **Critical packages detected** (4 packages may require restarts)\n [Manage Server Patches](https://coolify.example.com/server/srv-patched-uuid/security/patches)",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: [ACTION REQUIRED] Server patches available",
+                "description": "7 server patches available on 'patched'!\n\n*Summary:*\n• OS: Ubuntu\n• Package Manager: apt\n• Total Updates: 7\n• Security Updates: 3\n• Other Updates: 4\n• Automatic security updates are configured to install security updates every day at 04:30 (server time). Other updates are not installed automatically.\n\n*Sample Updates:*\n• `docker-ce`: 5:27.3.1 → 5:27.4.0\n• `linux-image-generic`: 6.8.0-45 → 6.8.0-47\n• `openssl`: 3.0.2-0ubuntu1.15 → 3.0.2-0ubuntu1.16\n• `curl`: 7.81.0-1ubuntu1.15 → 7.81.0-1ubuntu1.16\n• `vim`: 8.2.1 → 8.2.2\n• ... and 2 more packages\n\n:warning: *Critical packages detected:* 4 packages may require restarts\n• `docker-ce`: 5:27.3.1 → 5:27.4.0\n• `linux-image-generic`: 6.8.0-45 → 6.8.0-47\n• `openssl`: 3.0.2-0ubuntu1.15 → 3.0.2-0ubuntu1.16\n• ... and 1 more critical packages\n\n:link: <https://coolify.example.com/server/srv-patched-uuid/security/patches|Manage Server Patches>",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "🔧 Coolify: [ACTION REQUIRED] 7 server patches available on patched!\n\n📊 Summary:\n• OS: Ubuntu\n• Package Manager: apt\n• Total Updates: 7\n• Security Updates: 3\n• Other Updates: 4\n• Automatic security updates are configured to install security updates every day at 04:30 (server time). Other updates are not installed automatically.\n\n📦 Sample Updates:\n• docker-ce: 5:27.3.1 → 5:27.4.0\n• linux-image-generic: 6.8.0-45 → 6.8.0-47\n• openssl: 3.0.2-0ubuntu1.15 → 3.0.2-0ubuntu1.16\n• curl: 7.81.0-1ubuntu1.15 → 7.81.0-1ubuntu1.16\n• vim: 8.2.1 → 8.2.2\n• ... and 2 more packages\n\n⚠️ Critical packages detected: 4 packages may require restarts\n• docker-ce: 5:27.3.1 → 5:27.4.0\n• linux-image-generic: 6.8.0-45 → 6.8.0-47\n• openssl: 3.0.2-0ubuntu1.15 → 3.0.2-0ubuntu1.16\n• ... and 1 more critical packages\n",
+                "buttons": [
+                    {
+                        "text": "Manage Server Patches",
+                        "url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+                    }
+                ]
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Server patches available",
+                "message": "[ACTION REQUIRED] 7 server patches available on patched!\n\nSummary:\n• OS: Ubuntu\n• Package Manager: apt\n• Total Updates: 7\n• Security Updates: 3\n• Other Updates: 4\n• Automatic security updates are configured to install security updates every day at 04:30 (server time). Other updates are not installed automatically.\n\nSample Updates:\n• docker-ce: 5:27.3.1 → 5:27.4.0\n• linux-image-generic: 6.8.0-45 → 6.8.0-47\n• openssl: 3.0.2-0ubuntu1.15 → 3.0.2-0ubuntu1.16\n• ... and 4 more packages\n\nCritical packages detected: 4 may require restarts&nbsp;<a href='https://coolify.example.com/server/srv-patched-uuid/security/patches'>Manage Server Patches</a>",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Server patches available",
+                "event": "server_patch_check",
+                "server_name": "patched",
+                "server_uuid": "srv-patched-uuid",
+                "total_updates": 7,
+                "os_id": "ubuntu",
+                "package_manager": "apt",
+                "updates": [
+                    {
+                        "package": "docker-ce",
+                        "current_version": "5:27.3.1",
+                        "new_version": "5:27.4.0",
+                        "architecture": "amd64",
+                        "repository": "docker",
+                        "security": false,
+                        "risk": "docker"
+                    },
+                    {
+                        "package": "linux-image-generic",
+                        "current_version": "6.8.0-45",
+                        "new_version": "6.8.0-47",
+                        "architecture": "amd64",
+                        "repository": "ubuntu-security",
+                        "security": true,
+                        "risk": "kernel"
+                    },
+                    {
+                        "package": "openssl",
+                        "current_version": "3.0.2-0ubuntu1.15",
+                        "new_version": "3.0.2-0ubuntu1.16",
+                        "architecture": "amd64",
+                        "repository": "ubuntu-security",
+                        "security": true,
+                        "risk": "system"
+                    },
+                    {
+                        "package": "curl",
+                        "current_version": "7.81.0-1ubuntu1.15",
+                        "new_version": "7.81.0-1ubuntu1.16",
+                        "architecture": "amd64",
+                        "repository": "ubuntu-security",
+                        "security": true,
+                        "risk": "system"
+                    },
+                    {
+                        "package": "vim",
+                        "current_version": "8.2.1",
+                        "new_version": "8.2.2",
+                        "architecture": "amd64",
+                        "repository": "ubuntu",
+                        "security": false,
+                        "risk": null
+                    },
+                    {
+                        "package": "git",
+                        "current_version": "1:2.34.1",
+                        "new_version": "1:2.34.2",
+                        "architecture": "amd64",
+                        "repository": "ubuntu",
+                        "security": false,
+                        "risk": null
+                    },
+                    {
+                        "package": "nginx",
+                        "current_version": "1.18.0",
+                        "new_version": "1.18.1",
+                        "architecture": "amd64",
+                        "repository": "ubuntu",
+                        "security": false,
+                        "risk": null
+                    }
+                ],
+                "critical_packages_count": 4,
+                "security_updates": 3,
+                "automatic_security_updates": true,
+                "reboot_required": true,
+                "url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+            }
+        },
+        "server_patch_error": {
+            "event": "server_patch",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: [ERROR] Failed to check patches on patched",
+                "view": "emails.server-patches-error",
+                "data": {
+                    "name": "patched",
+                    "error": "apt-get update failed: Could not resolve archive.ubuntu.com",
+                    "osId": "ubuntu",
+                    "package_manager": "apt",
+                    "server_url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":x: Coolify: [ERROR] Failed to check patches on patched",
+                        "description": "**Failed to check for updates** on server patched\n\n**Error Details:**\n• OS: Ubuntu\n• Package Manager: apt\n• Error: apt-get update failed: Could not resolve archive.ubuntu.com\n\n[Manage Server](https://coolify.example.com/server/srv-patched-uuid/security/patches)",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: [ERROR] Server patch check failed",
+                "description": "Failed to check patches on 'patched'!\n\n*Error Details:*\n• OS: Ubuntu\n• Package Manager: apt\n• Error: `apt-get update failed: Could not resolve archive.ubuntu.com`\n\n\n:link: <https://coolify.example.com/server/srv-patched-uuid/security/patches|Manage Server>",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "❌ Coolify: [ERROR] Failed to check patches on patched!\n\n📊 Error Details:\n• OS: Ubuntu\n• Package Manager: apt\n• Error: apt-get update failed: Could not resolve archive.ubuntu.com\n\n",
+                "buttons": [
+                    {
+                        "text": "Manage Server",
+                        "url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+                    }
+                ]
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Server patch check failed",
+                "message": "[ERROR] Failed to check patches on patched!\n\nError Details:\n• OS: Ubuntu\n• Package Manager: apt\n• Error: apt-get update failed: Could not resolve archive.ubuntu.com\n\n&nbsp;<a href='https://coolify.example.com/server/srv-patched-uuid/security/patches'>Manage Server</a>",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Failed to check patches",
+                "event": "server_patch_check_error",
+                "server_name": "patched",
+                "server_uuid": "srv-patched-uuid",
+                "os_id": "ubuntu",
+                "package_manager": "apt",
+                "error": "apt-get update failed: Could not resolve archive.ubuntu.com",
+                "url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+            }
+        },
+        "server_patch_minimal": {
+            "event": "server_patch",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: [ACTION REQUIRED] 2 server patches available on patched",
+                "view": "emails.server-patches",
+                "data": {
+                    "name": "patched",
+                    "total_updates": 2,
+                    "updates": [
+                        {
+                            "package": "snapd",
+                            "current_version": "2.63",
+                            "new_version": "2.64"
+                        },
+                        {
+                            "package": "rsync",
+                            "current_version": "3.2.7",
+                            "new_version": "3.2.8"
+                        }
+                    ],
+                    "security_updates": null,
+                    "automatic_security_updates_time": null,
+                    "reboot_required": null,
+                    "osId": "alpine",
+                    "package_manager": "apk",
+                    "server_url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":warning: Coolify: [ACTION REQUIRED] Server patches available on patched",
+                        "description": "**2 package updates** available for server patched\n\n**Summary:**\n• OS: Alpine\n• Package Manager: apk\n• Total Updates: 2\n\n**Sample Updates:**\n• snapd: 2.63 → 2.64\n• rsync: 3.2.7 → 3.2.8\n\n [Manage Server Patches](https://coolify.example.com/server/srv-patched-uuid/security/patches)",
+                        "color": 16740447,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: [ACTION REQUIRED] Server patches available",
+                "description": "2 server patches available on 'patched'!\n\n*Summary:*\n• OS: Alpine\n• Package Manager: apk\n• Total Updates: 2\n\n*Sample Updates:*\n• `snapd`: 2.63 → 2.64\n• `rsync`: 3.2.7 → 3.2.8\n\n:link: <https://coolify.example.com/server/srv-patched-uuid/security/patches|Manage Server Patches>",
+                "color": "#ff0000"
+            },
+            "telegram": {
+                "message": "🔧 Coolify: [ACTION REQUIRED] 2 server patches available on patched!\n\n📊 Summary:\n• OS: Alpine\n• Package Manager: apk\n• Total Updates: 2\n\n📦 Sample Updates:\n• snapd: 2.63 → 2.64\n• rsync: 3.2.7 → 3.2.8\n",
+                "buttons": [
+                    {
+                        "text": "Manage Server Patches",
+                        "url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+                    }
+                ]
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "❌ Server patches available",
+                "message": "[ACTION REQUIRED] 2 server patches available on patched!\n\nSummary:\n• OS: Alpine\n• Package Manager: apk\n• Total Updates: 2\n\nSample Updates:\n• snapd: 2.63 → 2.64\n• rsync: 3.2.7 → 3.2.8\n&nbsp;<a href='https://coolify.example.com/server/srv-patched-uuid/security/patches'>Manage Server Patches</a>",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Server patches available",
+                "event": "server_patch_check",
+                "server_name": "patched",
+                "server_uuid": "srv-patched-uuid",
+                "total_updates": 2,
+                "os_id": "alpine",
+                "package_manager": "apk",
+                "updates": [
+                    {
+                        "package": "snapd",
+                        "current_version": "2.63",
+                        "new_version": "2.64"
+                    },
+                    {
+                        "package": "rsync",
+                        "current_version": "3.2.7",
+                        "new_version": "3.2.8"
+                    }
+                ],
+                "critical_packages_count": 0,
+                "security_updates": null,
+                "automatic_security_updates": false,
+                "reboot_required": null,
+                "url": "https://coolify.example.com/server/srv-patched-uuid/security/patches"
+            }
+        },
+        "traefik_version_outdated": {
+            "event": "traefik_outdated",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Traefik proxy outdated on 3 server(s)",
+                "view": "emails.traefik-version-outdated",
+                "data": {
+                    "servers": [
+                        {
+                            "name": "edge-a",
+                            "uuid": "srv-edge-a-uuid",
+                            "url": "https://coolify.example.com/server/srv-edge-a-uuid/proxy",
+                            "outdatedInfo": {
+                                "type": "patch_update",
+                                "current": "2.10.4",
+                                "latest": "2.11.0",
+                                "newer_branch_target": "v3.6",
+                                "newer_branch_latest": "3.6.2"
+                            }
+                        },
+                        {
+                            "name": "edge-b",
+                            "uuid": "srv-edge-b-uuid",
+                            "url": "https://coolify.example.com/server/srv-edge-b-uuid/proxy",
+                            "outdatedInfo": {
+                                "type": "patch_update",
+                                "current": "3.5.1",
+                                "latest": "3.5.4"
+                            }
+                        },
+                        {
+                            "name": "edge-c",
+                            "uuid": "srv-edge-c-uuid",
+                            "url": "https://coolify.example.com/server/srv-edge-c-uuid/proxy",
+                            "outdatedInfo": {
+                                "type": "minor_upgrade",
+                                "current": "3.4.0",
+                                "latest": "3.6.1",
+                                "upgrade_target": "3.6"
+                            }
+                        }
+                    ],
+                    "count": 3
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":warning: Coolify: Traefik proxy outdated",
+                        "description": "**3 server(s)** running outdated Traefik proxy. Update recommended for security and features.\n\n**Affected servers:**\n• edge-a: v2.10.4 → v2.11.0 (patch update available)\n  ↳ Also available: v3.6 (latest patch: v3.6.2) - new minor version\n• edge-b: v3.5.1 → v3.5.4 (patch update available)\n• edge-c: v3.4.0 (latest patch: v3.6.1) → v3.6 (new minor version available)\n\n⚠️ It is recommended to test before switching the production version.\n\n📖 **For minor version upgrades**: Read the Traefik changelog before upgrading to understand breaking changes and new features.",
+                        "color": 16754499,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: Traefik proxy outdated",
+                "description": "Traefik proxy outdated on 3 server(s)!\n*Affected servers:*\n• `edge-a`: v2.10.4 → v2.11.0 (patch update available)\n  ↳ Also available: v3.6 (latest patch: v3.6.2) - new minor version\n• `edge-b`: v3.5.1 → v3.5.4 (patch update available)\n• `edge-c`: v3.4.0 (latest patch: v3.6.1) → v3.6 (new minor version available)\n\n:warning: It is recommended to test before switching the production version.\n\n:book: For minor version upgrades: Read the Traefik changelog before upgrading to understand breaking changes and new features.",
+                "color": "#ffa500"
+            },
+            "telegram": {
+                "message": "⚠️ Coolify: Traefik proxy outdated on 3 server(s)!\n\nUpdate recommended for security and features.\n📊 Affected servers:\n• edge-a: v2.10.4 → v2.11.0 (patch update available)\n  ↳ Also available: v3.6 (latest patch: v3.6.2) - new minor version\n• edge-b: v3.5.1 → v3.5.4 (patch update available)\n• edge-c: v3.4.0 (latest patch: v3.6.1) → v3.6 (new minor version available)\n\n⚠️ It is recommended to test before switching the production version.\n\n📖 For minor version upgrades: Read the Traefik changelog before upgrading to understand breaking changes and new features."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "⚠️ Traefik proxy outdated",
+                "message": "Traefik proxy outdated on 3 server(s)!\nAffected servers:\n• edge-a: v2.10.4 → v2.11.0 (patch update available)\n  Also: v3.6 (latest: v3.6.2) - new minor version\n• edge-b: v3.5.1 → v3.5.4 (patch update available)\n• edge-c: v3.4.0 (latest patch: v3.6.1) → v3.6 (new minor version available)\n\nIt is recommended to test before switching the production version.\n\nFor minor version upgrades: Read the Traefik changelog before upgrading.",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Traefik proxy outdated",
+                "event": "traefik_version_outdated",
+                "affected_servers_count": 3,
+                "servers": [
+                    {
+                        "name": "edge-a",
+                        "uuid": "srv-edge-a-uuid",
+                        "current_version": "2.10.4",
+                        "latest_version": "2.11.0",
+                        "update_type": "patch_update",
+                        "newer_branch_target": "v3.6",
+                        "newer_branch_latest": "3.6.2"
+                    },
+                    {
+                        "name": "edge-b",
+                        "uuid": "srv-edge-b-uuid",
+                        "current_version": "3.5.1",
+                        "latest_version": "3.5.4",
+                        "update_type": "patch_update"
+                    },
+                    {
+                        "name": "edge-c",
+                        "uuid": "srv-edge-c-uuid",
+                        "current_version": "3.4.0",
+                        "latest_version": "3.6.1",
+                        "update_type": "minor_upgrade",
+                        "upgrade_target": "3.6"
+                    }
+                ]
+            }
+        },
+        "traefik_version_outdated_patch_only": {
+            "event": "traefik_outdated",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: Traefik proxy outdated on 2 server(s)",
+                "view": "emails.traefik-version-outdated",
+                "data": {
+                    "servers": [
+                        {
+                            "name": "proxy-a",
+                            "uuid": "srv-proxy-a-uuid",
+                            "url": "https://coolify.example.com/server/srv-proxy-a-uuid/proxy",
+                            "outdatedInfo": {
+                                "type": "patch_update",
+                                "current": "3.5.1",
+                                "latest": "3.5.4"
+                            }
+                        },
+                        {
+                            "name": "proxy-b",
+                            "uuid": "srv-proxy-b-uuid",
+                            "url": "https://coolify.example.com/server/srv-proxy-b-uuid/proxy",
+                            "outdatedInfo": {
+                                "type": "patch_update",
+                                "current": "3.5.3",
+                                "latest": "3.5.4"
+                            }
+                        }
+                    ],
+                    "count": 2
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": ":warning: Coolify: Traefik proxy outdated",
+                        "description": "**2 server(s)** running outdated Traefik proxy. Update recommended for security and features.\n\n**Affected servers:**\n• proxy-a: v3.5.1 → v3.5.4 (patch update available)\n• proxy-b: v3.5.3 → v3.5.4 (patch update available)\n\n⚠️ It is recommended to test before switching the production version.",
+                        "color": 16754499,
+                        "fields": [
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "Coolify: Traefik proxy outdated",
+                "description": "Traefik proxy outdated on 2 server(s)!\n*Affected servers:*\n• `proxy-a`: v3.5.1 → v3.5.4 (patch update available)\n• `proxy-b`: v3.5.3 → v3.5.4 (patch update available)\n\n:warning: It is recommended to test before switching the production version.",
+                "color": "#ffa500"
+            },
+            "telegram": {
+                "message": "⚠️ Coolify: Traefik proxy outdated on 2 server(s)!\n\nUpdate recommended for security and features.\n📊 Affected servers:\n• proxy-a: v3.5.1 → v3.5.4 (patch update available)\n• proxy-b: v3.5.3 → v3.5.4 (patch update available)\n\n⚠️ It is recommended to test before switching the production version."
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "⚠️ Traefik proxy outdated",
+                "message": "Traefik proxy outdated on 2 server(s)!\nAffected servers:\n• proxy-a: v3.5.1 → v3.5.4 (patch update available)\n• proxy-b: v3.5.3 → v3.5.4 (patch update available)\n\nIt is recommended to test before switching the production version.",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "Traefik proxy outdated",
+                "event": "traefik_version_outdated",
+                "affected_servers_count": 2,
+                "servers": [
+                    {
+                        "name": "proxy-a",
+                        "uuid": "srv-proxy-a-uuid",
+                        "current_version": "3.5.1",
+                        "latest_version": "3.5.4",
+                        "update_type": "patch_update"
+                    },
+                    {
+                        "name": "proxy-b",
+                        "uuid": "srv-proxy-b-uuid",
+                        "current_version": "3.5.3",
+                        "latest_version": "3.5.4",
+                        "update_type": "patch_update"
+                    }
+                ]
+            }
+        },
+        "ssl_expiration": {
+            "event": "ssl_certificate_renewal",
+            "throttle": null,
+            "mail": {
+                "subject": "Coolify: [Action Required] SSL Certificates Renewed - Manual Redeployment Needed",
+                "view": "emails.ssl-certificate-renewed",
+                "data": {
+                    "resources": [
+                        {
+                            "name": "coolify-db",
+                            "uuid": "uuid-db-1",
+                            "environment_uuid": "uuid-env-1",
+                            "project_uuid": "uuid-project-1"
+                        },
+                        {
+                            "name": "analytics",
+                            "uuid": "uuid-db-2",
+                            "environment_uuid": "uuid-env-2",
+                            "project_uuid": "uuid-project-2"
+                        }
+                    ],
+                    "urls": {
+                        "coolify-db": "https://coolify.example.com/project/uuid-project-1/environment/uuid-env-1/database/uuid-db-1",
+                        "analytics": "https://coolify.example.com/project/uuid-project-2/environment/uuid-env-2/database/uuid-db-2"
+                    }
+                }
+            },
+            "discord": {
+                "embeds": [
+                    {
+                        "title": "🔒 SSL Certificates Renewed",
+                        "description": "SSL certificates have been renewed for: coolify-db, analytics.\n\n**Action Required:** These resources need to be redeployed manually.",
+                        "color": 16754499,
+                        "fields": [
+                            {
+                                "name": "coolify-db",
+                                "value": "[View Resource](https://coolify.example.com/project/uuid-project-1/environment/uuid-env-1/database/uuid-db-1)",
+                                "inline": false
+                            },
+                            {
+                                "name": "analytics",
+                                "value": "[View Resource](https://coolify.example.com/project/uuid-project-2/environment/uuid-env-2/database/uuid-db-2)",
+                                "inline": false
+                            },
+                            {
+                                "name": "Time",
+                                "value": "<t:1765102272:R>",
+                                "inline": true
+                            }
+                        ],
+                        "footer": {
+                            "text": "Coolify v4.0.0"
+                        }
+                    }
+                ]
+            },
+            "slack": {
+                "title": "🔒 SSL Certificates Renewed",
+                "description": "SSL certificates have been renewed for: coolify-db, analytics\n\n**Action Required:** These resources need to be redeployed manually for the new SSL certificates to take effect.\n\n**Resource URLs:**\n• coolify-db: https://coolify.example.com/project/uuid-project-1/environment/uuid-env-1/database/uuid-db-1\n• analytics: https://coolify.example.com/project/uuid-project-2/environment/uuid-env-2/database/uuid-db-2\n",
+                "color": "#ffa500"
+            },
+            "telegram": {
+                "message": "Coolify: SSL certificates have been renewed for: coolify-db, analytics.\n\nAction Required: These resources need to be redeployed manually for the new SSL certificates to take effect.",
+                "buttons": [
+                    {
+                        "text": "View coolify-db",
+                        "url": "https://coolify.example.com/project/uuid-project-1/environment/uuid-env-1/database/uuid-db-1"
+                    },
+                    {
+                        "text": "View analytics",
+                        "url": "https://coolify.example.com/project/uuid-project-2/environment/uuid-env-2/database/uuid-db-2"
+                    }
+                ]
+            },
+            "pushover": {
+                "token": "pushover-token",
+                "user": "pushover-user",
+                "title": "⚠️ SSL Certificates Renewed",
+                "message": "SSL certificates have been renewed for: coolify-db, analytics<br/><br/><b>Action Required:</b> These resources need to be redeployed manually for the new SSL certificates to take effect.&nbsp;<a href='https://coolify.example.com/project/uuid-project-1/environment/uuid-env-1/database/uuid-db-1'>View coolify-db</a>&nbsp;<a href='https://coolify.example.com/project/uuid-project-2/environment/uuid-env-2/database/uuid-db-2'>View analytics</a>",
+                "html": 1
+            },
+            "webhook": {
+                "success": false,
+                "message": "SSL certificates have been renewed for: coolify-db, analytics. These resources need to be redeployed manually for the new SSL certificates to take effect.",
+                "event": "ssl_certificate_renewal",
+                "resources": [
+                    "coolify-db",
+                    "analytics"
+                ],
+                "urls": {
+                    "coolify-db": "https://coolify.example.com/project/uuid-project-1/environment/uuid-env-1/database/uuid-db-1",
+                    "analytics": "https://coolify.example.com/project/uuid-project-2/environment/uuid-env-2/database/uuid-db-2"
+                },
+                "url": "https://coolify.example.com"
+            }
+        }
+    },
+    "high_disk_usage_recovered": [
+        {
+            "disk_usage": 75,
+            "threshold": 80,
+            "recovered": true
+        },
+        {
+            "disk_usage": 75.5,
+            "threshold": 80,
+            "recovered": false
+        },
+        {
+            "disk_usage": 80,
+            "threshold": 80,
+            "recovered": false
+        },
+        {
+            "disk_usage": 70,
+            "threshold": 80,
+            "recovered": true
+        },
+        {
+            "disk_usage": 84.99,
+            "threshold": 80,
+            "recovered": false
+        },
+        {
+            "disk_usage": 85,
+            "threshold": 80,
+            "recovered": false
+        }
+    ]
+}
