@@ -1,4 +1,8 @@
+@import '@ui-sdk/core/layer.css';
 @import 'tailwindcss';
+
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @source '../js';
 
@@ -6,9 +10,234 @@
 
 @source inline("flex items-center justify-between gap-1 rounded-md border border-gray-200 border-gray-300 border-gray-900 bg-gray-900 hover:bg-gray-50 px-3 py-1.5 text-sm text-white text-gray-400 text-gray-700");
 
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+    @font-face {
+        font-display: swap;
+        font-family: 'Geist Sans';
+        font-style: normal;
+        font-weight: 100 900;
+        src: url('../fonts/geist-sans-variable.woff2') format('woff2');
+    }
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Geist Mono';
+        font-style: normal;
+        font-weight: 100 900;
+        src: url('../fonts/geist-mono-variable.woff2') format('woff2');
+    }
+}
+
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-sans: 'Geist Sans', Inter, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-logs: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    /* Coolify brand purple. Primary actions, focus, and active navigation
+       use these in both themes. Warning yellow is not an accent. */
+    --color-brand: #6b16ed;
+    --color-brand-hover: #7317ff;
+    --color-brand-press: #5a12c7;
+    --color-brand-depth: #4a0fa3;
+    --color-brand-light: #a391ff;
+
+    --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.55), 0 4px 16px rgb(0 0 0 / 0.4);
+    --shadow-dropdown: 0 4px 12px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.08);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Coolify shell and text ladder (see DESIGN.md P2). */
+    --color-app: var(--ui-app);
+    --color-panel: var(--ui-panel);
+    --color-surface: var(--ui-surface);
+    --color-raised: var(--ui-raised);
+    --color-selected: var(--ui-selected);
+    --color-log: var(--ui-log);
+    --color-hairline: var(--ui-hairline);
+    --color-chrome-border: var(--ui-chrome-border);
+
+    --color-fg: var(--foreground);
+    --color-fg-dim: var(--ui-fg-dim);
+    --color-fg-faint: var(--ui-fg-faint);
+
+    --color-success: var(--ui-success);
+    --color-warning: var(--ui-warning);
+    --color-error: var(--ui-error);
+
+    --depth-color: var(--ui-depth-color);
+}
+
+:root {
+    /* Light mode is pure neutral gray. */
+    --background: oklch(98.5% 0 0);
+    --foreground: oklch(14.5% 0 0);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(14.5% 0 0);
+    --popover: oklch(96% 0 0);
+    --popover-foreground: oklch(14.5% 0 0);
+    --primary: oklch(49.65% 0.2709 289.33);
+    --primary-foreground: oklch(100% 0 0);
+    --secondary: oklch(96% 0 0);
+    --secondary-foreground: oklch(14.5% 0 0);
+    --muted: oklch(96% 0 0);
+    --muted-foreground: oklch(50% 0 0);
+    --accent: oklch(92.2% 0 0);
+    --accent-foreground: oklch(14.5% 0 0);
+    --destructive: oklch(52% 0.2 27.33);
+    --destructive-foreground: oklch(100% 0 0);
+    --border: oklch(14.5% 0 0 / 0.1);
+    --input: oklch(14.5% 0 0 / 0.1);
+    --ring: oklch(49.65% 0.2709 289.33);
+
+    --chart-1: oklch(49.65% 0.2709 289.33);
+    --chart-2: oklch(48% 0.135 149.58);
+    --chart-3: oklch(50% 0.105 80);
+    --chart-4: oklch(52% 0.2 27.33);
+    --chart-5: oklch(40% 0 0);
+
+    --radius: 0.625rem;
+
+    --sidebar: oklch(98.5% 0 0);
+    --sidebar-foreground: oklch(14.5% 0 0);
+    --sidebar-primary: oklch(49.65% 0.2709 289.33);
+    --sidebar-primary-foreground: oklch(100% 0 0);
+    --sidebar-accent: oklch(92.2% 0 0);
+    --sidebar-accent-foreground: oklch(14.5% 0 0);
+    --sidebar-border: rgb(0 0 0 / 6%);
+    --sidebar-ring: oklch(49.65% 0.2709 289.33);
+
+    --ui-app: oklch(98.5% 0 0);
+    --ui-panel: oklch(100% 0 0);
+    --ui-surface: oklch(98% 0 0);
+    --ui-raised: oklch(100% 0 0);
+    --ui-selected: oklch(92.2% 0 0);
+    --ui-log: oklch(96% 0 0);
+    --ui-hairline: oklch(14.5% 0 0 / 0.1);
+    --ui-chrome-border: rgb(0 0 0 / 6%);
+    --ui-fg-dim: oklch(40% 0 0);
+    --ui-fg-faint: oklch(50% 0 0);
+    --ui-success: oklch(48% 0.135 149.58);
+    --ui-warning: oklch(50% 0.105 80);
+    --ui-error: oklch(52% 0.2 27.33);
+    --ui-depth-color: rgb(0 0 0 / 0.22);
+}
+
+.dark {
+    /* Dark mode canvas is neutral sRGB 10,10,10; cards sit one step up. */
+    --background: #0a0a0a;
+    --foreground: oklch(96.12% 0 0);
+    --card: #121212;
+    --card-foreground: oklch(96.12% 0 0);
+    --popover: oklch(25.2% 0 0);
+    --popover-foreground: oklch(96.12% 0 0);
+    --primary: #6b16ed;
+    --primary-foreground: #ffffff;
+    --secondary: rgb(255 255 255 / 6%);
+    --secondary-foreground: oklch(96.12% 0 0);
+    --muted: rgb(255 255 255 / 6%);
+    --muted-foreground: oklch(65% 0 0);
+    --accent: oklch(29.31% 0 0);
+    --accent-foreground: oklch(96.12% 0 0);
+    --destructive: oklch(66% 0.2 27.33);
+    --destructive-foreground: #ffffff;
+    --border: rgb(255 255 255 / 8%);
+    --input: rgb(255 255 255 / 8%);
+    --ring: #6b16ed;
+
+    --chart-1: #a391ff;
+    --chart-2: oklch(72.27% 0.192 149.58);
+    --chart-3: oklch(88.13% 0.1507 91.7);
+    --chart-4: oklch(66% 0.2 27.33);
+    --chart-5: oklch(76.99% 0 0);
+
+    --sidebar: #120e1a;
+    --sidebar-foreground: oklch(96.12% 0 0);
+    --sidebar-primary: #6b16ed;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: rgb(255 255 255 / 6%);
+    --sidebar-accent-foreground: oklch(96.12% 0 0);
+    --sidebar-border: rgb(163 145 255 / 0.1);
+    --sidebar-ring: #6b16ed;
+
+    --ui-app: #0a0a0a;
+    --ui-panel: #121212;
+    --ui-surface: oklch(20.02% 0 0);
+    --ui-raised: oklch(22.64% 0 0);
+    --ui-selected: oklch(26.86% 0 0);
+    --ui-log: oklch(15.91% 0 0);
+    --ui-hairline: oklch(100% 0 0 / 0.08);
+    --ui-chrome-border: rgb(255 255 255 / 4%);
+    --ui-fg-dim: oklch(76.99% 0 0);
+    --ui-fg-faint: oklch(65% 0 0);
+    --ui-success: oklch(72.27% 0.192 149.58);
+    --ui-warning: oklch(88.13% 0.1507 91.7);
+    --ui-error: oklch(66% 0.2 27.33);
+    --ui-depth-color: rgb(255 255 255 / 0.08);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply bg-background font-sans text-foreground antialiased;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
 }
