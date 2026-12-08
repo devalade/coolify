@@ -1,0 +1,2933 @@
+{
+    "app_key": "base64:BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+    "database": "coolify_e23",
+    "php": "12.74.0",
+    "cases": [
+        {
+            "name": "syncZones",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    },
+                    {
+                        "id": 4,
+                        "uuid": "e23zone00000000000000004",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-stale",
+                        "name": "stale.example.com"
+                    },
+                    {
+                        "id": 5,
+                        "uuid": "e23zone00000000000000005",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-kept",
+                        "name": "kept.example.com"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000005",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 5,
+                        "provider_record_id": "rec-kept",
+                        "type": "A",
+                        "name": "app.kept.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ]
+            },
+            "call": "syncZones",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones?page=1&per_page=50",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"zone-1\",\"name\":\"example.com\",\"account\":{\"id\":\"acc-1\",\"name\":\"Acme\"}},{\"id\":\"zone-2\",\"name\":\"Acme.IO\",\"account\":{\"id\":\"acc-2\",\"name\":\"Acme\"}}],\"result_info\":{\"page\":1,\"total_pages\":2}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones?page=2&per_page=50",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"zone-3\",\"name\":\"third.dev\",\"account\":{\"id\":\"acc-1\",\"name\":\"Acme\"}}],\"result_info\":{\"page\":2,\"total_pages\":2}}"
+                }
+            ],
+            "result": {
+                "ok": 3
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    },
+                    {
+                        "provider_zone_id": "zone-2",
+                        "name": "acme.io",
+                        "account_id": "acc-2",
+                        "account_name": "Acme"
+                    },
+                    {
+                        "provider_zone_id": "zone-3",
+                        "name": "third.dev",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    },
+                    {
+                        "provider_zone_id": "zone-kept",
+                        "name": "kept.example.com",
+                        "account_id": null,
+                        "account_name": null
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 5,
+                        "provider_record_id": "rec-kept",
+                        "type": "A",
+                        "name": "app.kept.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "findZones",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    },
+                    {
+                        "id": 2,
+                        "uuid": "e23zone00000000000000002",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-2",
+                        "name": "apps.example.com"
+                    },
+                    {
+                        "id": 3,
+                        "uuid": "e23zone00000000000000003",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-3",
+                        "name": "example.net"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "findZones",
+            "exchanges": [],
+            "result": {
+                "ok": [
+                    {
+                        "name": "apps.example.com",
+                        "provider_zone_id": "zone-2"
+                    }
+                ]
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    },
+                    {
+                        "provider_zone_id": "zone-2",
+                        "name": "apps.example.com",
+                        "account_id": null,
+                        "account_name": null
+                    },
+                    {
+                        "provider_zone_id": "zone-3",
+                        "name": "example.net",
+                        "account_id": null,
+                        "account_name": null
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "findRecords",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "findRecords",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"App.Example.com\",\"content\":\"203.0.113.10\",\"proxied\":true,\"ttl\":1,\"comment\":\"made by coolify\"},{\"id\":\"rec-2\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.11\",\"proxied\":null,\"ttl\":null}]}"
+                }
+            ],
+            "result": {
+                "ok": [
+                    {
+                        "id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "proxied": true,
+                        "ttl": 1,
+                        "comment": "made by coolify"
+                    },
+                    {
+                        "id": "rec-2",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.11",
+                        "proxied": null,
+                        "ttl": null,
+                        "comment": null
+                    }
+                ]
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "createNewRecord",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "createNewRecord",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[]}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": "{\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"ttl\":1,\"proxied\":false,\"comment\":\"managed-by: coolify default\\/36xdcdcnbjjitcpyyzqxbizf\"}",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-new\"}}"
+                }
+            ],
+            "result": {
+                "ok": {
+                    "provider_record_id": "rec-new",
+                    "type": "A",
+                    "name": "app.example.com",
+                    "content": "203.0.113.10",
+                    "owned": true
+                }
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-new",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ],
+                "references": [
+                    {
+                        "provider_record_id": "rec-new",
+                        "resource_type": "App\\Models\\Application",
+                        "resource_id": 1
+                    }
+                ],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.created",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "createAdoptsMatchingRecord",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "createAdoptsMatchingRecord",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"proxied\":false,\"ttl\":1,\"comment\":null}]}"
+                }
+            ],
+            "result": {
+                "ok": {
+                    "provider_record_id": "rec-1",
+                    "type": "A",
+                    "name": "app.example.com",
+                    "content": "203.0.113.10",
+                    "owned": false
+                }
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": false
+                    }
+                ],
+                "references": [
+                    {
+                        "provider_record_id": "rec-1",
+                        "resource_type": "App\\Models\\Application",
+                        "resource_id": 1
+                    }
+                ],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.adopted",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "createConflict",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "createConflict",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"proxied\":false,\"ttl\":1,\"comment\":null}]}"
+                }
+            ],
+            "result": {
+                "error": "conflict",
+                "message": "DNS record already points to 203.0.113.10.",
+                "record_id": "rec-1",
+                "current": "203.0.113.10",
+                "proposed": "198.51.100.7"
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "createSeveralRecords",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "createSeveralRecords",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.7\",\"comment\":null},{\"id\":\"rec-2\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.8\",\"comment\":null}]}"
+                }
+            ],
+            "result": {
+                "error": "RuntimeException",
+                "message": "Several DNS records already exist for app.example.com. Update them in Cloudflare."
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "replaceRecord",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "replaceRecord",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.7\",\"proxied\":false,\"ttl\":300,\"comment\":null}]}"
+                },
+                {
+                    "method": "PATCH",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": "{\"content\":\"203.0.113.10\"}",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.7\",\"proxied\":false,\"ttl\":300,\"comment\":null}}"
+                }
+            ],
+            "result": {
+                "ok": {
+                    "provider_record_id": "rec-1",
+                    "type": "A",
+                    "name": "app.example.com",
+                    "content": "203.0.113.10",
+                    "owned": false
+                }
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": false
+                    }
+                ],
+                "references": [
+                    {
+                        "provider_record_id": "rec-1",
+                        "resource_type": "App\\Models\\Application",
+                        "resource_id": 1
+                    }
+                ],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.replaced",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "replaceStaleConflict",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "replaceStaleConflict",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.7\",\"proxied\":false,\"ttl\":300,\"comment\":null}]}"
+                }
+            ],
+            "result": {
+                "error": "RuntimeException",
+                "message": "The DNS conflict is no longer available. Check the record again."
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "deleteOwnedRecord",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000001",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ]
+            },
+            "call": "deleteOwnedRecord",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"comment\":\"managed-by: coolify default\\/e23record000000000000001\"}}"
+                },
+                {
+                    "method": "DELETE",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\"}}"
+                }
+            ],
+            "result": {
+                "ok": "deleted"
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.deleted",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "deleteChangedExternally",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000001",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ]
+            },
+            "call": "deleteChangedExternally",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.7\",\"comment\":\"managed-by: coolify default\\/e23record000000000000001\"}}"
+                }
+            ],
+            "result": {
+                "ok": "changed_externally"
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "deleteAlreadyGone",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000001",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ]
+            },
+            "call": "deleteAlreadyGone",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 404,
+                    "response_body": "{\"success\":false,\"errors\":[{\"code\":81044,\"message\":\"Record not found\"}]}"
+                }
+            ],
+            "result": {
+                "ok": "already_gone"
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.already_deleted",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "deleteNotOwned",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000001",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": false
+                    }
+                ]
+            },
+            "call": "deleteNotOwned",
+            "exchanges": [],
+            "result": {
+                "ok": "not_owned"
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": false
+                    }
+                ],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "adoptRecord",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000001",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ]
+            },
+            "call": "adoptRecord",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"comment\":\"managed-by: coolify instance-2\\/e23record000000000000001\"}}"
+                },
+                {
+                    "method": "PATCH",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": "{\"comment\":\"managed-by: coolify default\\/e23record000000000000001\"}",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"comment\":\"managed-by: coolify default\\/e23record000000000000001\"}}"
+                }
+            ],
+            "result": {
+                "ok": true
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ],
+                "references": [],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.ownership_adopted",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "reclaimRecord",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ],
+                "managed_dns_records": [
+                    {
+                        "id": 1,
+                        "uuid": "e23record000000000000001",
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ]
+            },
+            "call": "reclaimRecord",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"comment\":\"managed-by: coolify instance-2\\/e23record000000000000001\"}}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"comment\":\"managed-by: coolify instance-2\\/e23record000000000000001\"}}"
+                },
+                {
+                    "method": "PATCH",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records/rec-1",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": "{\"comment\":\"managed-by: coolify default\\/e23record000000000000001\"}",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"comment\":\"managed-by: coolify default\\/e23record000000000000001\"}}"
+                }
+            ],
+            "result": {
+                "ok": true
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [
+                    {
+                        "team_id": 1,
+                        "integration_token_id": 1,
+                        "dns_provider_zone_id": 1,
+                        "provider_record_id": "rec-1",
+                        "type": "A",
+                        "name": "app.example.com",
+                        "content": "203.0.113.10",
+                        "owned": true
+                    }
+                ],
+                "references": [],
+                "audit_events": [
+                    {
+                        "event": "system.dns_record.ownership_adopted",
+                        "level": "info"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "missingPermission",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "missingPermission",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?type=A&name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[]}"
+                },
+                {
+                    "method": "POST",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": "{\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"203.0.113.10\",\"ttl\":1,\"proxied\":false,\"comment\":\"managed-by: coolify default\\/cwr8isrqagz0vzfwa36hesjg\"}",
+                    "status": 403,
+                    "response_body": "{\"success\":false,\"errors\":[{\"code\":9109,\"message\":\"Unauthorized\"}]}"
+                }
+            ],
+            "result": {
+                "error": "RuntimeException",
+                "message": "The Cloudflare token needs the Zone \u2192 DNS \u2192 Edit permission."
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "sendsHostnameElsewhere",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "sendsHostnameElsewhere",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-1\",\"type\":\"A\",\"name\":\"app.example.com\",\"content\":\"198.51.100.7\"}]}"
+                }
+            ],
+            "result": {
+                "ok": true
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "sendsHostnameToWildcard",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "sendsHostnameToWildcard",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[]}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?name=%2A.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[{\"id\":\"rec-wild\",\"type\":\"A\",\"name\":\"*.example.com\",\"content\":\"198.51.100.7\"}]}"
+                }
+            ],
+            "result": {
+                "ok": true
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        },
+        {
+            "name": "sendsHostnameIgnored",
+            "setup": {
+                "teams": [
+                    {
+                        "id": 1,
+                        "name": "Acme"
+                    }
+                ],
+                "private_keys": [
+                    {
+                        "id": 1,
+                        "uuid": "e23key00000000000000001",
+                        "name": "Host key",
+                        "private_key": "key",
+                        "team_id": 1
+                    }
+                ],
+                "instance_settings": [
+                    {
+                        "id": 0,
+                        "is_dns_validation_enabled": true,
+                        "custom_dns_servers": "1.1.1.1"
+                    }
+                ],
+                "projects": [
+                    {
+                        "id": 1,
+                        "uuid": "e23project000000000001",
+                        "name": "Acme",
+                        "team_id": 1
+                    }
+                ],
+                "environments": [
+                    {
+                        "id": 1,
+                        "uuid": "e23env00000000000000001",
+                        "name": "production",
+                        "project_id": 1
+                    }
+                ],
+                "servers": [
+                    {
+                        "id": 1,
+                        "uuid": "e23server0000000000001",
+                        "name": "prod",
+                        "ip": "203.0.113.10",
+                        "team_id": 1,
+                        "private_key_id": 1,
+                        "sentinel_updated_at": "2026-12-07 00:00:00"
+                    }
+                ],
+                "server_settings": [
+                    {
+                        "id": 1,
+                        "server_id": 1,
+                        "public_ipv4": "203.0.113.10"
+                    }
+                ],
+                "integration_tokens": [
+                    {
+                        "id": 1,
+                        "uuid": "e23token0000000000000001",
+                        "team_id": 1,
+                        "provider": "cloudflare",
+                        "name": "Cloudflare",
+                        "token": "cf-token",
+                        "capabilities": [
+                            "dns"
+                        ],
+                        "metadata": {
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    }
+                ],
+                "dns_provider_zones": [
+                    {
+                        "id": 1,
+                        "uuid": "e23zone00000000000000001",
+                        "integration_token_id": 1,
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "applications": [
+                    {
+                        "id": 1,
+                        "uuid": "e23app0000000000000001",
+                        "name": "Web",
+                        "environment_id": 1,
+                        "git_repository": "https://github.com/acme/web",
+                        "git_branch": "main",
+                        "build_pack": "nixpacks",
+                        "fqdn": "https://app.example.com"
+                    }
+                ]
+            },
+            "call": "sendsHostnameIgnored",
+            "exchanges": [
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?name=app.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[]}"
+                },
+                {
+                    "method": "GET",
+                    "url": "https://api.cloudflare.com/client/v4/zones/zone-1/dns_records?name=%2A.example.com&per_page=100",
+                    "headers": {
+                        "Authorization": "Bearer cf-token",
+                        "Accept": "application/json"
+                    },
+                    "body": "",
+                    "status": 200,
+                    "response_body": "{\"success\":true,\"result\":[]}"
+                }
+            ],
+            "result": {
+                "ok": false
+            },
+            "outcome": {
+                "zones": [
+                    {
+                        "provider_zone_id": "zone-1",
+                        "name": "example.com",
+                        "account_id": "acc-1",
+                        "account_name": "Acme"
+                    }
+                ],
+                "records": [],
+                "references": [],
+                "audit_events": []
+            }
+        }
+    ]
+}
