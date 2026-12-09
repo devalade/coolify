@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 21,
+    "name": "patch-dragonfly",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-dragonfly",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"dragonfly_password\":\"a11-new-dragonfly-password\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

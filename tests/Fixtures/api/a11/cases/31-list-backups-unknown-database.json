@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 31,
+    "name": "list-backups-unknown-database",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11-missing/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

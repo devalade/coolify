@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 26,
+    "name": "patch-log-drain-not-enabled",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"is_log_drain_enabled\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_log_drain_enabled": [
+                    "Log drain is not enabled on the server. Enable it on the server first."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

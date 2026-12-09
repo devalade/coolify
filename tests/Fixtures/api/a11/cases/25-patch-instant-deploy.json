@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 25,
+    "name": "patch-instant-deploy",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-stopped-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 6|a11-write-deploy-secret-0000000000000000"
+        },
+        "body": "{\"instant_deploy\":true}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 47,
+    "name": "update-backup-invalid-frequency",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-backup-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"every blue moon\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "frequency": [
+                    "Invalid cron expression or frequency format."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

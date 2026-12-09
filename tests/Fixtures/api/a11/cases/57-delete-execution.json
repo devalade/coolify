@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 57,
+    "name": "delete-execution",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-backup-postgres/executions/a11-execution-two",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Backup execution deleted."
+        },
+        "body_format": "json"
+    }
+}

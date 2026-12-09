@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 72,
+    "name": "restart-database-of-another-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-postgres-b/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

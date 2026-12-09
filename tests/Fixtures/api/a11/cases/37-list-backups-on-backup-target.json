@@ -1,0 +1,50 @@
+{
+    "area": "a11",
+    "sequence": 37,
+    "name": "list-backups-on-backup-target",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11-backup-target/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 12,
+                "description": null,
+                "uuid": "bwmocizpnyyqnacfexwonmp2",
+                "enabled": true,
+                "save_s3": false,
+                "frequency": "hourly",
+                "database_backup_retention_amount_locally": 0,
+                "database_type": "App\\Models\\StandalonePostgresql",
+                "database_id": 13,
+                "s3_storage_id": null,
+                "team_id": 10,
+                "created_at": "2026-12-09T14:23:19.000000Z",
+                "updated_at": "2026-12-09T14:23:19.000000Z",
+                "databases_to_backup": "target",
+                "dump_all": false,
+                "database_backup_retention_days_locally": 0,
+                "database_backup_retention_max_storage_locally": 0,
+                "database_backup_retention_amount_s3": 0,
+                "database_backup_retention_days_s3": 0,
+                "database_backup_retention_max_storage_s3": 0,
+                "timeout": 3600,
+                "disable_local_backup": false,
+                "missing_backup_notification_days": 0,
+                "last_execution_at": null,
+                "s3_storage_uuid": null,
+                "s3_storage_uuids": [],
+                "executions": []
+            }
+        ],
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 43,
+    "name": "create-backup-with-other-team-storage",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-backup-target/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"daily\",\"save_s3\":true,\"s3_storage_uuid\":\"a11-s3-other\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "s3_storage_uuid": [
+                    "The selected S3 storage is invalid for this team."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

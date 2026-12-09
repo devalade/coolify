@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 20,
+    "name": "patch-keydb",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-keydb",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"keydb_password\":\"a11-new-keydb-password\",\"keydb_conf\":\"c2VydmVyLXRocmVhZHM9NA==\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

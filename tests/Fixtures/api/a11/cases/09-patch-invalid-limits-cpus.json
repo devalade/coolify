@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 9,
+    "name": "patch-invalid-limits-cpus",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"limits_cpus\":\"many\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "limits_cpus": [
+                    "The limits cpus field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

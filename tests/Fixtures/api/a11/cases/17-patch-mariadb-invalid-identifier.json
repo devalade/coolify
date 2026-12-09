@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 17,
+    "name": "patch-mariadb-invalid-identifier",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-mariadb",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"mariadb_user\":\"wrong user\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "mariadb_user": [
+                    "The mariadb user field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

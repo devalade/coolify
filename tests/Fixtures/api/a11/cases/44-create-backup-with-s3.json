@@ -1,0 +1,24 @@
+{
+    "area": "a11",
+    "sequence": 44,
+    "name": "create-backup-with-s3",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-backup-target/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"weekly\",\"save_s3\":true,\"s3_storage_uuid\":\"a11-s3-two\",\"s3_storage_uuids\":[\"a11-s3-one\",\"a11-s3-two\"],\"disable_local_backup\":true,\"database_backup_retention_amount_s3\":5,\"database_backup_retention_days_s3\":30,\"timeout\":7200,\"missing_backup_notification_days\":2}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "krqinxhir4wwiusbpvatvvjq",
+            "message": "Backup configuration created successfully."
+        },
+        "body_format": "json"
+    }
+}

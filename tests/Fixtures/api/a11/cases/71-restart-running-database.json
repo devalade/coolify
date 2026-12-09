@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 71,
+    "name": "restart-running-database",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-postgres/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database restarting request queued."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 16,
+    "name": "patch-mysql",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-mysql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"mysql_user\":\"app2\",\"mysql_password\":\"a11-new-mysql-password\",\"mysql_root_password\":\"a11-new-mysql-root\",\"mysql_database\":\"app2\",\"mysql_conf\":\"W215c3FsZF0KcG9ydD0zMzA2\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

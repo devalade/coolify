@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 8,
+    "name": "patch-invalid-public-port",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"public_port\":80}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "public_port": [
+                    "The public port field must be between 1024 and 65535."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

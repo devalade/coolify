@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 40,
+    "name": "create-backup-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-backup-target/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"daily\",\"unknown_field\":\"x\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "unknown_field": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 10,
+    "name": "patch-postgres-conf-not-base64",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"postgres_conf\":\"not base64!\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "postgres_conf": [
+                    "The postgres_conf should be base64 encoded."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

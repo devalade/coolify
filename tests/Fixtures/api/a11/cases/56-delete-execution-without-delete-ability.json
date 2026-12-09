@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 56,
+    "name": "delete-execution-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-backup-postgres/executions/a11-execution-two",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

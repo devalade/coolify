@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 65,
+    "name": "start-already-running",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-postgres/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Database is already running."
+        },
+        "body_format": "json"
+    }
+}

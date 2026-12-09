@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 51,
+    "name": "update-backup-s3",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-backup-postgres-s3",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"daily\",\"s3_storage_uuid\":\"a11-s3-two\",\"s3_storage_uuids\":[\"a11-s3-two\",\"a11-s3-one\"],\"disable_local_backup\":true}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database backup configuration updated"
+        },
+        "body_format": "json"
+    }
+}

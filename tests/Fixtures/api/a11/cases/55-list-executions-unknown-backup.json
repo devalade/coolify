@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 55,
+    "name": "list-executions-unknown-backup",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-missing-backup/executions",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Backup configuration not found."
+        },
+        "body_format": "json"
+    }
+}

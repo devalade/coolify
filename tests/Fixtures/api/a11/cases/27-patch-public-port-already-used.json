@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 27,
+    "name": "patch-public-port-already-used",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 6|a11-write-deploy-secret-0000000000000000"
+        },
+        "body": "{\"is_public\":true,\"public_port\":6380}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Public port already used by another database."
+        },
+        "body_format": "json"
+    }
+}
