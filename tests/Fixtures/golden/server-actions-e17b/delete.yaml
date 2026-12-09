@@ -1,0 +1,79 @@
+# Delete a server that has no resources: stop Sentinel before the host goes
+# away, then remove the row from Coolify.
+operation: server.delete
+now: '2026-01-01T00:00:00Z'
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: NONE
+  settings:
+    is_reachable: true
+    is_usable: true
+    is_sentinel_enabled: true
+delete:
+  delete_from_hetzner: false
+  delete_from_vultr: false
+  delete_from_digitalocean: false
+  delete_from_hostinger: false
+  remove_resources_from_server: true
+variants:
+  sentinel-off:
+    server:
+      settings:
+        is_sentinel_enabled: false
+  unreachable:
+    server:
+      settings:
+        is_usable: false
+  hetzner:
+    server:
+      hetzner_server_id: 4711
+    cloud_provider_token:
+      id: 91
+      provider: hetzner
+      token: golden-hetzner-token
+    delete:
+      delete_from_hetzner: true
+  vultr:
+    server:
+      vultr_instance_id: golden-vultr-instance
+    cloud_provider_token:
+      id: 92
+      provider: vultr
+      token: golden-vultr-token
+    delete:
+      delete_from_vultr: true
+  digitalocean:
+    server:
+      digitalocean_droplet_id: 8123
+    cloud_provider_token:
+      id: 93
+      provider: digitalocean
+      token: golden-digitalocean-token
+    delete:
+      delete_from_digitalocean: true
+  hostinger:
+    server:
+      hostinger_virtual_machine_id: 9151
+    cloud_provider_token:
+      id: 94
+      provider: hostinger
+      token: golden-hostinger-token
+    delete:
+      delete_from_hostinger: true
+    http_replies:
+      - match: 'GET https://developers.hostinger.com/api/vps/v1/virtual-machines/9151'
+        status: 200
+        body: '{"id":9151,"subscription_id":"sub-golden"}'
+  transferred-away:
+    server:
+      server_metadata:
+        transfer:
+          status: transferred
+    delete:
+      delete_from_hetzner: true
+      delete_from_vultr: true
+      delete_from_digitalocean: true
+      delete_from_hostinger: true

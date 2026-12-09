@@ -45,7 +45,7 @@ func (DockerCleanup) JobOptions() queue.Options {
 // Handle runs the cleanup and stores its result on the execution row.
 func (j DockerCleanup) Handle(ctx context.Context) error {
 	server := &j.Server
-	if err := model.LoadMissing(ctx, server, "Settings", "PrivateKey", "Team"); err != nil {
+	if err := model.LoadMissing(ctx, server, "settings", "private_key", "team"); err != nil {
 		return fmt.Errorf("load server %d: %w", server.ID, err)
 	}
 	if server.Settings == nil {
@@ -259,7 +259,7 @@ func e17CleanupApplications(ctx context.Context, server *models.Server) ([]serve
 	result := make([]serveractions.CleanupApplication, 0, len(applications))
 	for index := range applications {
 		application := &applications[index]
-		if err := model.LoadMissing(ctx, application, "Settings"); err != nil {
+		if err := model.LoadMissing(ctx, application, "settings"); err != nil {
 			return nil, nil, fmt.Errorf("load the settings of application %d: %w", application.ID, err)
 		}
 		keep := int32(2)

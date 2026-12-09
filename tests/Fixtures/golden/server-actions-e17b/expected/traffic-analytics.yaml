@@ -1,0 +1,68 @@
+operation: server.traffic-analytics
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p /data/coolify/proxy/
+      echo '<file /data/coolify/proxy//docker-compose.yml>' | base64 -d | tee /data/coolify/proxy//docker-compose.yml > /dev/null
+  - via: batch
+    host: golden-server
+    script: 'docker rm -f coolify-sentinel'
+  - via: batch
+    host: golden-server
+    script: |-
+      docker rm -f coolify-sentinel || true
+      mkdir -p /data/coolify/sentinel
+      mkdir -p '/data/coolify/proxy'
+      touch '/data/coolify/proxy/access.log'
+      sh -ec 'trap '\''rm -f /data/coolify/sentinel.env'\'' EXIT
+      rm -f /data/coolify/sentinel.env
+      touch /data/coolify/sentinel.env
+      chmod 600 /data/coolify/sentinel.env
+      echo '\''VE9LRU49Z29sZGVuLXNlbnRpbmVsLXRva2VuCkRFQlVHPWZhbHNlClBVU0hfRU5EUE9JTlQ9aHR0cHM6Ly9jb29saWZ5LmV4YW1wbGUuY29tClBVU0hfSU5URVJWQUxfU0VDT05EUz02MApDT0xMRUNUT1JfRU5BQkxFRD1mYWxzZQpDT0xMRUNUT1JfUkVGUkVTSF9SQVRFX1NFQ09ORFM9MzAKQ09MTEVDVE9SX1JFVEVOVElPTl9QRVJJT0RfREFZUz03ClRSQUZGSUNfRU5BQkxFRD10cnVlClRSQUZGSUNfUFJPWFlfVFlQRT1hdXRvClRSQUZGSUNfQUNDRVNTX0xPR19QQVRIPS9kYXRhL2Nvb2xpZnkvcHJveHkvYWNjZXNzLmxvZwpUUkFGRklDX1RPUE49NTAKVFJBRkZJQ19TQU1QTEVfVEhSRVNIT0xEPTAKVFJBRkZJQ19SRVRFTlRJT05fMUhfREFZUz0zMApUUkFGRklDX1JFVEVOVElPTl8xRF9EQVlTPTM5NQpHRU9JUF9FTkFCTEVEPWZhbHNlCkdFT0lQX1JFRlJFU0hfREFZUz0zMApUUkFGRklDX0lQX01PREU9ZnVsbAo='\'' | base64 -d | tee /data/coolify/sentinel.env > /dev/null
+      docker run -d --env-file /data/coolify/sentinel.env --name coolify-sentinel --restart unless-stopped -v /var/run/docker.sock:/var/run/docker.sock -v /data/coolify/sentinel:/app/db -v '\''/data/coolify/proxy:/data/coolify/proxy:ro'\'' --userns host --pid host --health-cmd "curl --fail http://127.0.0.1:8888/api/health || exit 1" --health-start-period 120s --health-interval 10s --health-retries 3 --add-host=host.docker.internal:host-gateway --label coolify.managed=true docker.io/coollabsio/sentinel:1.1.5-golden
+      rm -f /data/coolify/sentinel.env
+      trap - EXIT'
+      chown -R 9999:root /data/coolify/sentinel
+      chmod -R 700 /data/coolify/sentinel
+files:
+  'golden-server:/data/coolify/proxy//docker-compose.yml': |
+    services:
+      traefik:
+        image: 'traefik:v3.6'
+        container_name: coolify-proxy
+        network_mode: host
+        restart: unless-stopped
+        command:
+          - '--providers.docker=true'
+          - '--accesslog=true'
+          - '--accesslog.filepath=/traefik/access.log'
+          - '--accesslog.format=json'
+          - '--accesslog.fields.headers.names.Cf-Connecting-Ip=keep'
+          - '--accesslog.fields.headers.names.Cf-Ipcountry=keep'
+          - '--accesslog.fields.headers.names.Cf-Cache-Status=keep'
+          - '--accesslog.fields.headers.names.Cf-Verified-Bot=keep'
+          - '--accesslog.fields.headers.names.Cf-Ray=keep'
+          - '--accesslog.fields.headers.names.X-Forwarded-For=keep'
+          - '--accesslog.fields.headers.names.User-Agent=keep'
+          - '--accesslog.fields.headers.names.Referer=keep'
+        ports:
+          - '80:80'
+          - '443:443'
+        volumes:
+          - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      traefik-logrotate:
+        container_name: coolify-proxy-logrotate
+        image: 'alpine:3.24'
+        restart: unless-stopped
+        network_mode: none
+        volumes:
+          - '/data/coolify/proxy/:/traefik'
+        labels:
+          - coolify.managed=true
+        entrypoint:
+          - /bin/sh
+          - '-c'
+          - "log=\"$${TRAEFIK_ACCESS_LOG:-/traefik/access.log}\"\nmax_bytes=\"$${TRAEFIK_ACCESS_LOG_MAX_BYTES:-20971520}\"\ninterval=\"$${TRAEFIK_ACCESS_LOG_ROTATE_INTERVAL:-60}\"\nkeep=5\nwhile true; do\n  size=$$(stat -c %s \"$$log\" 2>/dev/null || echo 0)\n  if [ \"$$size\" -gt \"$$max_bytes\" ]; then\n    rm -f \"$$log.$$keep.gz\"\n    i=$$((keep - 1))\n    while [ \"$$i\" -ge 1 ]; do\n      if [ -f \"$$log.$$i.gz\" ]; then mv -f \"$$log.$$i.gz\" \"$$log.$$((i + 1)).gz\"; fi\n      i=$$((i - 1))\n    done\n    if cp \"$$log\" \"$$log.1\"; then\n      : > \"$$log\"\n      gzip -f \"$$log.1\"\n    fi\n  fi\n  sleep \"$$interval\"\ndone"
+http: []
+error: null

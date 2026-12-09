@@ -1,0 +1,7 @@
+operation: server.update-coolify
+calls: []
+files: []
+http:
+  - method: GET
+    url: 'https://cdn.example.com/coolify/versions.json'
+error: null

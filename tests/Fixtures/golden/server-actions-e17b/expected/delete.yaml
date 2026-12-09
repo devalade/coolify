@@ -1,0 +1,8 @@
+operation: server.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: 'docker rm -f coolify-sentinel'
+files: []
+http: []
+error: null

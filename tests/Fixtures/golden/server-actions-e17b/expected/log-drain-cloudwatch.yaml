@@ -1,0 +1,8 @@
+operation: server.log-drain-start
+calls:
+  - via: batch
+    host: golden-server
+    script: 'docker rm -f coolify-log-drain'
+files: []
+http: []
+error: null

@@ -1,0 +1,10 @@
+operation: server.update-coolify
+calls:
+  - via: batch
+    host: localhost
+    script: 'cat /data/coolify/source/.upgrade-status 2>/dev/null || true'
+files: []
+http:
+  - method: GET
+    url: 'https://cdn.example.com/coolify/versions.json'
+error: 'Another Coolify upgrade is already running. Wait for it to finish. If it has stopped, you can upgrade again 15 minutes after its last status update.'

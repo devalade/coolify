@@ -39,7 +39,7 @@ func (CheckAndStartSentinel) JobOptions() queue.Options {
 // Handle checks the server once.
 func (j CheckAndStartSentinel) Handle(ctx context.Context) error {
 	server := &j.Server
-	if err := model.LoadMissing(ctx, server, "Settings", "PrivateKey"); err != nil {
+	if err := model.LoadMissing(ctx, server, "settings", "private_key"); err != nil {
 		return fmt.Errorf("load server %d: %w", server.ID, err)
 	}
 	if !server.IsSentinelEnabled() || !server.IsFunctional() {

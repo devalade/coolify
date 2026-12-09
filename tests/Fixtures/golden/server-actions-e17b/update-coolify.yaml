@@ -1,0 +1,56 @@
+# Run a manual update to the version in versions.json: read the upgrade status,
+# then download and run the upgrade script on the localhost server.
+operation: server.update-coolify
+now: '2026-01-01T00:00:00Z'
+versions:
+  coolify: 4.0.0-golden
+  helper: 1.0.0-golden
+instance:
+  id: ''
+  url: 'http://localhost'
+  registry_url: docker.io
+  versions_url: https://cdn.example.com/coolify/versions.json
+  upgrade_script_url: https://cdn.example.com/coolify/upgrade.sh
+  settings:
+    update_channel: stable
+    is_auto_update_enabled: true
+    is_backup_before_update_enabled: false
+    new_version_available: true
+update:
+  manual: true
+http_replies:
+  - match: 'GET https://cdn.example.com/coolify/versions.json'
+    status: 200
+    body: '{"stable":{"coolify":{"version":"4.0.1-golden"},"sentinel":{"version":"1.1.5-golden"},"helper":{"version":"1.0.5-golden"}}}'
+server_replies:
+  - match: 'cat /data/coolify/source/.upgrade-status'
+    stdout: ''
+variants:
+  auto:
+    update:
+      manual: false
+  same-version:
+    http_replies:
+      - match: 'GET https://cdn.example.com/coolify/versions.json'
+        status: 200
+        body: '{"stable":{"coolify":{"version":"4.0.0-golden"},"sentinel":{"version":"1.1.5-golden"},"helper":{"version":"1.0.0-golden"}}}'
+  auto-disabled:
+    instance:
+      settings:
+        is_auto_update_enabled: false
+    update:
+      manual: false
+  downgrade:
+    http_replies:
+      - match: 'GET https://cdn.example.com/coolify/versions.json'
+        status: 200
+        body: '{"stable":{"coolify":{"version":"3.9.0-golden"},"sentinel":{"version":"1.1.5-golden"},"helper":{"version":"1.0.0-golden"}}}'
+  upgrade-running:
+    server_replies:
+      - match: 'cat /data/coolify/source/.upgrade-status'
+        stdout: '2|Pulling images|2099-01-01T00:00:00+00:00'
+  custom-tag:
+    instance:
+      settings:
+        update_channel: custom
+        update_custom_tag: '4.0.2-golden'

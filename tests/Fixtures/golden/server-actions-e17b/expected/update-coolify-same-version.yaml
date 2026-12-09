@@ -1,0 +1,15 @@
+operation: server.update-coolify
+calls:
+  - via: batch
+    host: localhost
+    script: 'cat /data/coolify/source/.upgrade-status 2>/dev/null || true'
+  - via: batch
+    host: localhost
+    script: |-
+      curl -fsSL https://cdn.example.com/coolify/upgrade.sh -o /data/coolify/source/upgrade.sh
+      bash /data/coolify/source/upgrade.sh '4.0.0-golden' '1.0.0-golden' 'docker.io'
+files: []
+http:
+  - method: GET
+    url: 'https://cdn.example.com/coolify/versions.json'
+error: null

@@ -1,0 +1,5 @@
+operation: server.log-drain-start
+calls: []
+files: []
+http: []
+error: 'Custom log drain config is not allowed: it has no [INPUT] section with "Name forward". Containers send their logs to this input on port 24224.'

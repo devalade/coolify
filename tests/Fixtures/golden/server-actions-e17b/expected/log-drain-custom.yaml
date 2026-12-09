@@ -1,0 +1,64 @@
+operation: server.log-drain-start
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      echo 'Saving configuration'
+      mkdir -p /data/coolify/log-drains
+      mkdir -p /data/coolify/log-drains/files
+      chmod 700 /data/coolify/log-drains/files
+      echo '<file /data/coolify/log-drains/parsers.conf>' | base64 -d | tee /data/coolify/log-drains/parsers.conf > /dev/null
+      echo '<file /data/coolify/log-drains/fluent-bit.conf>' | base64 -d | tee /data/coolify/log-drains/fluent-bit.conf > /dev/null
+      echo '<file /data/coolify/log-drains/docker-compose.yml>' | base64 -d | tee /data/coolify/log-drains/docker-compose.yml > /dev/null
+      echo '<file /data/coolify/log-drains/README.md>' | base64 -d | tee /data/coolify/log-drains/README.md > /dev/null
+      echo '<file /data/coolify/log-drains/.env>' | base64 -d | tee /data/coolify/log-drains/.env > /dev/null
+      echo 'Pulling Fluent Bit'
+      docker compose -f /data/coolify/log-drains/docker-compose.yml pull --quiet --ignore-pull-failures
+      echo 'Starting Fluent Bit'
+      docker rm -f coolify-log-drain >/dev/null 2>&1 || true
+      docker compose -f /data/coolify/log-drains/docker-compose.yml up -d
+files:
+  'golden-server:/data/coolify/log-drains/.env': ''
+  'golden-server:/data/coolify/log-drains/README.md': |
+    # Custom Log Drain
+    This log drain is based on [Fluent Bit](https://fluentbit.io/).
+
+    Files:
+    - `fluent-bit.conf` - configuration file for Fluent Bit
+    - `docker-compose.yml` - docker-compose file to run Fluent Bit
+    - `.env` - environment variables for Fluent Bit
+    - `files/` - your own files, such as credentials or certificates. Coolify does not overwrite them. Fluent Bit reads them at `/files`.
+  'golden-server:/data/coolify/log-drains/docker-compose.yml': |
+
+    services:
+      coolify-log-drain:
+        image: cr.fluentbit.io/fluent/fluent-bit:5.1
+        container_name: coolify-log-drain
+        command: -c /fluent-bit.conf
+        env_file:
+          - .env
+        volumes:
+          - ./fluent-bit.conf:/fluent-bit.conf:ro
+          - ./parsers.conf:/parsers.conf:ro
+          - ./files:/files:ro
+        ports:
+          - 127.0.0.1:24224:24224
+        labels:
+          - coolify.managed=true
+          - coolify.logDrainConfigVersion=4
+        restart: unless-stopped
+  'golden-server:/data/coolify/log-drains/fluent-bit.conf': |
+    [SERVICE]
+        Flush     5
+    [INPUT]
+        Name              forward
+        Buffer_Chunk_Size 1M
+    [OUTPUT]
+        Name  stdout
+        Match *
+  'golden-server:/data/coolify/log-drains/parsers.conf': |
+    [PARSER]
+        Name   golden_json
+        Format json
+http: []
+error: null
