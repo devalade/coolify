@@ -471,6 +471,9 @@ func TestJ06CleanupStuckedResources(t *testing.T) {
 	j06Insert(t, ctx, "servers", db.Values{"id": 20, "uuid": "server-20", "name": "Stuck", "ip": "10.0.0.1", "team_id": 11, "private_key_id": 0, "deleted_at": time.Now().AddDate(0, 0, -2)})
 	j06Insert(t, ctx, "servers", db.Values{"id": 21, "uuid": "server-21", "name": "Fresh", "ip": "10.0.0.2", "team_id": 11, "private_key_id": 0, "deleted_at": time.Now().Add(-time.Hour)})
 	j06Insert(t, ctx, "standalone_dockers", db.Values{"id": 700, "name": "Docker", "uuid": "docker-700", "network": "coolify", "server_id": 20})
+	// J-06b: the live service needs a destination on a server that is not being
+	// deleted, or cleanup:stucked-resources rightly deletes it as an orphan.
+	j06Insert(t, ctx, "standalone_dockers", db.Values{"id": 701, "name": "Docker live", "uuid": "docker-701", "network": "coolify", "server_id": 21})
 
 	j06Insert(t, ctx, "projects", db.Values{"id": 100, "uuid": "project-100", "name": "Project", "team_id": 12})
 	j06Insert(t, ctx, "environments", db.Values{"id": 200, "name": "production", "project_id": 100, "uuid": "environment-200"})
@@ -509,7 +512,7 @@ func TestJ06CleanupStuckedResources(t *testing.T) {
 		"database_id": 600, "team_id": 12,
 	})
 
-	j06Insert(t, ctx, "services", db.Values{"id": 850, "uuid": "service-850", "name": "Service", "environment_id": 200, "docker_compose_raw": "services: {}"})
+	j06Insert(t, ctx, "services", db.Values{"id": 850, "uuid": "service-850", "name": "Service", "environment_id": 200, "destination_type": `App\Models\StandaloneDocker`, "destination_id": 701, "docker_compose_raw": "services: {}"})
 	j06Insert(t, ctx, "service_applications", db.Values{"id": 800, "uuid": "service-app-800", "name": "Orphan", "service_id": 999})
 	j06Insert(t, ctx, "service_applications", db.Values{"id": 801, "uuid": "service-app-801", "name": "Owned", "service_id": 850})
 

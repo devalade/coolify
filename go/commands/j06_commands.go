@@ -7,7 +7,6 @@ package commands
 import (
 	"context"
 	"fmt"
-	"log/slog"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -37,13 +36,13 @@ func init() {
 	)
 }
 
-// j06DeleteResource dispatches DeleteResourceJob for one resource. E-26 owns
-// that job; until it lands this seam logs and skips, so an orphaned row is
-// never removed while its containers stay on a server.
+// j06DeleteResource queues DeleteResourceJob for one resource. E-26 owns that
+// job, which removes the Docker side and then the rows, so an orphaned row is
+// not dropped while its containers stay on a server.
 var j06DeleteResource = func(ctx context.Context, kind string, id int64) error {
-	slog.WarnContext(ctx, "resource deletion waits for DeleteResourceJob (E-26)", "resource_type", kind, "resource_id", id)
+	_, err := queue.Dispatch(ctx, jobs.DeleteResource{Kind: kind, ID: id})
 
-	return nil
+	return err
 }
 
 // j06DispatchHelperCleanup queues CleanupHelperContainersJob for one server.
