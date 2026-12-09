@@ -1,0 +1,150 @@
+{
+    "area": "a20",
+    "sequence": 13,
+    "name": "environment-canvas",
+    "request": {
+        "method": "GET",
+        "path": "/canvas/api/projects/a20-project-shop/environments/a20-env-production/canvas",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": "a20csrftokenxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "X-Canvas-Team": "10",
+            "Cookie": "laravel_session=eyJpdiI6IjViL3Y2VWFBL1NtWit0SG5TUUl1NXc9PSIsInZhbHVlIjoibk1vVUJyWmZVUXJCSXBCWmgwaTVheHc1NzlUYlVRYlpzblR3SmpuK2hQcVUzanJHMU5kaXI3WlZoc2hPaStXc252aFZYOTRzc1JoNXhtU1RqcVVuSERYclV3VjY4aHl0UnIwYmtZb25QYTRRcmpDQW9TRm5jOTUzZ3BjTXJwYTMiLCJtYWMiOiI2Y2NmZjU3NjU2NjliYjQzZmQzYThlMzQ3ZjZhOWY4OWU4MzkzODUwNWFhY2RkM2FkNTFkN2FmZGZjZDY0ZGMzIiwidGFnIjoiIn0="
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "project": {
+                "uuid": "a20-project-shop",
+                "name": "Shop",
+                "link": "http://localhost/project/a20-project-shop"
+            },
+            "environment": {
+                "uuid": "a20-env-production",
+                "name": "production",
+                "link": "http://localhost/project/a20-project-shop/environment/a20-env-production"
+            },
+            "can_edit": true,
+            "zones": [
+                {
+                    "id": "a20-server-main",
+                    "name": "main-server",
+                    "ip": "203.0.113.10",
+                    "is_reachable": false,
+                    "is_usable": false,
+                    "link": "http://localhost/server/a20-server-main"
+                },
+                {
+                    "id": "a20-server-extra",
+                    "name": "extra-server",
+                    "ip": "203.0.113.11",
+                    "is_reachable": false,
+                    "is_usable": false,
+                    "link": "http://localhost/server/a20-server-extra"
+                }
+            ],
+            "nodes": [
+                {
+                    "id": "a20-app-storefront",
+                    "type": "application",
+                    "name": "storefront",
+                    "status": "running:healthy",
+                    "zone": "a20-server-main",
+                    "extra_zones": [
+                        "a20-server-extra"
+                    ],
+                    "urls": [
+                        "https://web.example.com",
+                        "https://www.example.com"
+                    ],
+                    "kind": "nixpacks",
+                    "subtitle": "Nixpacks · main",
+                    "children": [],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-production/application/a20-app-storefront",
+                    "logo": {
+                        "src": "http://localhost/svgs/resources/public-repo.svg?v=1796796029",
+                        "dark": null,
+                        "fallback": null,
+                        "padded": false,
+                        "favicon": "https://web.example.com/favicon.ico"
+                    },
+                    "security": null,
+                    "saved": {
+                        "x": 10,
+                        "y": -20
+                    }
+                },
+                {
+                    "id": "a20-service-stack",
+                    "type": "service",
+                    "name": "stack",
+                    "status": "running:healthy",
+                    "zone": "a20-server-main",
+                    "extra_zones": [],
+                    "urls": [
+                        "https://ghost.example.com"
+                    ],
+                    "kind": null,
+                    "subtitle": "Service · 2 containers",
+                    "children": [
+                        {
+                            "name": "ghost",
+                            "type": "application",
+                            "status": "running:healthy"
+                        },
+                        {
+                            "name": "mysql",
+                            "type": "database",
+                            "status": "running:healthy"
+                        }
+                    ],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-production/service/a20-service-stack",
+                    "logo": null,
+                    "security": null,
+                    "saved": null
+                },
+                {
+                    "id": "a20-db-shop",
+                    "type": "database",
+                    "name": "shop-db",
+                    "status": "running:healthy",
+                    "zone": "a20-server-main",
+                    "extra_zones": [],
+                    "urls": [],
+                    "kind": "postgresql",
+                    "subtitle": "PostgreSQL · postgres:17-alpine",
+                    "children": [],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-production/database/a20-db-shop",
+                    "logo": {
+                        "src": "http://localhost/svgs/resources/postgres.svg?v=1796796029",
+                        "dark": null,
+                        "fallback": null,
+                        "padded": false,
+                        "favicon": null
+                    },
+                    "security": null,
+                    "saved": null
+                }
+            ],
+            "links": [
+                {
+                    "id": "a20-link-storefront-db",
+                    "source": "a20-app-storefront",
+                    "target": "a20-db-shop",
+                    "label": "DATABASE_URL"
+                }
+            ],
+            "positions": {
+                "a20-app-storefront": {
+                    "x": 10,
+                    "y": -20
+                }
+            }
+        },
+        "body_format": "json"
+    }
+}

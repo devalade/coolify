@@ -1,0 +1,31 @@
+{
+    "area": "a20",
+    "sequence": 52,
+    "name": "shared-variables-team-link-unknown",
+    "request": {
+        "method": "POST",
+        "path": "/canvas/api/shared-variables/team/canvas/links",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": "a20csrftokenxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "X-Canvas-Team": "10",
+            "Cookie": "laravel_session=eyJpdiI6IjViL3Y2VWFBL1NtWit0SG5TUUl1NXc9PSIsInZhbHVlIjoibk1vVUJyWmZVUXJCSXBCWmgwaTVheHc1NzlUYlVRYlpzblR3SmpuK2hQcVUzanJHMU5kaXI3WlZoc2hPaStXc252aFZYOTRzc1JoNXhtU1RqcVVuSERYclV3VjY4aHl0UnIwYmtZb25QYTRRcmpDQW9TRm5jOTUzZ3BjTXJwYTMiLCJtYWMiOiI2Y2NmZjU3NjU2NjliYjQzZmQzYThlMzQ3ZjZhOWY4OWU4MzkzODUwNWFhY2RkM2FkNTFkN2FmZGZjZDY0ZGMzIiwidGFnIjoiIn0=",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"source\":\"variable:999\",\"target\":\"a20-app-storefront\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "source": [
+                    "The source must be a shared variable of this scope."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

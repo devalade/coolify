@@ -1,0 +1,25 @@
+{
+    "area": "a20",
+    "sequence": 30,
+    "name": "environment-canvas-link-delete-not-found",
+    "request": {
+        "method": "DELETE",
+        "path": "/canvas/api/projects/a20-project-shop/environments/a20-env-production/canvas/links/unknown",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": "a20csrftokenxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "X-Canvas-Team": "10",
+            "Cookie": "laravel_session=eyJpdiI6IjViL3Y2VWFBL1NtWit0SG5TUUl1NXc9PSIsInZhbHVlIjoibk1vVUJyWmZVUXJCSXBCWmgwaTVheHc1NzlUYlVRYlpzblR3SmpuK2hQcVUzanJHMU5kaXI3WlZoc2hPaStXc252aFZYOTRzc1JoNXhtU1RqcVVuSERYclV3VjY4aHl0UnIwYmtZb25QYTRRcmpDQW9TRm5jOTUzZ3BjTXJwYTMiLCJtYWMiOiI2Y2NmZjU3NjU2NjliYjQzZmQzYThlMzQ3ZjZhOWY4OWU4MzkzODUwNWFhY2RkM2FkNTFkN2FmZGZjZDY0ZGMzIiwidGFnIjoiIn0="
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Link not found."
+        },
+        "body_format": "json"
+    }
+}
