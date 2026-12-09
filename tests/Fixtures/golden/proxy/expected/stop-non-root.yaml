@@ -1,0 +1,19 @@
+operation: proxy.stop
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      sudo docker stop --time=30 coolify-proxy 2>/dev/null || sudo true
+      sudo docker rm -f coolify-proxy 2>/dev/null || sudo true
+      sudo docker rm -f coolify-proxy-logrotate 2>/dev/null || sudo true
+      sudo docker rm -f coolify-proxy-error-pages 2>/dev/null || sudo true
+      # Wait for container to be fully removed
+      for i in {1..10}; do
+          if ! sudo docker ps -a --format "{{.Names}}" | sudo grep -q "^coolify-proxy$"; then
+              break
+          fi
+      sudo     sleep 1
+      done
+files: []
+http: []
+error: null

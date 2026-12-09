@@ -1,0 +1,137 @@
+# Start the proxy of a server (the Start proxy button, or GET /api/v1/servers/{uuid}/proxy/start).
+operation: proxy.start
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  settings:
+    docker_version: '27.0.1'
+  proxy_state:
+    status: exited
+    force_stop: false
+    last_saved_proxy_configuration: |-
+      name: coolify-proxy
+      networks:
+          coolify:
+              external: true
+      services:
+          traefik:
+              container_name: coolify-proxy
+              image: 'traefik:v3.8'
+              restart: unless-stopped
+              extra_hosts:
+                  - 'host.docker.internal:host-gateway'
+              networks:
+                  - coolify
+              ports:
+                  - '80:80'
+                  - '443:443'
+                  - '443:443/udp'
+                  - '8080:8080'
+              healthcheck:
+                  test: 'wget -qO- http://localhost:80/ping || exit 1'
+                  interval: 4s
+                  timeout: 2s
+                  retries: 5
+              volumes:
+                  - '/var/run/docker.sock:/var/run/docker.sock:ro'
+                  - '/data/coolify/proxy/:/traefik'
+              command:
+                  - '--ping=true'
+                  - '--ping.entrypoint=http'
+                  - '--api.dashboard=true'
+                  - '--entrypoints.http.address=:80'
+                  - '--entrypoints.https.address=:443'
+                  - '--entrypoints.http.http.encodequerysemicolons=true'
+                  - '--entryPoints.http.http2.maxConcurrentStreams=250'
+                  - '--entrypoints.https.http.encodequerysemicolons=true'
+                  - '--entryPoints.https.http2.maxConcurrentStreams=250'
+                  - '--entrypoints.https.http3'
+                  - '--providers.file.directory=/traefik/dynamic/'
+                  - '--providers.file.watch=true'
+                  - '--certificatesresolvers.letsencrypt.acme.httpchallenge=true'
+                  - '--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http'
+                  - '--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json'
+                  - '--api.insecure=false'
+                  - '--providers.docker=true'
+                  - '--providers.docker.exposedbydefault=false'
+              labels:
+                  - traefik.enable=false
+                  - coolify.managed=true
+                  - coolify.proxy=true
+variants:
+  caddy:
+    server:
+      proxy: CADDY
+      proxy_state:
+        last_saved_proxy_configuration: |-
+          networks:
+              coolify:
+                  external: true
+          services:
+              caddy:
+                  container_name: coolify-proxy
+                  image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'
+                  restart: unless-stopped
+                  extra_hosts:
+                      - 'host.docker.internal:host-gateway'
+                  environment:
+                      - CADDY_DOCKER_POLLING_INTERVAL=5s
+                      - CADDY_DOCKER_CADDYFILE_PATH=/dynamic/Caddyfile
+                  networks:
+                      - coolify
+                  ports:
+                      - '80:80'
+                      - '443:443'
+                      - '443:443/udp'
+                  labels:
+                      - coolify.managed=true
+                      - coolify.proxy=true
+                  volumes:
+                      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+                      - '/data/coolify/proxy/caddy/dynamic:/dynamic'
+                      - '/data/coolify/proxy/caddy/config:/config'
+                      - '/data/coolify/proxy/caddy/data:/data'
+  swarm:
+    server:
+      swarm: true
+      settings:
+        is_swarm_manager: true
+  non-root:
+    server: { user: ubuntu }
+  none:
+    server: { proxy: NONE }
+  invalid-container:
+    server:
+      proxy_state:
+        last_saved_proxy_configuration: |-
+          services:
+              traefik:
+                  container_name: another-proxy
+                  image: 'traefik:v3.8'
+                  ports:
+                      - '80:80'
+  legacy-labels:
+    server:
+      proxy_state:
+        last_saved_proxy_configuration: |-
+          services:
+              traefik:
+                  container_name: coolify-proxy
+                  image: 'traefik:v3.8'
+                  ports:
+                      - '80:80'
+                  labels:
+                      - traefik.enable=true
+                      - traefik.http.routers.traefik.entrypoints=http
+                      - traefik.http.routers.traefik.service=api@internal
+                      - traefik.http.services.traefik.loadbalancer.server.port=8080
+                      - coolify.managed=true
+  backup:
+    server:
+      proxy_state:
+        last_saved_settings: 0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e

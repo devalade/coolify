@@ -1,0 +1,599 @@
+{
+    "check": [
+        {
+            "name": "not-functional",
+            "functional": false,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "build-server",
+            "functional": true,
+            "build_server": true,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "none-not-ui",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "NONE",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "none-ui",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "NONE",
+            "force_stop": false,
+            "from_ui": true,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": "Proxy should not run. You selected the Custom Proxy.",
+            "port_scripts": []
+        },
+        {
+            "name": "running",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "running",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "cloudflare",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": true,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "swarm-running",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": true,
+            "cloudflare": false,
+            "status": "running",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "swarm-exited",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": true,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": true,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "no-ports",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": false,
+            "conflicts": {},
+            "want": false,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "variable-ports",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {},
+            "publishes_only_unchecked": true,
+            "conflicts": {},
+            "want": true,
+            "error": null,
+            "port_scripts": []
+        },
+        {
+            "name": "port-free",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {
+                "80": null
+            },
+            "publishes_only_unchecked": false,
+            "conflicts": {
+                "80": false
+            },
+            "want": true,
+            "error": null,
+            "port_scripts": [
+                "\n            \n            CONTAINER_ID=$(docker ps -a --filter name=coolify-proxy --format '{{.ID}}');\n            if [ ! -z \"$CONTAINER_ID\" ]; then\n                if docker inspect $CONTAINER_ID --format '{{json .NetworkSettings.Ports}}' | grep -q '\"80/tcp\"'; then\n                    echo 'proxy_using_port';\n                    exit 0;\n                fi;\n            fi;\n        \n            \n            # Try ss command first\n            if command -v ss >/dev/null 2>&1; then\n                ss_output=$(ss -Htuln state listening sport = ':80' 2>/dev/null);\n                if [ -z \"$ss_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$ss_output\" | grep -c ':80 ');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$ss_output\";\n                exit 0;\n            fi;\n            \n            # Try netstat as fallback\n            if command -v netstat >/dev/null 2>&1; then\n                netstat_output=$(netstat -tuln 2>/dev/null | grep ':80 ');\n                if [ -z \"$netstat_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$netstat_output\" | grep -c 'LISTEN');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$netstat_output\";\n                exit 0;\n            fi;\n            \n            # Final fallback without tools: the kernel socket table\n            if cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:0050 [0-9A-F]+:[0-9A-F]+ 0A '; then\n                echo 'port_conflict|proc_net_tcp';\n            else\n                echo 'port_free';\n            fi;\n        "
+            ]
+        },
+        {
+            "name": "port-conflict",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {
+                "80": null
+            },
+            "publishes_only_unchecked": false,
+            "conflicts": {
+                "80": true
+            },
+            "want": false,
+            "error": null,
+            "port_scripts": [
+                "\n            \n            CONTAINER_ID=$(docker ps -a --filter name=coolify-proxy --format '{{.ID}}');\n            if [ ! -z \"$CONTAINER_ID\" ]; then\n                if docker inspect $CONTAINER_ID --format '{{json .NetworkSettings.Ports}}' | grep -q '\"80/tcp\"'; then\n                    echo 'proxy_using_port';\n                    exit 0;\n                fi;\n            fi;\n        \n            \n            # Try ss command first\n            if command -v ss >/dev/null 2>&1; then\n                ss_output=$(ss -Htuln state listening sport = ':80' 2>/dev/null);\n                if [ -z \"$ss_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$ss_output\" | grep -c ':80 ');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$ss_output\";\n                exit 0;\n            fi;\n            \n            # Try netstat as fallback\n            if command -v netstat >/dev/null 2>&1; then\n                netstat_output=$(netstat -tuln 2>/dev/null | grep ':80 ');\n                if [ -z \"$netstat_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$netstat_output\" | grep -c 'LISTEN');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$netstat_output\";\n                exit 0;\n            fi;\n            \n            # Final fallback without tools: the kernel socket table\n            if cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:0050 [0-9A-F]+:[0-9A-F]+ 0A '; then\n                echo 'port_conflict|proc_net_tcp';\n            else\n                echo 'port_free';\n            fi;\n        "
+            ]
+        },
+        {
+            "name": "port-conflict-ui",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": true,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {
+                "80": null
+            },
+            "publishes_only_unchecked": false,
+            "conflicts": {
+                "80": true
+            },
+            "want": false,
+            "error": "Port 80 is in use.<br>You must stop the process using this port.<br><br>Docs: <a target='_blank' class='dark:text-white hover:underline' href='https://coolify.io/docs'>https://coolify.io/docs</a><br>Discord: <a target='_blank' class='dark:text-white hover:underline' href='https://coolify.io/discord'>https://coolify.io/discord</a>",
+            "port_scripts": [
+                "\n            \n            CONTAINER_ID=$(docker ps -a --filter name=coolify-proxy --format '{{.ID}}');\n            if [ ! -z \"$CONTAINER_ID\" ]; then\n                if docker inspect $CONTAINER_ID --format '{{json .NetworkSettings.Ports}}' | grep -q '\"80/tcp\"'; then\n                    echo 'proxy_using_port';\n                    exit 0;\n                fi;\n            fi;\n        \n            \n            # Try ss command first\n            if command -v ss >/dev/null 2>&1; then\n                ss_output=$(ss -Htuln state listening sport = ':80' 2>/dev/null);\n                if [ -z \"$ss_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$ss_output\" | grep -c ':80 ');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$ss_output\";\n                exit 0;\n            fi;\n            \n            # Try netstat as fallback\n            if command -v netstat >/dev/null 2>&1; then\n                netstat_output=$(netstat -tuln 2>/dev/null | grep ':80 ');\n                if [ -z \"$netstat_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$netstat_output\" | grep -c 'LISTEN');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$netstat_output\";\n                exit 0;\n            fi;\n            \n            # Final fallback without tools: the kernel socket table\n            if cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:0050 [0-9A-F]+:[0-9A-F]+ 0A '; then\n                echo 'port_conflict|proc_net_tcp';\n            else\n                echo 'port_free';\n            fi;\n        "
+            ]
+        },
+        {
+            "name": "port-specific-host",
+            "functional": true,
+            "build_server": false,
+            "proxy_type": "TRAEFIK",
+            "force_stop": false,
+            "from_ui": false,
+            "swarm": false,
+            "cloudflare": false,
+            "status": "exited",
+            "host_addresses_by_port": {
+                "443": [
+                    "100.64.0.1"
+                ]
+            },
+            "publishes_only_unchecked": false,
+            "conflicts": {
+                "443": false
+            },
+            "want": true,
+            "error": null,
+            "port_scripts": [
+                "\n            \n            CONTAINER_ID=$(docker ps -a --filter name=coolify-proxy --format '{{.ID}}');\n            if [ ! -z \"$CONTAINER_ID\" ]; then\n                if docker inspect $CONTAINER_ID --format '{{json .NetworkSettings.Ports}}' | grep -q '\"443/tcp\"'; then\n                    echo 'proxy_using_port';\n                    exit 0;\n                fi;\n            fi;\n        \n            \n            # Try ss command first\n            if command -v ss >/dev/null 2>&1; then\n                ss_output=$(ss -Htuln state listening sport = ':443' 2>/dev/null | grep -E '(^|[[:space:]])(0\\.0\\.0\\.0|\\*|\\[::\\]|::|100\\.64\\.0\\.1|\\[100\\.64\\.0\\.1\\])(%[^[:space:]]+)?:443([[:space:]]|$)');\n                if [ -z \"$ss_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$ss_output\" | grep -c ':443 ');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$ss_output\";\n                exit 0;\n            fi;\n            \n            # Try netstat as fallback\n            if command -v netstat >/dev/null 2>&1; then\n                netstat_output=$(netstat -tuln 2>/dev/null | grep ':443 ' | grep -E '(^|[[:space:]])(0\\.0\\.0\\.0|\\*|\\[::\\]|::|100\\.64\\.0\\.1|\\[100\\.64\\.0\\.1\\])(%[^[:space:]]+)?:443([[:space:]]|$)');\n                if [ -z \"$netstat_output\" ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                count=$(echo \"$netstat_output\" | grep -c 'LISTEN');\n                if [ $count -eq 0 ]; then\n                    echo 'port_free';\n                    exit 0;\n                fi;\n                echo \"port_conflict|$netstat_output\";\n                exit 0;\n            fi;\n            \n            # Final fallback without tools: the kernel socket table\n            if cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:01BB [0-9A-F]+:[0-9A-F]+ 0A '; then\n                echo 'port_conflict|proc_net_tcp';\n            else\n                echo 'port_free';\n            fi;\n        "
+            ]
+        }
+    ],
+    "port_scripts": [],
+    "save": [
+        {
+            "name": "valid",
+            "configuration": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+            "proxy": "TRAEFIK",
+            "swarm": false,
+            "error": null,
+            "scripts": [
+                "mkdir -p /data/coolify/proxy/\necho 'c2VydmljZXM6CiAgICB0cmFlZmlrOgogICAgICAgIGNvbnRhaW5lcl9uYW1lOiBjb29saWZ5LXByb3h5CiAgICAgICAgaW1hZ2U6ICd0cmFlZmlrOnYzLjgnCiAgICAgICAgcG9ydHM6CiAgICAgICAgICAgIC0gJzgwOjgwJw==' | base64 -d | tee /data/coolify/proxy//docker-compose.yml > /dev/null"
+            ]
+        },
+        {
+            "name": "caddy",
+            "configuration": "services:\n    caddy:\n        container_name: coolify-proxy\n        image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'\n",
+            "proxy": "CADDY",
+            "swarm": false,
+            "error": null,
+            "scripts": [
+                "mkdir -p /data/coolify/proxy/caddy\necho 'c2VydmljZXM6CiAgICBjYWRkeToKICAgICAgICBjb250YWluZXJfbmFtZTogY29vbGlmeS1wcm94eQogICAgICAgIGltYWdlOiAnbHVjYXNsb3JlbnR6L2NhZGR5LWRvY2tlci1wcm94eToyLjEzLWFscGluZScK' | base64 -d | tee /data/coolify/proxy/caddy/docker-compose.yml > /dev/null"
+            ]
+        },
+        {
+            "name": "invalid-ports",
+            "configuration": "services:\n    traefik:\n        container_name: coolify-proxy\n        ports:\n            - 'not-a-port'\n",
+            "proxy": "TRAEFIK",
+            "swarm": false,
+            "error": "Proxy ports must use Docker Compose port syntax with ports from 1 through 65535.",
+            "scripts": []
+        },
+        {
+            "name": "invalid-container",
+            "configuration": "services:\n    traefik:\n        container_name: another-proxy\n        ports:\n            - '80:80'\n",
+            "proxy": "TRAEFIK",
+            "swarm": false,
+            "error": "The traefik container_name must be coolify-proxy. Coolify uses this name to manage the proxy.",
+            "scripts": []
+        },
+        {
+            "name": "tagged-container",
+            "configuration": "services:\n    traefik:\n        container_name: !reset coolify-proxy\n        ports:\n            - '80:80'\n",
+            "proxy": "TRAEFIK",
+            "swarm": false,
+            "error": null,
+            "scripts": [
+                "mkdir -p /data/coolify/proxy/\necho 'c2VydmljZXM6CiAgICB0cmFlZmlrOgogICAgICAgIGNvbnRhaW5lcl9uYW1lOiAhcmVzZXQgY29vbGlmeS1wcm94eQogICAgICAgIHBvcnRzOgogICAgICAgICAgICAtICc4MDo4MCcK' | base64 -d | tee /data/coolify/proxy//docker-compose.yml > /dev/null"
+            ]
+        },
+        {
+            "name": "swarm-skips-container-name",
+            "configuration": "services:\n    traefik:\n        container_name: another-proxy\n        ports:\n            - '80:80'\n",
+            "proxy": "TRAEFIK",
+            "swarm": true,
+            "error": null,
+            "scripts": [
+                "mkdir -p /data/coolify/proxy/\necho 'c2VydmljZXM6CiAgICB0cmFlZmlrOgogICAgICAgIGNvbnRhaW5lcl9uYW1lOiBhbm90aGVyLXByb3h5CiAgICAgICAgcG9ydHM6CiAgICAgICAgICAgIC0gJzgwOjgwJwo=' | base64 -d | tee /data/coolify/proxy//docker-compose.yml > /dev/null"
+            ]
+        }
+    ],
+    "version": [
+        {
+            "name": "patch-update",
+            "current_version": "3.6.0",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.6.0",
+            "outdated": {
+                "current": "3.6.0",
+                "latest": "3.6.2",
+                "type": "patch_update",
+                "checked_at": "2026-01-01T00:00:00+00:00"
+            },
+            "notified": true
+        },
+        {
+            "name": "up-to-date",
+            "current_version": "3.6.2",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.6.2",
+            "outdated": null,
+            "notified": false
+        },
+        {
+            "name": "minor-upgrade",
+            "current_version": "3.6.0",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2",
+                "v3.7": "3.7.1"
+            },
+            "previous": null,
+            "detected": "3.6.0",
+            "outdated": {
+                "current": "3.6.0",
+                "latest": "3.7.1",
+                "type": "minor_upgrade",
+                "checked_at": "2026-01-01T00:00:00+00:00",
+                "upgrade_target": "v3.7"
+            },
+            "notified": true
+        },
+        {
+            "name": "latest-tag",
+            "current_version": "3.6.0",
+            "image_tag": "traefik:latest",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.6.0",
+            "outdated": null,
+            "notified": false
+        },
+        {
+            "name": "no-version",
+            "current_version": "",
+            "image_tag": "",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": null,
+            "outdated": null,
+            "notified": false
+        },
+        {
+            "name": "unparsed-version",
+            "current_version": "3.6",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.6",
+            "outdated": null,
+            "notified": false
+        },
+        {
+            "name": "unknown-branch-newer",
+            "current_version": "3.4.0",
+            "image_tag": "traefik:v3.4",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.4.0",
+            "outdated": {
+                "current": "3.4.0",
+                "latest": "3.6.2",
+                "type": "minor_upgrade",
+                "checked_at": "2026-01-01T00:00:00+00:00",
+                "upgrade_target": "v3.6"
+            },
+            "notified": true
+        },
+        {
+            "name": "unknown-branch-no-newer",
+            "current_version": "3.9.0",
+            "image_tag": "traefik:v3.9",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.9.0",
+            "outdated": null,
+            "notified": false
+        },
+        {
+            "name": "notified-patch",
+            "current_version": "3.6.0",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": {
+                "type": "patch_update",
+                "latest": "3.6.2"
+            },
+            "detected": "3.6.0",
+            "outdated": {
+                "current": "3.6.0",
+                "latest": "3.6.2",
+                "type": "patch_update",
+                "checked_at": "2026-01-01T00:00:00+00:00"
+            },
+            "notified": false
+        },
+        {
+            "name": "notified-minor",
+            "current_version": "3.6.0",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2",
+                "v3.7": "3.7.1"
+            },
+            "previous": {
+                "type": "minor_upgrade",
+                "upgrade_target": "v3.7"
+            },
+            "detected": "3.6.0",
+            "outdated": {
+                "current": "3.6.0",
+                "latest": "3.7.1",
+                "type": "minor_upgrade",
+                "checked_at": "2026-01-01T00:00:00+00:00",
+                "upgrade_target": "v3.7"
+            },
+            "notified": false
+        },
+        {
+            "name": "oci-fallback",
+            "current_version": "3.6.0",
+            "image_tag": "traefik:v3.6",
+            "versions": {
+                "v3.6": "3.6.2"
+            },
+            "previous": null,
+            "detected": "3.6.0",
+            "outdated": {
+                "current": "3.6.0",
+                "latest": "3.6.2",
+                "type": "patch_update",
+                "checked_at": "2026-01-01T00:00:00+00:00"
+            },
+            "notified": true
+        }
+    ],
+    "acme": {
+        "list_output": "acme.json.backup-20260101T000000Z-00000000 1234\nacme.json.backup-20251231T235959Z-ffffffff 42\nnot-a-backup 5\n",
+        "list": [
+            {
+                "name": "acme.json.backup-20260101T000000Z-00000000",
+                "created_at": "2026-01-01 00:00:00 UTC",
+                "size": 1234
+            },
+            {
+                "name": "acme.json.backup-20251231T235959Z-ffffffff",
+                "created_at": "2025-12-31 23:59:59 UTC",
+                "size": 42
+            }
+        ],
+        "backup_script": "if [ -f '/data/coolify/proxy/acme.json' ]; then cp -- '/data/coolify/proxy/acme.json' '/data/coolify/proxy/.acme.json.backup-00000000.tmp'; chmod 600 '/data/coolify/proxy/.acme.json.backup-00000000.tmp'; mv -- '/data/coolify/proxy/.acme.json.backup-00000000.tmp' '/data/coolify/proxy/acme.json.backup-20260101T000000Z-00000000'; fi",
+        "backup_temporary_path": "/data/coolify/proxy/.acme.json.backup-00000000.tmp",
+        "prune": "ls -1 -- '/data/coolify/proxy' | grep -E '^acme\\.json\\.backup-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$' | sort -r | tail -n +11 | while IFS= read -r name; do rm -f -- '/data/coolify/proxy'/\"$name\"; done",
+        "restore_calls": [
+            "sh -c 'for file in '\\''/data/coolify/proxy'\\''/acme.json.backup-*; do if [ -f \"$file\" ]; then printf '\\''%s %s\\n'\\'' \"${file##*/}\" \"$(wc -c < \"$file\")\"; fi; done'",
+            "sh -c 'set -e; trap '\\''rm -f -- '\\''\\'\\'''\\''/data/coolify/proxy/.acme.json.restore-0000000000000000.tmp'\\''\\'\\'''\\'' '\\''\\'\\'''\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\''\\'\\'''\\'''\\'' EXIT; umask 077; [ -f '\\''/data/coolify/proxy/acme.json.backup-20251231T235959Z-ffffffff'\\'' ]; cp -- '\\''/data/coolify/proxy/acme.json.backup-20251231T235959Z-ffffffff'\\'' '\\''/data/coolify/proxy/.acme.json.restore-0000000000000000.tmp'\\''; chmod 600 '\\''/data/coolify/proxy/.acme.json.restore-0000000000000000.tmp'\\''; if [ -f '\\''/data/coolify/proxy/acme.json'\\'' ]; then cp -- '\\''/data/coolify/proxy/acme.json'\\'' '\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\''; chmod 600 '\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\''; mv -- '\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\'' '\\''/data/coolify/proxy/acme.json.backup-20260101T000000Z-00000000'\\''; fi; mv -- '\\''/data/coolify/proxy/.acme.json.restore-0000000000000000.tmp'\\'' '\\''/data/coolify/proxy/acme.json'\\''; ls -1 -- '\\''/data/coolify/proxy'\\'' | grep -E '\\''^acme\\.json\\.backup-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$'\\'' | sort -r | tail -n +11 | while IFS= read -r name; do rm -f -- '\\''/data/coolify/proxy'\\''/\"$name\"; done'"
+        ],
+        "save_calls": [
+            {
+                "via": "scp",
+                "host": "golden-server",
+                "upload": "/tmp/coolify-acme-0000000000000000.json"
+            },
+            {
+                "via": "batch",
+                "host": "golden-server",
+                "script": "sh -c 'set -e; trap '\\''rm -f -- '\\''\\'\\'''\\''/tmp/coolify-acme-0000000000000000.json'\\''\\'\\'''\\'' '\\''\\'\\'''\\''/data/coolify/proxy/acme.json.coolify-0000000000000000'\\''\\'\\'''\\'' '\\''\\'\\'''\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\''\\'\\'''\\'''\\'' EXIT; umask 077; cat -- '\\''/tmp/coolify-acme-0000000000000000.json'\\'' > '\\''/data/coolify/proxy/acme.json.coolify-0000000000000000'\\''; chmod 600 '\\''/data/coolify/proxy/acme.json.coolify-0000000000000000'\\''; if [ -f '\\''/data/coolify/proxy/acme.json'\\'' ]; then cp -- '\\''/data/coolify/proxy/acme.json'\\'' '\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\''; chmod 600 '\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\''; mv -- '\\''/data/coolify/proxy/.acme.json.backup-00000000.tmp'\\'' '\\''/data/coolify/proxy/acme.json.backup-20260101T000000Z-00000000'\\''; fi; mv -- '\\''/data/coolify/proxy/acme.json.coolify-0000000000000000'\\'' '\\''/data/coolify/proxy/acme.json'\\''; ls -1 -- '\\''/data/coolify/proxy'\\'' | grep -E '\\''^acme\\.json\\.backup-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$'\\'' | sort -r | tail -n +11 | while IFS= read -r name; do rm -f -- '\\''/data/coolify/proxy'\\''/\"$name\"; done'"
+            }
+        ],
+        "delete_calls": [
+            "sh -c 'for file in '\\''/data/coolify/proxy'\\''/acme.json.backup-*; do if [ -f \"$file\" ]; then printf '\\''%s %s\\n'\\'' \"${file##*/}\" \"$(wc -c < \"$file\")\"; fi; done'",
+            "sh -c 'rm -f -- '\\''/data/coolify/proxy/acme.json.backup-20251231T235959Z-ffffffff'\\'''"
+        ],
+        "invalid_error": "The selected acme.json backup could not be found."
+    },
+    "configuration": {
+        "matches": [
+            {
+                "name": "TRAEFIK-match",
+                "proxy_type": "TRAEFIK",
+                "configuration": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+                "returned": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+                "want": true,
+                "error": null
+            },
+            {
+                "name": "CADDY-mismatch",
+                "proxy_type": "CADDY",
+                "configuration": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+                "returned": "networks:\n  coolify:\n    external: true\nservices:\n  caddy:\n    container_name: coolify-proxy\n    image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'\n    restart: unless-stopped\n    extra_hosts:\n      - 'host.docker.internal:host-gateway'\n    environment:\n      - CADDY_DOCKER_POLLING_INTERVAL=5s\n      - CADDY_DOCKER_CADDYFILE_PATH=/dynamic/Caddyfile\n    networks:\n      - coolify\n    ports:\n      - '80:80'\n      - '443:443'\n      - '443:443/udp'\n    labels:\n      - coolify.managed=true\n      - coolify.proxy=true\n    volumes:\n      - '/var/run/docker.sock:/var/run/docker.sock:ro'\n      - '/data/coolify/proxy/caddy/dynamic:/dynamic'\n      - '/data/coolify/proxy/caddy/config:/config'\n      - '/data/coolify/proxy/caddy/data:/data'",
+                "want": false,
+                "error": null
+            },
+            {
+                "name": "CADDY-match",
+                "proxy_type": "CADDY",
+                "configuration": "services:\n    caddy:\n        container_name: coolify-proxy\n        image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'\n",
+                "returned": "services:\n    caddy:\n        container_name: coolify-proxy\n        image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'\n",
+                "want": true,
+                "error": null
+            },
+            {
+                "name": "NGINX-mismatch",
+                "proxy_type": "NGINX",
+                "configuration": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+                "returned": null,
+                "want": false,
+                "error": "Could not get or generate proxy configuration"
+            },
+            {
+                "name": "CUSTOM-match",
+                "proxy_type": "CUSTOM",
+                "configuration": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+                "returned": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'",
+                "want": true,
+                "error": null
+            },
+            {
+                "name": "TRAEFIK-match",
+                "proxy_type": "TRAEFIK",
+                "configuration": "services: [unclosed",
+                "returned": "services: [unclosed",
+                "want": true,
+                "error": null
+            }
+        ],
+        "backfill_stored": "name: coolify-proxy\nnetworks:\n  coolify:\n    external: true\nservices:\n  traefik:\n    container_name: coolify-proxy\n    image: 'traefik:v3.8'\n    restart: unless-stopped\n    extra_hosts:\n      - 'host.docker.internal:host-gateway'\n    networks:\n      - coolify\n    ports:\n      - '80:80'\n      - '443:443'\n      - '443:443/udp'\n      - '8080:8080'\n    healthcheck:\n      test: 'wget -qO- http://localhost:80/ping || exit 1'\n      interval: 4s\n      timeout: 2s\n      retries: 5\n    volumes:\n      - '/var/run/docker.sock:/var/run/docker.sock:ro'\n      - '/data/coolify/proxy/:/traefik'\n    command:\n      - '--ping=true'\n      - '--ping.entrypoint=http'\n      - '--api.dashboard=true'\n      - '--entrypoints.http.address=:80'\n      - '--entrypoints.https.address=:443'\n      - '--entrypoints.http.http.encodequerysemicolons=true'\n      - '--entryPoints.http.http2.maxConcurrentStreams=250'\n      - '--entrypoints.https.http.encodequerysemicolons=true'\n      - '--entryPoints.https.http2.maxConcurrentStreams=250'\n      - '--entrypoints.https.http3'\n      - '--providers.file.directory=/traefik/dynamic/'\n      - '--providers.file.watch=true'\n      - '--certificatesresolvers.letsencrypt.acme.httpchallenge=true'\n      - '--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http'\n      - '--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json'\n      - '--api.insecure=false'\n      - '--providers.docker=true'\n      - '--providers.docker.exposedbydefault=false'\n    labels:\n      - traefik.enable=false\n      - coolify.managed=true\n      - coolify.proxy=true",
+        "backfill_script": "mkdir -p /data/coolify/proxy/\nif [ -f '/data/coolify/proxy//docker-compose.yml' ]; then\n    if [ \"$(stat -c %s '/data/coolify/proxy//docker-compose.yml')\" -gt 5242880 ]; then\n        echo '__COOLIFY_PROXY_CONFIG_TOO_LARGE__'\n    else\n        head -c 5242881 '/data/coolify/proxy//docker-compose.yml'\n    fi\nfi",
+        "backfill_proxy_path": "/data/coolify/proxy/",
+        "too_large_error": "Proxy configuration exceeds the 5 MiB size limit.",
+        "regenerate_existing": "services:\n    traefik:\n        container_name: coolify-proxy\n        image: 'traefik:v3.8'\n        ports:\n            - '80:80'\n        command:\n            - '--ping=true'\n            - '--experimental.plugins.coolify=true'\n",
+        "regenerate_want": "name: coolify-proxy\nnetworks:\n  coolify:\n    external: true\nservices:\n  traefik:\n    container_name: coolify-proxy\n    image: 'traefik:v3.8'\n    restart: unless-stopped\n    extra_hosts:\n      - 'host.docker.internal:host-gateway'\n    networks:\n      - coolify\n    ports:\n      - '80:80'\n      - '443:443'\n      - '443:443/udp'\n      - '8080:8080'\n    healthcheck:\n      test: 'wget -qO- http://localhost:80/ping || exit 1'\n      interval: 4s\n      timeout: 2s\n      retries: 5\n    volumes:\n      - '/var/run/docker.sock:/var/run/docker.sock:ro'\n      - '/data/coolify/proxy/:/traefik'\n    command:\n      - '--ping=true'\n      - '--ping.entrypoint=http'\n      - '--api.dashboard=true'\n      - '--entrypoints.http.address=:80'\n      - '--entrypoints.https.address=:443'\n      - '--entrypoints.http.http.encodequerysemicolons=true'\n      - '--entryPoints.http.http2.maxConcurrentStreams=250'\n      - '--entrypoints.https.http.encodequerysemicolons=true'\n      - '--entryPoints.https.http2.maxConcurrentStreams=250'\n      - '--entrypoints.https.http3'\n      - '--providers.file.directory=/traefik/dynamic/'\n      - '--providers.file.watch=true'\n      - '--certificatesresolvers.letsencrypt.acme.httpchallenge=true'\n      - '--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http'\n      - '--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json'\n      - '--api.insecure=false'\n      - '--providers.docker=true'\n      - '--providers.docker.exposedbydefault=false'\n    labels:\n      - traefik.enable=false\n      - coolify.managed=true\n      - coolify.proxy=true"
+    }
+}

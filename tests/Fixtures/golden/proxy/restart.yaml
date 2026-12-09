@@ -1,0 +1,73 @@
+# Restart the proxy of a server (the Restart proxy button, or RestartProxyJob).
+operation: proxy.restart
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  settings:
+    docker_version: '27.0.1'
+  proxy_state:
+    status: running
+    force_stop: true
+    last_saved_proxy_configuration: |-
+      name: coolify-proxy
+      networks:
+          coolify:
+              external: true
+      services:
+          traefik:
+              container_name: coolify-proxy
+              image: 'traefik:v3.8'
+              restart: unless-stopped
+              extra_hosts:
+                  - 'host.docker.internal:host-gateway'
+              networks:
+                  - coolify
+              ports:
+                  - '80:80'
+                  - '443:443'
+                  - '443:443/udp'
+                  - '8080:8080'
+              healthcheck:
+                  test: 'wget -qO- http://localhost:80/ping || exit 1'
+                  interval: 4s
+                  timeout: 2s
+                  retries: 5
+              volumes:
+                  - '/var/run/docker.sock:/var/run/docker.sock:ro'
+                  - '/data/coolify/proxy/:/traefik'
+              command:
+                  - '--ping=true'
+                  - '--ping.entrypoint=http'
+                  - '--api.dashboard=true'
+                  - '--entrypoints.http.address=:80'
+                  - '--entrypoints.https.address=:443'
+                  - '--entrypoints.http.http.encodequerysemicolons=true'
+                  - '--entryPoints.http.http2.maxConcurrentStreams=250'
+                  - '--entrypoints.https.http.encodequerysemicolons=true'
+                  - '--entryPoints.https.http2.maxConcurrentStreams=250'
+                  - '--entrypoints.https.http3'
+                  - '--providers.file.directory=/traefik/dynamic/'
+                  - '--providers.file.watch=true'
+                  - '--certificatesresolvers.letsencrypt.acme.httpchallenge=true'
+                  - '--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http'
+                  - '--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json'
+                  - '--api.insecure=false'
+                  - '--providers.docker=true'
+                  - '--providers.docker.exposedbydefault=false'
+              labels:
+                  - traefik.enable=false
+                  - coolify.managed=true
+                  - coolify.proxy=true
+variants:
+  non-root:
+    server: { user: ubuntu }
+  swarm:
+    server:
+      swarm: true
+      settings:
+        is_swarm_manager: true
