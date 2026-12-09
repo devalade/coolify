@@ -1,0 +1,177 @@
+{
+    "rp_id": "coolify.example.com",
+    "origin": "https://coolify.example.com",
+    "app_key": "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "user_id": 1,
+    "user_handle": "0c826762384b9bedc3d87224e0db672ee246c96fd30bd9d316b6c9c5e1518d14",
+    "registration": {
+        "options_browser": {
+            "challenge": "OdOFvwWFiPynh0Se98py92GCb4FAySuLVpvNLt9EW3Y",
+            "timeout": 60000,
+            "rp": {
+                "id": "coolify.example.com",
+                "name": "coolify.example.com"
+            },
+            "user": {
+                "id": "MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA",
+                "name": "jane@example.com",
+                "displayName": "Jane Cooper"
+            },
+            "pubKeyCredParams": [
+                {
+                    "type": "public-key",
+                    "alg": -7
+                },
+                {
+                    "type": "public-key",
+                    "alg": -257
+                }
+            ],
+            "authenticatorSelection": {
+                "requireResidentKey": true,
+                "userVerification": "required",
+                "residentKey": "required"
+            },
+            "attestation": "none",
+            "excludeCredentials": []
+        },
+        "options_serialized": "{\"challenge\":\"OdOFvwWFiPynh0Se98py92GCb4FAySuLVpvNLt9EW3Y\",\"timeout\":60000,\"rp\":{\"id\":\"coolify.example.com\",\"name\":\"coolify.example.com\"},\"user\":{\"id\":\"MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA\",\"name\":\"jane@example.com\",\"displayName\":\"Jane Cooper\"},\"pubKeyCredParams\":[{\"type\":\"public-key\",\"alg\":-7},{\"type\":\"public-key\",\"alg\":-257}],\"authenticatorSelection\":{\"requireResidentKey\":true,\"authenticatorAttachment\":null,\"userVerification\":\"required\",\"residentKey\":\"required\"},\"attestation\":\"none\",\"excludeCredentials\":[]}",
+        "credential": {
+            "id": "8OeZ4fe4u8CQEJg8-BrYd68SncZ9WbzrJmi46e84NUM",
+            "rawId": "8OeZ4fe4u8CQEJg8+BrYd68SncZ9WbzrJmi46e84NUM=",
+            "type": "public-key",
+            "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiT2RPRnZ3V0ZpUHluaDBTZTk4cHk5MkdDYjRGQXlTdUxWcHZOTHQ5RVczWSIsIm9yaWdpbiI6Imh0dHBzOlwvXC9jb29saWZ5LmV4YW1wbGUuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViknj0xsCmdxtGTcZEBoSZJMllprG5YfOFxBrV+zXrKkf1FAAAAAAAAAAAAAAAAAAAAAAAAAAAAIPDnmeH3uLvAkBCYPPga2HevEp3GfVm86yZouOnvODVDpQECAyYgASFYIATAo29w8zpicKgeS6gUpzbXfGlAguQHT6BKVIpGmVjPIlggxksUhmSUNrIZvd5T4Sl/9hexSJ591T4dSkhTuslFwpA=",
+                "transports": [
+                    "internal"
+                ]
+            },
+            "clientExtensionResults": [],
+            "authenticatorAttachment": "platform"
+        },
+        "stored_credential": {
+            "publicKeyCredentialId": "8OeZ4fe4u8CQEJg8-BrYd68SncZ9WbzrJmi46e84NUM",
+            "type": "public-key",
+            "transports": [
+                "internal"
+            ],
+            "attestationType": "none",
+            "trustPath": [],
+            "aaguid": "00000000-0000-0000-0000-000000000000",
+            "credentialPublicKey": "pQECAyYgASFYIATAo29w8zpicKgeS6gUpzbXfGlAguQHT6BKVIpGmVjPIlggxksUhmSUNrIZvd5T4Sl_9hexSJ591T4dSkhTuslFwpA",
+            "userHandle": "MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA",
+            "counter": 0,
+            "backupEligible": false,
+            "backupStatus": false,
+            "uvInitialized": true
+        }
+    },
+    "registration_alt": {
+        "options_browser": {
+            "challenge": "y-duewDHId4LS1rcL5oV41NvaWc0n9MCfs4x3bKGg5k",
+            "timeout": 60000,
+            "rp": {
+                "id": "coolify.example.com",
+                "name": "coolify.example.com"
+            },
+            "user": {
+                "id": "MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA",
+                "name": "jane@example.com",
+                "displayName": "Jane Cooper"
+            },
+            "pubKeyCredParams": [
+                {
+                    "type": "public-key",
+                    "alg": -7
+                },
+                {
+                    "type": "public-key",
+                    "alg": -257
+                }
+            ],
+            "authenticatorSelection": {
+                "requireResidentKey": true,
+                "userVerification": "required",
+                "residentKey": "required"
+            },
+            "attestation": "none",
+            "excludeCredentials": []
+        },
+        "options_serialized": "{\"challenge\":\"y-duewDHId4LS1rcL5oV41NvaWc0n9MCfs4x3bKGg5k\",\"timeout\":60000,\"rp\":{\"id\":\"coolify.example.com\",\"name\":\"coolify.example.com\"},\"user\":{\"id\":\"MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA\",\"name\":\"jane@example.com\",\"displayName\":\"Jane Cooper\"},\"pubKeyCredParams\":[{\"type\":\"public-key\",\"alg\":-7},{\"type\":\"public-key\",\"alg\":-257}],\"authenticatorSelection\":{\"requireResidentKey\":true,\"authenticatorAttachment\":null,\"userVerification\":\"required\",\"residentKey\":\"required\"},\"attestation\":\"none\",\"excludeCredentials\":[]}",
+        "credential": {
+            "id": "YhvPQEaRLNww6cf-4fGzuMKxwT7PMaGIjsE51-7M2IQ",
+            "rawId": "YhvPQEaRLNww6cf+4fGzuMKxwT7PMaGIjsE51+7M2IQ=",
+            "type": "public-key",
+            "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoieS1kdWV3REhJZDRMUzFyY0w1b1Y0MU52YVdjMG45TUNmczR4M2JLR2c1ayIsIm9yaWdpbiI6Imh0dHBzOlwvXC9jb29saWZ5LmV4YW1wbGUuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViknj0xsCmdxtGTcZEBoSZJMllprG5YfOFxBrV+zXrKkf1FAAAAAAAAAAAAAAAAAAAAAAAAAAAAIGIbz0BGkSzcMOnH/uHxs7jCscE+zzGhiI7BOdfuzNiEpQECAyYgASFYIATAo29w8zpicKgeS6gUpzbXfGlAguQHT6BKVIpGmVjPIlggxksUhmSUNrIZvd5T4Sl/9hexSJ591T4dSkhTuslFwpA=",
+                "transports": [
+                    "internal"
+                ]
+            },
+            "clientExtensionResults": [],
+            "authenticatorAttachment": "platform"
+        },
+        "stored_credential": {
+            "publicKeyCredentialId": "YhvPQEaRLNww6cf-4fGzuMKxwT7PMaGIjsE51-7M2IQ",
+            "type": "public-key",
+            "transports": [
+                "internal"
+            ],
+            "attestationType": "none",
+            "trustPath": [],
+            "aaguid": "00000000-0000-0000-0000-000000000000",
+            "credentialPublicKey": "pQECAyYgASFYIATAo29w8zpicKgeS6gUpzbXfGlAguQHT6BKVIpGmVjPIlggxksUhmSUNrIZvd5T4Sl_9hexSJ591T4dSkhTuslFwpA",
+            "userHandle": "MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA",
+            "counter": 0,
+            "backupEligible": false,
+            "backupStatus": false,
+            "uvInitialized": true
+        }
+    },
+    "verification": {
+        "options_browser": {
+            "challenge": "oMHYuVDJRDvoD-zZC9tsrYkFXmqQ5RxTLf56OlZsIWg",
+            "timeout": 60000,
+            "rpId": "coolify.example.com",
+            "allowCredentials": [
+                {
+                    "type": "public-key",
+                    "id": "8OeZ4fe4u8CQEJg8-BrYd68SncZ9WbzrJmi46e84NUM"
+                }
+            ],
+            "userVerification": "required"
+        },
+        "options_serialized": "{\"challenge\":\"oMHYuVDJRDvoD-zZC9tsrYkFXmqQ5RxTLf56OlZsIWg\",\"timeout\":60000,\"rpId\":\"coolify.example.com\",\"allowCredentials\":[{\"type\":\"public-key\",\"id\":\"8OeZ4fe4u8CQEJg8-BrYd68SncZ9WbzrJmi46e84NUM\"}],\"userVerification\":\"required\"}",
+        "credential": {
+            "id": "8OeZ4fe4u8CQEJg8-BrYd68SncZ9WbzrJmi46e84NUM",
+            "rawId": "8OeZ4fe4u8CQEJg8+BrYd68SncZ9WbzrJmi46e84NUM=",
+            "type": "public-key",
+            "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoib01IWXVWREpSRHZvRC16WkM5dHNyWWtGWG1xUTVSeFRMZjU2T2xac0lXZyIsIm9yaWdpbiI6Imh0dHBzOlwvXC9jb29saWZ5LmV4YW1wbGUuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "authenticatorData": "nj0xsCmdxtGTcZEBoSZJMllprG5YfOFxBrV-zXrKkf0FAAAAAQ",
+                "signature": "MEUCIQCXMaZnyIzT03VuduLjWSzSs10yarG0N7KFykzj59gyygIgEW1lesO9vBbY8MjgJItR7KYvvHHvR7ZJ6rpLhXriugA",
+                "userHandle": "MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA"
+            },
+            "clientExtensionResults": [],
+            "authenticatorAttachment": "platform"
+        },
+        "stored_credential_after": {
+            "publicKeyCredentialId": "8OeZ4fe4u8CQEJg8-BrYd68SncZ9WbzrJmi46e84NUM",
+            "type": "public-key",
+            "transports": [
+                "internal"
+            ],
+            "attestationType": "none",
+            "trustPath": [],
+            "aaguid": "00000000-0000-0000-0000-000000000000",
+            "credentialPublicKey": "pQECAyYgASFYIATAo29w8zpicKgeS6gUpzbXfGlAguQHT6BKVIpGmVjPIlggxksUhmSUNrIZvd5T4Sl_9hexSJ591T4dSkhTuslFwpA",
+            "userHandle": "MGM4MjY3NjIzODRiOWJlZGMzZDg3MjI0ZTBkYjY3MmVlMjQ2Yzk2ZmQzMGJkOWQzMTZiNmM5YzVlMTUxOGQxNA",
+            "counter": 1,
+            "backupEligible": false,
+            "backupStatus": false,
+            "uvInitialized": true
+        }
+    }
+}

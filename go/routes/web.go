@@ -19,6 +19,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	}
 
 	U001Auth(route)
+	U003Passkeys(route)
 	H05Webhooks(route)
 
 	A20Canvas(route)
