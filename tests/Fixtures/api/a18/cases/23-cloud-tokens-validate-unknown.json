@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 23,
+    "name": "cloud-tokens-validate-unknown",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/cloud-tokens/a18-missing-token/validate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}

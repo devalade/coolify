@@ -1,0 +1,26 @@
+{
+    "area": "a18",
+    "sequence": 37,
+    "name": "cloud-init-update",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/cloud-init-scripts/a18-init-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Alpha Init Renamed\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a18-init-alpha",
+            "name": "Alpha Init Renamed",
+            "created_at": "2026-01-01T00:00:00.000000Z",
+            "updated_at": "2026-12-09T06:16:24.000000Z"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 90,
+    "name": "hostinger-create-deploy-script",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/hostinger",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"cloud_provider_token_uuid\":\"a18-hostinger-alpha\",\"item_id\":\"hostinger-vps-kvm2\",\"data_center_id\":19,\"template_id\":1140,\"private_key_uuid\":\"a18-key-alpha\",\"post_install_script_id\":7}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. A post-install script or extra SSH keys run as root on the new server, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}

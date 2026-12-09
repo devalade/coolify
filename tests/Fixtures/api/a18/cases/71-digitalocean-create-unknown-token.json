@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 71,
+    "name": "digitalocean-create-unknown-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/digitalocean",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"cloud_provider_token_uuid\":\"a18-missing-token\",\"region\":\"ams3\",\"size\":\"s-1vcpu-1gb\",\"image\":\"ubuntu-24-04-x64\",\"private_key_uuid\":\"a18-key-alpha\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "DigitalOcean cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}

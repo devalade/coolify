@@ -1,0 +1,26 @@
+{
+    "area": "a18",
+    "sequence": 33,
+    "name": "cloud-init-create-cloud-config",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/cloud-init-scripts",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Delta Init\",\"script\":\"#cloud-config\\npackages:\\n  - git\\n\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "hozxefxlafurfinlfquprm6j",
+            "name": "Delta Init",
+            "created_at": "2026-12-09T06:16:24.000000Z",
+            "updated_at": "2026-12-09T06:16:24.000000Z"
+        },
+        "body_format": "json"
+    }
+}

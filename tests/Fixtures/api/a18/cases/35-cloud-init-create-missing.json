@@ -1,0 +1,28 @@
+{
+    "area": "a18",
+    "sequence": 35,
+    "name": "cloud-init-create-missing",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/cloud-init-scripts",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"No Script\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "script": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

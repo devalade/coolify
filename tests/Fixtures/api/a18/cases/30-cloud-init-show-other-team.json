@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 30,
+    "name": "cloud-init-show-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/cloud-init-scripts/a18-init-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a18-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud-init script not found."
+        },
+        "body_format": "json"
+    }
+}

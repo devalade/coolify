@@ -1,0 +1,28 @@
+{
+    "area": "a18",
+    "sequence": 38,
+    "name": "cloud-init-update-null",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/cloud-init-scripts/a18-init-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"script\":null}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "script": [
+                    "The script field must be a string."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

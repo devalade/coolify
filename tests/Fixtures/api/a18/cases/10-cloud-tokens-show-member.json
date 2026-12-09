@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 10,
+    "name": "cloud-tokens-show-member",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/cloud-tokens/a18-hetzner-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a18-member-read-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

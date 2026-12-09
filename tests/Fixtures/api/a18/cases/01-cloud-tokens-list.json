@@ -1,0 +1,81 @@
+{
+    "area": "a18",
+    "sequence": 1,
+    "name": "cloud-tokens-list",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/cloud-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a18-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "uuid": "a18-hetzner-alpha",
+                "name": "Hetzner Alpha",
+                "description": null,
+                "provider": "hetzner",
+                "servers_count": 0,
+                "team_id": 10,
+                "created_at": "2026-12-09T06:16:24.000000Z",
+                "updated_at": "2026-12-09T06:16:24.000000Z"
+            },
+            {
+                "uuid": "a18-do-alpha",
+                "name": "DO Alpha",
+                "description": null,
+                "provider": "digitalocean",
+                "servers_count": 0,
+                "team_id": 10,
+                "created_at": "2026-12-09T06:16:24.000000Z",
+                "updated_at": "2026-12-09T06:16:24.000000Z"
+            },
+            {
+                "uuid": "a18-vultr-alpha",
+                "name": "Vultr Alpha",
+                "description": null,
+                "provider": "vultr",
+                "servers_count": 0,
+                "team_id": 10,
+                "created_at": "2026-12-09T06:16:24.000000Z",
+                "updated_at": "2026-12-09T06:16:24.000000Z"
+            },
+            {
+                "uuid": "a18-hostinger-alpha",
+                "name": "Hostinger Alpha",
+                "description": null,
+                "provider": "hostinger",
+                "servers_count": 0,
+                "team_id": 10,
+                "created_at": "2026-12-09T06:16:24.000000Z",
+                "updated_at": "2026-12-09T06:16:24.000000Z"
+            },
+            {
+                "uuid": "a18-delete-token",
+                "name": "Delete Me",
+                "description": null,
+                "provider": "hetzner",
+                "servers_count": 0,
+                "team_id": 10,
+                "created_at": "2026-12-09T06:16:24.000000Z",
+                "updated_at": "2026-12-09T06:16:24.000000Z"
+            },
+            {
+                "uuid": "a18-used-token",
+                "name": "Used Token",
+                "description": null,
+                "provider": "digitalocean",
+                "servers_count": 1,
+                "team_id": 10,
+                "created_at": "2026-12-09T06:16:24.000000Z",
+                "updated_at": "2026-12-09T06:16:24.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "area": "a18",
+    "sequence": 77,
+    "name": "vultr-create-invalid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/vultr",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"region\":1,\"plan\":null,\"os_id\":\"x\",\"vultr_ssh_key_ids\":[1],\"private_key_uuid\":null}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "cloud_provider_token_uuid": [
+                    "The cloud provider token uuid field is required when cloud provider token id is not present."
+                ],
+                "cloud_provider_token_id": [
+                    "The cloud provider token id field is required when cloud provider token uuid is not present."
+                ],
+                "region": [
+                    "The region field must be a string."
+                ],
+                "plan": [
+                    "This field is required."
+                ],
+                "os_id": [
+                    "The os id field must be an integer."
+                ],
+                "private_key_uuid": [
+                    "This field is required."
+                ],
+                "vultr_ssh_key_ids.0": [
+                    "The vultr_ssh_key_ids.0 field must be a string."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

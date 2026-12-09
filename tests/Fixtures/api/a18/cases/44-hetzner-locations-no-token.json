@@ -1,0 +1,21 @@
+{
+    "area": "a18",
+    "sequence": 44,
+    "name": "hetzner-locations-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/hetzner/locations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

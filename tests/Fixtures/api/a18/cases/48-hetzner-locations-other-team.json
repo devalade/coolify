@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 48,
+    "name": "hetzner-locations-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/hetzner/locations",
+        "query": "cloud_provider_token_uuid=a18-hetzner-beta",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a18-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Hetzner cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}

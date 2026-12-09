@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 58,
+    "name": "hetzner-create-deploy-script",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/hetzner",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"cloud_provider_token_uuid\":\"a18-hetzner-alpha\",\"location\":\"nbg1\",\"server_type\":\"cx22\",\"image\":15512617,\"private_key_uuid\":\"a18-key-alpha\",\"cloud_init_script\":\"#!/bin/bash\\necho root\\n\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. A cloud-init script or extra SSH keys run as root on the new server, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}

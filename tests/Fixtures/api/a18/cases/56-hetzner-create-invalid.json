@@ -1,0 +1,49 @@
+{
+    "area": "a18",
+    "sequence": 56,
+    "name": "hetzner-create-invalid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/hetzner",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"location\":5,\"server_type\":null,\"image\":\"big\",\"private_key_uuid\":7,\"hetzner_ssh_key_ids\":\"nope\",\"unknown\":\"value\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "cloud_provider_token_uuid": [
+                    "The cloud provider token uuid field is required when cloud provider token id is not present."
+                ],
+                "cloud_provider_token_id": [
+                    "The cloud provider token id field is required when cloud provider token uuid is not present."
+                ],
+                "location": [
+                    "The location field must be a string."
+                ],
+                "server_type": [
+                    "This field is required."
+                ],
+                "image": [
+                    "The image field must be an integer."
+                ],
+                "private_key_uuid": [
+                    "The private key uuid field must be a string."
+                ],
+                "hetzner_ssh_key_ids": [
+                    "The hetzner ssh key ids field must be an array."
+                ],
+                "unknown": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
