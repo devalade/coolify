@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 15,
+    "name": "create-task-as-member",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a14-member-read-secret-00000000000000000"
+        },
+        "body": "{\"name\":\"a14-member-task\",\"command\":\"echo member\",\"frequency\":\"0 9 * * *\",\"enabled\":false}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

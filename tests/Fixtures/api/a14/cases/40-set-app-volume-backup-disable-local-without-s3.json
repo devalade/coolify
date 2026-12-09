@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 40,
+    "name": "set-app-volume-backup-disable-local-without-s3",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\",\"disable_local_backup\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "disable_local_backup": [
+                    "Local backups can only be disabled when S3 backups are enabled."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

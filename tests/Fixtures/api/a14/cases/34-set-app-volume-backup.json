@@ -1,0 +1,41 @@
+{
+    "area": "a14",
+    "sequence": 34,
+    "name": "set-app-volume-backup",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume-new/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "gnq2gthepjzcht0l0yz72yqg",
+            "message": "Storage backup schedule created.",
+            "storage_uuid": "a14-volume-new",
+            "storage_type": "persistent",
+            "frequency": "0 6 * * *",
+            "enabled": true,
+            "save_s3": false,
+            "disable_local_backup": false,
+            "stop_during_backup": false,
+            "s3_storage_uuid": null,
+            "s3_storage_uuids": [],
+            "retention_amount_locally": 7,
+            "retention_days_locally": 0,
+            "retention_max_storage_locally": 0,
+            "retention_amount_s3": 7,
+            "retention_days_s3": 0,
+            "retention_max_storage_s3": 0,
+            "timeout": null,
+            "missing_backup_notification_days": 0
+        },
+        "body_format": "json"
+    }
+}

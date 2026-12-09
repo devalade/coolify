@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 17,
+    "name": "update-task-invalid-frequency",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-task-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"sometimes\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "frequency": [
+                    "Invalid cron expression or frequency format."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

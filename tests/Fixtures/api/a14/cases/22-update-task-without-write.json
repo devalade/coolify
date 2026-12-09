@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 22,
+    "name": "update-task-without-write",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-task-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a14-read-secret-000000000000000000000000"
+        },
+        "body": "{\"name\":\"a14-read-only\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

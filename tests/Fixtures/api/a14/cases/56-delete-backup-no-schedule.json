@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 56,
+    "name": "delete-backup-no-schedule",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a14-application/storages/a14-file/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a14-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Storage backup schedule not found."
+        },
+        "body_format": "json"
+    }
+}

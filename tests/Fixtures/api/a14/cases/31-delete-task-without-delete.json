@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 31,
+    "name": "delete-task-without-delete",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-task-app-disabled",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

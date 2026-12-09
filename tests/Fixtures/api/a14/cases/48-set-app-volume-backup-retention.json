@@ -1,0 +1,41 @@
+{
+    "area": "a14",
+    "sequence": 48,
+    "name": "set-app-volume-backup-retention",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a14-deploy-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"every_minute\",\"enabled\":false,\"stop_during_backup\":true,\"retention_amount_locally\":4,\"retention_days_locally\":30,\"retention_max_storage_locally\":1.5,\"retention_amount_s3\":2,\"retention_days_s3\":10,\"retention_max_storage_s3\":2.5,\"timeout\":600,\"missing_backup_notification_days\":3}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a14-backup-volume",
+            "message": "Storage backup schedule updated.",
+            "storage_uuid": "a14-volume",
+            "storage_type": "persistent",
+            "frequency": "every_minute",
+            "enabled": false,
+            "save_s3": false,
+            "disable_local_backup": false,
+            "stop_during_backup": true,
+            "s3_storage_uuid": null,
+            "s3_storage_uuids": [],
+            "retention_amount_locally": 4,
+            "retention_days_locally": 30,
+            "retention_max_storage_locally": 1.5,
+            "retention_amount_s3": 2,
+            "retention_days_s3": 10,
+            "retention_max_storage_s3": 2.5,
+            "timeout": 600,
+            "missing_backup_notification_days": 3
+        },
+        "body_format": "json"
+    }
+}

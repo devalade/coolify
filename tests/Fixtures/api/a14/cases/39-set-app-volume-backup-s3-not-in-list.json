@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 39,
+    "name": "set-app-volume-backup-s3-not-in-list",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\",\"save_s3\":true,\"s3_storage_uuid\":\"a14-s3-alpha\",\"s3_storage_uuids\":[\"a14-s3-secondary\"]}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "s3_storage_uuid": [
+                    "The s3_storage_uuid must be one of the s3_storage_uuids."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

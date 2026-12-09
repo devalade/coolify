@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 10,
+    "name": "create-task-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a14-extra-task\",\"command\":\"echo extra\",\"frequency\":\"0 1 * * *\",\"enabled\":false,\"priority\":5}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "priority": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

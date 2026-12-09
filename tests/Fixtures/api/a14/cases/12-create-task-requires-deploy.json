@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 12,
+    "name": "create-task-requires-deploy",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a14-enabled-task\",\"command\":\"echo enabled\",\"frequency\":\"0 7 * * *\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. An enabled scheduled task runs commands in the resource containers, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}

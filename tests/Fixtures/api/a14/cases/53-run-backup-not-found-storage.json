@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 53,
+    "name": "run-backup-not-found-storage",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/storages/a14-missing-storage/backups/run",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a14-deploy-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Storage not found."
+        },
+        "body_format": "json"
+    }
+}

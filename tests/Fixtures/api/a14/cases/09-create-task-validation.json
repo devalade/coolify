@@ -1,0 +1,31 @@
+{
+    "area": "a14",
+    "sequence": 9,
+    "name": "create-task-validation",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a14-incomplete-task\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "command": [
+                    "This field is required."
+                ],
+                "frequency": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
