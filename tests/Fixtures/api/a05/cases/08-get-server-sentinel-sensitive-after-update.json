@@ -1,0 +1,38 @@
+{
+    "area": "a05",
+    "sequence": 8,
+    "name": "get-server-sentinel-sensitive-after-update",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-a/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a05-sensitive-secret-0000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_sentinel_enabled": true,
+            "is_metrics_enabled": true,
+            "is_sentinel_debug_enabled": true,
+            "sentinel_metrics_refresh_rate_seconds": 30,
+            "sentinel_metrics_history_days": 14,
+            "sentinel_push_interval_seconds": 120,
+            "sentinel_updated_at": "2026-12-07 17:47:36",
+            "traffic_topn": 100,
+            "traffic_sample_threshold": 5,
+            "traffic_retention_1h_days": 7,
+            "traffic_retention_1d_days": 180,
+            "is_geoip_enabled": false,
+            "geoip_refresh_days": 60,
+            "traffic_ip_mode": "anonymized",
+            "sentinel_token": "a05.sentinel-token_2",
+            "sentinel_custom_url": "https://sentinel-a05.example.com/push",
+            "geoip_maxmind_license_key": "a05-geoip-key-2"
+        },
+        "body_format": "json"
+    }
+}

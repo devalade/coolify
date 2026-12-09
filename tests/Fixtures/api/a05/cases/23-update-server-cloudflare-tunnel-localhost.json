@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 23,
+    "name": "update-server-cloudflare-tunnel-localhost",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-local/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_cloudflare_tunnel\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Cloudflare Tunnel cannot be configured on the localhost server."
+        },
+        "body_format": "json"
+    }
+}

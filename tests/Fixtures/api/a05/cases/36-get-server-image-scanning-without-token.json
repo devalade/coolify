@@ -1,0 +1,21 @@
+{
+    "area": "a05",
+    "sequence": 36,
+    "name": "get-server-image-scanning-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

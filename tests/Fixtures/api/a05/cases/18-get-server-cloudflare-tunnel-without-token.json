@@ -1,0 +1,21 @@
+{
+    "area": "a05",
+    "sequence": 18,
+    "name": "get-server-cloudflare-tunnel-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

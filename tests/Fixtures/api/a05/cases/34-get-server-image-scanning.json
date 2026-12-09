@@ -1,0 +1,30 @@
+{
+    "area": "a05",
+    "sequence": 34,
+    "name": "get-server-image-scanning",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a05-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_image_scan_enabled": false,
+            "image_scan_memory_mb": 1024,
+            "image_scan_syft_timeout": 600,
+            "image_scan_grype_timeout": 600,
+            "image_scan_cpus": 1,
+            "scanner_state": null,
+            "scanner_failed_step": null,
+            "scanner_built_at": null,
+            "scanner_disk_used_bytes": null
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "area": "a05",
+    "sequence": 30,
+    "name": "disable-server-cloudflare-tunnel-without-previous-ip",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a05-server-cf-noprev/cloudflare-tunnel/disable",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Cloudflare Tunnel disabled. Action required: Update the server IP address to its real IP address if needed.",
+            "is_cloudflare_tunnel": false,
+            "ip": "10.0.0.16",
+            "ip_previous": null
+        },
+        "body_format": "json"
+    }
+}

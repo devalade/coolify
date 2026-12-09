@@ -1,0 +1,21 @@
+{
+    "area": "a05",
+    "sequence": 3,
+    "name": "get-server-sentinel-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-a/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

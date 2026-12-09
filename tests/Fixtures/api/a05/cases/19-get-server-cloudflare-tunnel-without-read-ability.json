@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 19,
+    "name": "get-server-cloudflare-tunnel-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

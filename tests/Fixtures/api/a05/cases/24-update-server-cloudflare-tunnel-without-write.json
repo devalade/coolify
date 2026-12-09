@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 24,
+    "name": "update-server-cloudflare-tunnel-without-write",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a05-read-secret-0000000000000000000000000"
+        },
+        "body": "{\"is_cloudflare_tunnel\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

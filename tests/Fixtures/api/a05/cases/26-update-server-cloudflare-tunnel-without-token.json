@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 26,
+    "name": "update-server-cloudflare-tunnel-without-token",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_cloudflare_tunnel\":true}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

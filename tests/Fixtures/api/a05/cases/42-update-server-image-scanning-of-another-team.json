@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 42,
+    "name": "update-server-image-scanning-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-other/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_image_scan_enabled\":true}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 47,
+    "name": "sentinel-push-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":[]}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

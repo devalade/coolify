@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 14,
+    "name": "update-server-sentinel-without-deploy",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-a/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_metrics_enabled\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

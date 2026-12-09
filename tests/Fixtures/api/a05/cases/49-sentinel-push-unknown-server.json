@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 49,
+    "name": "sentinel-push-unknown-server",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer eyJpdiI6Im5qN2FQMmZrODVmSFNHVmI5bkZsV0E9PSIsInZhbHVlIjoiY0FuUFF0M1BHUmlHL092UWE2NXN2aWNRaWVQeTZSN3FjQUVVVkJMdmpFN2pKRjFQMlFVb0VPOXgyYVdjRncxRCIsIm1hYyI6ImFmY2Q3MTczMTIxODE5NGRkMzIyNjU0NjhhNmFiMTJjNjQ2NzM2YTRlNjYyZjc2ZWIxNTU2YjY3ODU5MmJmMGMiLCJ0YWciOiIifQ==",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":[]}"
+    },
+    "response": {
+        "status": 410,
+        "body": {
+            "message": "Server not found"
+        },
+        "body_format": "json"
+    }
+}

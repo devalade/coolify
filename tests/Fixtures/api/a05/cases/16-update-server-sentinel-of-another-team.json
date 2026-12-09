@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 16,
+    "name": "update-server-sentinel-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-other/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a05-write-deploy-secret-00000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_metrics_enabled\":true}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

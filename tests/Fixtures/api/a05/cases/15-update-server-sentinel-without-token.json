@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 15,
+    "name": "update-server-sentinel-without-token",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-a/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_metrics_enabled\":true}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

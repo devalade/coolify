@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 5,
+    "name": "get-server-sentinel-of-another-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-other/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a05-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

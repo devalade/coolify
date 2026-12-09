@@ -1,0 +1,26 @@
+{
+    "area": "a05",
+    "sequence": 29,
+    "name": "disable-server-cloudflare-tunnel",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel/disable",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Cloudflare Tunnel disabled. Server IP restored to its previous IP address.",
+            "is_cloudflare_tunnel": false,
+            "ip": "10.0.0.112",
+            "ip_previous": "10.0.0.12"
+        },
+        "body_format": "json"
+    }
+}

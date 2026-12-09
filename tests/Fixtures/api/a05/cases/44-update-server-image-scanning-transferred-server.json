@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 44,
+    "name": "update-server-image-scanning-transferred-server",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-transferred/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_image_scan_enabled\":true}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "This server is managed by another Coolify instance."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 31,
+    "name": "enable-server-cloudflare-tunnel-localhost",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a05-server-local/cloudflare-tunnel/enable",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Cloudflare Tunnel cannot be configured on the localhost server."
+        },
+        "body_format": "json"
+    }
+}

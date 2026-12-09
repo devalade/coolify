@@ -1,0 +1,52 @@
+{
+    "area": "a05",
+    "sequence": 10,
+    "name": "update-server-sentinel-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-a/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a05-write-deploy-secret-00000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_metrics_enabled\":\"maybe\",\"sentinel_metrics_refresh_rate_seconds\":0,\"sentinel_push_interval_seconds\":5,\"sentinel_custom_url\":\"not a url\",\"traffic_topn\":5000,\"traffic_retention_1h_days\":400,\"geoip_refresh_days\":0,\"traffic_ip_mode\":\"sometimes\",\"unexpected\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_metrics_enabled": [
+                    "The is metrics enabled field must be true or false."
+                ],
+                "sentinel_metrics_refresh_rate_seconds": [
+                    "The sentinel metrics refresh rate seconds field must be at least 1."
+                ],
+                "sentinel_push_interval_seconds": [
+                    "The sentinel push interval seconds field must be at least 10."
+                ],
+                "sentinel_custom_url": [
+                    "The sentinel custom url field must be a valid URL."
+                ],
+                "traffic_topn": [
+                    "The traffic topn field must not be greater than 1000."
+                ],
+                "traffic_retention_1h_days": [
+                    "The traffic retention 1h days field must not be greater than 365."
+                ],
+                "geoip_refresh_days": [
+                    "The geoip refresh days field must be at least 1."
+                ],
+                "traffic_ip_mode": [
+                    "The selected traffic ip mode is invalid."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

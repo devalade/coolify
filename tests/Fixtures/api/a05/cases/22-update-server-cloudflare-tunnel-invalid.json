@@ -1,0 +1,28 @@
+{
+    "area": "a05",
+    "sequence": 22,
+    "name": "update-server-cloudflare-tunnel-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_cloudflare_tunnel\":\"yes\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_cloudflare_tunnel": [
+                    "The is cloudflare tunnel field must be true or false."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
