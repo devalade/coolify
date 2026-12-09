@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/inertia"
+	laravelmiddleware "go.laravel.com/middleware"
 	"go.laravel.com/session"
 	"go.laravel.com/web"
 
@@ -29,6 +30,8 @@ import (
 func Options() laravel.Options {
 	var split routing.Config
 
+	u007InstallGates()
+
 	return laravel.Options{
 		Routes: laravel.Routes{
 			Web:      routes.Web,
@@ -39,8 +42,29 @@ func Options() laravel.Options {
 		Configure: func(_ *config.Config, env *config.Env) {
 			split = routing.FromEnv(env)
 			middleware.Configure(env)
+			middleware.U007Configure(env)
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			// U0-07: the PHP application trusts every proxy, so a request
+			// arrives with the visitor's address and scheme.
+			m.Proxies = []string{"*"}
+
+			// U0-07: the web group protects forms except webhooks, and leaves
+			// passwords and environment variable values untrimmed.
+			m.Replace(laravelmiddleware.ValidateCSRFToken{Except: []string{"webhooks/*"}})
+			m.Replace(laravelmiddleware.TrimStrings{Except: []string{
+				"current_password",
+				"password",
+				"password_confirmation",
+				"value",
+				"data.*.value",
+			}})
+
+			// U0-07: Coolify keeps the down flag in its cache store, and a
+			// plain HTTP visit gets its own session cookie names.
+			middleware.U007ReplaceMaintenance(&m.Global)
+			middleware.U007InsertPlainHTTPCookies(&m.Web)
+
 			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(middleware.U001ForcePasswordReset{})
 			m.Web.Append(middleware.U006KeepConcurrentTeamSwitch{})
@@ -52,6 +76,9 @@ func Options() laravel.Options {
 				Share:     share,
 				ErrorPage: "Error",
 			})
+
+			// U0-07: Server-Timing measures everything below the proxy split.
+			m.Global.Prepend(middleware.U007ServerTiming{})
 
 			// Counts failed API requests before routing, so a request to an
 			// endpoint that does not exist counts too.
@@ -75,6 +102,10 @@ func Options() laravel.Options {
 		Migrations: migrations.All,
 		Schema:     schema.Dumps,
 		Seeders:    seeders.All,
+
+		// U0-07: the Server-Timing middleware reads the database cost of its
+		// own request from the queries this listener sees.
+		QueryListener: middleware.U007QueryListener,
 
 		Commands:  commands.All,
 		Schedule:  commands.Schedule,
