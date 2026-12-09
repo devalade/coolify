@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 49,
+    "name": "update-log-drains-invalid-custom",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_logdrain_custom_enabled\":true,\"logdrain_custom_config\":\"[INPUT]\\n    Name lua\\n\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "logdrain_custom_config": [
+                    "The logdrain custom config is not allowed: line 2 uses the lua plugin."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -89,6 +89,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	v1.Delete("/servers/{uuid}", servers.Destroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
 	v1.Post("/servers/{uuid}/validate", servers.Validate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
 	v1.Post("/servers/{uuid}/host-key/reset", servers.ResetHostKey).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	a04Routes(v1)
 	a17GitSources(v1)
 	a18CloudProviders(v1)
 	a19Routes(v1)

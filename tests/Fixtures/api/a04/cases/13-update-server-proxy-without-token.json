@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 13,
+    "name": "update-server-proxy-without-token",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

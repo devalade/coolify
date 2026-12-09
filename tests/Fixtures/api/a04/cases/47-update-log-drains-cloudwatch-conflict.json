@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 47,
+    "name": "update-log-drains-cloudwatch-conflict",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_logdrain_cloudwatch_enabled\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_logdrain_cloudwatch_enabled": [
+                    "Amazon CloudWatch Logs cannot be enabled together with another log drain."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

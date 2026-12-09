@@ -1,0 +1,32 @@
+{
+    "area": "a04",
+    "sequence": 48,
+    "name": "update-log-drains-cloudwatch",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_logdrain_axiom_enabled\":false,\"is_logdrain_cloudwatch_enabled\":true,\"logdrain_cloudwatch_region\":\"eu-west-1\",\"logdrain_cloudwatch_group\":\"/coolify/a04\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_logdrain_newrelic_enabled": false,
+            "logdrain_newrelic_base_uri": "https://log-api.eu.newrelic.com",
+            "is_logdrain_axiom_enabled": false,
+            "logdrain_axiom_dataset_name": "coolify-updated",
+            "logdrain_axiom_domain": "us-east-1.aws.edge.axiom.co",
+            "is_logdrain_custom_enabled": false,
+            "is_logdrain_cloudwatch_enabled": true,
+            "logdrain_cloudwatch_region": "eu-west-1",
+            "logdrain_cloudwatch_group": "/coolify/a04",
+            "logdrain_cloudwatch_stream_prefix": "a04-updated-"
+        },
+        "body_format": "json"
+    }
+}

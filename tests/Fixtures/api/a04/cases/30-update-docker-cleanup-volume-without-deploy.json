@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 30,
+    "name": "update-docker-cleanup-volume-without-deploy",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a04-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"delete_unused_volumes\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. Deleting unused volumes removes data on the server, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}

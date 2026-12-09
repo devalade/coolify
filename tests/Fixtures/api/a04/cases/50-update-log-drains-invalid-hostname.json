@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 50,
+    "name": "update-log-drains-invalid-hostname",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"logdrain_axiom_domain\":\"bad host\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "logdrain_axiom_domain": [
+                    "The logdrain axiom domain contains invalid characters. Only letters (a-z, A-Z), numbers (0-9), hyphens (-), and dots (.) are allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

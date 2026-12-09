@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 62,
+    "name": "login-registry-of-another-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-other/registries",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"registry\":\"ghcr.io\",\"username\":\"octocat\",\"password\":\"registry-token\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

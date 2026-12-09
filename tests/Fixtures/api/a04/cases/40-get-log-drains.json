@@ -1,0 +1,31 @@
+{
+    "area": "a04",
+    "sequence": 40,
+    "name": "get-log-drains",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_logdrain_newrelic_enabled": false,
+            "logdrain_newrelic_base_uri": "https://log-api.newrelic.com",
+            "is_logdrain_axiom_enabled": true,
+            "logdrain_axiom_dataset_name": "coolify",
+            "logdrain_axiom_domain": "us-east-1.aws.edge.axiom.co",
+            "is_logdrain_custom_enabled": false,
+            "is_logdrain_cloudwatch_enabled": false,
+            "logdrain_cloudwatch_region": "us-east-1",
+            "logdrain_cloudwatch_group": "/coolify/a04",
+            "logdrain_cloudwatch_stream_prefix": "a04-"
+        },
+        "body_format": "json"
+    }
+}

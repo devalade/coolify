@@ -1,0 +1,34 @@
+{
+    "area": "a04",
+    "sequence": 60,
+    "name": "login-registry-invalid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-a/registries",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"registry\":\"https://bad_registry/x\",\"username\":\"octo cat\",\"password\":\"\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "registry": [
+                    "Enter a registry host, for example ghcr.io or registry.example.com:5000."
+                ],
+                "username": [
+                    "The username must not contain spaces."
+                ],
+                "password": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

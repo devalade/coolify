@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 67,
+    "name": "check-registry-without-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-a/registries/ghcr.io/check",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

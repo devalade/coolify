@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 59,
+    "name": "login-registry-not-functional",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-a/registries",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"registry\":\"ghcr.io\",\"username\":\"octocat\",\"password\":\"registry-token\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "The server is not reachable. Validate the server first."
+        },
+        "body_format": "json"
+    }
+}

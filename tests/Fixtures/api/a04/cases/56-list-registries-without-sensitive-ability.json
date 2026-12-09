@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 56,
+    "name": "list-registries-without-sensitive-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/registries",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read:sensitive"
+        },
+        "body_format": "json"
+    }
+}

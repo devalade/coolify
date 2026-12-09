@@ -1,0 +1,31 @@
+{
+    "area": "a04",
+    "sequence": 32,
+    "name": "update-docker-cleanup-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"docker_cleanup_threshold\":0,\"unexpected\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "docker_cleanup_threshold": [
+                    "The docker cleanup threshold field must be at least 1."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

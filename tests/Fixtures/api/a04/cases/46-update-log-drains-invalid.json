@@ -1,0 +1,31 @@
+{
+    "area": "a04",
+    "sequence": 46,
+    "name": "update-log-drains-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_logdrain_newrelic_enabled\":\"yes\",\"unexpected\":\"value\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_logdrain_newrelic_enabled": [
+                    "The is logdrain newrelic enabled field must be true or false."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

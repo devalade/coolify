@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 14,
+    "name": "save-server-proxy-configuration-without-deploy",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/servers/a04-server-a/proxy/configuration",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a04-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"configuration\":\"services:\\n  traefik:\\n    image: traefik:v3.1\\n\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. Coolify applies the proxy configuration on the server, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}

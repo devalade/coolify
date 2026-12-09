@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 36,
+    "name": "run-docker-cleanup",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup/run",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"delete_unused_networks\":false}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Manual cleanup job started. Depending on the amount of data, this might take a while."
+        },
+        "body_format": "json"
+    }
+}
