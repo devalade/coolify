@@ -1,6 +1,9 @@
 package jobs
 
-var All = []any{
+// All lists every job the application may push. N02Jobs adds the email jobs of
+// N-02, which that merge left out of this list; the auth routes queue
+// SendVerificationEmail.
+var All = append([]any{
 	VerifyStripeSubscriptionStatus{},
 	UpdateStripeCustomerEmail{},
 	SubscriptionCheckoutReminder{},
@@ -33,4 +36,4 @@ var All = []any{
 	RefreshImageScanSummaries{},
 	ImageScanAlertCheck{},
 	ImageScanDigest{},
-}
+}, N02Jobs...)
