@@ -1,0 +1,28 @@
+{
+    "area": "a03",
+    "sequence": 25,
+    "name": "host-key-reset-invalid-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a03-server-ssh/host-key/reset",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"ssh_host_key\":\"not-a-key\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "ssh_host_key": [
+                    "The SSH host key must contain public key lines (\"type base64\") or known_hosts lines."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

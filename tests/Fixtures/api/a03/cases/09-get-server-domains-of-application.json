@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 9,
+    "name": "get-server-domains-of-application",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a03-server-a/domains",
+        "query": "uuid=a03-application",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a03-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            "https://app.example.com",
+            "https://www.app.example.com"
+        ],
+        "body_format": "json"
+    }
+}

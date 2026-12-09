@@ -1,0 +1,22 @@
+{
+    "area": "a03",
+    "sequence": 29,
+    "name": "delete-server-with-resources",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a03-server-a",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a03-delete-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server has resources. Use ?force=true to delete all resources and the server, or delete resources manually first."
+        },
+        "body_format": "json"
+    }
+}

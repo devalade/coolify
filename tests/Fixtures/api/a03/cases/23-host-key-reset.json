@@ -1,0 +1,26 @@
+{
+    "area": "a03",
+    "sequence": 23,
+    "name": "host-key-reset",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a03-server-ssh/host-key/reset",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"ssh_host_key\":\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFuGmoeGq/pojrsyP1pszcNVuZx9iFkCELtxrh31QJ68 \"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Host key reset.",
+            "ssh_host_key_fingerprints": [
+                "SHA256:WDF1BErfxg5i08eN33HIy+rf0GMWLQR8QRx0yiAaFbc (ssh-ed25519)"
+            ]
+        },
+        "body_format": "json"
+    }
+}

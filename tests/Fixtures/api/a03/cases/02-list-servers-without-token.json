@@ -1,0 +1,21 @@
+{
+    "area": "a03",
+    "sequence": 2,
+    "name": "list-servers-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

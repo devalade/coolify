@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 10,
+    "name": "create-server",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Created Server\",\"description\":\"Server created by the API\",\"ip\":\"10.0.0.11\",\"port\":2222,\"user\":\"root\",\"private_key_uuid\":\"a03-key-a\",\"server_role\":\"both\",\"proxy_type\":\"traefik\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "bbtxpzqi4hotkzb1awdwrxca"
+        },
+        "body_format": "json"
+    }
+}

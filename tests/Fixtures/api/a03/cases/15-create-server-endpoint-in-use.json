@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 15,
+    "name": "create-server-endpoint-in-use",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"ip\":\"10.0.0.10\",\"port\":22,\"private_key_uuid\":\"a03-key-a\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "A server with this IP/Domain and SSH port is already in use."
+        },
+        "body_format": "json"
+    }
+}

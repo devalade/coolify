@@ -1,0 +1,34 @@
+{
+    "area": "a03",
+    "sequence": 17,
+    "name": "update-server-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a03-server-a",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"port\":70000,\"name\":\"line\\nbreak\",\"unexpected\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The name must not contain control characters such as new lines."
+                ],
+                "port": [
+                    "The port field must be between 1 and 65535."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
