@@ -233,8 +233,18 @@ func (e *Engine) rollingUpdate(ctx context.Context) error {
 		if e.App.Settings.IsConsistentContainerName {
 			e.log("Consistent container name feature enabled, rolling update is not supported.")
 		}
+		if e.Deployment.PullRequestID != 0 {
+			e.log("Pull request deployment, rolling update is not supported.")
+		}
 		if customIP {
 			e.log("Custom IP address is set, rolling update is not supported.")
+		}
+		if e.Deployment.PullRequestID != 0 {
+			if err := e.e07StopPreviewContainer(ctx); err != nil {
+				return err
+			}
+
+			return e.startByComposeFile(ctx)
 		}
 		if err := e.stopRunningContainer(ctx, true); err != nil {
 			return err

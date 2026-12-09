@@ -21,6 +21,10 @@ type Engine struct {
 	Transport   Transport
 	Hooks       Hooks
 
+	// Preview is the preview row of a preview deployment (E-07). A preview
+	// deployment fills it before Run; nil lets the engine build a default one.
+	Preview *Preview
+
 	// AppKey is the APP_KEY of the instance. The Railpack build hashes its
 	// build-time variables with it, so the Docker build cache survives a
 	// deployment.
@@ -164,10 +168,6 @@ func (e *Engine) Run(ctx context.Context) error {
 }
 
 func (e *Engine) deploy(ctx context.Context) error {
-	if e.Deployment.PullRequestID != 0 {
-		return e.fail(ctx, e01NewDeploymentError("preview deployments are not ported yet (E-07)"))
-	}
-
 	if e.Hooks.StorePrivateKey != nil {
 		if err := e.Hooks.StorePrivateKey(ctx); err != nil {
 			return e.fail(ctx, fmt.Errorf("store the server private key: %w", err))
@@ -186,6 +186,10 @@ func (e *Engine) deploy(ctx context.Context) error {
 
 	if err := e.detectBuildKitCapabilities(ctx); err != nil {
 		return e.fail(ctx, err)
+	}
+
+	if e.Deployment.PullRequestID != 0 {
+		return e.e07DeployPreview(ctx)
 	}
 
 	var deployErr error
@@ -258,6 +262,9 @@ func (e *Engine) postDeployment(ctx context.Context) error {
 		if err := e.Hooks.NextDeployment(ctx); err != nil {
 			e.logWarning("Starting the next queued deployment failed: " + err.Error())
 		}
+	}
+	if e.Deployment.PullRequestID != 0 {
+		e.e07Status(ctx, "finished")
 	}
 
 	return nil

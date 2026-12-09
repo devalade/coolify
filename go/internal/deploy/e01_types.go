@@ -299,6 +299,10 @@ type Application struct {
 	StartCommand                   string
 	EnvironmentVariables           []EnvironmentVariable
 
+	// E-07: the preview URL template and the custom labels a preview keeps.
+	PreviewURLTemplate  string
+	PreviewCustomLabels []string
+
 	// E-04: the static build pack copies the repository into the image of this
 	// web server, with an optional custom nginx configuration.
 	StaticImage              string
@@ -324,6 +328,7 @@ type Deployment struct {
 	ApplicationUUID        string
 	Commit                 string
 	PullRequestID          int32
+	GitType                string
 	RestartOnly            bool
 	ForceRebuild           bool
 	Rollback               bool
@@ -359,6 +364,8 @@ type Hooks struct {
 	SaveCommitMessage func(ctx context.Context, message string) error
 	// SaveGitSSHKnownHosts stores the host keys that SSH added on first use.
 	SaveGitSSHKnownHosts func(ctx context.Context, lines []string) error
+	// PreviewStatus posts the status comment of a preview deployment (E-07).
+	PreviewStatus func(ctx context.Context, status string, deploymentUUID string) error
 }
 
 // ImageScan is the image scan gate that a deployment runs before it starts the

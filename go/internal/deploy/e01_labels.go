@@ -19,23 +19,33 @@ func (e *Engine) generateLabelsApplication() []string {
 	}
 
 	labels := []string{}
-	domains := e01SplitList(e.App.FQDN)
+	domains := e01SplitList(e.e07Domains())
+	uuid := e.App.UUID
+	var noindexDomains []string
+	var domainPortOverrides map[string]int
+	preview := e.e07Preview()
+	if preview != nil {
+		uuid = e01ApplyPreviewSuffix(uuid, preview.PullRequestID)
+		// Previews are ephemeral: every domain is noindex.
+		noindexDomains = domains
+		domainPortOverrides = preview.DomainPortOverrides
+	}
 	if len(domains) > 0 {
 		traefik := compose.TraefikLabels{
-			UUID:                e.App.UUID,
+			UUID:                uuid,
 			Domains:             domains,
 			ForceHTTPS:          e.App.Settings.ForceHTTPS,
 			OnlyPort:            onlyPort,
 			GzipEnabled:         e.App.Settings.Gzip,
 			StripprefixEnabled:  e.App.Settings.Stripprefix,
 			RedirectDirection:   e.App.Redirect,
-			NoindexDomains:      nil,
-			DomainPortOverrides: nil,
+			NoindexDomains:      noindexDomains,
+			DomainPortOverrides: domainPortOverrides,
 			CertificateResolver: e.Server.Settings.TraefikCertificateResolver,
 			PermanentRedirect:   e.App.Settings.PermanentRedirect,
 		}
 		caddy := compose.CaddyLabels{
-			UUID:                e.App.UUID,
+			UUID:                uuid,
 			Network:             e.Destination.Network,
 			Domains:             domains,
 			ForceHTTPS:          e.App.Settings.ForceHTTPS,
@@ -43,8 +53,8 @@ func (e *Engine) generateLabelsApplication() []string {
 			GzipEnabled:         e.App.Settings.Gzip,
 			StripprefixEnabled:  e.App.Settings.Stripprefix,
 			RedirectDirection:   e.App.Redirect,
-			NoindexDomains:      nil,
-			DomainPortOverrides: nil,
+			NoindexDomains:      noindexDomains,
+			DomainPortOverrides: domainPortOverrides,
 			IsTrafficAnalytics:  e.Server.Settings.IsTrafficAnalyticsEnabled,
 			SupportsLogAppend:   e.Server.Settings.CaddySupportsLogAppend,
 		}
@@ -64,6 +74,9 @@ func (e *Engine) generateLabelsApplication() []string {
 	}
 
 	labels = e.useDestinationNetworkInCaddyLabels(labels)
+	if preview != nil {
+		labels = append(labels, e.App.PreviewCustomLabels...)
+	}
 	if e.App.Settings.IsContainerLabelEscape {
 		for index, label := range labels {
 			labels[index] = e01EscapeDollarSign(label)
@@ -119,7 +132,7 @@ func (e *Engine) customNetworkAliases() []string {
 // domains of the application comma joined, each without its port
 // (Url::withPort(null)).
 func (e *Engine) fqdnValue() string {
-	domains := e01SplitList(e.App.FQDN)
+	domains := e01SplitList(e.e07Domains())
 	urls := make([]string, 0, len(domains))
 	for _, domain := range domains {
 		urls = append(urls, e02WithoutPort(domain))
@@ -132,7 +145,7 @@ func (e *Engine) fqdnValue() string {
 // scheme, port or path.
 func (e *Engine) hostsFromFqdn() string {
 	hosts := make([]string, 0)
-	for _, domain := range e01SplitList(e.App.FQDN) {
+	for _, domain := range e01SplitList(e.e07Domains()) {
 		hosts = append(hosts, e01HostOf(domain))
 	}
 
