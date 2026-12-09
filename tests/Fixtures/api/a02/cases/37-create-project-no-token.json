@@ -1,0 +1,22 @@
+{
+    "area": "a02",
+    "sequence": 37,
+    "name": "create-project-no-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Denied Project\"}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

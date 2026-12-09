@@ -1,0 +1,28 @@
+{
+    "area": "a02",
+    "sequence": 40,
+    "name": "update-project-validation",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/projects/a02-update-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"description\":\"bad^description\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "description": [
+                    "The description may only contain letters (including Unicode), numbers, spaces, and common punctuation: - _ . , ! ? ( ) ' \" + = * / @ &"
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

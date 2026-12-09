@@ -1,0 +1,22 @@
+{
+    "area": "a02",
+    "sequence": 24,
+    "name": "create-environment-no-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a02-project/environments",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Preview Three\"}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

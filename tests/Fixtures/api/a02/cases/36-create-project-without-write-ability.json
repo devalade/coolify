@@ -1,0 +1,23 @@
+{
+    "area": "a02",
+    "sequence": 36,
+    "name": "create-project-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a02-read-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Denied Project\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

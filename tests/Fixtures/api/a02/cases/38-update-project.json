@@ -1,0 +1,25 @@
+{
+    "area": "a02",
+    "sequence": 38,
+    "name": "update-project",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/projects/a02-update-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Renamed Project\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "a02-update-project",
+            "name": "Renamed Project",
+            "description": "Renamed by the update case."
+        },
+        "body_format": "json"
+    }
+}

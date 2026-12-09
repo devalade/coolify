@@ -1,0 +1,22 @@
+{
+    "area": "a02",
+    "sequence": 8,
+    "name": "get-project-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a02-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a02-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

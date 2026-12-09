@@ -1,0 +1,23 @@
+{
+    "area": "a02",
+    "sequence": 26,
+    "name": "update-environment-not-found",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/projects/a02-project/environments/a02-unknown-environment",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"QA Two\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment not found."
+        },
+        "body_format": "json"
+    }
+}

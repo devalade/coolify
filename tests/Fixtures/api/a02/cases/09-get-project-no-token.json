@@ -1,0 +1,21 @@
+{
+    "area": "a02",
+    "sequence": 9,
+    "name": "get-project-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a02-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

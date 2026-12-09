@@ -1,0 +1,28 @@
+{
+    "area": "a02",
+    "sequence": 34,
+    "name": "create-project-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Valid Project\",\"team_id\":999}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "team_id": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

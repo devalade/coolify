@@ -1,0 +1,24 @@
+{
+    "area": "a02",
+    "sequence": 22,
+    "name": "create-environment-empty-body",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a02-project/environments",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": ""
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Invalid JSON."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a02",
+    "sequence": 43,
+    "name": "delete-project",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/projects/a02-empty-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a02-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Project deleted."
+        },
+        "body_format": "json"
+    }
+}
