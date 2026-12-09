@@ -20,6 +20,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	H05Webhooks(route)
 
+	A20Canvas(route)
+
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})

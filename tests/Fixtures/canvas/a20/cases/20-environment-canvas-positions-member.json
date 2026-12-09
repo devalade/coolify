@@ -1,0 +1,26 @@
+{
+    "area": "a20",
+    "sequence": 20,
+    "name": "environment-canvas-positions-member",
+    "request": {
+        "method": "PATCH",
+        "path": "/canvas/api/projects/a20-project-shop/environments/a20-env-production/canvas/positions",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": "a20csrftokenxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "X-Canvas-Team": "10",
+            "Cookie": "laravel_session=eyJpdiI6IlRFZmQ1S29mTnM5OGZFT3JmQmhBUHc9PSIsInZhbHVlIjoiMDIrWkkvNTVlNlRmaFlzaThkSEdkUHNPU0xLSjNmamlBWGRGc2V4emI1YnNKLzN1cEVMNVpOdXp0aUR6MUIrRW03cHpyNTdMTW9CTE5Ub1ZGbFhWamVrMUVPRzd6UVBlajJHQ0NpdlZJMUg5NjRCL29uQWx5VlhYV0I1QjBudlQiLCJtYWMiOiI2N2M2ZDM2OWVhMWM1YmM5NGQ5N2Y5ZTMwNGNjNzZjNGE1N2JlMGJiMWEzN2MzYTRhOTdjOGQ3YTQyYzE0NjhiIiwidGFnIjoiIn0=",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"positions\":{\"a20-app-storefront\":{\"x\":1,\"y\":1}}}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,240 @@
+{
+    "area": "a20",
+    "sequence": 44,
+    "name": "shared-variables-team-canvas",
+    "request": {
+        "method": "GET",
+        "path": "/canvas/api/shared-variables/team/canvas",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": "a20csrftokenxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "X-Canvas-Team": "10",
+            "Cookie": "laravel_session=eyJpdiI6IjViL3Y2VWFBL1NtWit0SG5TUUl1NXc9PSIsInZhbHVlIjoibk1vVUJyWmZVUXJCSXBCWmgwaTVheHc1NzlUYlVRYlpzblR3SmpuK2hQcVUzanJHMU5kaXI3WlZoc2hPaStXc252aFZYOTRzc1JoNXhtU1RqcVVuSERYclV3VjY4aHl0UnIwYmtZb25QYTRRcmpDQW9TRm5jOTUzZ3BjTXJwYTMiLCJtYWMiOiI2Y2NmZjU3NjU2NjliYjQzZmQzYThlMzQ3ZjZhOWY4OWU4MzkzODUwNWFhY2RkM2FkNTFkN2FmZGZjZDY0ZGMzIiwidGFnIjoiIn0="
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "title": "Team variables",
+            "title_link": "http://localhost/shared-variables/team",
+            "can_edit": true,
+            "can_move": false,
+            "layout": "connect",
+            "scope": "team",
+            "zones": [
+                {
+                    "id": "sources",
+                    "name": "Team variables",
+                    "icon": "variable"
+                },
+                {
+                    "id": "connected",
+                    "name": "Using these variables",
+                    "icon": "link"
+                },
+                {
+                    "id": "resources",
+                    "name": "Other resources",
+                    "icon": "service"
+                }
+            ],
+            "nodes": [
+                {
+                    "id": "variable:400",
+                    "type": "variable",
+                    "name": "API_KEY",
+                    "subtitle": "Team API key",
+                    "reference": "{{team.API_KEY}}",
+                    "missing": false,
+                    "zone": "sources",
+                    "extra_zones": [],
+                    "status": null
+                },
+                {
+                    "id": "missing:GONE",
+                    "type": "variable",
+                    "name": "GONE",
+                    "subtitle": "Deleted shared variable",
+                    "reference": "{{team.GONE}}",
+                    "missing": true,
+                    "zone": "sources",
+                    "extra_zones": [],
+                    "status": null
+                },
+                {
+                    "id": "a20-app-orders",
+                    "type": "application",
+                    "name": "orders-api",
+                    "status": "exited:unhealthy",
+                    "zone": "resources",
+                    "extra_zones": [],
+                    "urls": [],
+                    "kind": "dockerimage",
+                    "subtitle": "Docker Image · ghcr.io/acme/orders:v1.2.3",
+                    "children": [],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-staging/application/a20-app-orders",
+                    "logo": {
+                        "src": "http://localhost/svgs/resources/docker-image.svg?v=1796796029",
+                        "dark": null,
+                        "fallback": null,
+                        "padded": false,
+                        "favicon": null
+                    },
+                    "security": null,
+                    "saved": null,
+                    "context": "Shop / staging",
+                    "context_link": "http://localhost/project/a20-project-shop/environment/a20-env-staging",
+                    "project": {
+                        "uuid": "a20-project-shop",
+                        "name": "Shop"
+                    },
+                    "environment": {
+                        "uuid": "a20-env-staging",
+                        "name": "staging"
+                    }
+                },
+                {
+                    "id": "a20-db-shop",
+                    "type": "database",
+                    "name": "shop-db",
+                    "status": "running:healthy",
+                    "zone": "resources",
+                    "extra_zones": [],
+                    "urls": [],
+                    "kind": "postgresql",
+                    "subtitle": "PostgreSQL · postgres:17-alpine",
+                    "children": [],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-production/database/a20-db-shop",
+                    "logo": {
+                        "src": "http://localhost/svgs/resources/postgres.svg?v=1796796029",
+                        "dark": null,
+                        "fallback": null,
+                        "padded": false,
+                        "favicon": null
+                    },
+                    "security": null,
+                    "saved": null,
+                    "context": "Shop / production",
+                    "context_link": "http://localhost/project/a20-project-shop/environment/a20-env-production",
+                    "project": {
+                        "uuid": "a20-project-shop",
+                        "name": "Shop"
+                    },
+                    "environment": {
+                        "uuid": "a20-env-production",
+                        "name": "production"
+                    }
+                },
+                {
+                    "id": "a20-service-stack",
+                    "type": "service",
+                    "name": "stack",
+                    "status": "running:healthy",
+                    "zone": "resources",
+                    "extra_zones": [],
+                    "urls": [
+                        "https://ghost.example.com"
+                    ],
+                    "kind": null,
+                    "subtitle": "Service · 2 containers",
+                    "children": [
+                        {
+                            "name": "ghost",
+                            "type": "application",
+                            "status": "running:healthy"
+                        },
+                        {
+                            "name": "mysql",
+                            "type": "database",
+                            "status": "running:healthy"
+                        }
+                    ],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-production/service/a20-service-stack",
+                    "logo": null,
+                    "security": null,
+                    "saved": null,
+                    "context": "Shop / production",
+                    "context_link": "http://localhost/project/a20-project-shop/environment/a20-env-production",
+                    "project": {
+                        "uuid": "a20-project-shop",
+                        "name": "Shop"
+                    },
+                    "environment": {
+                        "uuid": "a20-env-production",
+                        "name": "production"
+                    }
+                },
+                {
+                    "id": "a20-app-storefront",
+                    "type": "application",
+                    "name": "storefront",
+                    "status": "running:healthy",
+                    "zone": "resources",
+                    "extra_zones": [],
+                    "urls": [
+                        "https://web.example.com",
+                        "https://www.example.com"
+                    ],
+                    "kind": "nixpacks",
+                    "subtitle": "Nixpacks · main",
+                    "children": [],
+                    "link": "http://localhost/project/a20-project-shop/environment/a20-env-production/application/a20-app-storefront",
+                    "logo": {
+                        "src": "http://localhost/svgs/resources/public-repo.svg?v=1796796029",
+                        "dark": null,
+                        "fallback": null,
+                        "padded": false,
+                        "favicon": "https://web.example.com/favicon.ico"
+                    },
+                    "security": null,
+                    "saved": {
+                        "x": -300,
+                        "y": 400
+                    },
+                    "context": "Shop / production",
+                    "context_link": "http://localhost/project/a20-project-shop/environment/a20-env-production",
+                    "project": {
+                        "uuid": "a20-project-shop",
+                        "name": "Shop"
+                    },
+                    "environment": {
+                        "uuid": "a20-env-production",
+                        "name": "production"
+                    }
+                }
+            ],
+            "links": [
+                {
+                    "id": "variable:400|a20-app-storefront",
+                    "source": "variable:400",
+                    "target": "a20-app-storefront",
+                    "key": "API_KEY",
+                    "keys": [
+                        "API_KEY",
+                        "COMBINED"
+                    ],
+                    "label": "API_KEY, COMBINED",
+                    "removable": false,
+                    "missing": false
+                },
+                {
+                    "id": "missing:GONE|a20-db-shop",
+                    "source": "missing:GONE",
+                    "target": "a20-db-shop",
+                    "key": "GONE",
+                    "keys": [
+                        "GONE_REF"
+                    ],
+                    "label": "GONE_REF",
+                    "removable": true,
+                    "missing": true
+                }
+            ],
+            "positions": []
+        },
+        "body_format": "json"
+    }
+}

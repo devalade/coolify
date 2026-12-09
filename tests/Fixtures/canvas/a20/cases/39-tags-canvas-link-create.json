@@ -1,0 +1,33 @@
+{
+    "area": "a20",
+    "sequence": 39,
+    "name": "tags-canvas-link-create",
+    "request": {
+        "method": "POST",
+        "path": "/canvas/api/tags/canvas/links",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": "a20csrftokenxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "X-Canvas-Team": "10",
+            "Cookie": "laravel_session=eyJpdiI6IjViL3Y2VWFBL1NtWit0SG5TUUl1NXc9PSIsInZhbHVlIjoibk1vVUJyWmZVUXJCSXBCWmgwaTVheHc1NzlUYlVRYlpzblR3SmpuK2hQcVUzanJHMU5kaXI3WlZoc2hPaStXc252aFZYOTRzc1JoNXhtU1RqcVVuSERYclV3VjY4aHl0UnIwYmtZb25QYTRRcmpDQW9TRm5jOTUzZ3BjTXJwYTMiLCJtYWMiOiI2Y2NmZjU3NjU2NjliYjQzZmQzYThlMzQ3ZjZhOWY4OWU4MzkzODUwNWFhY2RkM2FkNTFkN2FmZGZjZDY0ZGMzIiwidGFnIjoiIn0=",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"source\":\"tag:a20-tag-frontend\",\"target\":\"a20-db-shop\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": "tag:a20-tag-frontend|a20-db-shop",
+            "source": "tag:a20-tag-frontend",
+            "target": "a20-db-shop",
+            "key": "frontend",
+            "keys": [],
+            "label": null,
+            "removable": true,
+            "missing": false
+        },
+        "body_format": "json"
+    }
+}
