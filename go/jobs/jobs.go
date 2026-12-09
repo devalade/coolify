@@ -24,4 +24,5 @@ var All = []any{
 	VolumeClone{},
 	HostPathClone{},
 	CheckMissingVolumeBackups{},
+	H05StripeProcess{},
 }
