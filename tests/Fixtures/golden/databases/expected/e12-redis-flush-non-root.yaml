@@ -1,0 +1,8 @@
+operation: database.flush
+calls:
+  - via: batch
+    host: golden-server
+    script: "sudo bash -c 'docker exec goldenredis0000000000001 sh -c '\\''REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli FLUSHALL ASYNC'\\'''"
+files: []
+http: []
+error: null

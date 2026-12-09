@@ -2,11 +2,16 @@
 
 namespace Tests\Golden\Support;
 
+use App\Actions\Database\FlushDatabase;
+use App\Actions\Database\RestartDatabase;
 use App\Actions\Database\StartDatabase;
+use App\Actions\Database\StartDatabaseImport;
+use App\Actions\Database\StopDatabase;
 use App\Actions\Server\ValidateServer;
 use App\Enums\ApplicationDeploymentStatus;
 use App\Helpers\SslHelper;
 use App\Jobs\ApplicationDeploymentJob;
+use App\Jobs\DeleteResourceJob;
 use App\Jobs\ValidateAndInstallServerJob;
 use App\Models\Application;
 use App\Models\ApplicationDeploymentQueue;
@@ -14,6 +19,7 @@ use App\Models\ApplicationPreview;
 use App\Models\Environment;
 use App\Models\EnvironmentVariable;
 use App\Models\InstanceSettings;
+use App\Models\LocalPersistentVolume;
 use App\Models\PrivateKey;
 use App\Models\Project;
 use App\Models\Server;
@@ -27,6 +33,7 @@ use App\Models\StandaloneMysql;
 use App\Models\StandalonePostgresql;
 use App\Models\StandaloneRedis;
 use App\Models\Team;
+use App\Support\DatabaseImport\DatabaseImportSource;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -38,7 +45,9 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Sleep;
+use Illuminate\Support\Str;
 use Symfony\Component\Yaml\Yaml;
 use Throwable;
 
@@ -225,6 +234,11 @@ final class GoldenHarness
 
         $error = null;
         $this->recording = true;
+        // The import names its temporary paths after an operation uuid. A fixed one keeps the
+        // transcript the same on every stack.
+        if ($this->fixture['operation'] === 'database.import') {
+            Str::createUuidsUsing(fn () => '11111111-1111-4111-8111-111111111111');
+        }
         try {
             $result = $operation();
             if (is_string($result)) {
@@ -232,6 +246,8 @@ final class GoldenHarness
             }
         } catch (Throwable $e) {
             $error = class_basename($e).': '.$e->getMessage();
+        } finally {
+            Str::createUuidsNormally();
         }
         $this->recording = false;
 
@@ -256,11 +272,65 @@ final class GoldenHarness
     {
         return match ($key) {
             'database.start' => fn () => StartDatabase::run($resource->fresh()),
+            'database.stop' => fn () => $this->stopDatabase($resource),
+            'database.restart' => fn () => RestartDatabase::run($resource->fresh()),
+            'database.flush' => fn () => FlushDatabase::run($resource->fresh()),
+            'database.delete' => fn () => $this->deleteDatabase($resource),
+            'database.import' => fn () => $this->importDatabase($resource),
             'application.deploy' => fn () => $this->deployApplication($resource),
             'server.validate' => fn () => $this->validateServer(),
             'server.install' => fn () => $this->validateAndInstallServer(),
             default => throw new \InvalidArgumentException("Unknown golden operation {$key}"),
         };
+    }
+
+    /**
+     * The Stop button. The action returns the message that the UI shows, which is not a failure.
+     */
+    private function stopDatabase(Model $database): ?string
+    {
+        $result = StopDatabase::run($database->fresh(), dockerCleanup: false);
+
+        return $result === 'Database stopped successfully' ? null : $result;
+    }
+
+    /**
+     * The Delete button: the database-specific remote cleanup of DeleteResourceJob (stop the
+     * container, remove its configuration directory and its volumes). The Docker cleanup job is
+     * off, because it is another engine with its own fixture.
+     */
+    private function deleteDatabase(Model $database): void
+    {
+        (new DeleteResourceJob($database, dockerCleanup: false))->handle();
+    }
+
+    /**
+     * The import form: a backup that already exists on the server, or a completed upload that
+     * Coolify staged. The upload content is part of the fixture, so the transcript is the same
+     * on every stack.
+     */
+    private function importDatabase(Model $database): mixed
+    {
+        $fixture = $this->fixture['import'];
+        $source = new DatabaseImportSource(
+            type: $fixture['source'],
+            uploadId: $fixture['upload_id'] ?? null,
+            path: $fixture['path'] ?? null,
+            dumpAll: $fixture['dump_all'] ?? false,
+            replaceExisting: $fixture['replace_existing'] ?? false,
+            keepOwners: $fixture['keep_owners'] ?? false,
+            sqliteDatabase: $fixture['sqlite_database'] ?? null,
+            restoreMysqlUsers: $fixture['restore_mysql_users'] ?? false,
+        );
+
+        if ($source->type === 'upload') {
+            $staged = $source->uploadId
+                ? "upload/imports/{$database->team()->id}/{$database->uuid}/{$source->uploadId}/restore"
+                : "upload/{$database->uuid}/restore";
+            Storage::put($staged, $fixture['content'] ?? '');
+        }
+
+        return StartDatabaseImport::run($database->fresh(), $source, (int) $database->team()->id);
     }
 
     /**
@@ -316,7 +386,11 @@ final class GoldenHarness
         InstanceSettings::forceCreate(['id' => 0, 'helper_version' => $this->fixture['versions']['helper'] ?? '1.0.0-golden']);
         $fixture = $this->fixture['server'];
 
-        $team = Team::forceCreate(['name' => $this->fixture['team']['name'] ?? 'Golden Team', 'personal_team' => false]);
+        $team = Team::forceCreate([
+            'name' => $this->fixture['team']['name'] ?? 'Golden Team',
+            'personal_team' => false,
+            ...array_filter(['id' => $this->fixture['team']['id'] ?? null], fn ($value) => $value !== null),
+        ]);
         $key = PrivateKey::factory()->create(['team_id' => $team->id]);
 
         $server = new Server;
@@ -436,7 +510,8 @@ final class GoldenHarness
         $attributes = $this->fixture['database'];
         $class = self::DATABASE_TYPES[$attributes['type']] ?? throw new \InvalidArgumentException("Unknown database type {$attributes['type']}");
         $variables = $attributes['environment_variables'] ?? [];
-        unset($attributes['type'], $attributes['environment_variables']);
+        $volumes = $attributes['persistent_storages'] ?? [];
+        unset($attributes['type'], $attributes['environment_variables'], $attributes['persistent_storages']);
 
         /** @var Model $database */
         $database = new $class;
@@ -452,6 +527,14 @@ final class GoldenHarness
                 ...$variable,
                 'resourceable_type' => $class,
                 'resourceable_id' => $database->id,
+            ]);
+        }
+
+        foreach ($volumes as $volume) {
+            LocalPersistentVolume::forceCreate([
+                ...$volume,
+                'resource_type' => $class,
+                'resource_id' => $database->id,
             ]);
         }
 

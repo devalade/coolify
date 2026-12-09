@@ -1,0 +1,20 @@
+# Flush a standalone Redis database (the Flush button).
+operation: database.flush
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: redis
+  uuid: goldenredis0000000000001
+  name: golden-redis
+  image: 'redis:7.4-alpine'
+  status: 'running:healthy'
+  environment_variables:
+    - { key: REDIS_PASSWORD, value: fixture-redis-password }
+    - { key: REDIS_USERNAME, value: default }
+server_replies:
+  - { match: 'FLUSHALL ASYNC', stdout: OK }
+variants:
+  non-root:
+    server: { user: ubuntu }

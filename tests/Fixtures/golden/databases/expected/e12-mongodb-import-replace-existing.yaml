@@ -1,0 +1,25 @@
+operation: database.import
+calls:
+  - via: batch
+    host: golden-server
+    script: "stat -c %s -- '/data/coolify/backups/databases/golden-1/golden-mongodb-goldenmongodb00000000001/dump.archive'"
+  - via: batch
+    host: golden-server
+    script: "head -c 6 -- '/data/coolify/backups/databases/golden-1/golden-mongodb-goldenmongodb00000000001/dump.archive' | od -An -tx1"
+  - via: batch
+    host: golden-server
+    script: |-
+      docker cp '/data/coolify/backups/databases/golden-1/golden-mongodb-goldenmongodb00000000001/dump.archive' 'goldenmongodb00000000001:/tmp/restore_11111111-1111-4111-8111-111111111111'
+      echo 'YmFja3VwPScvdG1wL3Jlc3RvcmVfMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExJwpmYWlsKCkgeyBlY2hvICIkMSIgPiYyOyBleGl0IDE7IH0KaXNfZ3ppcCgpIHsgWyAiJChoZWFkIC1jIDIgIiRiYWNrdXAiIHwgb2QgLUFuIC10eDEgfCB0ciAtZCAnIFxuJykiID0gMWY4YiBdOyB9CnN0cmVhbSgpIHsgaWYgaXNfZ3ppcDsgdGhlbiBndW56aXAgLWMgIiRiYWNrdXAiOyBlbHNlIGNhdCAiJGJhY2t1cCI7IGZpOyB9CmhlYWRlcigpIHsgc3RyZWFtIHwgaGVhZCAtYyAiJDEiIHwgb2QgLUFuIC10eDEgfCB0ciAtZCAnIFxuJzsgfQppc190YXIoKSB7IFsgIiQoc3RyZWFtIHwgaGVhZCAtYyAyNjIgfCB0YWlsIC1jIDUpIiA9IHVzdGFyIF07IH0KaXNfdGV4dCgpIHsgWyAiJChzdHJlYW0gfCBoZWFkIC1jIDY1NTM2IHwgdHIgLWQgJ1wwMDAnIHwgd2MgLWMgfCB0ciAtZCAnICcpIiA9ICIkKHN0cmVhbSB8IGhlYWQgLWMgNjU1MzYgfCB3YyAtYyB8IHRyIC1kICcgJykiIF07IH0KZXh0cmFjdF90YXIoKSB7IHdvcms9JChta3RlbXAgLWQpICYmIHRyYXAgJ3JtIC1yZiAiJHdvcmsiJyBFWElUICYmIHN0cmVhbSB8IHRhciAteGYgLSAtQyAiJHdvcmsiIHx8IGZhaWwgJ1RoZSB0YXIgYmFja3VwIGNhbm5vdCBiZSBleHRyYWN0ZWQuJzsgfQp1c2Vfc2luZ2xlX3Rhcl9tZW1iZXIoKSB7IFsgIiQoZmluZCAiJHdvcmsiIC10eXBlIGYgfCB3YyAtbCB8IHRyIC1kICcgJykiID0gMSBdICYmIGJhY2t1cD0kKGZpbmQgIiR3b3JrIiAtdHlwZSBmKTsgfQppZiBpc19nemlwOyB0aGVuCiAgZ3VuemlwIC10ICIkYmFja3VwIiB8fCBmYWlsICdUaGUgZ3ppcCBiYWNrdXAgaXMgY29ycnVwdCBvciBpbmNvbXBsZXRlLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKZmkKcmVzdG9yZSgpIHsgbW9uZ29yZXN0b3JlIC0tYXV0aGVudGljYXRpb25EYXRhYmFzZT1hZG1pbiAtLXVzZXJuYW1lICRNT05HT19JTklUREJfUk9PVF9VU0VSTkFNRSAtLXBhc3N3b3JkICRNT05HT19JTklUREJfUk9PVF9QQVNTV09SRCAtLXVyaSBtb25nb2RiOi8vbG9jYWxob3N0OjI3MDE3IC0tZHJvcCAiJEAiOyB9CmlmIGlzX3RhcjsgdGhlbgogIGV4dHJhY3RfdGFyCiAgaWYgISB1c2Vfc2luZ2xlX3Rhcl9tZW1iZXI7IHRoZW4KICAgIGJzb249JChmaW5kICIkd29yayIgLXR5cGUgZiBcKCAtbmFtZSAnKi5ic29uJyAtbyAtbmFtZSAnKi5ic29uLmd6JyBcKSB8IGhlYWQgLW4gMSkKICAgIFsgLW4gIiRic29uIiBdIHx8IGZhaWwgJ1RoZSB0YXIgYmFja3VwIGRvZXMgbm90IGNvbnRhaW4gYSBtb25nb2R1bXAgZGlyZWN0b3J5LiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKICAgIHJvb3Q9JChkaXJuYW1lICIkKGRpcm5hbWUgIiRic29uIikiKQogICAgaWYgZmluZCAiJHJvb3QiIC10eXBlIGYgLW5hbWUgJyouYnNvbi5neicgfCBncmVwIC1xIC47IHRoZW4gcmVzdG9yZSAtLWd6aXAgLS1kaXI9IiRyb290IjsgZWxzZSByZXN0b3JlIC0tZGlyPSIkcm9vdCI7IGZpCiAgICBleGl0ICQ/CiAgZmkKZmkKWyAiJChoZWFkZXIgNCkiID0gNmRlMjk5ODEgXSB8fCBmYWlsICdVbnN1cHBvcnRlZCBNb25nb0RCIGJhY2t1cCBmb3JtYXQuIFVzZSBhIG1vbmdvZHVtcCBhcmNoaXZlIG9yIGEgZHVtcCBkaXJlY3RvcnkgcGFja2VkIGFzIHRhci4gU2luZ2xlIC5ic29uIGZpbGVzIGFyZSBub3Qgc3VwcG9ydGVkLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKaWYgaXNfZ3ppcDsgdGhlbiByZXN0b3JlIC0tZ3ppcCAtLWFyY2hpdmU9IiRiYWNrdXAiOyBlbHNlIHJlc3RvcmUgLS1hcmNoaXZlPSIkYmFja3VwIjsgZmk=' | base64 -d > '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      chmod +x '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      docker cp '/tmp/restore_11111111-1111-4111-8111-111111111111.sh' 'goldenmongodb00000000001:/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      docker exec 'goldenmongodb00000000001' sh -c '"$0"; status=$?; [ "$status" -ne 124 ] && [ "$status" -ne 255 ] || status=1; exit "$status"' '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+  - via: batch
+    host: golden-server
+    script: |-
+      docker exec 'goldenmongodb00000000001' rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111' 2>/dev/null || true
+      docker exec 'goldenmongodb00000000001' rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111.sh' 2>/dev/null || true
+files: []
+http: []
+error: null

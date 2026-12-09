@@ -1,0 +1,27 @@
+# Import a mongodump archive into a running standalone MongoDB database.
+operation: database.import
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: mongodb
+  uuid: goldenmongodb00000000001
+  name: golden-mongodb
+  image: 'mongo:8.0'
+  status: 'running:healthy'
+  mongo_initdb_root_username: root
+  mongo_initdb_root_password: fixture-mongo-password
+  mongo_initdb_database: golden
+import:
+  source: server
+  path: /data/coolify/backups/databases/golden-1/golden-mongodb-goldenmongodb00000000001/dump.archive
+server_replies:
+  - { match: 'stat -c %s', stdout: '8192' }
+  - { match: 'head -c 6', stdout: ' 6d e2 99 81 00 00' }
+variants:
+  replace-existing:
+    import: { replace_existing: true }
+  non-root:
+    server: { user: ubuntu }

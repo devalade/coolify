@@ -1,0 +1,23 @@
+# Delete a standalone PostgreSQL database (the Delete button, or DELETE /api/v1/databases/{uuid}):
+# stop and remove the container, then remove the configuration directory and every volume.
+operation: database.delete
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: postgresql
+  uuid: goldenpostgres0000000001
+  name: golden-postgres
+  image: 'postgres:18-alpine'
+  status: 'running:healthy'
+  postgres_user: postgres
+  postgres_password: fixture-postgres-password
+  postgres_db: postgres
+  limits_memory: 512m
+  ports_mappings: '5433:5432'
+variants:
+  non-root:
+    server: { user: ubuntu }
+  public:
+    database: { is_public: true, public_port: 15432 }
