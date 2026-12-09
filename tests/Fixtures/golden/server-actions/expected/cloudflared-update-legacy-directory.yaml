@@ -1,0 +1,16 @@
+operation: server.cloudflared-update
+calls:
+  - via: batch
+    host: golden-server
+    script: 'for dir in /data/coolify/cloudflared /tmp/cloudflared; do if [ -f "$dir/docker-compose.yml" ]; then echo "$dir"; break; fi; done'
+  - via: batch
+    host: golden-server
+    script: |-
+      cd /tmp/cloudflared
+      echo Pulling latest Cloudflare Tunnel image.
+      docker compose pull
+      echo Recreating the Cloudflare Tunnel container in the background. SSH through the tunnel reconnects in a few seconds.
+      nohup setsid sh -c 'sleep 2; docker compose up -d --force-recreate --remove-orphans' > /dev/null 2>&1 < /dev/null &
+files: []
+http: []
+error: null

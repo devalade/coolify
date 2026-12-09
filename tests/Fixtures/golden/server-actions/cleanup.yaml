@@ -1,0 +1,49 @@
+# Remove stopped Coolify containers, unused images and the build cache. The
+# images of the application keep their retention, and images of a queued
+# deployment stay.
+operation: server.cleanup
+now: '2026-01-01T00:00:00Z'
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: NONE
+  settings:
+    is_reachable: true
+    is_usable: true
+    docker_cleanup_threshold: 80
+    disable_application_image_retention: false
+    dynamic_timeout: 3600
+instance:
+  id: ''
+  url: 'http://localhost'
+  registry_url: docker.io
+  rclone_image: 'docker.io/rclone/rclone:1.75.2@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5'
+cleanup: { delete_unused_volumes: false, delete_unused_networks: false, only_above_threshold: false }
+applications:
+  - uuid: goldenapp0000000000001
+    name: golden-app
+    docker_images_to_keep: 1
+server_replies:
+  - { match: "docker ps -a --format '{{.Names}}#{{.Image}}'", stdout: golden-app#goldenapp0000000000001:tag3 }
+  - match: "docker images --format '{{.Repository}}#{{.Tag}}#{{.CreatedAt}}'"
+    stdout: |-
+      goldenapp0000000000001#tag1#2026-01-01 00:00:00 +0000 UTC
+      goldenapp0000000000001#tag2#2026-01-02 00:00:00 +0000 UTC
+      goldenapp0000000000001#tag3#2026-01-03 00:00:00 +0000 UTC
+      goldenapp0000000000001#pr-4#2026-01-04 00:00:00 +0000 UTC
+      goldenapp0000000000001#tag3-build#2026-01-05 00:00:00 +0000 UTC
+      goldenapp0000000000001#tag1-build#2026-01-06 00:00:00 +0000 UTC
+variants:
+  no-applications:
+    applications: []
+  volumes-and-networks:
+    cleanup: { delete_unused_volumes: true, delete_unused_networks: true, only_above_threshold: false }
+  active-deployment:
+    deployments:
+      - { uuid: goldendeployment00000001, status: queued }
+  below-threshold:
+    cleanup: { delete_unused_volumes: false, delete_unused_networks: false, only_above_threshold: true }
+    server_replies:
+      - { match: 'df / --output=pcent', stdout: '10' }

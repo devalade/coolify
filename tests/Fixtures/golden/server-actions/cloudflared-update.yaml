@@ -1,0 +1,15 @@
+# Recreate the tunnel container from its existing Compose file, in the
+# background, because Coolify usually reaches this server through the tunnel.
+operation: server.cloudflared-update
+now: '2026-01-01T00:00:00Z'
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root, proxy: NONE }
+instance: { id: '', url: 'http://localhost' }
+server_replies:
+  - { match: 'for dir in', stdout: /data/coolify/cloudflared }
+variants:
+  legacy-directory:
+    server_replies:
+      - { match: 'for dir in', stdout: /tmp/cloudflared }
+  missing:
+    server_replies:
+      - { match: 'for dir in', stdout: '' }

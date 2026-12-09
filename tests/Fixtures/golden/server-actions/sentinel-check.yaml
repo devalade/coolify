@@ -1,0 +1,48 @@
+# Check the Sentinel container and restart it when it is missing, unhealthy,
+# outdated, or stalled. A healthy Sentinel gets one SSH call only.
+operation: server.sentinel-check
+now: '2026-01-01T00:00:00Z'
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  sentinel_waiting_since: '2025-12-31T23:59:30Z'
+  sentinel_updated_at: '2025-12-31T23:59:30Z'
+  settings:
+    is_sentinel_enabled: true
+    is_metrics_enabled: false
+    sentinel_push_interval_seconds: 60
+    sentinel_metrics_refresh_rate_seconds: 30
+    sentinel_metrics_history_days: 7
+    is_sentinel_debug_enabled: false
+    sentinel_token: golden-sentinel-token
+    sentinel_custom_url: 'https://coolify.example.com'
+instance: { id: '', url: 'http://localhost' }
+sentinel: { latest_version: '1.1.5' }
+server_replies:
+  - { match: 'docker ps -a --filter', stdout: '' }
+variants:
+  healthy:
+    server_replies:
+      - { match: 'docker ps -a --filter', stdout: running Up 5 minutes }
+      - { match: 'docker exec coolify-sentinel', stdout: "1.1.5\n{\"consecutive_failures\":0}" }
+  unhealthy:
+    server_replies:
+      - { match: 'docker ps -a --filter', stdout: running Up 2 minutes (unhealthy) }
+  outdated:
+    server_replies:
+      - { match: 'docker ps -a --filter', stdout: running Up 5 minutes }
+      - { match: 'docker exec coolify-sentinel', stdout: "1.0.0\n{\"consecutive_failures\":0}" }
+  stalled:
+    server:
+      sentinel_waiting_since: '2025-12-31T23:00:00Z'
+      sentinel_updated_at: '2025-12-31T23:00:00Z'
+    server_replies:
+      - { match: 'docker ps -a --filter', stdout: running Up 1 hour }
+      - { match: 'docker exec coolify-sentinel', stdout: "1.1.5\n{\"consecutive_failures\":0}" }
+  push-failing:
+    server_replies:
+      - { match: 'docker ps -a --filter', stdout: running Up 5 minutes }
+      - { match: 'docker exec coolify-sentinel', stdout: "1.1.5\n{\"consecutive_failures\":3,\"last_error\":\"dial tcp: connection refused\"}" }

@@ -1,0 +1,26 @@
+# Remove every line with the old public key from ~/.ssh/authorized_keys.
+operation: server.keys-remove
+now: '2026-01-01T00:00:00Z'
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root, proxy: NONE }
+instance: { id: '', url: 'http://localhost' }
+keys:
+  old:
+    uuid: goldenoldkey00000000001
+    private_key: |
+      -----BEGIN OPENSSH PRIVATE KEY-----
+      b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+      QyNTUxOQAAACDbPruJWUhYGjbpao1NNjyuzaJS3nyzB25/m//4IG+plAAAAJBYGwA8WBsA
+      PAAAAAtzc2gtZWQyNTUxOQAAACDbPruJWUhYGjbpao1NNjyuzaJS3nyzB25/m//4IG+plA
+      AAAEBC9AjZ0ZE0Z6gyA+UOh2DXZD4iHcULuLdJMZnIkz65eds+u4lZSFgaNulqjU02PK7N
+      olLefLMHbn+b//ggb6mUAAAACmdvbGRlbi1vbGQBAgM=
+      -----END OPENSSH PRIVATE KEY-----
+  new:
+    uuid: goldennewkey00000000001
+    private_key: |
+      -----BEGIN OPENSSH PRIVATE KEY-----
+      b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+      QyNTUxOQAAACBdWVDFJbPB4KUrzEejRmSOjyCUhNq+3OFwZNeKndGKZAAAAJDrGhOb6xoT
+      mwAAAAtzc2gtZWQyNTUxOQAAACBdWVDFJbPB4KUrzEejRmSOjyCUhNq+3OFwZNeKndGKZA
+      AAAEDyhKXqUjQflypqHLtdnZwFziUKJUhmjUla+jLYwP+05l1ZUMUls8HgpSvMR6NGZI6P
+      IJSE2r7c4XBk14qd0YpkAAAACmdvbGRlbi1uZXcBAgM=
+      -----END OPENSSH PRIVATE KEY-----

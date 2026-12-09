@@ -1,0 +1,11 @@
+operation: server.sentinel-check
+calls:
+  - via: batch
+    host: golden-server
+    script: "timeout -k 5s 20s docker ps -a --filter 'name=^coolify-sentinel$' --format '{{.State}} {{.Status}}'"
+  - via: batch
+    host: golden-server
+    script: 'timeout -k 5s 20s docker exec coolify-sentinel sh -c ''curl -s --max-time 5 http://127.0.0.1:8888/api/version; echo; printf "Authorization: Bearer %s\n" "$TOKEN" | curl -sf --max-time 5 -H @- http://127.0.0.1:8888/api/push-status || true'''
+files: []
+http: []
+error: null

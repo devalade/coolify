@@ -1,0 +1,22 @@
+operation: server.sentinel-start
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker rm -f coolify-sentinel || true
+      mkdir -p /data/coolify/sentinel
+      mkdir -p '/data/coolify/proxy'
+      touch '/data/coolify/proxy/access.log'
+      sh -ec 'trap '\''rm -f /data/coolify/sentinel.env'\'' EXIT
+      rm -f /data/coolify/sentinel.env
+      touch /data/coolify/sentinel.env
+      chmod 600 /data/coolify/sentinel.env
+      echo '\''VE9LRU49Z29sZGVuLXNlbnRpbmVsLXRva2VuCkRFQlVHPWZhbHNlClBVU0hfRU5EUE9JTlQ9aHR0cHM6Ly9jb29saWZ5LmV4YW1wbGUuY29tClBVU0hfSU5URVJWQUxfU0VDT05EUz02MApDT0xMRUNUT1JfRU5BQkxFRD10cnVlCkNPTExFQ1RPUl9SRUZSRVNIX1JBVEVfU0VDT05EUz0zMApDT0xMRUNUT1JfUkVURU5USU9OX1BFUklPRF9EQVlTPTcKVFJBRkZJQ19FTkFCTEVEPXRydWUKVFJBRkZJQ19QUk9YWV9UWVBFPWF1dG8KVFJBRkZJQ19BQ0NFU1NfTE9HX1BBVEg9L2RhdGEvY29vbGlmeS9wcm94eS9hY2Nlc3MubG9nClRSQUZGSUNfVE9QTj01MApUUkFGRklDX1NBTVBMRV9USFJFU0hPTEQ9MApUUkFGRklDX1JFVEVOVElPTl8xSF9EQVlTPTMwClRSQUZGSUNfUkVURU5USU9OXzFEX0RBWVM9Mzk1CkdFT0lQX0VOQUJMRUQ9ZmFsc2UKR0VPSVBfUkVGUkVTSF9EQVlTPTMwClRSQUZGSUNfSVBfTU9ERT1mdWxsCg=='\'' | base64 -d | tee /data/coolify/sentinel.env > /dev/null
+      docker run -d --env-file /data/coolify/sentinel.env --name coolify-sentinel --restart unless-stopped -v /var/run/docker.sock:/var/run/docker.sock -v /data/coolify/sentinel:/app/db -v '\''/data/coolify/proxy:/data/coolify/proxy:ro'\'' --userns host --pid host --health-cmd "curl --fail http://127.0.0.1:8888/api/health || exit 1" --health-start-period 120s --health-interval 10s --health-retries 3 --add-host=host.docker.internal:host-gateway --label coolify.managed=true docker.io/coollabsio/sentinel:1.1.5
+      rm -f /data/coolify/sentinel.env
+      trap - EXIT'
+      chown -R 9999:root /data/coolify/sentinel
+      chmod -R 700 /data/coolify/sentinel
+files: []
+http: []
+error: null

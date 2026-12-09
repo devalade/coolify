@@ -1,0 +1,93 @@
+{
+    "update_all": {
+        "apt": [
+            "env DEBIAN_FRONTEND=noninteractive apt-get update -qq",
+            "env DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold upgrade"
+        ],
+        "dnf": [
+            "dnf upgrade -y"
+        ],
+        "zypper": [
+            "zypper --non-interactive update"
+        ],
+        "pacman": [
+            "pacman -Syu --noconfirm"
+        ],
+        "apk": [
+            "apk update",
+            "apk upgrade"
+        ]
+    },
+    "update_package": {
+        "apt": [
+            "env DEBIAN_FRONTEND=noninteractive apt-get update -qq",
+            "env DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install --only-upgrade 'foo' 'bar'"
+        ],
+        "dnf": [
+            "dnf upgrade -y 'foo' 'bar'"
+        ],
+        "zypper": [
+            "zypper --non-interactive update 'foo' 'bar'"
+        ],
+        "pacman": null,
+        "apk": [
+            "apk update",
+            "apk upgrade 'foo' 'bar'"
+        ]
+    },
+    "remove_unused": {
+        "apt": [
+            "env DEBIAN_FRONTEND=noninteractive apt-get -y autoremove"
+        ],
+        "dnf": [
+            "dnf autoremove -y",
+            "sh -c 'dnf remove -y --oldinstallonly || true'"
+        ],
+        "zypper": [
+            "zypper --non-interactive purge-kernels"
+        ],
+        "pacman": null,
+        "apk": null
+    },
+    "security_updates": {
+        "apt": {
+            "enable": [
+                "sh -c 'command -v unattended-upgrade >/dev/null 2>&1 || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y unattended-upgrades; }'",
+                "mkdir -p /etc/systemd/system/apt-daily-upgrade.timer.d /etc/systemd/system/apt-daily-upgrade.service.d",
+                "echo 'Ly8gTWFuYWdlZCBieSBDb29saWZ5OiBpbnN0YWxsIHNlY3VyaXR5IHVwZGF0ZXMgb25seS4KQVBUOjpQZXJpb2RpYzo6VXBkYXRlLVBhY2thZ2UtTGlzdHMgIjEiOwpBUFQ6OlBlcmlvZGljOjpVbmF0dGVuZGVkLVVwZ3JhZGUgIjEiOwojY2xlYXIgVW5hdHRlbmRlZC1VcGdyYWRlOjpBbGxvd2VkLU9yaWdpbnM7CiNjbGVhciBVbmF0dGVuZGVkLVVwZ3JhZGU6Ok9yaWdpbnMtUGF0dGVybjsKVW5hdHRlbmRlZC1VcGdyYWRlOjpPcmlnaW5zLVBhdHRlcm4gewogICAgIm9yaWdpbj1EZWJpYW4sY29kZW5hbWU9JHtkaXN0cm9fY29kZW5hbWV9LXNlY3VyaXR5LGxhYmVsPURlYmlhbi1TZWN1cml0eSI7CiAgICAib3JpZ2luPURlYmlhbixjb2RlbmFtZT0ke2Rpc3Ryb19jb2RlbmFtZX0sbGFiZWw9RGViaWFuLVNlY3VyaXR5IjsKICAgICJvcmlnaW49VWJ1bnR1LGFyY2hpdmU9JHtkaXN0cm9fY29kZW5hbWV9LXNlY3VyaXR5IjsKICAgICJvcmlnaW49VWJ1bnR1RVNNQXBwcyxhcmNoaXZlPSR7ZGlzdHJvX2NvZGVuYW1lfS1hcHBzLXNlY3VyaXR5IjsKICAgICJvcmlnaW49VWJ1bnR1RVNNLGFyY2hpdmU9JHtkaXN0cm9fY29kZW5hbWV9LWluZnJhLXNlY3VyaXR5IjsKfTsK' | base64 -d | tee /etc/apt/apt.conf.d/52coolify-unattended-upgrades > /dev/null",
+                "echo 'W1RpbWVyXQpPbkNhbGVuZGFyPQpPbkNhbGVuZGFyPSotKi0qIDAzOjMwClJhbmRvbWl6ZWREZWxheVNlYz0wCg==' | base64 -d | tee /etc/systemd/system/apt-daily-upgrade.timer.d/coolify.conf > /dev/null",
+                "echo 'W1NlcnZpY2VdCkV4ZWNTdGFydFByZT0tL3Vzci9iaW4vYXB0LWdldCAtcXEgdXBkYXRlCg==' | base64 -d | tee /etc/systemd/system/apt-daily-upgrade.service.d/coolify.conf > /dev/null",
+                "chmod 644 /etc/apt/apt.conf.d/52coolify-unattended-upgrades /etc/systemd/system/apt-daily-upgrade.timer.d/coolify.conf /etc/systemd/system/apt-daily-upgrade.service.d/coolify.conf",
+                "systemctl daemon-reload",
+                "systemctl enable --now apt-daily.timer apt-daily-upgrade.timer"
+            ],
+            "disable": [
+                "rm -f /etc/apt/apt.conf.d/52coolify-unattended-upgrades /etc/systemd/system/apt-daily-upgrade.timer.d/coolify.conf /etc/systemd/system/apt-daily-upgrade.service.d/coolify.conf",
+                "systemctl daemon-reload"
+            ]
+        },
+        "dnf": {
+            "enable": [
+                "dnf install -y dnf-automatic",
+                "sh -c 'set -e; f=/etc/dnf/automatic.conf; touch $f; sed -i -E \"/^[[:space:]]*(upgrade_type|apply_updates)[[:space:]]*=/d\" $f; grep -q \"^\\[commands\\]\" $f || printf \"\\n[commands]\\n\" >> $f; sed -i -e \"/^\\[commands\\]/a upgrade_type = security\" -e \"/^\\[commands\\]/a apply_updates = yes\" $f; chmod 644 $f'",
+                "sh -c 'set -e; t=dnf-automatic.timer; if [ -e /usr/lib/systemd/system/dnf5-automatic.timer ]; then t=dnf5-automatic.timer; fi; mkdir -p /etc/systemd/system/$t.d; echo W1RpbWVyXQpPbkNhbGVuZGFyPQpPbkNhbGVuZGFyPSotKi0qIDAzOjMwClJhbmRvbWl6ZWREZWxheVNlYz0wCg== | base64 -d > /etc/systemd/system/$t.d/coolify.conf; chmod 644 /etc/systemd/system/$t.d/coolify.conf; systemctl daemon-reload; systemctl enable --now $t'"
+            ],
+            "disable": [
+                "sh -c 'set -e; t=dnf-automatic.timer; if [ -e /usr/lib/systemd/system/dnf5-automatic.timer ]; then t=dnf5-automatic.timer; fi; if [ -e /usr/lib/systemd/system/$t ]; then systemctl disable --now $t; fi; rm -f /etc/systemd/system/$t.d/coolify.conf; systemctl daemon-reload'"
+            ]
+        }
+    },
+    "configured_check": {
+        "apt": "sh -c 'if command -v unattended-upgrade >/dev/null 2>&1 && echo Ly8gTWFuYWdlZCBieSBDb29saWZ5OiBpbnN0YWxsIHNlY3VyaXR5IHVwZGF0ZXMgb25seS4KQVBUOjpQZXJpb2RpYzo6VXBkYXRlLVBhY2thZ2UtTGlzdHMgIjEiOwpBUFQ6OlBlcmlvZGljOjpVbmF0dGVuZGVkLVVwZ3JhZGUgIjEiOwojY2xlYXIgVW5hdHRlbmRlZC1VcGdyYWRlOjpBbGxvd2VkLU9yaWdpbnM7CiNjbGVhciBVbmF0dGVuZGVkLVVwZ3JhZGU6Ok9yaWdpbnMtUGF0dGVybjsKVW5hdHRlbmRlZC1VcGdyYWRlOjpPcmlnaW5zLVBhdHRlcm4gewogICAgIm9yaWdpbj1EZWJpYW4sY29kZW5hbWU9JHtkaXN0cm9fY29kZW5hbWV9LXNlY3VyaXR5LGxhYmVsPURlYmlhbi1TZWN1cml0eSI7CiAgICAib3JpZ2luPURlYmlhbixjb2RlbmFtZT0ke2Rpc3Ryb19jb2RlbmFtZX0sbGFiZWw9RGViaWFuLVNlY3VyaXR5IjsKICAgICJvcmlnaW49VWJ1bnR1LGFyY2hpdmU9JHtkaXN0cm9fY29kZW5hbWV9LXNlY3VyaXR5IjsKICAgICJvcmlnaW49VWJ1bnR1RVNNQXBwcyxhcmNoaXZlPSR7ZGlzdHJvX2NvZGVuYW1lfS1hcHBzLXNlY3VyaXR5IjsKICAgICJvcmlnaW49VWJ1bnR1RVNNLGFyY2hpdmU9JHtkaXN0cm9fY29kZW5hbWV9LWluZnJhLXNlY3VyaXR5IjsKfTsK | base64 -d | cmp -s - /etc/apt/apt.conf.d/52coolify-unattended-upgrades && echo W1RpbWVyXQpPbkNhbGVuZGFyPQpPbkNhbGVuZGFyPSotKi0qIDAzOjMwClJhbmRvbWl6ZWREZWxheVNlYz0wCg== | base64 -d | cmp -s - /etc/systemd/system/apt-daily-upgrade.timer.d/coolify.conf && echo W1NlcnZpY2VdCkV4ZWNTdGFydFByZT0tL3Vzci9iaW4vYXB0LWdldCAtcXEgdXBkYXRlCg== | base64 -d | cmp -s - /etc/systemd/system/apt-daily-upgrade.service.d/coolify.conf && systemctl is-enabled --quiet apt-daily.timer && systemctl is-enabled --quiet apt-daily-upgrade.timer; then echo CONFIGURED=yes; else echo CONFIGURED=no; fi'",
+        "dnf": "sh -c 't=dnf-automatic.timer; if [ -e /usr/lib/systemd/system/dnf5-automatic.timer ]; then t=dnf5-automatic.timer; fi; if grep -qx \"upgrade_type = security\" /etc/dnf/automatic.conf 2>/dev/null && grep -qx \"apply_updates = yes\" /etc/dnf/automatic.conf && echo W1RpbWVyXQpPbkNhbGVuZGFyPQpPbkNhbGVuZGFyPSotKi0qIDAzOjMwClJhbmRvbWl6ZWREZWxheVNlYz0wCg== | base64 -d | cmp -s - /etc/systemd/system/$t.d/coolify.conf && systemctl is-enabled --quiet $t; then echo CONFIGURED=yes; else echo CONFIGURED=no; fi'"
+    },
+    "support": {
+        "apt": true,
+        "dnf": true
+    },
+    "apt_config": "// Managed by Coolify: install security updates only.\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n#clear Unattended-Upgrade::Allowed-Origins;\n#clear Unattended-Upgrade::Origins-Pattern;\nUnattended-Upgrade::Origins-Pattern {\n    \"origin=Debian,codename=${distro_codename}-security,label=Debian-Security\";\n    \"origin=Debian,codename=${distro_codename},label=Debian-Security\";\n    \"origin=Ubuntu,archive=${distro_codename}-security\";\n    \"origin=UbuntuESMApps,archive=${distro_codename}-apps-security\";\n    \"origin=UbuntuESM,archive=${distro_codename}-infra-security\";\n};\n",
+    "timer_drop_in": "[Timer]\nOnCalendar=\nOnCalendar=*-*-* 03:30\nRandomizedDelaySec=0\n",
+    "service_drop_in": "[Service]\nExecStartPre=-/usr/bin/apt-get -qq update\n",
+    "timer_pattern_valid": true,
+    "timer_pattern_invalid": false
+}

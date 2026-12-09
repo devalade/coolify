@@ -1,0 +1,42 @@
+# Start the Sentinel container: remove the old container, write the env file
+# with a fixed mode, and run the container with the metrics and push settings.
+operation: server.sentinel-start
+now: '2026-01-01T00:00:00Z'
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  settings:
+    is_sentinel_enabled: true
+    is_metrics_enabled: true
+    sentinel_metrics_refresh_rate_seconds: 30
+    sentinel_metrics_history_days: 7
+    sentinel_push_interval_seconds: 60
+    is_sentinel_debug_enabled: false
+    sentinel_token: golden-sentinel-token
+    sentinel_custom_url: 'https://coolify.example.com'
+instance: { id: '', url: 'http://localhost' }
+sentinel: { latest_version: '1.1.5', restart: false }
+variants:
+  restart:
+    sentinel: { restart: true }
+  traffic:
+    server:
+      settings:
+        is_traffic_analytics_enabled: true
+        traffic_topn: 50
+        traffic_sample_threshold: 0
+        traffic_retention_1h_days: 30
+        traffic_retention_1d_days: 395
+        is_geoip_enabled: false
+        geoip_refresh_days: 30
+        traffic_ip_mode: full
+  traffic-geoip:
+    server:
+      settings:
+        is_traffic_analytics_enabled: true
+        is_geoip_enabled: true
+        geoip_maxmind_license_key: golden-maxmind-key
+        traffic_ip_mode: anonymized
