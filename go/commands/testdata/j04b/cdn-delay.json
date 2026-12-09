@@ -1,0 +1,269 @@
+{
+    "formula": "window = max(1, min(intervalSeconds(cron), 3600)); delay = crc32('cdn-delay:'.instanceId) % window",
+    "cases": [
+        {
+            "cron": "* * * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 60,
+            "delay_seconds": 16
+        },
+        {
+            "cron": "* * * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 60,
+            "delay_seconds": 47
+        },
+        {
+            "cron": "* * * * *",
+            "instance_id": "",
+            "window_seconds": 60,
+            "delay_seconds": 36
+        },
+        {
+            "cron": "* * * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 60,
+            "delay_seconds": 39
+        },
+        {
+            "cron": "*/5 * * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 300,
+            "delay_seconds": 136
+        },
+        {
+            "cron": "*/5 * * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 300,
+            "delay_seconds": 167
+        },
+        {
+            "cron": "*/5 * * * *",
+            "instance_id": "",
+            "window_seconds": 300,
+            "delay_seconds": 96
+        },
+        {
+            "cron": "*/5 * * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 300,
+            "delay_seconds": 279
+        },
+        {
+            "cron": "*/15 * * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 900,
+            "delay_seconds": 736
+        },
+        {
+            "cron": "*/15 * * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 900,
+            "delay_seconds": 467
+        },
+        {
+            "cron": "*/15 * * * *",
+            "instance_id": "",
+            "window_seconds": 900,
+            "delay_seconds": 396
+        },
+        {
+            "cron": "*/15 * * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 900,
+            "delay_seconds": 279
+        },
+        {
+            "cron": "*/30 * * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 1800,
+            "delay_seconds": 1636
+        },
+        {
+            "cron": "*/30 * * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 1800,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "*/30 * * * *",
+            "instance_id": "",
+            "window_seconds": 1800,
+            "delay_seconds": 1296
+        },
+        {
+            "cron": "*/30 * * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 1800,
+            "delay_seconds": 279
+        },
+        {
+            "cron": "0 * * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "0 * * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "0 * * * *",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "0 * * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        },
+        {
+            "cron": "0 3 * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "0 3 * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "0 3 * * *",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "0 3 * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        },
+        {
+            "cron": "0 1,13 * * *",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "0 1,13 * * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "0 1,13 * * *",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "0 1,13 * * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        },
+        {
+            "cron": "17 3 * * 1-5",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "17 3 * * 1-5",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "17 3 * * 1-5",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "17 3 * * 1-5",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        },
+        {
+            "cron": "0 3 * * MON-FRI",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "0 3 * * MON-FRI",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "0 3 * * MON-FRI",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "0 3 * * MON-FRI",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        },
+        {
+            "cron": "0 0 1 * *",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "0 0 1 * *",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "0 0 1 * *",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "0 0 1 * *",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        },
+        {
+            "cron": "not a cron",
+            "instance_id": "instance-a",
+            "window_seconds": 3600,
+            "delay_seconds": 3436
+        },
+        {
+            "cron": "not a cron",
+            "instance_id": "7c1f3b2e-8e4d-4f6a-9b0c-1d2e3f4a5b6c",
+            "window_seconds": 3600,
+            "delay_seconds": 1367
+        },
+        {
+            "cron": "not a cron",
+            "instance_id": "",
+            "window_seconds": 3600,
+            "delay_seconds": 3096
+        },
+        {
+            "cron": "not a cron",
+            "instance_id": "base64:ZXhhbXBsZS1hcHAta2V5",
+            "window_seconds": 3600,
+            "delay_seconds": 2079
+        }
+    ]
+}
