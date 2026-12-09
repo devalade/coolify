@@ -1,0 +1,13 @@
+operation: volume.clone
+calls:
+  - via: batch
+    host: gamma
+    script: "docker volume inspect 'app-data' 2>/dev/null || echo '[]'"
+  - via: batch
+    host: gamma
+    script: |-
+      sh -c 'docker volume create --opt '\''device=/srv/nfs'\'' --opt '\''o=addr=10.0.0.9'\'' --opt '\''type=nfs'\'' --label '\''com.docker.compose.project=e19app0000000000000003'\'' --label '\''com.docker.compose.volume=app-data-copy'\'' '\''app-data-copy'\'''
+      docker run --rm -v 'app-data':/source -v 'app-data-copy':/target alpine sh -c 'cp -a /source/. /target/'
+files: []
+http: []
+error: null

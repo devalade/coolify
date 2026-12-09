@@ -1,0 +1,30 @@
+# A schedule that has produced no execution within its missing-backup window
+# notifies the team once. A recent execution keeps it quiet.
+operation: volume.missing-backups
+now: '2026-01-03T04:05:06Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 505, name: Golden Team }
+server: { uuid: e19srv0000000000000005, name: epsilon, ip: 10.0.0.9, user: root, port: 22, proxy: NONE }
+project: { uuid: e19prj0000000000000005, name: golden, environment: production }
+application: { uuid: e19app0000000000000005, name: app }
+storage: { kind: volume, uuid: e19vol0000000000000041, name: app-data, mount_path: /var/lib/app }
+backup:
+  id: 7401
+  uuid: e19bkp0000000000000041
+  enabled: true
+  missing_backup_notification_days: 3
+  created_at: '2025-12-01T00:00:00Z'
+server_replies:
+  - { match: 'echo NOK', stdout: "OK" }
+  - { match: 'i=0', stdout: "1:directory\n" }
+variants:
+  recent:
+    backup:
+      prior_executions:
+        - id: 7402
+          uuid: e19exe0000000000007402
+          filename: /data/coolify/backups/volumes/golden-team-505/e19vol0000000000000041/volume-app-data-1767326700.tar.gz
+          created_at: '2026-01-02T04:05:06Z'
+  disabled:
+    backup:
+      enabled: false

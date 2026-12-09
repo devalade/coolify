@@ -19,4 +19,9 @@ var All = []any{
 	ServerLimitCheck{},
 	ServerManager{},
 	ServerCheck{},
+	VolumeBackup{},
+	VolumeBackupRecovery{},
+	VolumeClone{},
+	HostPathClone{},
+	CheckMissingVolumeBackups{},
 }

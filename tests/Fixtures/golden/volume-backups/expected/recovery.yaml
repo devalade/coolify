@@ -1,0 +1,11 @@
+operation: volume.recovery
+calls:
+  - via: batch
+    host: beta
+    script: "cat '/tmp/coolify-volume-backup-e19exe0000000000007101.stopped' 2>/dev/null || true"
+  - via: batch
+    host: beta
+    script: "sh -c 'status=0; : > '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped.remaining'\\''; if [ -f '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped'\\'' ]; then while IFS= read -r container; do [ -z \"$container\" ] && continue; running=$(docker inspect --format '\\''{{.State.Running}}'\\'' \"$container\" 2>&1) || { case \"$running\" in *\"o such object\"*|*\"o such container\"*) continue ;; esac; echo \"$container\" >> '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped.remaining'\\''; status=1; continue; }; if [ \"$running\" != true ] && ! docker start \"$container\" >/dev/null; then echo \"$container\" >> '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped.remaining'\\''; status=1; fi; done < '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped'\\''; fi; if [ -s '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped.remaining'\\'' ]; then mv '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped.remaining'\\'' '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped'\\''; else rm -f '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped'\\'' '\\''/tmp/coolify-volume-backup-e19exe0000000000007101.stopped.remaining'\\''; fi; exit $status'"
+files: []
+http: []
+error: null

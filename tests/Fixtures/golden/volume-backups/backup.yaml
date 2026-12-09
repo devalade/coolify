@@ -1,0 +1,56 @@
+# Archive a named Docker volume of an application that runs on one server.
+# One fixture per storage kind and per branch of VolumeBackupJob::handle().
+operation: volume.backup
+now: '2026-01-03T04:05:06Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 501, name: Golden Team }
+server: { uuid: e19srv0000000000000001, name: alpha, ip: 10.0.0.5, user: root, port: 22, proxy: NONE }
+project: { uuid: e19prj0000000000000001, name: golden, environment: production }
+application: { uuid: e19app0000000000000001, name: app }
+storage: { kind: volume, uuid: e19vol0000000000000001, name: app-data, mount_path: /var/lib/app }
+backup:
+  id: 7001
+  uuid: e19bkp0000000000000001
+  frequency: '0 0 * * *'
+  timeout: 3600
+  enabled: true
+  save_s3: false
+  disable_local_backup: false
+  stop_during_backup: false
+  retention: { amount_local: 0, days_local: 0, max_local: 0 }
+server_replies:
+  - { match: 'echo NOK', stdout: "OK" }
+  - { match: 'i=0', stdout: "1:directory\n" }
+  - { match: 'du -b', stdout: "1048576\n" }
+variants:
+  host-path:
+    storage: { kind: host-path, uuid: e19vol0000000000000002, name: app-host-data, mount_path: /var/lib/app, host_path: /srv/app-data }
+    backup: { id: 7002, uuid: e19bkp0000000000000002 }
+  directory:
+    storage: { kind: directory, uuid: e19vol0000000000000003, fs_path: './storage', mount_path: /var/www/html/data }
+    backup: { id: 7003, uuid: e19bkp0000000000000003 }
+  stopped:
+    storage: { kind: volume, uuid: e19vol0000000000000004, name: app-data, mount_path: /var/lib/app }
+    backup: { id: 7004, uuid: e19bkp0000000000000004, stop_during_backup: true }
+    server_replies:
+      - { match: 'echo NOK', stdout: "OK" }
+      - { match: 'docker ps -q', stdout: "abc123def456\n" }
+      - { match: 'du -b', stdout: "1048576\n" }
+  empty:
+    storage: { kind: volume, uuid: e19vol0000000000000005, name: app-data, mount_path: /var/lib/app }
+    backup: { id: 7005, uuid: e19bkp0000000000000005 }
+    server_replies:
+      - { match: 'echo NOK', stdout: "OK" }
+      - { match: 'du -b', stdout: "0\n" }
+  retention:
+    storage: { kind: volume, uuid: e19vol0000000000000006, name: app-data, mount_path: /var/lib/app }
+    backup:
+      id: 7006
+      uuid: e19bkp0000000000000006
+      retention: { amount_local: 1, days_local: 0, max_local: 0 }
+      prior_executions:
+        - { id: 9001, uuid: e19exe0000000000009001, filename: /data/coolify/backups/volumes/golden-team-501/e19vol0000000000000006/volume-app-data-1767326700.tar.gz, created_at: '2026-01-02T04:05:06Z', size: 2048 }
+        - { id: 9002, uuid: e19exe0000000000009002, filename: /data/coolify/backups/volumes/golden-team-501/e19vol0000000000000006/volume-app-data-1767240300.tar.gz, created_at: '2026-01-01T04:05:06Z', size: 4096 }
+    server_replies:
+      - { match: 'echo NOK', stdout: "OK" }
+      - { match: 'du -b', stdout: "1048576\n" }

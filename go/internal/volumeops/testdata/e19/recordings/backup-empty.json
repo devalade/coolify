@@ -1,0 +1,51 @@
+{
+    "operation": "volume.backup",
+    "calls": [
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "docker volume inspect 'app-data' >/dev/null\nmkdir -p '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000005'\ndocker run --rm --name 'volume-backup-<cuid:1>' -v 'app-data:/volume:ro' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sh -c 'compressor=$(if command -v pigz >/dev/null 2>&1; then printf '\\''pigz -3 -p %s'\\'' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf '\\''gzip -3'\\''; fi); { tar -I \"$compressor\" -cf - -C /volume . || { status=$?; [ $status -eq 1 ] || exit $status; }; }' > '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000005/volume-app-data-1767413106.tar.gz'"
+        },
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "du -b '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000005/volume-app-data-1767413106.tar.gz' | cut -f1"
+        },
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "rm -f '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000005/volume-app-data-1767413106.tar.gz'"
+        },
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "[ -d '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000005' ] && [ -z \"$(ls -A '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000005')\" ] && echo 'empty' || echo 'not empty'"
+        }
+    ],
+    "files": {},
+    "http": [],
+    "error": "RuntimeException: The storage backup archive is empty or was not created.",
+    "result": null,
+    "state": {
+        "retention_local_deleted": [
+            1
+        ],
+        "remaining_executions": [
+            1
+        ],
+        "target_type": "Volume",
+        "target_name": "app-data",
+        "source_path": "app-data",
+        "status": "failed",
+        "message": "The storage backup archive is empty or was not created.",
+        "size": 0,
+        "filename": null,
+        "local_storage_deleted": true,
+        "s3_cleanup_pending": false,
+        "stop_recovery_pending": false,
+        "stop_container_ids": null,
+        "recovery_error": null,
+        "recovery_needs_attention": false,
+        "finished_at": "2026-01-03T04:05:06Z"
+    }
+}

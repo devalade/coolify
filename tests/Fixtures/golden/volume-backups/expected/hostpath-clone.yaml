@@ -1,0 +1,11 @@
+operation: volume.hostpath-clone
+calls:
+  - via: batch
+    host: delta
+    script: |-
+      mkdir -p '/srv'
+      mkdir -p '/srv/app-copy'
+      docker run --rm -v '/srv/app':/source:ro -v '/srv/app-copy':/target alpine sh -c 'cp -a /source/. /target/'
+files: []
+http: []
+error: null
