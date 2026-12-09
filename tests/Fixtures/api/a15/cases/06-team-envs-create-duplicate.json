@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 6,
+    "name": "team-envs-create-duplicate",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"TEAM_VAR\",\"value\":\"another\"}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Environment variable already exists. Use PATCH request to update it."
+        },
+        "body_format": "json"
+    }
+}

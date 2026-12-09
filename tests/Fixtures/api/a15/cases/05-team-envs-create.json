@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 5,
+    "name": "team-envs-create",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"TEAM_NEW\",\"value\":\"new-value\",\"is_literal\":true,\"is_multiline\":true,\"comment\":\"created by api\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 1006
+        },
+        "body_format": "json"
+    }
+}

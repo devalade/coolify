@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 34,
+    "name": "server-envs-create",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a15-server-100/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"SERVER_NEW\",\"value\":\"server-new\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 1009
+        },
+        "body_format": "json"
+    }
+}

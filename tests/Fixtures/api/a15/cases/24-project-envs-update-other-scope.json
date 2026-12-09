@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 24,
+    "name": "project-envs-update-other-scope",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/projects/a15-project-100/envs/1005",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"value\":\"cross-team\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment variable not found."
+        },
+        "body_format": "json"
+    }
+}

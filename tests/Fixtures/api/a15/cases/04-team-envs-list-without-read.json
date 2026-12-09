@@ -1,0 +1,22 @@
+{
+    "area": "a15",
+    "sequence": 4,
+    "name": "team-envs-list-without-read",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 102|a15-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "area": "a15",
+    "sequence": 3,
+    "name": "team-envs-list-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

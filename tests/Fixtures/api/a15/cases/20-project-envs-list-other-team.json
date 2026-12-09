@@ -1,0 +1,22 @@
+{
+    "area": "a15",
+    "sequence": 20,
+    "name": "project-envs-list-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a15-project-200/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 100|a15-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Project not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 15,
+    "name": "team-envs-update-missing",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/team/envs/999999",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"value\":\"x\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment variable not found."
+        },
+        "body_format": "json"
+    }
+}

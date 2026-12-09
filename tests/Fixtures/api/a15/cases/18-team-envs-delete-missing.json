@@ -1,0 +1,22 @@
+{
+    "area": "a15",
+    "sequence": 18,
+    "name": "team-envs-delete-missing",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/team/envs/999999",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 102|a15-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment variable not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a15",
+    "sequence": 31,
+    "name": "environment-envs-delete",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/projects/a15-project-100/environments/production/envs/1003",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 102|a15-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Environment variable deleted."
+        },
+        "body_format": "json"
+    }
+}

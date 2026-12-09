@@ -1,0 +1,28 @@
+{
+    "area": "a15",
+    "sequence": 22,
+    "name": "project-envs-create-missing-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a15-project-100/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"value\":\"no-key\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "key": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
