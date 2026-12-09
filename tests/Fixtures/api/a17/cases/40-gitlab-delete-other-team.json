@@ -1,0 +1,22 @@
+{
+    "area": "a17",
+    "sequence": 40,
+    "name": "gitlab-delete-other-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/gitlab-apps/202",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 8|a17-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "GitLab app not found."
+        },
+        "body_format": "json"
+    }
+}

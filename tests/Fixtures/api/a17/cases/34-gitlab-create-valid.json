@@ -1,0 +1,48 @@
+{
+    "area": "a17",
+    "sequence": 34,
+    "name": "gitlab-create-valid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/gitlab-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a17-root-secret-0000000000000000000000"
+        },
+        "body": "{\"name\":\"Created GitLab App\",\"html_url\":\"http://127.0.0.1:18017/\",\"group_name\":\"JaneGroup\",\"client_id\":\"a17-created-client\",\"client_secret\":\"a17-created-client-secret\",\"webhook_token\":\"a17-created-webhook-token\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 204,
+            "uuid": "h27dy64hujpsmba77decfuax",
+            "name": "Created GitLab App",
+            "access_token": null,
+            "api_url": "http://127.0.0.1:18017/api/v4",
+            "app_id": null,
+            "client_id": "a17-created-client",
+            "client_secret": "a17-created-client-secret",
+            "custom_port": 22,
+            "custom_user": "git",
+            "deploy_key_id": null,
+            "expires_at": null,
+            "group_name": "JaneGroup",
+            "html_url": "http://127.0.0.1:18017",
+            "is_public": false,
+            "is_system_wide": false,
+            "oauth_id": null,
+            "organization": null,
+            "private_key_id": null,
+            "public_key": null,
+            "redirect_uri": null,
+            "refresh_token": null,
+            "team_id": 10,
+            "webhook_token": "a17-created-webhook-token",
+            "created_at": "2026-12-08T20:30:13.000000Z",
+            "updated_at": "2026-12-08T20:30:13.000000Z"
+        },
+        "body_format": "json"
+    }
+}

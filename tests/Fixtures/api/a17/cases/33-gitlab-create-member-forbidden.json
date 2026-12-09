@@ -1,0 +1,24 @@
+{
+    "area": "a17",
+    "sequence": 33,
+    "name": "gitlab-create-member-forbidden",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/gitlab-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 6|a17-member-secret-00000000000000000000"
+        },
+        "body": "{\"name\":\"Member GitLab App\",\"html_url\":\"http://127.0.0.1:18017\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

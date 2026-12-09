@@ -1,0 +1,22 @@
+{
+    "area": "a17",
+    "sequence": 42,
+    "name": "gitlab-delete-valid",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/gitlab-apps/203",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 8|a17-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "GitLab app deleted successfully"
+        },
+        "body_format": "json"
+    }
+}

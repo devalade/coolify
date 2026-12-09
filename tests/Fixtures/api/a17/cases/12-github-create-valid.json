@@ -1,0 +1,40 @@
+{
+    "area": "a17",
+    "sequence": 12,
+    "name": "github-create-valid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"name\":\"Created GitHub App\",\"organization\":\"JaneOrg\",\"html_url\":\"http://127.0.0.1:18017\",\"app_id\":3001,\"installation_id\":4001,\"client_id\":\"Iv1.created\",\"client_secret\":\"created-client-secret\",\"webhook_secret\":\"created-webhook-secret\",\"private_key_uuid\":\"a17-private-key-second\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "name": "Created GitHub App",
+            "organization": "JaneOrg",
+            "api_url": "http://127.0.0.1:18017/api/v3",
+            "html_url": "http://127.0.0.1:18017",
+            "custom_user": "git",
+            "custom_port": 22,
+            "app_id": 3001,
+            "installation_id": 4001,
+            "client_id": "Iv1.created",
+            "private_key_id": 2,
+            "is_public": false,
+            "team_id": "10",
+            "is_system_wide": false,
+            "uuid": "tud91spd33irxhe0lkjkvuuf",
+            "updated_at": "2026-12-08T20:30:12.000000Z",
+            "created_at": "2026-12-08T20:30:12.000000Z",
+            "id": 104,
+            "type": "github"
+        },
+        "body_format": "json"
+    }
+}

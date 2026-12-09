@@ -1,0 +1,65 @@
+{
+    "area": "a17",
+    "sequence": 45,
+    "name": "gitea-list-other-team-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/gitea-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a17-other-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 301,
+                "uuid": "a17-gitea-app-system",
+                "name": "System Gitea App",
+                "api_url": "http://127.0.0.1:18017/api/v1",
+                "client_id": "a17-gitea-client",
+                "custom_port": 22,
+                "custom_user": "git",
+                "expires_at": null,
+                "html_url": "http://127.0.0.1:18017",
+                "is_public": false,
+                "is_system_wide": true,
+                "organization": "JaneOrg",
+                "private_key_id": null,
+                "redirect_uri": null,
+                "team_id": 0,
+                "created_at": "2026-12-08T20:30:12.000000Z",
+                "updated_at": "2026-12-08T20:30:12.000000Z",
+                "is_connected": true
+            },
+            {
+                "id": 302,
+                "uuid": "a17-gitea-app-other",
+                "name": "Other Team Gitea App",
+                "access_token": "a17-gitea-access-302",
+                "api_url": "http://127.0.0.1:18017/api/v1",
+                "client_id": "a17-gitea-client",
+                "client_secret": "a17-gitea-client-secret",
+                "custom_port": 22,
+                "custom_user": "git",
+                "expires_at": null,
+                "html_url": "http://127.0.0.1:18017",
+                "is_public": false,
+                "is_system_wide": false,
+                "organization": "JaneOrg",
+                "private_key_id": null,
+                "redirect_uri": null,
+                "refresh_token": "a17-gitea-refresh-302",
+                "team_id": 11,
+                "webhook_secret": "a17-gitea-webhook-secret",
+                "created_at": "2026-12-08T20:30:12.000000Z",
+                "updated_at": "2026-12-08T20:30:12.000000Z",
+                "is_connected": true
+            }
+        ],
+        "body_format": "json"
+    }
+}

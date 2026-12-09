@@ -1,0 +1,24 @@
+{
+    "area": "a17",
+    "sequence": 9,
+    "name": "github-create-member-forbidden",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 6|a17-member-secret-00000000000000000000"
+        },
+        "body": "{\"name\":\"Member App\",\"html_url\":\"http://127.0.0.1:18017\",\"app_id\":3000,\"installation_id\":4000,\"client_id\":\"Iv1.member\",\"client_secret\":\"member-secret\",\"webhook_secret\":\"member-webhook\",\"private_key_uuid\":\"a17-private-key-first\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

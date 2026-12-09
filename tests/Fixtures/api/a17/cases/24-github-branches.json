@@ -1,0 +1,35 @@
+{
+    "area": "a17",
+    "sequence": 24,
+    "name": "github-branches",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/github-apps/100/repositories/Jane/alpha/branches",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a17-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "branches": [
+                {
+                    "name": "main",
+                    "commit": {
+                        "sha": "a17main"
+                    }
+                },
+                {
+                    "name": "develop",
+                    "commit": {
+                        "sha": "a17develop"
+                    }
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

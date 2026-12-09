@@ -1,0 +1,23 @@
+{
+    "area": "a17",
+    "sequence": 38,
+    "name": "gitlab-update-other-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/gitlab-apps/202",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"name\":\"Stolen\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "GitLab app not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a17",
+    "sequence": 19,
+    "name": "github-delete-in-use",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/github-apps/100",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 8|a17-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "This GitHub app is being used by 1 application(s). Please delete all applications first."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a17",
+    "sequence": 18,
+    "name": "github-delete-other-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/github-apps/103",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 8|a17-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "GitHub app not found."
+        },
+        "body_format": "json"
+    }
+}

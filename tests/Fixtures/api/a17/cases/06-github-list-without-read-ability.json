@@ -1,0 +1,22 @@
+{
+    "area": "a17",
+    "sequence": 6,
+    "name": "github-list-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a17-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

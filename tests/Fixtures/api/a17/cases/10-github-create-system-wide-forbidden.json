@@ -1,0 +1,24 @@
+{
+    "area": "a17",
+    "sequence": 10,
+    "name": "github-create-system-wide-forbidden",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"name\":\"System Wide App\",\"html_url\":\"http://127.0.0.1:18017\",\"app_id\":3000,\"installation_id\":4000,\"client_id\":\"Iv1.system\",\"client_secret\":\"system-secret\",\"webhook_secret\":\"system-webhook\",\"private_key_uuid\":\"a17-private-key-first\",\"is_system_wide\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}
