@@ -68,6 +68,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	// Instance email settings (A-16).
 	v1.Get("/settings/email", instanceemail.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
 	v1.Patch("/settings/email", instanceemail.Update).Middleware(middleware.APIAbility{Abilities: []string{"write:sensitive"}})
+	a07Applications(v1)
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

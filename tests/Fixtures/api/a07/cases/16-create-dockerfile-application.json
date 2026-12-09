@@ -1,0 +1,24 @@
+{
+    "area": "a07",
+    "sequence": 16,
+    "name": "create-dockerfile-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/dockerfile",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a07-project\",\"environment_name\":\"production\",\"server_uuid\":\"a07-server\",\"dockerfile\":\"RlJPTSBuZ2lueDphbHBpbmUK\",\"name\":\"Dockerfile Demo\",\"autogenerate_domain\":false,\"is_container_label_readonly_enabled\":false}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "dcye43ihff8grrrmo2s1p0gi",
+            "domains": null
+        },
+        "body_format": "json"
+    }
+}

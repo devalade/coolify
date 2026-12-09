@@ -1,0 +1,28 @@
+{
+    "area": "a07",
+    "sequence": 13,
+    "name": "create-public-application-missing-git-repository",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/public",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a07-project\",\"environment_name\":\"production\",\"server_uuid\":\"a07-server\",\"git_branch\":\"main\",\"build_pack\":\"railpack\",\"ports_exposes\":\"3000\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "git_repository": [
+                    "The git repository field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

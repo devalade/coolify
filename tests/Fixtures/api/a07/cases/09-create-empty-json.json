@@ -1,0 +1,24 @@
+{
+    "area": "a07",
+    "sequence": 9,
+    "name": "create-empty-json",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/public",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Empty JSON."
+        },
+        "body_format": "json"
+    }
+}

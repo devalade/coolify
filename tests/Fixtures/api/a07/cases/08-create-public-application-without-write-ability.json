@@ -1,0 +1,23 @@
+{
+    "area": "a07",
+    "sequence": 8,
+    "name": "create-public-application-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/public",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a07-read-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a07-project\",\"environment_name\":\"production\",\"server_uuid\":\"a07-server\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

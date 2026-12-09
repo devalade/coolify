@@ -1,0 +1,6 @@
+{
+  "keys": ["config_hash"],
+  "patterns": [
+    { "pattern": "^[0-9a-z]{24}$", "replacement": "<uuid>" }
+  ]
+}
