@@ -517,7 +517,7 @@ func TestU002TeamRequirementHoldsUntilTheMemberConfiguresTwoFactor(t *testing.T)
 	// The page shows the recovery codes once, then sends the member home.
 	client.Get("/two-factor-required").AssertRedirect("/")
 
-	client.Get("/").AssertOK().AssertInertia("Welcome")
+	client.Get("/").AssertOK().AssertInertia("Dashboard")
 }
 
 // TestU002MemberCanSwitchToATeamWithoutTheRequirement covers the escape hatch
@@ -547,7 +547,7 @@ func TestU002MemberCanSwitchToATeamWithoutTheRequirement(t *testing.T) {
 		t.Errorf("current_team_id = %v, want 1", updated.CurrentTeamID)
 	}
 
-	client.Get("/").AssertOK().AssertInertia("Welcome")
+	client.Get("/").AssertOK().AssertInertia("Dashboard")
 }
 
 // TestU002SetupEndpointsAnswerTheAccount covers the JSON endpoints Fortify

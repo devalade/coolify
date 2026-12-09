@@ -15,6 +15,7 @@ import (
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
+	"app/handlers/appshell"
 	"app/internal/phpsession"
 	"app/jobs"
 	"app/listeners"
@@ -93,9 +94,16 @@ func Options() laravel.Options {
 }
 
 func share(r *web.Request) (inertia.Props, error) {
-	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"status": r.Session().Get("status"),
-		"error":  r.Session().Get("error"),
-	}, nil
+	props, err := appshell.U00Share(r)
+	if err != nil {
+		return nil, err
+	}
+	if props == nil {
+		props = inertia.Props{}
+	}
+	props["name"] = config.From(r).App.Name
+	props["status"] = r.Session().Get("status")
+	props["error"] = r.Session().Get("error")
+
+	return props, nil
 }
