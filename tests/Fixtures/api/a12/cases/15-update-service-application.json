@@ -1,0 +1,55 @@
+{
+    "area": "a12",
+    "sequence": 15,
+    "name": "update-service-application",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12-service/applications/a12-app-web",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"human_name\":\"Frontend\",\"description\":\"Updated through the API.\",\"exclude_from_status\":true}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a12-app-web",
+            "description": "Updated through the API.",
+            "name": "web",
+            "deleted_at": null,
+            "exclude_from_status": true,
+            "exposes": "80",
+            "fqdn": "https://web.example.com",
+            "human_name": "Frontend",
+            "image": "nginx:1.27-alpine",
+            "is_force_https_enabled": true,
+            "is_gzip_enabled": true,
+            "is_include_timestamps": false,
+            "is_log_drain_enabled": false,
+            "is_migrated": false,
+            "is_permanent_redirect_enabled": false,
+            "is_removed_from_compose": false,
+            "is_stripprefix_enabled": true,
+            "last_online_at": "2026-12-09 06:11:48",
+            "last_restart_at": null,
+            "last_restart_type": null,
+            "max_restart_count": 0,
+            "noindex_domains": null,
+            "ports": "80",
+            "redirect": "both",
+            "required_fqdn": false,
+            "restart_count": 0,
+            "restart_limit_reached": false,
+            "service_id": 100,
+            "status": "running:healthy",
+            "traefik_certificate_resolver": null,
+            "url": "https://web.example.com",
+            "created_at": "2026-12-09T06:11:48.000000Z",
+            "updated_at": "2026-12-09T06:11:48.000000Z"
+        },
+        "body_format": "json"
+    }
+}

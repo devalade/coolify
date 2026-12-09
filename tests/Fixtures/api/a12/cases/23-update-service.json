@@ -1,0 +1,26 @@
+{
+    "area": "a12",
+    "sequence": 23,
+    "name": "update-service",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Stack Alpha\",\"description\":\"Updated through the API.\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a12-service",
+            "domains": [
+                "https://web.example.com"
+            ]
+        },
+        "body_format": "json"
+    }
+}

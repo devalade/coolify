@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 31,
+    "name": "start-service-application-without-deploy-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a12-service/applications/a12-app-web/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12-write-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

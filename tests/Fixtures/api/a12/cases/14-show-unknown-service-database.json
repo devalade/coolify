@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 14,
+    "name": "show-unknown-service-database",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a12-service/databases/a12-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a12-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service database not found."
+        },
+        "body_format": "json"
+    }
+}

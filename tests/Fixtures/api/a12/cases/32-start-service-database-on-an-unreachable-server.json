@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 32,
+    "name": "start-service-database-on-an-unreachable-server",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a12-service/databases/a12-db-postgres/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a12-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server is not functional."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 33,
+    "name": "delete-service-delete-from-coolify-only-parameter",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/services/a12-service",
+        "query": "delete_from_coolify_only=1",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a12-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "The delete_from_coolify_only parameter is no longer supported. Nothing was deleted. Send the request without it: Coolify removes the service also when the server is not reachable."
+        },
+        "body_format": "json"
+    }
+}

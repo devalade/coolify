@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 7,
+    "name": "list-services-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a12-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}
