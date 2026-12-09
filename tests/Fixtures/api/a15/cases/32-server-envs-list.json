@@ -1,0 +1,54 @@
+{
+    "area": "a15",
+    "sequence": 32,
+    "name": "server-envs-list",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a15-server-100/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 100|a15-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 1,
+                "comment": null,
+                "is_literal": true,
+                "is_multiline": false,
+                "is_shown_once": false,
+                "key": "COOLIFY_SERVER_UUID",
+                "type": "server",
+                "created_at": "2026-12-09T11:30:10.000000Z",
+                "updated_at": "2026-12-09T11:30:10.000000Z"
+            },
+            {
+                "id": 2,
+                "comment": null,
+                "is_literal": true,
+                "is_multiline": false,
+                "is_shown_once": false,
+                "key": "COOLIFY_SERVER_NAME",
+                "type": "server",
+                "created_at": "2026-12-09T11:30:10.000000Z",
+                "updated_at": "2026-12-09T11:30:10.000000Z"
+            },
+            {
+                "id": 1004,
+                "comment": null,
+                "is_literal": false,
+                "is_multiline": false,
+                "is_shown_once": false,
+                "key": "SERVER_VAR",
+                "type": "server",
+                "created_at": "2026-12-09T11:30:11.000000Z",
+                "updated_at": "2026-12-09T11:30:11.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

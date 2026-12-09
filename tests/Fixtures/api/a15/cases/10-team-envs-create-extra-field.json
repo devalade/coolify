@@ -1,0 +1,28 @@
+{
+    "area": "a15",
+    "sequence": 10,
+    "name": "team-envs-create-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"EXTRA_FIELD_VAR\",\"value\":\"x\",\"unknown\":\"y\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "unknown": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

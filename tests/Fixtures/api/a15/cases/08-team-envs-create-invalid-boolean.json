@@ -1,0 +1,28 @@
+{
+    "area": "a15",
+    "sequence": 8,
+    "name": "team-envs-create-invalid-boolean",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"BAD_BOOLEAN_VAR\",\"is_literal\":\"yes\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_literal": [
+                    "The is literal field must be true or false."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 21,
+    "name": "project-envs-create",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a15-project-100/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"PROJECT_NEW\",\"value\":\"project-new\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 1007
+        },
+        "body_format": "json"
+    }
+}

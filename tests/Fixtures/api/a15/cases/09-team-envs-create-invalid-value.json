@@ -1,0 +1,28 @@
+{
+    "area": "a15",
+    "sequence": 9,
+    "name": "team-envs-create-invalid-value",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"BAD_VALUE_VAR\",\"value\":5}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "value": [
+                    "The value field must be a string."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

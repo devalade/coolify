@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 29,
+    "name": "environment-envs-create",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a15-project-100/environments/production/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"ENV_NEW\",\"value\":\"env-new\",\"comment\":\"env comment\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "id": 1008
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a15",
+    "sequence": 28,
+    "name": "environment-envs-list-unknown",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a15-project-100/environments/staging/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 100|a15-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment not found."
+        },
+        "body_format": "json"
+    }
+}

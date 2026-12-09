@@ -12,6 +12,8 @@ import (
 	"app/handlers/s3storages"
 	"app/handlers/servers"
 	"app/handlers/api/other"
+	"app/handlers/secretsources"
+	"app/handlers/sharedvariables"
 	"app/middleware"
 )
 
@@ -94,6 +96,39 @@ func API(route *routing.Router, cfg *config.Config) {
 
 	// Task A-10: the databases create and read endpoints.
 	apiA10Databases(v1)
+
+	// Shared environment variables (A-15): a team, a project, an environment,
+	// or a server owns a set of variables that its resources reference.
+	v1.Get("/team/envs", sharedvariables.TeamIndex).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/team/envs", sharedvariables.TeamStore).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Patch("/team/envs/{env_id}", sharedvariables.TeamUpdate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/team/envs/{env_id}", sharedvariables.TeamDestroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+
+	v1.Get("/projects/{uuid}/envs", sharedvariables.ProjectIndex).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/projects/{uuid}/envs", sharedvariables.ProjectStore).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Patch("/projects/{uuid}/envs/{env_id}", sharedvariables.ProjectUpdate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/projects/{uuid}/envs/{env_id}", sharedvariables.ProjectDestroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+
+	v1.Get("/projects/{uuid}/environments/{environment_name_or_uuid}/envs", sharedvariables.EnvironmentIndex).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/projects/{uuid}/environments/{environment_name_or_uuid}/envs", sharedvariables.EnvironmentStore).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Patch("/projects/{uuid}/environments/{environment_name_or_uuid}/envs/{env_id}", sharedvariables.EnvironmentUpdate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/projects/{uuid}/environments/{environment_name_or_uuid}/envs/{env_id}", sharedvariables.EnvironmentDestroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+
+	v1.Get("/servers/{uuid}/envs", sharedvariables.ServerIndex).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/servers/{uuid}/envs", sharedvariables.ServerStore).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Patch("/servers/{uuid}/envs/{env_id}", sharedvariables.ServerUpdate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/servers/{uuid}/envs/{env_id}", sharedvariables.ServerDestroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+
+	// The secret manager source of an application, service, or database (A-15).
+	for _, resourceType := range []string{"applications", "services", "databases"} {
+		base := "/" + resourceType + "/{uuid}/secret-manager"
+		v1.Get(base, secretsources.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+		v1.Patch(base, secretsources.Update).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+		v1.Delete(base, secretsources.Destroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+		v1.Get(base+"/keys", secretsources.Keys).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+		v1.Post(base+"/references", secretsources.StoreReference).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+		v1.Post(base+"/import", secretsources.StoreImport).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	}
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

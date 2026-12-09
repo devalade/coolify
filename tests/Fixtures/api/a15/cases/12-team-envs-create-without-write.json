@@ -1,0 +1,23 @@
+{
+    "area": "a15",
+    "sequence": 12,
+    "name": "team-envs-create-without-write",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 100|a15-read-secret-0000000000000000000000"
+        },
+        "body": "{\"key\":\"NO_WRITE_VAR\",\"value\":\"x\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

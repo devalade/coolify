@@ -1,0 +1,28 @@
+{
+    "area": "a15",
+    "sequence": 7,
+    "name": "team-envs-create-invalid-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/team/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|a15-write-secret-000000000000000000000"
+        },
+        "body": "{\"key\":\"1 invalid key\",\"value\":\"x\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "key": [
+                    "The key field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
