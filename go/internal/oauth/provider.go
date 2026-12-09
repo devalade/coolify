@@ -79,7 +79,9 @@ func NewClient(setting *models.OauthSetting, redirectURI string) (*Client, error
 	switch setting.Provider {
 	case GitHub, GitLab, Google, Azure:
 	default:
-		return nil, fmt.Errorf("%w: %s", ErrUnsupportedProvider, setting.Provider)
+		if !u005Supports(setting.Provider) {
+			return nil, fmt.Errorf("%w: %s", ErrUnsupportedProvider, setting.Provider)
+		}
 	}
 
 	return &Client{setting: setting, redirectURI: redirectURI}, nil
@@ -145,7 +147,7 @@ func (c *Client) endpoints() (endpoints, error) {
 		}, nil
 	}
 
-	return endpoints{}, fmt.Errorf("%w: %s", ErrUnsupportedProvider, c.setting.Provider)
+	return c.u005Endpoints()
 }
 
 // AuthorizeURL returns the provider page that asks the user to approve the
@@ -196,6 +198,10 @@ func (c *Client) Profile(ctx context.Context, code string) (*Profile, error) {
 		return c.googleProfile(ctx, eps, token)
 	case Azure:
 		return c.azureProfile(ctx, eps, token)
+	}
+
+	if u005Supports(c.setting.Provider) {
+		return c.u005Profile(ctx, token)
 	}
 
 	return nil, fmt.Errorf("%w: %s", ErrUnsupportedProvider, c.setting.Provider)
