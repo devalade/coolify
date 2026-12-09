@@ -18,6 +18,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/dev/kit", dev.Kit)
 	}
 
+	U001Auth(route)
 	H05Webhooks(route)
 
 	route.Fallback(func(*web.Request) *web.Response {
