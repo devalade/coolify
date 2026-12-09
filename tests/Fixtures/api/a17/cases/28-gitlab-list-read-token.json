@@ -1,0 +1,93 @@
+{
+    "area": "a17",
+    "sequence": 28,
+    "name": "gitlab-list-read-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/gitlab-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a17-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 200,
+                "uuid": "a17-gitlab-app-team",
+                "name": "Team GitLab App",
+                "api_url": "http://127.0.0.1:18017/api/v4",
+                "app_id": null,
+                "client_id": "a17-gitlab-client",
+                "custom_port": 22,
+                "custom_user": "git",
+                "deploy_key_id": null,
+                "expires_at": null,
+                "group_name": null,
+                "html_url": "http://127.0.0.1:18017",
+                "is_public": false,
+                "is_system_wide": false,
+                "oauth_id": null,
+                "organization": null,
+                "private_key_id": null,
+                "public_key": null,
+                "redirect_uri": "http://localhost/oauth/callback",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:30:12.000000Z",
+                "updated_at": "2026-12-08T20:30:12.000000Z"
+            },
+            {
+                "id": 201,
+                "uuid": "a17-gitlab-app-system",
+                "name": "System GitLab App",
+                "api_url": "http://127.0.0.1:18017/api/v4",
+                "app_id": null,
+                "client_id": "a17-gitlab-client",
+                "custom_port": 22,
+                "custom_user": "git",
+                "deploy_key_id": null,
+                "expires_at": null,
+                "group_name": null,
+                "html_url": "http://127.0.0.1:18017",
+                "is_public": false,
+                "is_system_wide": true,
+                "oauth_id": null,
+                "organization": null,
+                "private_key_id": null,
+                "public_key": null,
+                "redirect_uri": "http://localhost/oauth/callback",
+                "team_id": 0,
+                "created_at": "2026-12-08T20:30:12.000000Z",
+                "updated_at": "2026-12-08T20:30:12.000000Z"
+            },
+            {
+                "id": 203,
+                "uuid": "a17-gitlab-app-free",
+                "name": "Free GitLab App",
+                "api_url": "http://127.0.0.1:18017/api/v4",
+                "app_id": null,
+                "client_id": "a17-gitlab-client",
+                "custom_port": 22,
+                "custom_user": "git",
+                "deploy_key_id": null,
+                "expires_at": null,
+                "group_name": null,
+                "html_url": "http://127.0.0.1:18017",
+                "is_public": false,
+                "is_system_wide": false,
+                "oauth_id": null,
+                "organization": null,
+                "private_key_id": null,
+                "public_key": null,
+                "redirect_uri": "http://localhost/oauth/callback",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:30:12.000000Z",
+                "updated_at": "2026-12-08T20:30:12.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

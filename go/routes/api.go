@@ -81,6 +81,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	v1.Delete("/servers/{uuid}", servers.Destroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
 	v1.Post("/servers/{uuid}/validate", servers.Validate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
 	v1.Post("/servers/{uuid}/host-key/reset", servers.ResetHostKey).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	a17GitSources(v1)
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

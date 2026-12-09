@@ -1,0 +1,28 @@
+{
+    "area": "a17",
+    "sequence": 8,
+    "name": "github-create-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"name\":\"Extra Field App\",\"html_url\":\"http://127.0.0.1:18017\",\"app_id\":3000,\"installation_id\":4000,\"client_id\":\"Iv1.extra\",\"client_secret\":\"extra-secret\",\"webhook_secret\":\"extra-webhook\",\"private_key_uuid\":\"a17-private-key-first\",\"unexpected\":\"value\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

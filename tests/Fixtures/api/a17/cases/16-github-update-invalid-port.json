@@ -1,0 +1,28 @@
+{
+    "area": "a17",
+    "sequence": 16,
+    "name": "github-update-invalid-port",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/github-apps/100",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"custom_port\":70000}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation error",
+            "errors": {
+                "custom_port": [
+                    "The custom port field must not be greater than 65535."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "area": "a17",
+    "sequence": 7,
+    "name": "github-create-invalid-fields",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"name\":\"Bad App\",\"html_url\":\"not-a-url\",\"app_id\":\"not-an-integer\",\"custom_port\":70000}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "html_url": [
+                    "The html url field must be a valid URL.",
+                    "The html url must be a valid URL."
+                ],
+                "custom_port": [
+                    "The custom port field must not be greater than 65535."
+                ],
+                "app_id": [
+                    "The app id field must be an integer."
+                ],
+                "installation_id": [
+                    "This field is required."
+                ],
+                "client_id": [
+                    "This field is required."
+                ],
+                "client_secret": [
+                    "This field is required."
+                ],
+                "webhook_secret": [
+                    "This field is required."
+                ],
+                "private_key_uuid": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

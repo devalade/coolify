@@ -1,0 +1,27 @@
+{
+    "area": "a17",
+    "sequence": 26,
+    "name": "github-branches-invalid-owner",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/github-apps/100/repositories/Jane%20Doe/alpha/branches",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a17-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "owner": [
+                    "The owner is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

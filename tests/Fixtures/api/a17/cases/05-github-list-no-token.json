@@ -1,0 +1,21 @@
+{
+    "area": "a17",
+    "sequence": 5,
+    "name": "github-list-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/github-apps",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a17",
+    "sequence": 23,
+    "name": "github-repositories-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/github-apps/103/repositories",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a17-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "GitHub app not found."
+        },
+        "body_format": "json"
+    }
+}

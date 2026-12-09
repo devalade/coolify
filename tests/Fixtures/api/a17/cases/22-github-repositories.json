@@ -1,0 +1,35 @@
+{
+    "area": "a17",
+    "sequence": 22,
+    "name": "github-repositories",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/github-apps/100/repositories",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a17-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "repositories": [
+                {
+                    "id": 1,
+                    "name": "alpha",
+                    "full_name": "Jane/alpha",
+                    "private": true
+                },
+                {
+                    "id": 2,
+                    "name": "zeta",
+                    "full_name": "Jane/zeta",
+                    "private": true
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

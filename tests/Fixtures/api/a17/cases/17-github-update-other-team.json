@@ -1,0 +1,23 @@
+{
+    "area": "a17",
+    "sequence": 17,
+    "name": "github-update-other-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/github-apps/103",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a17-write-secret-000000000000000000000"
+        },
+        "body": "{\"name\":\"Stolen\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "GitHub app not found."
+        },
+        "body_format": "json"
+    }
+}
