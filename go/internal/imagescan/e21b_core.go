@@ -2,6 +2,7 @@ package imagescan
 
 import (
 	"context"
+	"crypto/rand"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -325,14 +326,13 @@ const (
 // e21bRandomID returns a lowercase random string, like Str::random().
 func e21bRandomID(length int) string {
 	const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
-	seed := time.Now().UnixNano()
-	var builder strings.Builder
-	for index := 0; index < length; index++ {
-		seed = seed*6364136223846793005 + 1442695040888963407
-		builder.WriteByte(alphabet[(seed>>33)%int64(len(alphabet))])
+	buf := make([]byte, length)
+	_, _ = rand.Read(buf)
+	for index, b := range buf {
+		buf[index] = alphabet[int(b)%len(alphabet)]
 	}
 
-	return builder.String()
+	return string(buf)
 }
 
 // RunIDLower is Str::lower(Str::random(24)).
