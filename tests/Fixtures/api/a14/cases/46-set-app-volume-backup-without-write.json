@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 46,
+    "name": "set-app-volume-backup-without-write",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a14-read-secret-000000000000000000000000"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

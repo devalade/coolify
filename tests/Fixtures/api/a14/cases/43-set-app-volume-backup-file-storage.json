@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 43,
+    "name": "set-app-volume-backup-file-storage",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-file/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "storage_uuid": [
+                    "Only directory file storages can be backed up."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

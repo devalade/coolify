@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 44,
+    "name": "set-app-volume-backup-not-found-storage",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-missing-storage/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Storage not found."
+        },
+        "body_format": "json"
+    }
+}

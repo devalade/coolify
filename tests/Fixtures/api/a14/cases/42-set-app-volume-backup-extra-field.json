@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 42,
+    "name": "set-app-volume-backup-extra-field",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\",\"priority\":3}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "priority": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

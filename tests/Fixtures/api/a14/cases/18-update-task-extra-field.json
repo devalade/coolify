@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 18,
+    "name": "update-task-extra-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-task-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a14-renamed-task\",\"priority\":1}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "priority": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

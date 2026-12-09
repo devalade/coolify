@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 11,
+    "name": "create-task-invalid-frequency",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a14-bad-cron\",\"command\":\"echo bad\",\"frequency\":\"every five minutes\",\"enabled\":false}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "frequency": [
+                    "Invalid cron expression or frequency format."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

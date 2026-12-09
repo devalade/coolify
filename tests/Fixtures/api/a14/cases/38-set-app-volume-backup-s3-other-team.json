@@ -1,0 +1,28 @@
+{
+    "area": "a14",
+    "sequence": 38,
+    "name": "set-app-volume-backup-s3-other-team",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"frequency\":\"0 6 * * *\",\"save_s3\":true,\"s3_storage_uuid\":\"a14-s3-beta\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "s3_storage_uuid": [
+                    "Select a usable S3 storage owned by your team."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

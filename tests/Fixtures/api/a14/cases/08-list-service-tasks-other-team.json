@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 8,
+    "name": "list-service-tasks-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a14-application/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a14-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}

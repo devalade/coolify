@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 59,
+    "name": "delete-backup-other-app",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a14-application-missing/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a14-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Resource not found."
+        },
+        "body_format": "json"
+    }
+}

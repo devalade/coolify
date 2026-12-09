@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 54,
+    "name": "delete-backup-running",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/services/a14-service/storages/a14-service-directory/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a14-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Wait for the running storage backup and recovery operations to finish before deleting this schedule."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 19,
+    "name": "update-task-not-found",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-missing-task",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a14-missing\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Scheduled task not found."
+        },
+        "body_format": "json"
+    }
+}

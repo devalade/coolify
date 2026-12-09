@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 51,
+    "name": "run-backup-without-deploy",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups/run",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a14-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

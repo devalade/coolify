@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 32,
+    "name": "delete-task",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-task-app-disabled",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a14-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Scheduled task deleted."
+        },
+        "body_format": "json"
+    }
+}

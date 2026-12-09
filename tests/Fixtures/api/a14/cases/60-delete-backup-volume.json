@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 60,
+    "name": "delete-backup-volume",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a14-application/storages/a14-volume/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a14-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Storage backup schedule and archives deleted."
+        },
+        "body_format": "json"
+    }
+}

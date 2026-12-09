@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 5,
+    "name": "list-app-tasks-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a14-application-missing/scheduled-tasks",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a14-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 30,
+    "name": "delete-task-not-found",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-missing-task",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a14-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Scheduled task not found."
+        },
+        "body_format": "json"
+    }
+}

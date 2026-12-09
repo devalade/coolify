@@ -1,0 +1,23 @@
+{
+    "area": "a14",
+    "sequence": 29,
+    "name": "execute-task-not-found",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-missing-task/execute",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a14-deploy-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Scheduled task not found."
+        },
+        "body_format": "json"
+    }
+}

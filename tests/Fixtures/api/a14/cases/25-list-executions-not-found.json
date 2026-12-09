@@ -1,0 +1,22 @@
+{
+    "area": "a14",
+    "sequence": 25,
+    "name": "list-executions-not-found",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a14-application/scheduled-tasks/a14-missing-task/executions",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a14-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Scheduled task not found."
+        },
+        "body_format": "json"
+    }
+}
