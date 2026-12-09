@@ -73,7 +73,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] M-13 | `EmailNotificationSettings`, `DiscordNotificationSettings`, `SlackNotificationSettings`, `TelegramNotificationSettings`, `PushoverNotificationSettings`, `WebhookNotificationSettings`, `NotificationThrottle` | M-01 |
 | [x] M-14 | `ImageScan`, `ImageScanIgnore`, `ImageScanPolicy`, `ImageScanNotificationState`, `ImageSbom` | M-05 |
 | [x] M-15 | `AuditEvent`, `IntegrationToken`, `OauthIdentity`, `OauthSetting`, `Subscription` | M-01 |
-| [ ] M-16 | Morph map and shared resource interface (Application, Service, every Standalone*) | M-05..M-09 |
+| [x] M-16 | Morph map and shared resource interface (Application, Service, every Standalone*) | M-05..M-09 |
 | [ ] M-17 | Policies (`app/Policies/`, `app/Services/Access/`) as Go policies | M-16 |
 
 ---
@@ -118,7 +118,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] E-12 | Database stop, restart, delete, import | `app/Actions/Database/`, `app/Support/DatabaseImport/` | New golden fixtures (write against PHP first) | E-08 |
 | [ ] E-12b | Database import from S3 (`s3` source of `StartDatabaseImport`): presigned URLs, mc/curl helpers, using E-18's S3 code | `app/Actions/Database/StartDatabaseImport.php` (s3 branch) | New golden fixture (`e12-*` naming) | E-12, E-18 |
 | [x] E-13 | Service start, stop, restart, delete | `app/Actions/Service/` | New golden fixtures | P-06, P-01 |
-| [ ] E-14 | Proxy start, stop, restart, config, version check | `app/Actions/Proxy/`, `RestartProxyJob`, `CheckTraefikVersion*Job` | New golden fixtures | P-05 |
+| [x] E-14 | Proxy start, stop, restart, config, version check | `app/Actions/Proxy/`, `RestartProxyJob`, `CheckTraefikVersion*Job` | New golden fixtures | P-05 |
 | [x] E-15 | Server validate and install (Docker, prerequisites) | `app/Actions/Server/` (validate/install), `ValidateAndInstallServerJob` | New golden fixtures | P-01 |
 | [x] E-16 | Server checks (status, storage, patch, connection, limits) | `ServerCheckJob`, `ServerStorageCheckJob`, `ServerPatchCheckJob`, `ServerConnectionCheckJob`, `ServerLimitCheckJob`, `ServerManagerJob` | New golden fixtures | E-15 |
 | [x] E-17 | Remaining server actions (cleanup, Sentinel, keys rotation, cloudflare tunnel) | `app/Actions/Server/` rest, `DockerCleanupJob`, `CheckAndStartSentinelJob`, `RotatePrivateKeyJob`, `RemoveRotatedAuthorizedKeyJob`, `app/Services/CloudflareTunnelService.php` | New golden fixtures | E-15 |
@@ -182,6 +182,7 @@ Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No run
 | [ ] A-14 | `ScheduledTasksController`, `VolumeBackupsController` | A-00, J-02, E-19 |
 | [ ] A-15 | `SharedEnvironmentVariablesController`, `SecretManagerController` | A-00, M-06, X-03 |
 | [x] A-16 | `S3StoragesController`, `NotificationsController`, `InstanceEmailSettingsController` | A-00, M-10, M-13 |
+| [ ] A-17b | The A-17 seed starts a fake git provider (`php -S 127.0.0.1:18017`) and never stops it. Stop it when the replay test ends, and reuse a healthy one only when its script path matches | `tests/Fixtures/api/a17/seed.php`, `go/tests/api/` | `go test ./tests/api` twice in a row passes, and no `php -S` is left running after | A-17 |
 | [x] A-17 | `GithubController`, `GitlabController`, `GiteaController` | A-00, P-13 |
 | [ ] A-18 | `HetznerController`, `DigitalOceanController`, `VultrController`, `HostingerController`, `CloudProviderTokensController`, `CloudInitScriptsController` | A-00, X-01 |
 | [ ] A-19 | `DnsController`, `IntegrationTokensController`, `AuditEventsController`, `VulnerabilitiesController` | A-00, E-23, E-21, P-11 |
