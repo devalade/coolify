@@ -1,0 +1,8 @@
+{
+  "requests": 700,
+  "bytes_in": 300000,
+  "bytes_out": 500000,
+  "status": { "s2xx": 650, "s3xx": 20, "s4xx": 25, "s5xx": 5 },
+  "latency": { "p50": 10, "p95": 80, "p99": 120 },
+  "unique_visitors": 200
+}

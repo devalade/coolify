@@ -1,0 +1,6 @@
+[
+  { "path": "/", "app": "uuid-app", "requests": 500, "bytes_out": 1000, "s4xx": 5, "s5xx": 1, "p50": 10, "p95": 40 },
+  { "path": "/pricing", "app": "uuid-app", "requests": 200, "bytes_out": 400, "s4xx": 2, "s5xx": 0, "p50": 15, "p95": 60.5 },
+  { "path": "__other__", "app": "uuid-app", "requests": 50, "bytes_out": 100, "s4xx": 0, "s5xx": 0, "p50": 1, "p95": 2 },
+  { "path": "/", "app": "uuid-shop", "requests": 300, "bytes_out": 600, "s4xx": 3, "s5xx": 0, "p50": 12, "p95": 45 }
+]

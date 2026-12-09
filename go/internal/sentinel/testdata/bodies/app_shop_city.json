@@ -1,0 +1,5 @@
+[
+  { "value": "BE|BRU|Brussels", "requests": 60, "bytes_out": 300, "lat": 50.85, "lon": 4.35 },
+  { "value": "DE|BE|Berlin", "requests": 40, "bytes_out": 200, "lat": 52.52, "lon": 13.405 },
+  { "value": "__other__", "requests": 5, "bytes_out": 25 }
+]

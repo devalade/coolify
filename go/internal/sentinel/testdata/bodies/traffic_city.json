@@ -1,0 +1,6 @@
+[
+  { "value": "BE|BRU|Brussels", "requests": 100, "bytes_out": 500, "lat": 50.85, "lon": 4.35 },
+  { "value": "FR|IDF|Paris", "requests": 80, "bytes_out": 400, "lat": "48.85", "lon": "2.35" },
+  { "value": "XX||Nowhere", "requests": 20, "bytes_out": 100, "lat": 999, "lon": 2 },
+  { "value": "__other__", "requests": 10, "bytes_out": 50 }
+]

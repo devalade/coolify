@@ -1,0 +1,10 @@
+{
+  "cpu": { "percent": 23.4567 },
+  "memory": { "used": 1073741824, "total": 8589934592 },
+  "disk": [
+    { "mount": "/etc/hosts", "used": 1000, "total": 4000, "usedPercent": 25 },
+    { "mount": "/data", "used": 400, "total": 1000, "usedPercent": 40 }
+  ],
+  "load": { "load1": 0.42 },
+  "network": { "rxBytesPerSec": 1024.5, "txBytesPerSec": 2048.25 }
+}

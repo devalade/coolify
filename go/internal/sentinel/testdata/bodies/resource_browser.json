@@ -1,0 +1,5 @@
+[
+  { "value": "chrome", "requests": 600, "bytes_out": 600 },
+  { "value": "firefox", "requests": 200, "bytes_out": 200 },
+  { "value": "safari", "requests": 150, "bytes_out": 75 }
+]

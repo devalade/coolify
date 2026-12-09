@@ -1,0 +1,73 @@
+{
+  "overview": {
+    "requests": 1200,
+    "bytes_in": 500000,
+    "bytes_out": 900000,
+    "status": { "s2xx": 1100, "s3xx": 40, "s4xx": 50, "s5xx": 10 },
+    "latency": { "p50": 12.5, "p95": 99.9, "p99": 150.25 },
+    "unique_visitors": 320
+  },
+  "paths": [
+    { "path": "/", "app": "uuid-app", "requests": 500, "bytes_out": 1000, "s4xx": 5, "s5xx": 1, "p50": 10, "p95": 40 },
+    { "path": "/pricing", "app": "uuid-app", "requests": 200, "bytes_out": 400, "s4xx": 2, "s5xx": 0, "p50": 15, "p95": 60.5 },
+    { "path": "__other__", "app": "uuid-app", "requests": 50, "bytes_out": 100, "s4xx": 0, "s5xx": 0, "p50": 1, "p95": 2 }
+  ],
+  "series": [
+    { "bucket": 1714867200000, "s2xx": 100, "s3xx": 1, "s4xx": 2, "s5xx": 0, "requests": 103, "bytes_in": 1000, "bytes_out": 2000, "unique_visitors": 40, "p95": 25.5 },
+    { "bucket": 1714953600000, "s2xx": 200, "s3xx": 2, "s4xx": 4, "s5xx": 1, "requests": 207, "bytes_in": 3000, "bytes_out": 4000, "unique_visitors": 60, "p95": 55.25 }
+  ],
+  "attribution": "https://coolify.example.com",
+  "breakdowns": {
+    "status": [
+      { "value": "2xx", "requests": 1100, "bytes_out": 800 },
+      { "value": "3xx", "requests": 40, "bytes_out": 30 },
+      { "value": "4xx", "requests": 50, "bytes_out": 20 },
+      { "value": "5xx", "requests": 10, "bytes_out": 5 }
+    ],
+    "city": [
+      { "value": "BE|BRU|Brussels", "requests": 100, "bytes_out": 500, "lat": 50.85, "lon": 4.35 },
+      { "value": "FR|IDF|Paris", "requests": 80, "bytes_out": 400, "lat": 48.85, "lon": 2.35 },
+      { "value": "XX||Nowhere", "requests": 20, "bytes_out": 100 },
+      { "value": "__other__", "requests": 10, "bytes_out": 50 }
+    ],
+    "referer": [
+      { "value": "https://www.google.com/search?q=coolify", "requests": 60, "bytes_out": 300 },
+      { "value": "google.com", "requests": 40, "bytes_out": 200 },
+      { "value": "news.ycombinator.com/item?id=1", "requests": 30, "bytes_out": 150 },
+      { "value": "__other__", "requests": 5, "bytes_out": 20 }
+    ],
+    "browser": [
+      { "value": "chrome", "requests": 600, "bytes_out": 400 },
+      { "value": "firefox", "requests": 300, "bytes_out": 200 },
+      { "value": "safari", "requests": 100, "bytes_out": 50 }
+    ]
+  },
+  "apps": [
+    {
+      "uuid": "uuid-app",
+      "overview": {
+        "requests": 700,
+        "bytes_in": 300000,
+        "bytes_out": 500000,
+        "status": { "s2xx": 650, "s3xx": 20, "s4xx": 25, "s5xx": 5 },
+        "latency": { "p50": 10, "p95": 80, "p99": 120 },
+        "unique_visitors": 200
+      }
+    },
+    {
+      "uuid": "uuid-shop",
+      "overview": {
+        "requests": 500,
+        "bytes_in": 200000,
+        "bytes_out": 400000,
+        "status": { "s2xx": 450, "s3xx": 20, "s4xx": 25, "s5xx": 5 },
+        "latency": { "p50": 11, "p95": 70, "p99": 110 },
+        "unique_visitors": 120
+      }
+    },
+    {
+      "uuid": "bad key",
+      "overview": { "requests": 999 }
+    }
+  ]
+}
