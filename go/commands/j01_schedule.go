@@ -42,6 +42,9 @@ type j01Options struct {
 	// appTimezone is config/app.php's app.timezone. PHP hardcodes UTC, so it
 	// does not follow APP_TIMEZONE.
 	appTimezone string
+	// instanceID is config('app.id') ?: config('app.key'). It picks the CDN
+	// delay of the instance.
+	instanceID string
 }
 
 // j01Condition is the `when` predicate of a PHP schedule event.
@@ -70,6 +73,9 @@ type j01Task struct {
 	// table so the port can be compared with PHP.
 	background bool
 	condition  j01Condition
+	// cdnDelay is Kernel::withCdnDelay(): the job waits a per-instance offset
+	// inside the cron interval before it runs.
+	cdnDelay bool
 }
 
 // j01Schedule registers the PHP schedule. It is called by Schedule in
@@ -100,6 +106,12 @@ func j01OptionsFrom(ctx context.Context) (j01Options, error) {
 		dispatchMode: env.String("SCHEDULED_JOBS_DISPATCH_MODE", ""),
 		muxEnabled:   env.Bool("MUX_ENABLED", env.Bool("SSH_MUX_ENABLED", true)),
 		appTimezone:  "UTC",
+	}
+	// config('app.id') ?: config('app.key'). It picks the per-instance CDN
+	// delay.
+	options.instanceID = env.String("APP_ID", "")
+	if options.instanceID == "" {
+		options.instanceID = laravelconfig.From(ctx).App.Key
 	}
 
 	settings, err := models.InstanceSettingsFor(ctx)
@@ -196,13 +208,13 @@ func j01Tasks(options j01Options) []j01Task {
 		tasks = append(tasks,
 			j01Task{name: "horizon:snapshot", expression: "*/5 * * * *"},
 			j01Task{name: "cleanup:unreachable-servers", expression: "0 0 * * *", onOneRunner: true},
-			j01Task{name: `App\Jobs\PullTemplatesFromCDN`, expression: options.updateCheckCron, timezone: options.instanceTimezone, onOneRunner: true},
-			j01Task{name: `App\Jobs\PullChangelog`, expression: options.updateCheckCron, timezone: options.instanceTimezone, onOneRunner: true},
+			j01Task{name: `App\Jobs\PullTemplatesFromCDN`, expression: options.updateCheckCron, timezone: options.instanceTimezone, onOneRunner: true, cdnDelay: true},
+			j01Task{name: `App\Jobs\PullChangelog`, expression: options.updateCheckCron, timezone: options.instanceTimezone, onOneRunner: true, cdnDelay: true},
 			j01Task{name: `App\Jobs\CleanupInstanceStuffsJob`, expression: "*/2 * * * *", onOneRunner: true},
-			j01Task{name: `App\Jobs\CheckForUpdatesJob`, expression: options.updateCheckCron, timezone: options.instanceTimezone, onOneRunner: true},
+			j01Task{name: `App\Jobs\CheckForUpdatesJob`, expression: options.updateCheckCron, timezone: options.instanceTimezone, onOneRunner: true, cdnDelay: true},
 		)
 		if options.autoUpdate {
-			tasks = append(tasks, j01Task{name: `App\Jobs\UpdateCoolifyJob`, expression: options.autoUpdateCron, timezone: options.instanceTimezone, onOneRunner: true})
+			tasks = append(tasks, j01Task{name: `App\Jobs\UpdateCoolifyJob`, expression: options.autoUpdateCron, timezone: options.instanceTimezone, onOneRunner: true, cdnDelay: true})
 		}
 		tasks = append(tasks,
 			j01Task{name: `App\Jobs\ServerManagerJob`, expression: "* * * * *", onOneRunner: true},
@@ -244,12 +256,7 @@ var j01ScheduledJobTypes = []string{"backups", "tasks", "volume-backups", "docke
 // entry whose job or command is not ported yet still exists, with its name and
 // its time, and fails visibly instead of silently skipping.
 func j01Register(s *schedule.Schedule, task j01Task, options j01Options) {
-	run, ok := j01Runners[task.name]
-	if !ok {
-		run = j01NotPorted(task.name)
-	}
-
-	scheduled := s.Call(task.name, run)
+	scheduled := s.Call(task.name, j04bRunner(task, options))
 	j01Cron(scheduled, task)
 
 	if task.onOneRunner {
@@ -356,6 +363,25 @@ func j01ConditionFor(condition j01Condition, options j01Options) func(ctx contex
 	}
 
 	return nil
+}
+
+// j04bRunner returns the function a task runs, adding the per-instance CDN
+// delay to the four jobs that PHP schedules with Kernel::withCdnDelay().
+func j04bRunner(task j01Task, options j01Options) func(ctx context.Context) error {
+	if run, ok := j01Runners[task.name]; ok && !task.cdnDelay {
+		return run
+	}
+	if task.cdnDelay {
+		if delayed, ok := j04bCDNRunners[task.name]; ok {
+			instanceID, expression := options.instanceID, task.expression
+
+			return func(ctx context.Context) error {
+				return delayed(ctx, j04bCDNDelay(instanceID, expression, j04bNow(ctx)))
+			}
+		}
+	}
+
+	return j01NotPorted(task.name)
 }
 
 // j01Runners are the scheduled targets that Go runs today. A job target
