@@ -1,0 +1,6 @@
+[
+  { "value": "2xx", "requests": 1100, "bytes_out": 800 },
+  { "value": "3xx", "requests": 40, "bytes_out": 40 },
+  { "value": "4xx", "requests": 50, "bytes_out": 20 },
+  { "value": "5xx", "requests": 10, "bytes_out": 10 }
+]

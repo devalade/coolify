@@ -1,0 +1,4 @@
+[
+  { "bucket": 1714867200000, "s2xx": 100, "s3xx": 1, "s4xx": 2, "s5xx": 0, "requests": 103, "bytes_in": 1000, "bytes_out": 2000, "unique_visitors": 40, "p95": 25.5 },
+  { "bucket": 1714953600000, "s2xx": 200, "s3xx": 2, "s4xx": 4, "s5xx": 1, "requests": 207, "bytes_in": 3000, "bytes_out": 4000, "unique_visitors": 60, "p95": 55.25 }
+]

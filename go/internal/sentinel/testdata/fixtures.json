@@ -1,0 +1,1766 @@
+{
+    "now": "2026-05-04T12:34:56Z",
+    "from": "2026-05-03T12:35:00Z",
+    "to": "2026-05-04T12:35:00Z",
+    "metrics": {
+        "now": "2026-05-04T12:34:56Z",
+        "summary": {
+            "value": {
+                "online": true,
+                "cpu": 23.4567,
+                "memUsed": 1073741824,
+                "memTotal": 8589934592,
+                "diskUsed": 400,
+                "diskTotal": 1000,
+                "diskPercent": 40,
+                "load1": 0.42,
+                "netRx": 1024.5,
+                "netTx": 2048.25
+            },
+            "urls": [
+                "http://localhost:8888/api/summary"
+            ]
+        },
+        "containers": {
+            "value": [
+                {
+                    "id": "container-a",
+                    "cpu": 1.5,
+                    "memUsed": 1048576,
+                    "memPercent": 12.5,
+                    "diskBytes": 150,
+                    "net": 30.5
+                },
+                {
+                    "id": "container-b",
+                    "cpu": null,
+                    "memUsed": null,
+                    "memPercent": null,
+                    "diskBytes": null,
+                    "net": null
+                }
+            ],
+            "urls": [
+                "http://localhost:8888/api/containers/current"
+            ]
+        },
+        "history": {
+            "cpu_7d": {
+                "points": [
+                    [
+                        1714899600000,
+                        25
+                    ]
+                ],
+                "urls": [
+                    "http://localhost:8888/api/cpu/history?from=2026-04-27T12:34:00Z&bucket_ms=1800000"
+                ]
+            },
+            "memory_24h": {
+                "points": [
+                    [
+                        1714899900000,
+                        1073741824
+                    ],
+                    [
+                        1714900200000,
+                        2147483648
+                    ]
+                ],
+                "urls": [
+                    "http://localhost:8888/api/memory/history?from=2026-05-03T12:34:00Z&bucket_ms=300000"
+                ]
+            },
+            "disk_30d": {
+                "points": [
+                    [
+                        1714896000000,
+                        55
+                    ]
+                ],
+                "urls": [
+                    "http://localhost:8888/api/disk/history?from=2026-04-04T12:34:00Z&bucket_ms=7200000"
+                ]
+            },
+            "load_24h": {
+                "points": [
+                    [
+                        1714899900000,
+                        1.25
+                    ],
+                    [
+                        1714900200000,
+                        2.5
+                    ]
+                ],
+                "urls": [
+                    "http://localhost:8888/api/load/history?from=2026-05-03T12:34:00Z&bucket_ms=300000"
+                ]
+            }
+        },
+        "network_7d": {
+            "rx": [
+                [
+                    1714899600000,
+                    200.38
+                ]
+            ],
+            "tx": [
+                [
+                    1714899600000,
+                    300.25
+                ]
+            ],
+            "urls": [
+                "http://localhost:8888/api/network/history?from=2026-04-27T12:34:00Z&bucket_ms=1800000",
+                "http://localhost:8888/api/network/history?from=2026-04-27T12:34:00Z&bucket_ms=1800000"
+            ]
+        },
+        "range": {
+            "24h": {
+                "from": "2026-05-03T12:34:00Z",
+                "bucket_ms": 300000
+            },
+            "7d": {
+                "from": "2026-04-27T12:34:00Z",
+                "bucket_ms": 1800000
+            },
+            "30d": {
+                "from": "2026-04-04T12:34:00Z",
+                "bucket_ms": 7200000
+            }
+        },
+        "root_mounts": [
+            {
+                "rows": [
+                    {
+                        "mount": "/etc/hosts",
+                        "used": 1000,
+                        "total": 4000,
+                        "usedPercent": 25
+                    },
+                    {
+                        "mount": "/data",
+                        "used": 400,
+                        "total": 1000,
+                        "usedPercent": 40
+                    }
+                ],
+                "want": "/data"
+            },
+            {
+                "rows": [
+                    {
+                        "mount": "/home",
+                        "used": 1
+                    }
+                ],
+                "want": "/home"
+            },
+            {
+                "rows": [
+                    {
+                        "mount": "/opt"
+                    },
+                    {
+                        "mount": "/srv"
+                    }
+                ],
+                "want": null
+            },
+            {
+                "rows": [
+                    {
+                        "used": 1
+                    },
+                    {
+                        "used": 2
+                    }
+                ],
+                "want": null
+            }
+        ]
+    },
+    "fleet": {
+        "rows": [
+            {
+                "name": "alpha",
+                "online": true,
+                "reporting": true,
+                "cpu": 12.5,
+                "memUsed": 4294967296,
+                "memTotal": 17179869184,
+                "diskUsed": 900,
+                "diskTotal": 1000,
+                "diskPercent": 90,
+                "netRx": 100.5,
+                "netTx": 50.25,
+                "load1": 1.2,
+                "containers": 3
+            },
+            {
+                "name": "beta",
+                "online": true,
+                "reporting": true,
+                "cpu": 88,
+                "memUsed": 15461882265,
+                "memTotal": 17179869184,
+                "diskUsed": null,
+                "diskTotal": null,
+                "diskPercent": null,
+                "netRx": 0,
+                "netTx": 0,
+                "load1": 2.5,
+                "containers": 2
+            },
+            {
+                "name": "gamma",
+                "online": true,
+                "reporting": false,
+                "cpu": null,
+                "memUsed": null,
+                "memTotal": null,
+                "diskUsed": null,
+                "diskTotal": null,
+                "diskPercent": null,
+                "netRx": null,
+                "netTx": null,
+                "load1": null,
+                "containers": 0
+            },
+            {
+                "name": "delta",
+                "online": false,
+                "reporting": false,
+                "cpu": 80,
+                "memUsed": 1,
+                "memTotal": 2,
+                "diskUsed": 1,
+                "diskTotal": 2,
+                "diskPercent": 50,
+                "netRx": 1,
+                "netTx": 1,
+                "load1": 5,
+                "containers": 9
+            },
+            {
+                "name": "epsilon",
+                "online": true,
+                "reporting": true,
+                "cpu": null,
+                "memUsed": null,
+                "memTotal": null,
+                "diskUsed": 10,
+                "diskTotal": 100,
+                "diskPercent": 95,
+                "netRx": 5,
+                "netTx": 7.5,
+                "load1": null,
+                "containers": 1
+            }
+        ],
+        "kpis": {
+            "serversOnline": 4,
+            "serversReporting": 3,
+            "serversTotal": 5,
+            "needsAttention": 3,
+            "cpuAvg": 50.3,
+            "cpuApproximate": true,
+            "cpuBusiest": {
+                "name": "beta",
+                "percent": 88
+            },
+            "memUsed": 19756849561,
+            "memTotal": 34359738368,
+            "memPercent": 57.5,
+            "diskUsed": 910,
+            "diskTotal": 1100,
+            "diskPercent": 82.7,
+            "netRx": 105.5,
+            "netTx": 57.75,
+            "loadBusiest": 2.5,
+            "loadAvg": 1.85,
+            "containers": 6
+        },
+        "sum_series": [
+            {
+                "mode": "sum",
+                "series": [
+                    [
+                        [
+                            100,
+                            1.5
+                        ],
+                        [
+                            200,
+                            2
+                        ]
+                    ],
+                    [
+                        [
+                            100,
+                            3
+                        ],
+                        [
+                            300,
+                            4
+                        ]
+                    ]
+                ],
+                "want": [
+                    [
+                        100,
+                        4.5
+                    ],
+                    [
+                        200,
+                        2
+                    ],
+                    [
+                        300,
+                        4
+                    ]
+                ]
+            },
+            {
+                "mode": "avg",
+                "series": [
+                    [
+                        [
+                            100,
+                            1.5
+                        ],
+                        [
+                            200,
+                            2
+                        ]
+                    ],
+                    [
+                        [
+                            100,
+                            3
+                        ],
+                        [
+                            300,
+                            4
+                        ]
+                    ]
+                ],
+                "want": [
+                    [
+                        100,
+                        2.25
+                    ],
+                    [
+                        200,
+                        2
+                    ],
+                    [
+                        300,
+                        4
+                    ]
+                ]
+            }
+        ],
+        "rank": [
+            {
+                "metric": "cpu",
+                "limit": 3,
+                "containers": [
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    },
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "c",
+                        "cpu": null,
+                        "memUsed": null,
+                        "diskBytes": null,
+                        "net": null
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    }
+                ],
+                "want": [
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    },
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    }
+                ]
+            },
+            {
+                "metric": "memory",
+                "limit": 3,
+                "containers": [
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    },
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "c",
+                        "cpu": null,
+                        "memUsed": null,
+                        "diskBytes": null,
+                        "net": null
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    }
+                ],
+                "want": [
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    },
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    }
+                ]
+            },
+            {
+                "metric": "disk",
+                "limit": 3,
+                "containers": [
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    },
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "c",
+                        "cpu": null,
+                        "memUsed": null,
+                        "diskBytes": null,
+                        "net": null
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    }
+                ],
+                "want": [
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    }
+                ]
+            },
+            {
+                "metric": "network",
+                "limit": 3,
+                "containers": [
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    },
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "c",
+                        "cpu": null,
+                        "memUsed": null,
+                        "diskBytes": null,
+                        "net": null
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    }
+                ],
+                "want": [
+                    {
+                        "id": "b",
+                        "cpu": 40,
+                        "memUsed": 100,
+                        "diskBytes": 50,
+                        "net": 3
+                    },
+                    {
+                        "id": "d",
+                        "cpu": 40,
+                        "memUsed": 200,
+                        "diskBytes": 5,
+                        "net": 2
+                    },
+                    {
+                        "id": "a",
+                        "cpu": 10,
+                        "memUsed": 300,
+                        "diskBytes": 5,
+                        "net": 1
+                    }
+                ]
+            }
+        ]
+    },
+    "pressure": [
+        {
+            "percent": null,
+            "kind": "cpu",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": null,
+            "kind": "disk",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": 12.5,
+            "kind": "cpu",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": 12.5,
+            "kind": "disk",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": 69.9,
+            "kind": "cpu",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": 69.9,
+            "kind": "disk",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": 70,
+            "kind": "cpu",
+            "level": "warning",
+            "text": "text-orange-500 dark:text-warning",
+            "bar": "bg-orange-500 dark:bg-warning"
+        },
+        {
+            "percent": 70,
+            "kind": "disk",
+            "level": "ok",
+            "text": "text-black dark:text-fg",
+            "bar": "bg-neutral-400 dark:bg-white/30"
+        },
+        {
+            "percent": 89.9,
+            "kind": "cpu",
+            "level": "warning",
+            "text": "text-orange-500 dark:text-warning",
+            "bar": "bg-orange-500 dark:bg-warning"
+        },
+        {
+            "percent": 89.9,
+            "kind": "disk",
+            "level": "warning",
+            "text": "text-orange-500 dark:text-warning",
+            "bar": "bg-orange-500 dark:bg-warning"
+        },
+        {
+            "percent": 90,
+            "kind": "cpu",
+            "level": "error",
+            "text": "text-red-500 dark:text-red-400",
+            "bar": "bg-red-500 dark:bg-red-400"
+        },
+        {
+            "percent": 90,
+            "kind": "disk",
+            "level": "error",
+            "text": "text-red-500 dark:text-red-400",
+            "bar": "bg-red-500 dark:bg-red-400"
+        },
+        {
+            "percent": 100,
+            "kind": "cpu",
+            "level": "error",
+            "text": "text-red-500 dark:text-red-400",
+            "bar": "bg-red-500 dark:bg-red-400"
+        },
+        {
+            "percent": 100,
+            "kind": "disk",
+            "level": "error",
+            "text": "text-red-500 dark:text-red-400",
+            "bar": "bg-red-500 dark:bg-red-400"
+        }
+    ],
+    "traffic": {
+        "range_windows": {
+            "24h": {
+                "from": "2026-05-03T12:35:00Z",
+                "to": "2026-05-04T12:35:00Z"
+            },
+            "7d": {
+                "from": "2026-04-27T12:35:00Z",
+                "to": "2026-05-04T12:35:00Z"
+            },
+            "30d": {
+                "from": "2026-04-04T12:35:00Z",
+                "to": "2026-05-04T12:35:00Z"
+            }
+        },
+        "key_belongs": [
+            {
+                "key": "uuid-app",
+                "uuid": "uuid-app",
+                "want": true
+            },
+            {
+                "key": "uuid-app-preview-3",
+                "uuid": "uuid-app",
+                "want": true
+            },
+            {
+                "key": "uuid-app",
+                "uuid": "uuid-app-preview-3",
+                "want": false
+            },
+            {
+                "key": "other-app",
+                "uuid": "uuid-app",
+                "want": false
+            },
+            {
+                "key": "uuid-app",
+                "uuid": "",
+                "want": false
+            }
+        ],
+        "candidates": [
+            {
+                "key": "uuid-app",
+                "want": [
+                    "uuid-app",
+                    "uuid"
+                ]
+            },
+            {
+                "key": "uuid-app-preview-3",
+                "want": [
+                    "uuid-app-preview-3",
+                    "uuid-app-preview",
+                    "uuid-app",
+                    "uuid"
+                ]
+            },
+            {
+                "key": "a-b-c",
+                "want": [
+                    "a-b-c",
+                    "a-b",
+                    "a"
+                ]
+            },
+            {
+                "key": "-abc",
+                "want": [
+                    "-abc"
+                ]
+            }
+        ],
+        "server": {
+            "overview": {
+                "requests": 1200,
+                "bytesIn": 500000,
+                "bytesOut": 900000,
+                "s2xx": 1100,
+                "s3xx": 40,
+                "s4xx": 50,
+                "s5xx": 10,
+                "latencyP50": 12.5,
+                "latencyP95": 99.9,
+                "latencyP99": 150.25,
+                "uniqueVisitors": 320
+            },
+            "paths": [
+                {
+                    "path": "/",
+                    "requests": 500,
+                    "bytesOut": 1000,
+                    "s4xx": 5,
+                    "s5xx": 1,
+                    "p50": 10,
+                    "p95": 40,
+                    "app": "uuid-app"
+                },
+                {
+                    "path": "/pricing",
+                    "requests": 200,
+                    "bytesOut": 400,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "p50": 15,
+                    "p95": 60.5,
+                    "app": "uuid-app"
+                },
+                {
+                    "path": "__other__",
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p50": 1,
+                    "p95": 2,
+                    "app": "uuid-app"
+                },
+                {
+                    "path": "/",
+                    "requests": 300,
+                    "bytesOut": 600,
+                    "s4xx": 3,
+                    "s5xx": 0,
+                    "p50": 12,
+                    "p95": 45,
+                    "app": "uuid-shop"
+                }
+            ],
+            "status": [
+                {
+                    "value": "2xx",
+                    "requests": 1100,
+                    "bytesOut": 800
+                },
+                {
+                    "value": "3xx",
+                    "requests": 40,
+                    "bytesOut": 30
+                },
+                {
+                    "value": "4xx",
+                    "requests": 50,
+                    "bytesOut": 20
+                },
+                {
+                    "value": "5xx",
+                    "requests": 10,
+                    "bytesOut": 5
+                }
+            ],
+            "city": [
+                {
+                    "value": "BE|BRU|Brussels",
+                    "requests": 100,
+                    "bytesOut": 500,
+                    "lat": 50.85,
+                    "lon": 4.35
+                },
+                {
+                    "value": "FR|IDF|Paris",
+                    "requests": 80,
+                    "bytesOut": 400,
+                    "lat": 48.85,
+                    "lon": 2.35
+                },
+                {
+                    "value": "XX||Nowhere",
+                    "requests": 20,
+                    "bytesOut": 100
+                },
+                {
+                    "value": "__other__",
+                    "requests": 10,
+                    "bytesOut": 50
+                }
+            ],
+            "referer": [
+                {
+                    "value": "https://www.google.com/search?q=coolify",
+                    "requests": 60,
+                    "bytesOut": 300
+                },
+                {
+                    "value": "google.com",
+                    "requests": 40,
+                    "bytesOut": 200
+                },
+                {
+                    "value": "news.ycombinator.com/item?id=1",
+                    "requests": 30,
+                    "bytesOut": 150
+                },
+                {
+                    "value": "__other__",
+                    "requests": 5,
+                    "bytesOut": 20
+                },
+                {
+                    "value": "",
+                    "requests": 1,
+                    "bytesOut": 1
+                }
+            ],
+            "series": [
+                {
+                    "bucket": 1714867200000,
+                    "s2xx": 100,
+                    "s3xx": 1,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "requests": 103,
+                    "bytesIn": 1000,
+                    "bytesOut": 2000,
+                    "uniqueVisitors": 40,
+                    "p95": 25.5
+                },
+                {
+                    "bucket": 1714953600000,
+                    "s2xx": 200,
+                    "s3xx": 2,
+                    "s4xx": 4,
+                    "s5xx": 1,
+                    "requests": 207,
+                    "bytesIn": 3000,
+                    "bytesOut": 4000,
+                    "uniqueVisitors": 60,
+                    "p95": 55.25
+                }
+            ],
+            "attribution": "https://coolify.example.com",
+            "apps": [
+                "uuid-app",
+                "uuid-shop",
+                "uuid-app-preview-3",
+                "other-app",
+                "bad key"
+            ],
+            "urls": [
+                "http://localhost:8888/api/traffic/overview?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z",
+                "http://localhost:8888/api/traffic/paths?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z&limit=50",
+                "http://localhost:8888/api/traffic/breakdown/status?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z&limit=50",
+                "http://localhost:8888/api/traffic/breakdown/city?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z&limit=50",
+                "http://localhost:8888/api/traffic/breakdown/referer?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z&limit=50",
+                "http://localhost:8888/api/traffic/series?range=24h",
+                "http://localhost:8888/api/traffic/attribution",
+                "http://localhost:8888/api/traffic/apps"
+            ]
+        },
+        "resource": {
+            "overview": {
+                "requests": 1200,
+                "bytesIn": 500000,
+                "bytesOut": 900000,
+                "s2xx": 1100,
+                "s3xx": 40,
+                "s4xx": 50,
+                "s5xx": 10,
+                "latencyP50": 11,
+                "latencyP95": 80,
+                "latencyP99": 120,
+                "uniqueVisitors": 320
+            },
+            "paths": [
+                {
+                    "path": "/",
+                    "requests": 500,
+                    "bytesOut": 1000,
+                    "s4xx": 5,
+                    "s5xx": 1,
+                    "p50": 10,
+                    "p95": 40,
+                    "app": "uuid-app"
+                },
+                {
+                    "path": "/pricing",
+                    "requests": 200,
+                    "bytesOut": 400,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "p50": 15,
+                    "p95": 60.5,
+                    "app": "uuid-app"
+                },
+                {
+                    "path": "__other__",
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p50": 1,
+                    "p95": 2,
+                    "app": "uuid-app"
+                },
+                {
+                    "path": "/",
+                    "requests": 300,
+                    "bytesOut": 600,
+                    "s4xx": 3,
+                    "s5xx": 0,
+                    "p50": 12,
+                    "p95": 45,
+                    "app": "uuid-shop"
+                },
+                {
+                    "path": "/cart",
+                    "requests": 150,
+                    "bytesOut": 300,
+                    "s4xx": 1,
+                    "s5xx": 0,
+                    "p50": 14,
+                    "p95": 35,
+                    "app": "uuid-shop"
+                },
+                {
+                    "path": "/pricing",
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p50": 9,
+                    "p95": 20,
+                    "app": "uuid-shop"
+                }
+            ],
+            "city": [
+                {
+                    "value": "BE|BRU|Brussels",
+                    "requests": 160,
+                    "bytesOut": 800,
+                    "lat": 50.85,
+                    "lon": 4.35
+                },
+                {
+                    "value": "FR|IDF|Paris",
+                    "requests": 80,
+                    "bytesOut": 400,
+                    "lat": 48.85,
+                    "lon": 2.35
+                },
+                {
+                    "value": "DE|BE|Berlin",
+                    "requests": 40,
+                    "bytesOut": 200,
+                    "lat": 52.52,
+                    "lon": 13.405
+                },
+                {
+                    "value": "XX||Nowhere",
+                    "requests": 20,
+                    "bytesOut": 100
+                },
+                {
+                    "value": "__other__",
+                    "requests": 15,
+                    "bytesOut": 75
+                }
+            ],
+            "series": [
+                {
+                    "bucket": 1714867200000,
+                    "s2xx": 150,
+                    "s3xx": 2,
+                    "s4xx": 4,
+                    "s5xx": 0,
+                    "requests": 150,
+                    "bytesIn": 1500,
+                    "bytesOut": 3000,
+                    "uniqueVisitors": 60,
+                    "p95": 30
+                },
+                {
+                    "bucket": 1714953600000,
+                    "s2xx": 300,
+                    "s3xx": 4,
+                    "s4xx": 8,
+                    "s5xx": 2,
+                    "requests": 300,
+                    "bytesIn": 4500,
+                    "bytesOut": 6000,
+                    "uniqueVisitors": 90,
+                    "p95": 55.25
+                }
+            ],
+            "urls": [
+                "http://localhost:8888/api/resource/uuid-app/traffic/overview?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z",
+                "http://localhost:8888/api/resource/uuid-app/traffic/paths?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z&limit=50",
+                "http://localhost:8888/api/resource/uuid-app/traffic/breakdown/city?from=2026-05-03T12:35:00Z&to=2026-05-04T12:35:00Z&limit=50",
+                "http://localhost:8888/api/resource/uuid-app/traffic/series?range=24h"
+            ]
+        },
+        "resource_keys": [
+            {
+                "uuid": "uuid-app",
+                "want": [
+                    "uuid-app",
+                    "uuid-app-preview-3"
+                ]
+            },
+            {
+                "uuid": "uuid-shop",
+                "want": [
+                    "uuid-shop"
+                ]
+            },
+            {
+                "uuid": "other-app",
+                "want": [
+                    "other-app"
+                ]
+            }
+        ],
+        "aggregator": {
+            "dimensions": [
+                "status",
+                "city",
+                "referer",
+                "browser"
+            ],
+            "keys": [
+                "uuid-app",
+                "uuid-shop"
+            ],
+            "overview": {
+                "overview": {
+                    "requests": 1200,
+                    "bytesIn": 500000,
+                    "bytesOut": 900000,
+                    "s2xx": 1100,
+                    "s3xx": 40,
+                    "s4xx": 50,
+                    "s5xx": 10,
+                    "latencyP50": 11,
+                    "latencyP95": 80,
+                    "latencyP99": 120,
+                    "uniqueVisitors": 320
+                },
+                "latencyApproximate": true,
+                "uniquesApproximate": true
+            },
+            "top_paths": [
+                {
+                    "path": "/",
+                    "domain": "app.example.com",
+                    "requests": 500,
+                    "bytesOut": 1000,
+                    "s4xx": 5,
+                    "s5xx": 1,
+                    "p95": 40
+                },
+                {
+                    "path": "/",
+                    "domain": "shop.example.com",
+                    "requests": 300,
+                    "bytesOut": 600,
+                    "s4xx": 3,
+                    "s5xx": 0,
+                    "p95": 45
+                },
+                {
+                    "path": "/pricing",
+                    "domain": "app.example.com",
+                    "requests": 200,
+                    "bytesOut": 400,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "p95": 60.5
+                },
+                {
+                    "path": "/cart",
+                    "domain": "shop.example.com",
+                    "requests": 150,
+                    "bytesOut": 300,
+                    "s4xx": 1,
+                    "s5xx": 0,
+                    "p95": 35
+                },
+                {
+                    "path": "__other__",
+                    "domain": null,
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p95": 2
+                },
+                {
+                    "path": "/pricing",
+                    "domain": "shop.example.com",
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p95": 20
+                }
+            ],
+            "breakdowns": {
+                "status": [
+                    {
+                        "value": "2xx",
+                        "requests": 1100,
+                        "bytesOut": 800
+                    },
+                    {
+                        "value": "4xx",
+                        "requests": 50,
+                        "bytesOut": 20
+                    },
+                    {
+                        "value": "3xx",
+                        "requests": 40,
+                        "bytesOut": 40
+                    },
+                    {
+                        "value": "5xx",
+                        "requests": 10,
+                        "bytesOut": 10
+                    }
+                ],
+                "city": [
+                    {
+                        "value": "BE|BRU|Brussels",
+                        "requests": 160,
+                        "bytesOut": 800,
+                        "lat": 50.85,
+                        "lon": 4.35
+                    },
+                    {
+                        "value": "FR|IDF|Paris",
+                        "requests": 80,
+                        "bytesOut": 400,
+                        "lat": 48.85,
+                        "lon": 2.35
+                    },
+                    {
+                        "value": "DE|BE|Berlin",
+                        "requests": 40,
+                        "bytesOut": 200,
+                        "lat": 52.52,
+                        "lon": 13.405
+                    },
+                    {
+                        "value": "XX||Nowhere",
+                        "requests": 20,
+                        "bytesOut": 100
+                    },
+                    {
+                        "value": "__other__",
+                        "requests": 15,
+                        "bytesOut": 75
+                    }
+                ],
+                "referer": [
+                    {
+                        "value": "google.com",
+                        "requests": 120,
+                        "bytesOut": 600
+                    },
+                    {
+                        "value": "news.ycombinator.com",
+                        "requests": 30,
+                        "bytesOut": 150
+                    },
+                    {
+                        "value": "reddit.com",
+                        "requests": 10,
+                        "bytesOut": 50
+                    },
+                    {
+                        "value": "__other__",
+                        "requests": 5,
+                        "bytesOut": 20
+                    },
+                    {
+                        "value": "",
+                        "requests": 1,
+                        "bytesOut": 1
+                    }
+                ],
+                "browser": [
+                    {
+                        "value": "chrome",
+                        "requests": 600,
+                        "bytesOut": 600
+                    },
+                    {
+                        "value": "firefox",
+                        "requests": 200,
+                        "bytesOut": 200
+                    },
+                    {
+                        "value": "safari",
+                        "requests": 150,
+                        "bytesOut": 75
+                    }
+                ]
+            },
+            "series": [
+                {
+                    "bucket": 1714867200000,
+                    "s2xx": 150,
+                    "s3xx": 2,
+                    "s4xx": 4,
+                    "s5xx": 0,
+                    "requests": 150,
+                    "bytesIn": 1500,
+                    "bytesOut": 3000,
+                    "uniqueVisitors": 60,
+                    "p95": 30
+                },
+                {
+                    "bucket": 1714953600000,
+                    "s2xx": 300,
+                    "s3xx": 4,
+                    "s4xx": 8,
+                    "s5xx": 2,
+                    "requests": 300,
+                    "bytesIn": 4500,
+                    "bytesOut": 6000,
+                    "uniqueVisitors": 90,
+                    "p95": 55.25
+                }
+            ],
+            "attribution": "https://coolify.example.com"
+        },
+        "resource_aggregator": {
+            "dimensions": [
+                "status",
+                "city",
+                "referer",
+                "browser"
+            ],
+            "overview": {
+                "overview": {
+                    "requests": 1200,
+                    "bytesIn": 500000,
+                    "bytesOut": 900000,
+                    "s2xx": 1100,
+                    "s3xx": 40,
+                    "s4xx": 50,
+                    "s5xx": 10,
+                    "latencyP50": 11,
+                    "latencyP95": 80,
+                    "latencyP99": 120,
+                    "uniqueVisitors": 320
+                },
+                "latencyApproximate": false,
+                "uniquesApproximate": false
+            },
+            "top_paths": [
+                {
+                    "path": "/",
+                    "domain": "app.example.com",
+                    "requests": 500,
+                    "bytesOut": 1000,
+                    "s4xx": 5,
+                    "s5xx": 1,
+                    "p95": 40
+                },
+                {
+                    "path": "/",
+                    "domain": "shop.example.com",
+                    "requests": 300,
+                    "bytesOut": 600,
+                    "s4xx": 3,
+                    "s5xx": 0,
+                    "p95": 45
+                },
+                {
+                    "path": "/pricing",
+                    "domain": "app.example.com",
+                    "requests": 200,
+                    "bytesOut": 400,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "p95": 60.5
+                },
+                {
+                    "path": "/cart",
+                    "domain": "shop.example.com",
+                    "requests": 150,
+                    "bytesOut": 300,
+                    "s4xx": 1,
+                    "s5xx": 0,
+                    "p95": 35
+                },
+                {
+                    "path": "__other__",
+                    "domain": null,
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p95": 2
+                },
+                {
+                    "path": "/pricing",
+                    "domain": "shop.example.com",
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p95": 20
+                }
+            ],
+            "breakdowns": {
+                "status": [
+                    {
+                        "value": "2xx",
+                        "requests": 1100,
+                        "bytesOut": 800
+                    },
+                    {
+                        "value": "4xx",
+                        "requests": 50,
+                        "bytesOut": 20
+                    },
+                    {
+                        "value": "3xx",
+                        "requests": 40,
+                        "bytesOut": 40
+                    },
+                    {
+                        "value": "5xx",
+                        "requests": 10,
+                        "bytesOut": 10
+                    }
+                ],
+                "city": [
+                    {
+                        "value": "BE|BRU|Brussels",
+                        "requests": 160,
+                        "bytesOut": 800,
+                        "lat": 50.85,
+                        "lon": 4.35
+                    },
+                    {
+                        "value": "FR|IDF|Paris",
+                        "requests": 80,
+                        "bytesOut": 400,
+                        "lat": 48.85,
+                        "lon": 2.35
+                    },
+                    {
+                        "value": "DE|BE|Berlin",
+                        "requests": 40,
+                        "bytesOut": 200,
+                        "lat": 52.52,
+                        "lon": 13.405
+                    },
+                    {
+                        "value": "XX||Nowhere",
+                        "requests": 20,
+                        "bytesOut": 100
+                    },
+                    {
+                        "value": "__other__",
+                        "requests": 15,
+                        "bytesOut": 75
+                    }
+                ],
+                "referer": [
+                    {
+                        "value": "google.com",
+                        "requests": 120,
+                        "bytesOut": 600
+                    },
+                    {
+                        "value": "news.ycombinator.com",
+                        "requests": 30,
+                        "bytesOut": 150
+                    },
+                    {
+                        "value": "reddit.com",
+                        "requests": 10,
+                        "bytesOut": 50
+                    },
+                    {
+                        "value": "__other__",
+                        "requests": 5,
+                        "bytesOut": 20
+                    },
+                    {
+                        "value": "",
+                        "requests": 1,
+                        "bytesOut": 1
+                    }
+                ],
+                "browser": [
+                    {
+                        "value": "chrome",
+                        "requests": 600,
+                        "bytesOut": 600
+                    },
+                    {
+                        "value": "firefox",
+                        "requests": 200,
+                        "bytesOut": 200
+                    },
+                    {
+                        "value": "safari",
+                        "requests": 150,
+                        "bytesOut": 75
+                    }
+                ]
+            },
+            "series": [
+                {
+                    "bucket": 1714867200000,
+                    "s2xx": 150,
+                    "s3xx": 2,
+                    "s4xx": 4,
+                    "s5xx": 0,
+                    "requests": 150,
+                    "bytesIn": 1500,
+                    "bytesOut": 3000,
+                    "uniqueVisitors": 60,
+                    "p95": 30
+                },
+                {
+                    "bucket": 1714953600000,
+                    "s2xx": 300,
+                    "s3xx": 4,
+                    "s4xx": 8,
+                    "s5xx": 2,
+                    "requests": 300,
+                    "bytesIn": 4500,
+                    "bytesOut": 6000,
+                    "uniqueVisitors": 90,
+                    "p95": 55.25
+                }
+            ],
+            "attribution": "https://coolify.example.com"
+        },
+        "fallback_aggregator": {
+            "dimensions": [
+                "status",
+                "city",
+                "referer",
+                "browser"
+            ],
+            "overview": {
+                "overview": {
+                    "requests": 700,
+                    "bytesIn": 300000,
+                    "bytesOut": 500000,
+                    "s2xx": 650,
+                    "s3xx": 20,
+                    "s4xx": 25,
+                    "s5xx": 5,
+                    "latencyP50": 10,
+                    "latencyP95": 80,
+                    "latencyP99": 120,
+                    "uniqueVisitors": 200
+                },
+                "latencyApproximate": true,
+                "uniquesApproximate": true
+            },
+            "top_paths": [
+                {
+                    "path": "/",
+                    "domain": "app.example.com",
+                    "requests": 500,
+                    "bytesOut": 1000,
+                    "s4xx": 5,
+                    "s5xx": 1,
+                    "p95": 40
+                },
+                {
+                    "path": "/pricing",
+                    "domain": "app.example.com",
+                    "requests": 200,
+                    "bytesOut": 400,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "p95": 60.5
+                },
+                {
+                    "path": "__other__",
+                    "domain": null,
+                    "requests": 50,
+                    "bytesOut": 100,
+                    "s4xx": 0,
+                    "s5xx": 0,
+                    "p95": 2
+                }
+            ],
+            "breakdowns": {
+                "status": [
+                    {
+                        "value": "2xx",
+                        "requests": 650,
+                        "bytesOut": 400
+                    },
+                    {
+                        "value": "4xx",
+                        "requests": 25,
+                        "bytesOut": 10
+                    },
+                    {
+                        "value": "3xx",
+                        "requests": 20,
+                        "bytesOut": 20
+                    },
+                    {
+                        "value": "5xx",
+                        "requests": 5,
+                        "bytesOut": 5
+                    }
+                ],
+                "city": [
+                    {
+                        "value": "BE|BRU|Brussels",
+                        "requests": 100,
+                        "bytesOut": 500,
+                        "lat": 50.85,
+                        "lon": 4.35
+                    },
+                    {
+                        "value": "FR|IDF|Paris",
+                        "requests": 80,
+                        "bytesOut": 400,
+                        "lat": 48.85,
+                        "lon": 2.35
+                    },
+                    {
+                        "value": "XX||Nowhere",
+                        "requests": 20,
+                        "bytesOut": 100
+                    },
+                    {
+                        "value": "__other__",
+                        "requests": 10,
+                        "bytesOut": 50
+                    }
+                ],
+                "referer": [
+                    {
+                        "value": "google.com",
+                        "requests": 100,
+                        "bytesOut": 500
+                    },
+                    {
+                        "value": "news.ycombinator.com",
+                        "requests": 30,
+                        "bytesOut": 150
+                    },
+                    {
+                        "value": "__other__",
+                        "requests": 5,
+                        "bytesOut": 20
+                    },
+                    {
+                        "value": "",
+                        "requests": 1,
+                        "bytesOut": 1
+                    }
+                ],
+                "browser": [
+                    {
+                        "value": "chrome",
+                        "requests": 400,
+                        "bytesOut": 400
+                    },
+                    {
+                        "value": "firefox",
+                        "requests": 200,
+                        "bytesOut": 200
+                    },
+                    {
+                        "value": "safari",
+                        "requests": 100,
+                        "bytesOut": 50
+                    }
+                ]
+            },
+            "series": [
+                {
+                    "bucket": 1714867200000,
+                    "s2xx": 100,
+                    "s3xx": 1,
+                    "s4xx": 2,
+                    "s5xx": 0,
+                    "requests": 100,
+                    "bytesIn": 1000,
+                    "bytesOut": 2000,
+                    "uniqueVisitors": 40,
+                    "p95": 25.5
+                },
+                {
+                    "bucket": 1714953600000,
+                    "s2xx": 200,
+                    "s3xx": 2,
+                    "s4xx": 4,
+                    "s5xx": 1,
+                    "requests": 200,
+                    "bytesIn": 3000,
+                    "bytesOut": 4000,
+                    "uniqueVisitors": 60,
+                    "p95": 55.25
+                }
+            ],
+            "attribution": "https://coolify.example.com"
+        },
+        "safe_keys": [
+            {
+                "key": "uuid-app",
+                "want": true
+            },
+            {
+                "key": "uuid-app-preview-3",
+                "want": true
+            },
+            {
+                "key": "a.b_c:d",
+                "want": true
+            },
+            {
+                "key": "a.b-c_d:e",
+                "want": true
+            },
+            {
+                "key": "",
+                "want": false
+            },
+            {
+                "key": "bad key",
+                "want": false
+            },
+            {
+                "key": "a/b",
+                "want": false
+            },
+            {
+                "key": "a'b",
+                "want": false
+            },
+            {
+                "key": "a$b",
+                "want": false
+            }
+        ],
+        "dimensions": [
+            {
+                "dimension": "status",
+                "want": true
+            },
+            {
+                "dimension": "city",
+                "want": true
+            },
+            {
+                "dimension": "referer",
+                "want": true
+            },
+            {
+                "dimension": "browser",
+                "want": true
+            },
+            {
+                "dimension": "nope",
+                "want": false
+            },
+            {
+                "dimension": "",
+                "want": false
+            }
+        ]
+    }
+}

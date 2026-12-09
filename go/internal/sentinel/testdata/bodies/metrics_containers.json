@@ -1,0 +1,22 @@
+[
+  {
+    "id": "container-a",
+    "status": { "state": "running" },
+    "cpu": { "percent": 1.5 },
+    "memory": { "used": 1048576, "usedPercent": 12.5 },
+    "disk": { "writableLayer": 100, "volumesTotal": 50 },
+    "network": { "rxBytesPerSec": 10.5, "txBytesPerSec": 20 }
+  },
+  {
+    "id": "container-b",
+    "status": { "state": "running" },
+    "cpu": {},
+    "memory": {}
+  },
+  {
+    "id": "container-gone",
+    "status": { "state": "exited" },
+    "cpu": { "percent": 99 },
+    "memory": { "used": 9999, "usedPercent": 99 }
+  }
+]

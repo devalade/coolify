@@ -1,0 +1,5 @@
+[
+  { "path": "/", "app": "uuid-shop", "requests": 300, "bytes_out": 600, "s4xx": 3, "s5xx": 0, "p50": 12, "p95": 45 },
+  { "path": "/cart", "app": "uuid-shop", "requests": 150, "bytes_out": 300, "s4xx": 1, "s5xx": 0, "p50": 14, "p95": 35 },
+  { "path": "/pricing", "app": "uuid-shop", "requests": 50, "bytes_out": 100, "s4xx": 0, "s5xx": 0, "p50": 9, "p95": 20 }
+]

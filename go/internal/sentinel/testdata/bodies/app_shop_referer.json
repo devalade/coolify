@@ -1,0 +1,4 @@
+[
+  { "value": "https://google.com", "requests": 20, "bytes_out": 100 },
+  { "value": "reddit.com", "requests": 10, "bytes_out": 50 }
+]

@@ -1,0 +1,7 @@
+[
+  { "value": "https://www.google.com/search?q=coolify", "requests": 60, "bytes_out": 300 },
+  { "value": "google.com", "requests": 40, "bytes_out": 200 },
+  { "value": "news.ycombinator.com/item?id=1", "requests": 30, "bytes_out": 150 },
+  { "value": "__other__", "requests": 5, "bytes_out": 20 },
+  { "value": "", "requests": 1, "bytes_out": 1 }
+]

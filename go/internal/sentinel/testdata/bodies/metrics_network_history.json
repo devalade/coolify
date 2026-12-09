@@ -1,0 +1,4 @@
+[
+  { "time": 1714900000000, "rxBytesPerSec": 100.75, "txBytesPerSec": 200.5 },
+  { "time": 1714900300000, "rxBytesPerSec": 300, "txBytesPerSec": 400 }
+]
