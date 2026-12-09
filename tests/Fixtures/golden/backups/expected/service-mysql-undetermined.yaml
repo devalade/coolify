@@ -1,0 +1,11 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: "docker exec 'db-goldenservice0000000002' env | grep MYSQL_"
+  - via: batch
+    host: golden-server
+    script: "docker exec 'db-goldenservice0000000002' mysql -u root -p'fixture-service-root-password' -N -e 'SELECT 1' >/dev/null 2>&1 && echo ok"
+files: []
+http: []
+error: null

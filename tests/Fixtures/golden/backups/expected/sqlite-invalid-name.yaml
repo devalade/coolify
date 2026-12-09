@@ -1,0 +1,11 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: "rm -f '/data/coolify/backups/databases/golden-team-1/golden-sqlite-goldensqlite00000000001/sqlite-backup-../etc/passwd-1767225600-goldenexecution00000013.gz'"
+  - via: batch
+    host: golden-server
+    script: "[ -d '/data/coolify/backups/databases/golden-team-1/golden-sqlite-goldensqlite00000000001/sqlite-backup-../etc' ] && [ -z \"$(ls -A '/data/coolify/backups/databases/golden-team-1/golden-sqlite-goldensqlite00000000001/sqlite-backup-../etc')\" ] && echo 'empty' || echo 'not empty'"
+files: []
+http: []
+error: null

@@ -1,0 +1,13 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-sqlite-goldensqlite00000000001'
+      sh -c 'status=$( { { docker exec '\''goldensqlite00000000001'\'' sh -c '\''f=$(mktemp) && sqlite3 -readonly '\''\'\'''\''/var/lib/sqlite/app.db'\''\'\'''\'' '\''\'\'''\''.timeout 10000'\''\'\'''\'' "VACUUM INTO '\''\'\'''\''$f'\''\'\'''\''" && cat "$f"; s=$?; rm -f "$f"; exit $s'\''; echo $? >&3; } | docker run --rm -i '\''docker.io/coollabsio/coolify-helper:1.0.0-golden'\'' sh -c '\''compressor=$(if command -v pigz >/dev/null 2>&1; then printf '\''\'\'''\''pigz -3 -p %s'\''\'\'''\'' "$(( ($(nproc) * 25 + 99) / 100 ))"; else printf '\''\'\'''\''gzip -3'\''\'\'''\''; fi); exec $compressor'\'' > '\''/data/coolify/backups/databases/golden-team-1/golden-sqlite-goldensqlite00000000001/sqlite-backup-app.db-1767225600-goldenexecution00000012.gz'\''; } 3>&1 ) && [ "$status" -eq 0 ]'
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-sqlite-goldensqlite00000000001/sqlite-backup-app.db-1767225600-goldenexecution00000012.gz' | cut -f1"
+files: []
+http: []
+error: null

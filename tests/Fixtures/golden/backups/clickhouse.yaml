@@ -1,0 +1,22 @@
+# Back up a standalone ClickHouse database.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: clickhouse
+  uuid: goldenclickhouse00000001
+  name: golden-clickhouse
+  image: 'clickhouse/clickhouse-server:24'
+  clickhouse_db: default
+backup:
+  uuid: goldenbackup00000000005
+  databases: [default]
+  new_execution_uuids: [goldenexecution00000011]
+server_replies:
+  - { match: 'du -b', stdout: '16384' }
+expect:
+  executions:
+    - { database_name: default, status: success, size: 16384, s3_uploaded: null }

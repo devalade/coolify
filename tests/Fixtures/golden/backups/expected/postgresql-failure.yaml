@@ -1,0 +1,16 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-postgres-goldenpostgres0000000001'
+      sh -c 'docker exec -e PGPASSWORD='\''fixture-postgres-password'\'' '\''goldenpostgres0000000001'\'' pg_dump --format=custom --username '\''postgres'\'' '\''postgres'\'' > '\''/data/coolify/backups/databases/golden-team-1/golden-postgres-goldenpostgres0000000001/pg-dump-postgres-1767225600-goldenexecution00000001.dmp'\'''
+  - via: batch
+    host: golden-server
+    script: "rm -f '/data/coolify/backups/databases/golden-team-1/golden-postgres-goldenpostgres0000000001/pg-dump-postgres-1767225600-goldenexecution00000001.dmp'"
+  - via: batch
+    host: golden-server
+    script: "[ -d '/data/coolify/backups/databases/golden-team-1/golden-postgres-goldenpostgres0000000001' ] && [ -z \"$(ls -A '/data/coolify/backups/databases/golden-team-1/golden-postgres-goldenpostgres0000000001')\" ] && echo 'empty' || echo 'not empty'"
+files: []
+http: []
+error: null

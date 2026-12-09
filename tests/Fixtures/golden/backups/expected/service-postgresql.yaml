@@ -1,0 +1,16 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: "docker exec 'db-goldenservice0000000001' env | grep -E '^(POSTGRES|PGUSER=)'"
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-supabase-db-goldenservice0000000001'
+      sh -c 'docker exec -e PGPASSWORD='\''fixture-service-password'\'' -e PGHOST='\''127.0.0.1'\'' '\''db-goldenservice0000000001'\'' pg_dump --format=custom --username '\''postgres'\'' '\''app'\'' > '\''/data/coolify/backups/databases/golden-team-1/golden-supabase-db-goldenservice0000000001/pg-dump-app-1767225600-goldenexecution00000017.dmp'\'''
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-supabase-db-goldenservice0000000001/pg-dump-app-1767225600-goldenexecution00000017.dmp' | cut -f1"
+files: []
+http: []
+error: null

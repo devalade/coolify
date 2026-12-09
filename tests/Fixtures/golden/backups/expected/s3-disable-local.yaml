@@ -1,0 +1,45 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002'
+      sh -c 'docker exec -e PGPASSWORD='\''fixture-postgres-password'\'' '\''goldenpostgres0000000002'\'' pg_dump --format=custom --username '\''postgres'\'' '\''postgres'\'' > '\''/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/pg-dump-postgres-1767225600-goldenexecution00000015.dmp'\'''
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/pg-dump-postgres-1767225600-goldenexecution00000015.dmp' | cut -f1"
+  - via: batch
+    host: golden-server
+    script: |-
+      docker rm -f backup-of-goldenexecution00000015 >/dev/null 2>&1 || true
+      docker run -d --network 'coolify' --name backup-of-goldenexecution00000015 --rm -e 'MC_REGION=eu-west-1' --mount 'type=bind,source=/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/pg-dump-postgres-1767225600-goldenexecution00000015.dmp,target=/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/pg-dump-postgres-1767225600-goldenexecution00000015.dmp,readonly' docker.io/coollabsio/coolify-helper:1.0.0-golden
+  - via: stdin
+    host: golden-server
+    command: 'docker exec -i backup-of-goldenexecution00000015 mc alias set --api S3v4 temporary https://s3.example.com >/dev/null'
+    input: |
+      fixture-s3-key
+      fixture-s3-secret
+  - via: batch
+    host: golden-server
+    script: "docker exec -e MC_UPLOAD_MULTIPART_SIZE=16777216 backup-of-goldenexecution00000015 mc cp '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/pg-dump-postgres-1767225600-goldenexecution00000015.dmp' 'temporary/golden-bucket/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/'"
+  - via: batch
+    host: golden-server
+    script: "bash -c 'output=$(docker rm -f '\\''backup-of-goldenexecution00000015'\\'' 2>&1); exit_code=$?; if [ \"$exit_code\" -ne 0 ] && printf '\\''%s'\\'' \"$output\" | grep -Eq '\\''No such container:'\\''; then exit 0; fi; if [ \"$exit_code\" -ne 0 ]; then printf '\\''%s\\n'\\'' \"$output\" >&2; else printf '\\''%s\\n'\\'' \"$output\"; fi; exit $exit_code'"
+  - via: batch
+    host: golden-server
+    script: "rm -f '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002/pg-dump-postgres-1767225600-goldenexecution00000015.dmp'"
+  - via: batch
+    host: golden-server
+    script: "[ -d '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002' ] && [ -z \"$(ls -A '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002')\" ] && echo 'empty' || echo 'not empty'"
+  - via: batch
+    host: golden-server
+    script: "rmdir '/data/coolify/backups/databases/golden-team-1/golden-postgres-s3-goldenpostgres0000000002'"
+  - via: batch
+    host: golden-server
+    script: "[ -d '/data/coolify/backups/databases/golden-team-1' ] && [ -z \"$(ls -A '/data/coolify/backups/databases/golden-team-1')\" ] && echo 'empty' || echo 'not empty'"
+  - via: batch
+    host: golden-server
+    script: "rmdir '/data/coolify/backups/databases/golden-team-1'"
+files: []
+http: []
+error: null

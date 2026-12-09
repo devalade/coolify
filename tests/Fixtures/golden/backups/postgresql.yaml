@@ -1,0 +1,38 @@
+# Back up a standalone PostgreSQL database, as the scheduled backup job does.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: postgresql
+  uuid: goldenpostgres0000000001
+  name: golden-postgres
+  image: 'postgres:18-alpine'
+  postgres_user: postgres
+  postgres_password: fixture-postgres-password
+  postgres_db: postgres
+backup:
+  uuid: goldenbackup00000000001
+  databases: [postgres]
+  new_execution_uuids: [goldenexecution00000001]
+server_replies:
+  - { match: 'du -b', stdout: '1048576' }
+expect:
+  executions:
+    - { database_name: postgres, status: success, size: 1048576, s3_uploaded: null }
+variants:
+  non-root:
+    server: { user: ubuntu }
+  dump-all:
+    backup: { dump_all: true, new_execution_uuids: [goldenexecution00000002] }
+    expect:
+      executions:
+        - { database_name: all, status: success, size: 1048576, s3_uploaded: null }
+  failure:
+    server_replies:
+      - { match: 'pg_dump', stderr: 'pg_dump: error: connection to server failed', exit_code: 1 }
+    expect:
+      executions:
+        - { database_name: postgres, status: failed, size: 0, s3_uploaded: null, message: 'pg_dump: error' }

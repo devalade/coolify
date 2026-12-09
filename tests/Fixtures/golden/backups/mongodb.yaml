@@ -1,0 +1,37 @@
+# Back up a standalone MongoDB database.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: mongodb
+  uuid: goldenmongo0000000000001
+  name: golden-mongo
+  image: 'mongo:7'
+  internal_db_url: 'mongodb://root:fixture-mongo-password@10.0.0.9:27017'
+backup:
+  uuid: goldenbackup00000000004
+  databases: ['*']
+  new_execution_uuids: [goldenexecution00000008]
+server_replies:
+  - { match: 'du -b', stdout: '8192' }
+expect:
+  executions:
+    - { database_name: all, status: success, size: 8192, s3_uploaded: null }
+variants:
+  single-database:
+    backup:
+      databases: [orders]
+      new_execution_uuids: [goldenexecution00000009]
+    expect:
+      executions:
+        - { database_name: orders, status: success, size: 8192, s3_uploaded: null }
+  excluded-collections:
+    backup:
+      databases: ['orders:audit,events']
+      new_execution_uuids: [goldenexecution00000010]
+    expect:
+      executions:
+        - { database_name: orders, status: success, size: 8192, s3_uploaded: null }

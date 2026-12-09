@@ -1,0 +1,21 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-mysql-goldenmysql000000000001'
+      sh -c 'docker exec '\''goldenmysql000000000001'\'' mysqldump -u root -p'\''fixture-mysql-root-password'\'' '\''app'\'' > '\''/data/coolify/backups/databases/golden-team-1/golden-mysql-goldenmysql000000000001/mysql-dump-app-1767225600-goldenexecution00000004.dmp'\'''
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-mysql-goldenmysql000000000001/mysql-dump-app-1767225600-goldenexecution00000004.dmp' | cut -f1"
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-mysql-goldenmysql000000000001'
+      sh -c 'docker exec '\''goldenmysql000000000001'\'' mysqldump -u root -p'\''fixture-mysql-root-password'\'' '\''orders'\'' > '\''/data/coolify/backups/databases/golden-team-1/golden-mysql-goldenmysql000000000001/mysql-dump-orders-1767225600-goldenexecution00000005.dmp'\'''
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-mysql-goldenmysql000000000001/mysql-dump-orders-1767225600-goldenexecution00000005.dmp' | cut -f1"
+files: []
+http: []
+error: null

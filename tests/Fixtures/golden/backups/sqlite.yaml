@@ -1,0 +1,30 @@
+# Back up a standalone SQLite database file.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: sqlite
+  uuid: goldensqlite00000000001
+  name: golden-sqlite
+  image: 'peakimages/sqlite:3.54.1-v0.2.0'
+  sqlite_databases: [app.db]
+backup:
+  uuid: goldenbackup00000000006
+  databases: [app.db]
+  new_execution_uuids: [goldenexecution00000012]
+server_replies:
+  - { match: 'du -b', stdout: '512' }
+expect:
+  executions:
+    - { database_name: app.db, status: success, size: 512, s3_uploaded: null }
+variants:
+  invalid-name:
+    backup:
+      databases: ['../etc/passwd']
+      new_execution_uuids: [goldenexecution00000013]
+    expect:
+      executions:
+        - { database_name: '../etc/passwd', status: failed, size: 0, s3_uploaded: null, message: 'Invalid database file name' }

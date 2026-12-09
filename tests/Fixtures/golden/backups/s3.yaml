@@ -1,0 +1,64 @@
+# Back up a PostgreSQL database and copy it to an S3 destination with the MinIO
+# client helper, then remove the helper.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: postgresql
+  uuid: goldenpostgres0000000002
+  name: golden-postgres-s3
+  image: 'postgres:18-alpine'
+  postgres_user: postgres
+  postgres_password: fixture-postgres-password
+  postgres_db: postgres
+backup:
+  uuid: goldenbackup00000000007
+  databases: [postgres]
+  save_s3: true
+  new_execution_uuids: [goldenexecution00000014]
+storages:
+  - name: golden-bucket-storage
+    type: s3
+    bucket: golden-bucket
+    endpoint: 'https://s3.example.com'
+    region: eu-west-1
+    key: fixture-s3-key
+    secret: fixture-s3-secret
+    use_path_style: true
+server_replies:
+  - { match: 'du -b', stdout: '1048576' }
+expect:
+  executions:
+    - { database_name: postgres, status: success, size: 1048576, s3_uploaded: true }
+variants:
+  disable-local:
+    backup: { disable_local_backup: true, new_execution_uuids: [goldenexecution00000015] }
+    server_replies:
+      - { match: 'du -b', stdout: '1048576' }
+      - { match: '[ -d', stdout: empty }
+    expect:
+      executions:
+        - { database_name: postgres, status: success, size: 1048576, s3_uploaded: true }
+  upload-fails:
+    backup: { new_execution_uuids: [goldenexecution00000016] }
+    server_replies:
+      - { match: 'du -b', stdout: '1048576' }
+      - { match: 'mc cp', stderr: 'mc: Unable to upload file.', exit_code: 1 }
+    expect:
+      executions:
+        - { database_name: postgres, status: success, size: 1048576, s3_uploaded: false, message: 'Warning: Storage upload failed' }
+  missing-storage:
+    backup:
+      save_s3: true
+      new_execution_uuids: [goldenexecution00000019]
+      previous_s3_storage_id: 7
+    storages: []
+    server_replies:
+      - { match: 'du -b', stdout: '1048576' }
+    expect:
+      disable_save_s3: true
+      executions:
+        - { database_name: postgres, status: success, size: 1048576, s3_uploaded: false, message: 'storage ID: 7' }
