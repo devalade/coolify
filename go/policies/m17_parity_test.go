@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	"go.laravel.com/auth"
@@ -495,12 +494,13 @@ func splitDots(value string) []string {
 func m17FixtureDirectory(t *testing.T) string {
 	t.Helper()
 
-	_, file, _, ok := runtime.Caller(0)
-	if !ok {
-		t.Fatal("cannot locate the test file")
+	// go test runs in the package directory; runtime.Caller breaks under -trimpath.
+	directory, err := filepath.Abs(filepath.Join("testdata", "m17"))
+	if err != nil {
+		t.Fatal(err)
 	}
 
-	return filepath.Join(filepath.Dir(file), "testdata", "m17")
+	return directory
 }
 
 func m17ReadFixture(t *testing.T, directory string) m17Fixture {

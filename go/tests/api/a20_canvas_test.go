@@ -7,7 +7,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"sort"
 	"strings"
 	"testing"
@@ -69,8 +68,9 @@ func TestA20CanvasReplaysOnGo(t *testing.T) {
 }
 
 func a20RepoRoot() (string, error) {
-	if _, file, _, ok := runtime.Caller(0); ok {
-		for candidate := filepath.Dir(file); ; candidate = filepath.Dir(candidate) {
+	// go test runs in the package directory; runtime.Caller breaks under -trimpath.
+	if start, err := os.Getwd(); err == nil {
+		for candidate := start; ; candidate = filepath.Dir(candidate) {
 			if _, err := os.Stat(filepath.Join(candidate, "tests", "Fixtures", "canvas", "seed.php")); err == nil {
 				return candidate, nil
 			}
