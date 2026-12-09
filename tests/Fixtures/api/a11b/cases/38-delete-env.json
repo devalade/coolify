@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 38,
+    "name": "delete-env",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-clone-postgres/envs/a11b-clone-secret",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Environment variable deleted."
+        },
+        "body_format": "json"
+    }
+}

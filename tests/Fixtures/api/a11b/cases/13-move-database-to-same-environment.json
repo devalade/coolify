@@ -1,0 +1,23 @@
+{
+    "area": "a11b",
+    "sequence": 13,
+    "name": "move-database-to-same-environment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-mysql/move",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"environment_uuid\":\"a11b-staging\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Database is already in this environment."
+        },
+        "body_format": "json"
+    }
+}

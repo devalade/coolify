@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 5,
+    "name": "delete-database",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-delete-postgres?delete_volumes=0&delete_configurations=0&delete_connected_networks=0&delete_backups=0",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database deletion request queued."
+        },
+        "body_format": "json"
+    }
+}

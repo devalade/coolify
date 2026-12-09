@@ -1,0 +1,26 @@
+{
+    "area": "a11b",
+    "sequence": 10,
+    "name": "move-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-mysql/move",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"environment_uuid\":\"a11b-staging\",\"name\":\"Not Allowed\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": "This field is not allowed."
+            }
+        },
+        "body_format": "json"
+    }
+}

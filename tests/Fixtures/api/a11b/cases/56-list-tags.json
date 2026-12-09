@@ -1,0 +1,27 @@
+{
+    "area": "a11b",
+    "sequence": 56,
+    "name": "list-tags",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11b-clone-postgres/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11b-read-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "uuid": "a11b-tag-database",
+                "name": "database",
+                "created_at": "2026-12-09T19:08:38.000000Z",
+                "updated_at": "2026-12-09T19:08:38.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "area": "a11b",
+    "sequence": 28,
+    "name": "create-env-invalid-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"key\":\"1 APP ENV\",\"value\":\"production\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "key": [
+                    "The key field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

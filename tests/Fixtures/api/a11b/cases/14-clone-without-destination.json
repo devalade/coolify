@@ -1,0 +1,24 @@
+{
+    "area": "a11b",
+    "sequence": 14,
+    "name": "clone-without-destination",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/clone",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Empty JSON."
+        },
+        "body_format": "json"
+    }
+}

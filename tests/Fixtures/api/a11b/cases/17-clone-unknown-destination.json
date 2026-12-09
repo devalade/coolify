@@ -1,0 +1,23 @@
+{
+    "area": "a11b",
+    "sequence": 17,
+    "name": "clone-unknown-destination",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/clone",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"destination_uuid\":\"a11b-missing-destination\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Destination not found."
+        },
+        "body_format": "json"
+    }
+}

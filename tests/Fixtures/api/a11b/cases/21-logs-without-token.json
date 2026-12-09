@@ -1,0 +1,21 @@
+{
+    "area": "a11b",
+    "sequence": 21,
+    "name": "logs-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11b-postgres/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

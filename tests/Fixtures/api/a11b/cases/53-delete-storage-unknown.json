@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 53,
+    "name": "delete-storage-unknown",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-clone-postgres/storages/a11b-missing-storage",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Storage not found."
+        },
+        "body_format": "json"
+    }
+}

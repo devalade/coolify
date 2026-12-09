@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 73,
+    "name": "restart-running-database",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-mongodb/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11b-deploy-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database restarting request queued."
+        },
+        "body_format": "json"
+    }
+}

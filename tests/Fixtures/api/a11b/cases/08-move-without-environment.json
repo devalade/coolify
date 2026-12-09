@@ -1,0 +1,28 @@
+{
+    "area": "a11b",
+    "sequence": 8,
+    "name": "move-without-environment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-mysql/move",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "environment_uuid": [
+                    "The environment uuid field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

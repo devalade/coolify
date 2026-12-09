@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 4,
+    "name": "delete-sqlite-database-mounted-by-an-application",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-sqlite?delete_volumes=0&delete_configurations=0&delete_connected_networks=0",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "This database volume is mounted by Application A. Remove those mounts before deleting the database."
+        },
+        "body_format": "json"
+    }
+}

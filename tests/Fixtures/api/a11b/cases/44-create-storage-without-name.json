@@ -1,0 +1,28 @@
+{
+    "area": "a11b",
+    "sequence": 44,
+    "name": "create-storage-without-name",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/storages",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"type\":\"persistent\",\"mount_path\":\"/data\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The name field is required for persistent storages."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

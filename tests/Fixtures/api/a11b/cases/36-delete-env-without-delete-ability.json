@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 36,
+    "name": "delete-env-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-clone-postgres/envs/a11b-clone-secret",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

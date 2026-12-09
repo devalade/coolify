@@ -1,0 +1,37 @@
+{
+    "area": "a11b",
+    "sequence": 29,
+    "name": "create-env",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"key\":\"APP_ENV\",\"value\":\"production\",\"comment\":\"The environment.\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "juwmpccmzeltxqo66zuxqnto",
+            "comment": "The environment.",
+            "is_buildpack_control": false,
+            "is_buildtime": true,
+            "is_coolify": false,
+            "is_literal": false,
+            "is_multiline": false,
+            "is_really_required": false,
+            "is_runtime": true,
+            "is_shared": false,
+            "is_shown_once": false,
+            "key": "APP_ENV",
+            "version": "4.0.0-a00",
+            "created_at": "2026-12-09T19:08:39.000000Z",
+            "updated_at": "2026-12-09T19:08:39.000000Z"
+        },
+        "body_format": "json"
+    }
+}

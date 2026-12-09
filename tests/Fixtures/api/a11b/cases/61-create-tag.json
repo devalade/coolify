@@ -1,0 +1,40 @@
+{
+    "area": "a11b",
+    "sequence": 61,
+    "name": "create-tag",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"tag_names\":[\"Analytics\",\"<b>Reporting</b>\"]}"
+    },
+    "response": {
+        "status": 201,
+        "body": [
+            {
+                "uuid": "a11b-tag-database",
+                "name": "database",
+                "created_at": "2026-12-09T19:08:38.000000Z",
+                "updated_at": "2026-12-09T19:08:38.000000Z"
+            },
+            {
+                "uuid": "ght36xuii1y4muroldbfv5vh",
+                "name": "analytics",
+                "created_at": "2026-12-09T19:08:39.000000Z",
+                "updated_at": "2026-12-09T19:08:39.000000Z"
+            },
+            {
+                "uuid": "srzvrxqzdunmmof9lj7mn8qw",
+                "name": "reporting",
+                "created_at": "2026-12-09T19:08:39.000000Z",
+                "updated_at": "2026-12-09T19:08:39.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

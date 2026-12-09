@@ -1,0 +1,23 @@
+{
+    "area": "a11b",
+    "sequence": 49,
+    "name": "update-storage-unknown",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11b-clone-postgres/storages",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"type\":\"persistent\",\"uuid\":\"a11b-missing-storage\",\"mount_path\":\"/data\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Storage not found."
+        },
+        "body_format": "json"
+    }
+}

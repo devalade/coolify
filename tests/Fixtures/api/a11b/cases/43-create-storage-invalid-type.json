@@ -1,0 +1,28 @@
+{
+    "area": "a11b",
+    "sequence": 43,
+    "name": "create-storage-invalid-type",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/storages",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"type\":\"memory\",\"name\":\"data\",\"mount_path\":\"/data\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "type": [
+                    "The selected type is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

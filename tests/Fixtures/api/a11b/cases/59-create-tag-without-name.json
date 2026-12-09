@@ -1,0 +1,31 @@
+{
+    "area": "a11b",
+    "sequence": 59,
+    "name": "create-tag-without-name",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"tag_names\":[]}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "tag_name": [
+                    "The tag name field is required when tag names is not present."
+                ],
+                "tag_names": [
+                    "The tag names field is required when tag name is not present."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

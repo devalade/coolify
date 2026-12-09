@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 7,
+    "name": "list-envs-of-deleted-database",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11b-delete-postgres/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11b-read-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

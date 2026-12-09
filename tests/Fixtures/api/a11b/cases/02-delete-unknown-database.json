@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 2,
+    "name": "delete-unknown-database",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

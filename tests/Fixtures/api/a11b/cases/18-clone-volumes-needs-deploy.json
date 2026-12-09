@@ -1,0 +1,23 @@
+{
+    "area": "a11b",
+    "sequence": 18,
+    "name": "clone-volumes-needs-deploy",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/clone",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"destination_uuid\":\"a11b-destination\",\"clone_volumes\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. Cloning volume data stops and starts the source resource, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}
