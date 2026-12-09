@@ -6,13 +6,13 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/api/other"
 	"app/handlers/instanceemail"
 	"app/handlers/notifications"
 	"app/handlers/projects"
 	"app/handlers/s3storages"
-	"app/handlers/servers"
-	"app/handlers/api/other"
 	"app/handlers/secretsources"
+	"app/handlers/servers"
 	"app/handlers/sharedvariables"
 	"app/middleware"
 )

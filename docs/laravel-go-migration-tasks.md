@@ -47,6 +47,7 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | [x] F-08 | Go harness for parser fixtures (`tests/Fixtures/parser/**`) | `tests/Feature/ServiceParserReferenceTest.php` | `go/tests/parser/` | Harness loads fixtures and expected files | F-01 |
 | [x] F-09 | PHP↔Go job bridge (DB table or internal HTTP, signed) | — | `go/internal/bridge/` + one small PHP class | PHP dispatches, Go job runs once; retries are idempotent | F-02 |
 | [x] F-10 | CI runs `e2e/api` against both stacks | `e2e/playwright.config.ts` | CI workflow | Both runs reported per spec | F-06 |
+| [ ] F-11 | Find the intermittent 30 s hang of `GET /api/v1/applications` (a07 replay) seen once in a full `go test -p 2 ./...` run | `go/tests/api` | `go/handlers/` | Ten full runs without a 503 | F-10 |
 | [x] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
 | [x] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
 
@@ -74,7 +75,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] M-14 | `ImageScan`, `ImageScanIgnore`, `ImageScanPolicy`, `ImageScanNotificationState`, `ImageSbom` | M-05 |
 | [x] M-15 | `AuditEvent`, `IntegrationToken`, `OauthIdentity`, `OauthSetting`, `Subscription` | M-01 |
 | [x] M-16 | Morph map and shared resource interface (Application, Service, every Standalone*) | M-05..M-09 |
-| [ ] M-17 | Policies (`app/Policies/`, `app/Services/Access/`) as Go policies | M-16 |
+| [x] M-17 | Policies (`app/Policies/`, `app/Services/Access/`) as Go policies | M-16 |
 
 ---
 
@@ -95,7 +96,8 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] P-11 | Audit log | `bootstrap/helpers/audit.php`, `AuditEvent` usage | `go/internal/audit/` | Same rows written for 3 sample actions | M-15 |
 | [x] P-12 | Version and update helpers | `bootstrap/helpers/versions.php`, `app/Services/CoolifyUpgradeStatus.php`, `ChangelogService.php` | `go/internal/versions/` | Table tests | — |
 | [x] P-13 | Git provider helpers (GitHub app JWT, GitLab, Gitea APIs) | `bootstrap/helpers/github.php`, `gitlab.php`, `gitea.php`, `app/Auth/GitlabProvider.php` | `go/internal/git/` | Recorded HTTP fixtures | M-12 |
-| [ ] P-14 | Resource status aggregation | `app/Services/ContainerStatusAggregator.php`, `ResourceStatusRefresher.php`, `RestartCountTracker.php` | `go/internal/status/` | Table tests | M-16 |
+| [x] P-14 | Resource status aggregation | `app/Services/ContainerStatusAggregator.php`, `ResourceStatusRefresher.php`, `RestartCountTracker.php` | `go/internal/status/` | Table tests | M-16 |
+| [ ] P-14b | Replace the local status aggregator copies (`a03AggregateStatuses`, `a12AggregateStatus`, `a13Aggregate`, `a20AggregateStatuses`) with `internal/status` | A-03, A-12, A-13, A-20 handlers | `go/internal/status/` | Existing API and canvas replays stay green | P-14 |
 | [x] P-15 | Backups support (compression, file validation, ClickHouse command, Postgres user) | `app/Support/BackupCompression.php`, `DatabaseBackupFileValidator.php`, `ClickhouseBackupCommand.php`, `PostgresUser.php`, `app/Services/RcloneTransfer.php` | `go/internal/backup/` | Table tests | P-03 |
 
 ---
@@ -105,8 +107,8 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
 | [x] E-01 | Deployment pipeline core (queue, helper container, clone, env, logs, status, cancel) | `app/Jobs/ApplicationDeploymentJob.php` (core), `app/Services/DeploymentConfiguration/`, `CancelSupersededDeploymentJob` | `golden/applications/dockerimage.yaml` | P-01, P-03, P-07, P-09 |
-| [ ] E-02 | Build pack: Dockerfile | deployment job, Dockerfile branch | `dockerfile.yaml` | E-01 |
-| [ ] E-03 | Build pack: Railpack / Nixpacks | deployment job, build branch | `railpack.yaml` | E-01 |
+| [x] E-02 | Build pack: Dockerfile | deployment job, Dockerfile branch | `dockerfile.yaml` | E-01 |
+| [x] E-03 | Build pack: Railpack / Nixpacks | deployment job, build branch | `railpack.yaml` | E-01 |
 | [ ] E-04 | Build pack: static | deployment job, static branch | `static.yaml` | E-01 |
 | [ ] E-05 | Build pack: Docker Compose applications | deployment job, compose branch | new fixture `compose.yaml` (write against PHP first) | E-01 |
 | [ ] E-06 | Rolling update, health checks, proxy labels | deployment job | `rolling-update.yaml`, `proxy-labels.yaml` | E-01, P-05 |
@@ -148,8 +150,8 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
 | [x] J-01 | Scheduler: every entry in the PHP schedule, same times | `app/Console/Kernel.php`, `routes/console.php`, `ScheduledJobManager`, `DispatchScheduledJobs` | Table test: list of (job, cron) equals PHP list | E-16 |
-| [ ] J-02 | Scheduled tasks (user cron jobs) | `ScheduledTaskJob`, `app/Services/ScheduledJobDeliveryService.php` | Golden fixture | J-01, M-11 |
-| [ ] J-03 | Cleanup jobs | `Cleanup*Job` (helper containers, instance stuff, stale connections, unused SSH keys), `RevalidateUnusableS3StoragesJob` | Unit tests per job | J-01 |
+| [x] J-02 | Scheduled tasks (user cron jobs) | `ScheduledTaskJob`, `app/Services/ScheduledJobDeliveryService.php` | Golden fixture | J-01, M-11 |
+| [x] J-03 | Cleanup jobs | `Cleanup*Job` (helper containers, instance stuff, stale connections, unused SSH keys), `RevalidateUnusableS3StoragesJob` | Unit tests per job | J-01 |
 | [ ] J-04 | Update and template jobs | `CheckForUpdatesJob`, `UpdateCoolifyJob`, `PullChangelog`, `PullTemplatesFromCDN`, `CheckHelperImageJob`, `PushServerUpdateJob`, `RegenerateSslCertJob` | Unit tests | J-01, P-12 |
 | [x] J-05 | Commands: root and admin | `AdminDeleteUser`, `RootChangeEmail`, `RootResetPassword`, `UserAllowSsoLink`, `RekeyOauthIdentities`, `ReencryptWithAppKey` | CLI test per command | M-01 |
 | [ ] J-06 | Commands: cleanup | `Cleanup*` commands, `ServicesDelete`, `ReleaseOrphanedManagedDnsRecords` | CLI tests | J-03 |
@@ -171,7 +173,7 @@ Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No run
 | ID | Controllers | Needs |
 | --- | --- | --- |
 | [x] A-00 | Record-and-replay harness: PHP recorder (seed, in-process request, case file format), Go replayer and normalizer in `go/tests/api/`, one example case (`GET /api/v1/version`) | F-05, M-01 |
-| [ ] A-01 | `OtherController` (version, health, enable/disable API), `TeamController`, `SecurityController` (keys) | A-00, F-05, M-01 |
+| [x] A-01 | `OtherController` (version, health, enable/disable API), `TeamController`, `SecurityController` (keys) | A-00, F-05, M-01 |
 | [x] A-02 | `ProjectController` | A-00, M-02 |
 | [x] A-03 | `ServersController` | A-00, M-03, E-15 |
 | [ ] A-04 | `ServerProxyController`, `ServerDockerCleanupController`, `ServerDockerRegistriesController`, `ServerLogDrainsController` | A-00, A-03, E-14 |
@@ -180,14 +182,15 @@ Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No run
 | [x] A-07 | `ApplicationsController` create and read | A-00, M-05, M-06 |
 | [ ] A-08 | `ApplicationsController` update, env vars, start/stop/restart | A-00, A-07, E-01 |
 | [ ] A-09 | `DeployController`, `ApplicationPreviewsController` | A-00, E-01, E-07 |
-| [ ] A-10 | `DatabasesController` create and read | A-00, M-07, M-08 |
+| [x] A-10 | `DatabasesController` create and read | A-00, M-07, M-08 |
 | [ ] A-11 | `DatabasesController` update, actions, backups | A-00, A-10, E-12, E-18 |
-| [ ] A-12 | `ServicesController`, `ServiceApplicationsController`, `ServiceDatabasesController` | A-00, M-09, E-13 |
-| [ ] A-13 | `ResourcesController`, `DestinationsController`, `TagsController` | A-00, M-16 |
+| [x] A-12 | `ServicesController`, `ServiceApplicationsController`, `ServiceDatabasesController`: list/show/update/delete and lifecycle refusals. Split: rest in A-12b | A-00, M-09, E-13 |
+| [ ] A-12b | Services API remainder: `POST /services` (template + compose parse), compose reparse on update, lifecycle actions queue real jobs, delete runs `DeleteResourceJob` | A-12, E-13, P-08 |
+| [x] A-13 | `ResourcesController`, `DestinationsController`, `TagsController` | A-00, M-16 |
 | [ ] A-14 | `ScheduledTasksController`, `VolumeBackupsController` | A-00, J-02, E-19 |
-| [ ] A-15 | `SharedEnvironmentVariablesController`, `SecretManagerController` | A-00, M-06, X-03 |
+| [x] A-15 | `SharedEnvironmentVariablesController`, `SecretManagerController` | A-00, M-06, X-03 |
 | [x] A-16 | `S3StoragesController`, `NotificationsController`, `InstanceEmailSettingsController` | A-00, M-10, M-13 |
-| [ ] A-17b | The A-17 seed starts a fake git provider (`php -S 127.0.0.1:18017`) and never stops it. Stop it when the replay test ends, and reuse a healthy one only when its script path matches | `tests/Fixtures/api/a17/seed.php`, `go/tests/api/` | `go test ./tests/api` twice in a row passes, and no `php -S` is left running after | A-17 |
+| [x] A-17b | The A-17 seed starts a fake git provider (`php -S 127.0.0.1:18017`) and never stops it. Stop it when the replay test ends, and reuse a healthy one only when its script path matches | `tests/Fixtures/api/a17/seed.php`, `go/tests/api/` | `go test ./tests/api` twice in a row passes, and no `php -S` is left running after | A-17 |
 | [x] A-17 | `GithubController`, `GitlabController`, `GiteaController` | A-00, P-13 |
 | [x] A-18 | `HetznerController`, `DigitalOceanController`, `VultrController`, `HostingerController`, `CloudProviderTokensController`, `CloudInitScriptsController` | A-00, X-01 |
 | [x] A-19 | `DnsController`, `IntegrationTokensController`, `AuditEventsController`, `VulnerabilitiesController` | A-00, E-23, E-21, P-11 |
@@ -203,7 +206,7 @@ Gate: realistic payload and signature headers produce the same queued deployment
 | ID | Task | Needs |
 | --- | --- | --- |
 | [ ] H-01 | GitHub (`Webhook/Github.php`, `ProcessGithubPullRequestWebhook`, `GithubAppPermissionJob`, `SyncGithubDeploymentJob`) | E-01, E-07, P-13 |
-| [ ] H-02 | GitLab | E-01, P-13 |
+| [x] H-02 | GitLab | E-01, P-13 |
 | [ ] H-03 | Bitbucket | E-01 |
 | [ ] H-04 | Gitea | E-01, P-13 |
 | [x] H-05 | Stripe (`Webhook/Stripe.php`, `StripeProcessJob`) | X-02 |
@@ -233,8 +236,8 @@ Gate: for each notification, the rendered message per channel equals the PHP out
 | --- | --- | --- | --- | --- |
 | [x] U0-00 | Session store compatible with the PHP `sessions` table: Laravel Go's database store writes `last_activity` as a timestamp, the PHP table has an integer (Unix seconds). Write a session store (or adapter) that reads and writes the PHP format, so one login works on both stacks during the move | `config/session.php`, `sessions` table in `tests/Fixtures/schema/pgsql-schema.sql` | Go writes a session PHP reads, and PHP writes one Go reads | F-03, M-01 |
 | [x] U0-01 | Login, logout, register, password reset, email verification, force password reset | `app/Actions/Fortify/`, `app/Actions/User/`, `CheckForcePasswordReset`, `RequirePassword` | e2e UI login journey | U0-00, F-04, M-01, N-02 |
-| [ ] U0-02 | Two-factor (TOTP + recovery codes) reading the stored Fortify secrets | Fortify 2FA, `RequireTeamTwoFactor`, `TwoFactorRequired` | Existing 2FA user logs in on Go | U0-01, F-03 |
-| [ ] U0-03 | Passkeys | `ConfigurePasskeys`, `app/Support/PasskeyRelyingParty.php` | Existing passkey works | U0-01 |
+| [x] U0-02 | Two-factor (TOTP + recovery codes) reading the stored Fortify secrets | Fortify 2FA, `RequireTeamTwoFactor`, `TwoFactorRequired` | Existing 2FA user logs in on Go | U0-01, F-03 |
+| [x] U0-03 | Passkeys | `ConfigurePasskeys`, `app/Support/PasskeyRelyingParty.php` | Existing passkey works | U0-01 |
 | [ ] U0-04 | OAuth: GitHub, GitLab, Google, Microsoft Azure | `OauthController`, `bootstrap/helpers/socialite.php`, `OauthSetting` | Login with a mocked provider | U0-01 |
 | [ ] U0-05 | OAuth: Authentik, Clerk, Discord, Infomaniak, Zitadel, generic OIDC | `app/Auth/Oidc/`, socialite providers | Same | U0-04 |
 | [ ] U0-06 | Teams in session: switch team, team-wide access, resource team switch | `SwitchToResourceTeam`, `KeepConcurrentTeamSwitch`, `EnsureTeamWideAccess`, `DecideWhatToDoWithUser`, `UseSessionTeamApiToken` | e2e team switch journey | U0-01 |

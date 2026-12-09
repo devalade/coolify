@@ -37,7 +37,8 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 - If your test needs its own database, name it after your task (`coolify_m03`), like M-01 does.
 - Never put a real person's name, email, username or other personal data in code, fixtures or demo pages, including names you find in git config or on this machine. Use placeholders such as `Jane Cooper`, `jane@example.com`.
 - A test that starts a process or server (`php -S`, a container, a listener) must stop it when the test ends, including on failure. Do not leave anything running after your report.
-- Never delete files inside the Go build cache by hand; it corrupts the cache for every worker. If the disk is full, report BLOCKED.
+- Never delete files inside the Go build cache by hand; it corrupts the cache for every worker. Do not run `go clean -cache` either: other workers are building. If the disk is full, report BLOCKED.
+- Never start your own database server, Docker engine or other service. If the shared Postgres at `127.0.0.1:55432` is down, report BLOCKED.
 - No `panic` for normal errors. Return errors. Wrap them with context (`fmt.Errorf("load server %d: %w", id, err)`).
 - Keep tests small. One test that proves the gate beats ten that repeat it.
 
