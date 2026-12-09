@@ -1,0 +1,2865 @@
+{
+    "app_key": "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "rows": {
+        "teams": [
+            {
+                "id": 1,
+                "name": "Acme",
+                "personal_team": false
+            },
+            {
+                "id": 2,
+                "name": "Other",
+                "personal_team": false
+            }
+        ],
+        "instance_settings": [
+            {
+                "id": 0,
+                "fqdn": "https://source.example.com",
+                "instance_name": "Acme Cloud"
+            }
+        ],
+        "private_keys": [
+            {
+                "id": 1,
+                "uuid": "e20bkey0000000000000001",
+                "name": "host-key",
+                "private_key": "eyJpdiI6Ink2bVZkUkxrdWNjK2xLeGlsR202L3c9PSIsInZhbHVlIjoiNjlBRHgxWEJLYnVRSktKNC9TSmNkS2dnVll4elpPYUJLbkU0bStTZ2JTRERpRFNJV205TngxMU5vSUx6M0RjY2R0Z1Z4eUpnemo5TkE1bGdwQXRZNzh6amlVUGlYZFhHVXU5LzJhYnhnckRINkx6RENOb01BL1o3ZDRielpmSnN3WElRT2Z2Uzlwc1ErWUtxdnZGMGViMnlPOWhkekhUWlBWcHp6bEUwMGVDYW5pSDRSbnEybDNSZm84eWdpemx0NTlkeDJKUURIYTdSdFFMcGFhQzI2dWpXbEZhT1E3SHlzZWdPbXpHUEFYdXZjcXdoK3BPcStrclY5LzlvdXYwL08wNEs3L3hsTXE2RUFjWVlUTW0wSlFyRStVSE5Fa0xtNklOWFRJYUYrczdIQ3VGUWQ2bWh0TGt5b3dWRUNWWjYyM2lKVWFFc2RxL0xkRldRV0xVaHZ4SWU2Wm5ZamNxTHVRWXVOSGluQ3lWOU00R1QzU1ZpYm5nM3RYcm5DZmJRdERmYW9hamh3ak1tbUk3RzN0THU3d2FVWlVSSUFOTVR2TVRId21sdlNQNHBndTBSWmtYaUpIektWeWVlVm40SEgxc1ZDd2FrVWJ1blhYZzMvcXpsbC9nR0E4NTdza2Q0c3F1cmwwM3NFK3JISHZVbVhwZlRmTEdCZlhxMGNmbG5HK3hITStHUjNWcnlkSDVsb2I4N08yR0lORkJKR1ZRaEtKTmpvYXNGZjd4VHNMVzY5aUE3K3g1aVRMeW9DY2NwS085RWtvOWc5azVrYVNyWGdWVTN0aFFGdk9QcUFPamZaSDk3dk9xWHFYZExqbjJKekEwT3RwcEs3QmZVL20rUTVxSkZRUzNmYy9WcWs3OVVzd0VjdGRTS1M2RHJpZ1JJT1pOaGx4NFZablV0d3BkQnpvaDlHcnAxSUZnOEdyQjdad1BNam1CWXdiMkpEb3ZBeDFGb2dCTVNPMkpGY1lmVzJwUUdzNlBsbzVTNzk0RDBVSGtJU0kzNjVvRHlHcE9NT3ptUmswNE4vMURXNWxhRFB0QzBrbmREc1JxL1AwVC9HaXBVVUo4NEZtQUp5RFlDVCtZQmQvK1FyZ0JPRG9keE9lR1cvTUVVKzVZQmVqRUNqajRkMFIrbVZKMDQvSFlwV3R6TlF4cEJHbk1qL2llcURSOE1DcHUxZXhCS09pRnZ6Sm1DbVlna1Nyc0UxTHlBMkNFVGpMOGg4MjlteDJQcmw3cm9TUWJ5djVmVDFVb3N5aFpLamtXeVR2L3hmbytFZlBjOXZSbFZiaXJIVGNwOEdjSlMxUk11TEtvZWZRQXZYTThpRVR3Q3k4MjhtUkcyTzZQZXZ4VWthelk1S28rcy82TjZUaGJHNEV3V3FNQ0pKRGpnVTNYNFRZS3ZkckJzN3NvZlo5K25iTzhYelkycFNJalFGYkdxVnN4WlU3eXljZGFhWGtqU1gydm5YNVl3WEg1c21nbHV2V3RsZUp6Zkc0NnpiT0YvOElIZ1g3blFHZ0Z4T0JMSXpZSGZnQm51NlRXVngwYWRTZEpXb1ZLVys1R2ErcWZLaFpsc2h0bnIwQTNPdmVobzNTeGxXNXRpaHJFWkQ1WW4zYjVDNk9qSUJGUTEraER3dFh1dEp1MDNjL1VQZGkxOTFUcnY5emd0aURiVXRvY3NUTjhrMVZnMlhzcVBmYlpWR1RMYVg3NVpPcGNlVklQa2xRbXZUSUlJcmRUYWRSWTA3UXo3TG9ENG5DNDFUYzVkYWMrRzd6YUxrWHhZclVtSldLS2pvckdMbmpaSjB0WTI5b1E0S2JUMURMNktRUHY3TkRXOFhycU8xbW5BNUtXT2UxVGhHcjVhYWlReForandyTFdwVXUzazIwSDVBTElKOEFBVjlhNVNKdnpoZldYZElGaUNPNW5SK09vYytBMkg0WFdRbUVpcUcvaGMxV05CaXhnYmxtaENBamlucmtxbDJIbzJPQStHMDZRK2w0eEFaUTV2ejhiNGFmL1FrVXFPYlVTZVFGRlFkeXlqTVBRUEpycC9BRXhudnBwQks5MnplL01yak5UN0lXWTNVWHVXZFovZzJtR3FWWmxPRERDV2Vzbk9uakNrYTJkdFUvSXNyOGNKT1BOMWFhbEtXVFFGSm1oK055c2tPSkFaMEZhSlJIMUVDbzZlTUN0ZGdROEJoUVRBTG9NdGNWL0FyS1VIZk8rZTdGWldWZmpiaThqRFNuZEZRSlZkdU5QQ1RuMFJBbzIvQ1VRSEJxV2laUzZBUDhVSnJjYjFyK2lQbm1wVDVUamlRTm1oNEVOVTV2a0tuT0lzWUhsNzJ3K21MYTBGenhoU2xxMERkalVwaHZGSm1BK0tkWk1UMGs3SHJrYnY3UnN4TzFnOWFhZjA4cUVTN09sL2c4VlErQ2dhcHRZRXJsYTdXL2twUXJGdkdUOU1vdW5qSGw1bFlsYXJ3eTg0SzAzRHpSbjR4bHY4UjFXcllTYzBTcGg2WGNaYUxHR1ZDNXpMeDJYMnA4ZC9ieXhVQm9MU2NNSGxPb3FzRTEzU3hPWFpzWmUwaEV2dlJkQnNQbEgrcC9DS2x3V1lJcGQ0Kzk5Nmk2aFNZSDlHL1NwSGdZZk11TW53QW9yYTRHOEQ1R3BIN2JWQWFOTCtHSGNvQ3pQbHhuY25ZanZtcWRZREQvL1RtbFFxZHhPZlhyakVVMWZWS0g3eC9xWm9zaUtyRk1UZFBQM2lja0JybGhUbnNLbW1JUzEvV0N4MGJpcFp5OW9sa2hnc0ZabTNjLzMyeEo1VWxRdmlmMjBuRlJYQXhaYmRkNnpHakIvdEVtTUdETjV1dnpJcHZvS1hMVGd1dDlmcDByelFLUXJ6NDZzenpuYXNXa2Q3NStORkUyV213ME9vVHBGYkt6UU5PcjNKcnRpTFZScTc1R1cwcUJ0dWdUaUpuNUF0eTR2QkcrQThBV2NMZ1Z1QWFBVXB5a3dRc2RqYmtDTlFUUzRFcDRzTkZrelV6UkEvVnYyUEdxNWozTmI1Ym5vNHVqbDRKTTJDbC9nPSIsIm1hYyI6IjNjZmE1MzMzODU5ZjgwMTM4MDkwZjkyNDY4MTU2MTI2OTdiN2Y1YzEwNjg0MDM3ZWVjNzg5ZDFiYTFhZWI4MTQiLCJ0YWciOiIifQ==",
+                "is_git_related": false,
+                "team_id": 1,
+                "fingerprint": "SHA256:server"
+            },
+            {
+                "id": 2,
+                "uuid": "e20bkey0000000000000002",
+                "name": "app-key",
+                "private_key": "eyJpdiI6Ijd6SGNQNmxlaDlGN3RVRWNMZ2hGNUE9PSIsInZhbHVlIjoiRTNFcGhZNlJndFRkVUVSTk9TaWo5WS9nOWVha1ZGSklxM3VRRWI0cnlqa3ovaE9ZdFdoNHdKcU5oejhKa0NnRUhNUHFkbGpxTXY2VXdzbzMveWZDQkdJR3V5NDAyQXFlcXN0ZFYvV2N5TldIT3lMdHVrZnRmM1QwZXRRbTNpZXFrQUl6V1ZaZWUxUmhjbk8wN2V1TituOHhRSUxvTE1xN1phZ2t4bjFuUVdPY3ErUEUxKytqZ0VDOTJlU3JnS25iUldZWHk1VTIxamxEOUZXbUloeHN6K05CeDhlRUNIcEpLU243Y0FhUy8wVFNDNUlqamlIU0Vtc2lVSXpxYjJpTjM3V3dSdlZ3WlBMa3E5MjZWTkI3eHQvTlNuYVE4WUp4Z3MwY0o4MVg0ZytRY1JBQkxVcloxVHR6K3Zld2prZXNrOVl6K3dkR0NGOXZBb0FzYldaMENGTEVSYWlIKzlpbUJLN2tyTU9Eam9uY0JxMzBOTU5rK3FVNDJNVHN5bW5FVWlPb3hKNmhHUy9LbjFXTmkwcU13aUtBVjBTako0MzlBcUk4dFcxeWVLeExHeHlQcjZZb2g5aFBpVVRQVWRhWTJUOVdJaEJnNTgxTll6WGh6MU9ENk1wSk1kUjAyS3plTE1sV3oyMnBhUUlzVEpCZ05uNkxMWmFjVFJtcUdPV2FDNGlhRThtL3J2SFdCa2pLZ1hCZHdFSmZFOVhxZ2pJTUpVdG5OWi8yTDl2MFFsYXE0TDM2Uy9WRnBZMFlnUEFyaWNrV0hEdjdJVGlIaHg1Mk1ISTNOcWtDSUg1aGgvcWUwVW5KVG5US2c2MnFzVFJRSDhVcEJWdVllZE1aOEw5NzgxTnZ3Szd2amk0b2Raemh3R0ZtMUFnOVovaE90UDRGcHM0UzQxeWlsVVJqcStWa0VSRjdYTjF6alB6VFd1eFYvNFdzMy83NkVNLzV5S0xiOFZGcVNTZXRzOFpJMDJsclVMUElhYWVyNkg3QjRDWGxGeVV4czRiWGFWMUlOREYvNHZ2Ym9BWkRFYnFPam1KM3UwM1JRV3hpUXdwK2U0QXJMdUdOenVYZTJLcmc4QlBoNVhxT0FhZ3EvQUE0MHdDbDFaOWd5bjhkZHo2V3c2N1pZYkYwUEIzM21CdjdIZWIxSDRJUHZUMEtHcHNqZkF4MnhlRThTQTgyRnhVbnF2VXZkK1crc0xxb3lyWlFYOWtPQ2hwN1ZNd0NqOTMzTjFMZ094ZzBDcWp5U2cyR21FTDh0V2tFTHlrZmtwdkNZdm5oSzQ2b0hPc2V4UmF4VEVnVGpDTXdsWmVSeGdHQjBZTFVlWkJXZGlJckxIUVRIQXNTRnBLM0NHUFprWlQxbTV3MjZxY3ppYVcwWUR0L0RWMi9lWXA3dzBBYTFNai9BSTBzQzdiZ05GTHlOV3dxbWZLWnp4b0c1SldRMi8yK1lmdnAyVjluNzBVcmdiWXJMUUF3amRxSEphcDMrNU1wYnB6bS82MHB3OTg2dGo2OFVqMVp2azFkOHNzTmdxekNuYUEzMGcrRklkaFhpRGpIV3NvSjFhb3NWelE2NlFkbzIzSytCZjBNcWdkNno3WGVhWkFYSlYza2FsQ3pkUzdIRlJYdHgvK212Z3pOVS9DNVhKcWR3YVp3Qk1uQW1ZemxHaG5YVTAxS2VaRzlqenM1YjVZRGhwTDdEK044OTIzbDY5TElhUzYzK0lvanRsSGU0Nk5VRy9LejlIWFRkVWhqQUM0NTd6NFc2bi95dHlYQlMvTkdEa1NQNnZRM1lmUzZueEpUSGF4N0o0Uy9BczgwUEhXNitBbEZwWG5rTG0vL0o1MGpTRExVSEVrRUlQa3Y5QXM1bEUxZjlBSFFlRGxpd2MvWmNJUXM1THFKaFZHOUUwWVJwZGo2NzljajNncFRvQUNOSnVhL3l4WXcyZzVLamdnQm05SEZ3U3FMdlRWandpaTZ5UFprSmxRT2pYMFdUQzliMC9iejQrS3VTS09BRGRvOCtQS3A4WE9vc0xOdGQ2SE9yMzZ2L1FJOWhleGJxVlN5SVhwbjc5TEMyemViTENUaUgveDhUN3RKNVpBRnNENHdFRmV6N0VQNng0eGNZSlpUNGpySXoxVTAzdmVHS3BUUE53WUF5a2FQenZQVTBPeEVkcWFBTVViS2JqOW1jYkpzTndEMnNZeGJsVFRQQWxRVUJ0NDMycnkzZXN3YldUaXVhWkllcXBzYVlDalY3Vyt1YjliZDltOHNWQXpPRityZ2RSNHNnT1NIYUloVHZ3eGwvdEtuQmY5QUpyZFNoSWI1VkxsdW5pK2dzeXdGTTZGcHhsblhiRmhqNU15aS8xVFovSVlBYlRudlU3U3l5K3FZcVZodW1mSnZ4TkZYV3BzdjA2Vld2Wmt0TlZsV3NVZVRHZ3BZY2wvMmFUZklPUlFOWExvQ3RHQWd5RTBLY2dRZjV0Q25tY0tKRytqalVCQ1JyVElTbEVjMGVlM09PYlVUZlg4VERYTkx6OG1ZSklUUkJXWmpHSXJiMVE2aXNzbExBd3NZRDRsSVBWWWNiVEc1QTM3Znp0ZVRSQW5nak5yclVRMkc1eCt5ZEpESmEzS3F1N1FoMGxKNy9LSXRjSVl6dDdERWl0SUhDVzRlL0I5NTlrVmZuRGw1dW16NGl3UHBKSmNUajFBeHBZWG5ZWGVuR1l6TlZSQXU3UjNNOHU3c3d6TUhQY3psc2hoYkFySC9DcnE2RXE0c1R3eEY4c1hyN1pzMis5UEhFM1hvUDBuQWlhKzZQWDVHbDl2U3BjUmZGWXJoR0hWb1JCaGJLeDFVTFVsdjhWVEdPTGtPVkFGQlhLcXJhcDJiQ2s0Mjg3cWdULy9pdVpyTk9rZ1grcUhJOTJGOU5aT3c5U29sbk5VQXdkU3hqaWVRZ1I0anl5NDM3MlkybDQ4dWMybFlBWURrN3U1RXRFMUhFa0ZiczRwcDhScmJ0ZnFLUE1FUlpmQVRoSGJaU294MzgwUkVIWVZvUTlBeXU2QVpoSnNiSTZrZXlIM2xaeDU3YjFNPSIsIm1hYyI6ImIxOTk1M2IyZjFlZTZiMDhmMTViNDQ4YjM1OTFmZDQwNjFiYWUxMDk1NTFmMzJjMWQyZGFjMWEzZjExNzdiMzIiLCJ0YWciOiIifQ==",
+                "is_git_related": true,
+                "team_id": 1,
+                "fingerprint": "SHA256:app"
+            },
+            {
+                "id": 3,
+                "uuid": "e20bkey0000000000000003",
+                "name": "sftp-key",
+                "private_key": "eyJpdiI6IllZR2ZUMGhLeHdKQUJ2Wkc4bkRLZFE9PSIsInZhbHVlIjoibnNvK2M4Mk5oalN6cUM1Zmh4NUxpZEd4T0U1SU1ld0lRbElWVUJiTWNyMGJpVW1CSmkzVDBvbFh6UmdmUDlFcGJxdUhyV1RiZFpMdzhadHlwcGhrRkJ4L1NPeEJEWmxENkYyeGNMdjhsV3NzZjlvYlRONFgvTjRKaTEwYmg2MEtWT0dpV0I5bG5mVjhOejBBbG1IWEJmdEFEOU5xNEpjMkFXV2w5T212RXp0VzBXeFN4dlR2QkMxbG15Wll0SHUrenFaSGhMRkhPeVNVem9Pak9XUkpBZWExcVdDSmw4bnF5Y1lWRjYyZk9EcUpYVFpWVGpsKzVSTGdyZmljZGxuRnZ4SzhZdlVhMHNNSThnMkZ6N0RyK1RBdzFNdUhBK21DMFRnRG9jZ0Y2M0phOFU5UHFMZ3gwbnRmQ2RhUW1ERThBcEt2Zm9xMHo3YzRMVEV4TkRhZkxpM3MveDFSdkhiMnJJL3dVRUFsK1R4dzlrTy9DZkR3ZVV5d1ZXV054ZFdyenMvd21hMitETXFlZ2Q5MUpEdWlxNE9QeUF2Q2xtSGFtTGNNVXRnbEQvdEt3WXFBK2orNVhiZjQ0WW9HOUFhaW5ZL0JieWFyeDlaSnBFM0dsdDd6U0ttRDMxUENtSHYzOTMwMDZZaGxkOXNMVWF2WTNCaW9BaDhIUFVXMlRENWtIa1R3WUtpVjdHRWVlWStWeElJb0daK2xwcFNPMmoxK1RDOVZkRmRXNys5UUoyM01kYWE0Y25Mc2p6QXcyeFJTUzRidkFjVllSZnNCVWJ3bW1DaS8wL0R1RFE3OE8xekJlbmZFbTh0UWpsdjd4K1FySVpnNFpvR2tKeTFQeTVZSkdIczIzTTJPZUV3aXY3VUs4ZnZBZDE0M0F5WUc3UGRlbmFRUEJIakxPcjVCSjVlbU1UOG5yT2xETVQwUEIybXVjcnhxTnFUL2FPVEEyVUNpZ3FsWGtkVnVnZVdzWWM2N3VXQUF1Q1pqYVA1a0NFM3ZxZTB5WUtBMjQxY2tGRWVKYWxzcDlKZUVkQzdkVFdkU296RVNzaVhibGloQXh3L00zZ253NzlNOG5hZTY0V2xueE80WExnN09SdGRrbmpKUXExOS9Za2FUdDdxL2VoRVVMTU9wamV0MVdrSllMZkc0aTNoU3Y0cXlTVUUwNExRNmkxbjJucWRINlB0WXNRTVZLTEtDbU5YaGNZekE5b0kzLzlWNXRaOWd0Q2NjZ1h0TDduQ3NJUERBUldzZkRJLzU1NUFrM2l6ajl0M1VOcFlSNm95bHFsZ3BrK1craHFhOSsrU1d5VDJNblI2dkx5bWNQVitjcEN2MnV5WU9OMVJjUXBQWnpzb0ozZ2hGemh1L0FLVjRQaWNmUWNuMDd2ZmpPdnJERnNIR25lNjhwNjJhRFN6a0V0UytnMDFXeXBqeWowTTRhRzFGOG9IZTY1dFJXb3pocmZKU1dSbkdROWVLSUhqYUwxdzdmR2EzYVp2ZlAwSjZrTCtOcTRLcks5QVA2U29aUEw4cnBmSGdVU1NHUHlXL3ovNVdseS8rK2NTSFdFNEFDL2V0UC9zajJGSm03akIvT0xOZVkvZ0lBSEd4bUxVb2ZhL0I3ZXpiUk5hMUxrMGhUNFpwVmZjQVRLMVBOYzdaMlhqZi9yNEdsbndqRUhvaHV3V1l2RWRpODMvMTlxRUYwV0thYW5XdXFjdExINVZjRURKNTVQazBxR0pYUEFTTWZaV2VLREx0NVVxYU1SMUxkTnIrRm8ycjg1YVhIUjBWMnllYUZ1ZGNXeWhHWTBYNy9abXJRTUV6QjIvcEk2V2luNExkN2pLbktiZWFyRlUyMVJQQ1lVdHA3WVU0bVpyMG9ITjlwMGR0ZnllVE40NjRhSHJPMVVOcC9UZ1JONUFkUmdhRjIySTZTTVlWQlk3dUNnQ01YMUR6RDNXZjVKWEtUVFpOMU8vZUJSRHVBa3F3Q2lmWmVQaDFCQnowTDV5NFpHd1lQWHB6K0w2NkVMaGFQc0NHZVU4WkhwNU55VUJIeTdubFBBQ1llYTNOTTU4THA3enJjOVF1NDdtNFBZY0RSaFljdGZEazcwM0dMb0lFemt2cjJZTjM0Tkt5Tk8xaHBIZkJKRUdCWjNSQWFvVTc5ZTVSYytLMUNFd3FsUW5Ub21YNGFhcXo5L2tIdjZ3a0lJekJGTS9saWIwS0VvUVlZNGVHTWkyRDNSV20wM1E2b041NFlBUHUxdzFTazJnZGZjaGVBVmFJVElERmpCNTZqL2xzVmZVdWpzYnNEaGMzWjZKa09XTmVYQThTekdBMFpKMlh3Q0x5Qnk0MDM2ZW9scURDSmRGbXNZQ2xiM2NvM0d5Q3VBYktKVXNyam0wQjFDbWIySks4eHlldGZjRW5mQ2ZzUnNkZ2tqc0YxMldGVVZKLzljc1NOcllQWTJKK0VvUFBBcUZ6QVdscVVlZm1WQmdTcjRMZXZITDhJbVhxaE14WDJ2ZE52MzczVXhTZE1FaVlrNy9VWmlKQlVLSEhaZTBUK1RVZ2hicXFrQzBlVUc4RmZMUTVTTmd3TjJ3UTB3a2RQU3VNanM2eStLdER1V21jTGlqeCtUUGZPR2d0ZTBzcmFBUWZGT3pNekJBc3YxNnZTQXpFeE5XbkN0M25ZZ0xXdmhkaDJOenlpMXVYbDlZMEVsTlJ5U1hlbDdFQ202M3d5Z2dYaDlmOXFtMVFsSkZyUkRkZC9Wc2NZN1JtQ2E2OWpiTmx1ZFkzUlUydERadFdlMUxBTVoyRW5IZW9JTjBLam9VbnVKaXdSZFlkWFB4cmEyd3B1WWIveVpZK1VoMlU3cmdjcDVjVWxobi8vMHBSZ3JYTkFzdnVzK0E0SnhGYlgyOEFqNXNSOVdVeVpSZGt3R3k4RzFyV0orY05zYkhqa3ZFM0J0dnlVZW9NU0tLWW9rVitvMzFMbVgrRTV0VUJoc0FXOTcyeHVGOXpINzZUNVc3ODBBaS9XSVA0dTdWZ0JLcXYxY1BjKzVKWWEvTTVJNkZwT0YwUmpxUzZPZk8vbmFrPSIsIm1hYyI6IjBkNzczMjZkNDVlNWQyMTFjNDMyNWJiNjk5MDljNTEzNmMyMDhjMjJlMzE3ZGJmN2IxY2E3NzZmYzQxNDZkZjIiLCJ0YWciOiIifQ==",
+                "is_git_related": false,
+                "team_id": 1,
+                "fingerprint": "SHA256:sftp"
+            },
+            {
+                "id": 4,
+                "uuid": "e20bkey0000000000000004",
+                "name": "legacy-key",
+                "private_key": "eyJpdiI6IjNSWGs1ZUltWGRBZ0N5MDYwQWE4UHc9PSIsInZhbHVlIjoiMWI5Y0dpSlhsQWZYRlkvUk9raUdIL2dib0xEeE5pUDVsb0ZYYVRtZGc2RT0iLCJtYWMiOiI5Zjc1MzYxYjI5NTdhZjgyMTZiNDk3ZDQ1MGE5NmJkNzA1MTRiYTllOGJlYzg0MGNkM2ViZTk3NTNiYzA3NmY4IiwidGFnIjoiIn0=",
+                "is_git_related": true,
+                "team_id": 1,
+                "fingerprint": "SHA256:legacy"
+            }
+        ],
+        "servers": [
+            {
+                "id": 1,
+                "uuid": "e20bserver000000000001",
+                "name": "web-1",
+                "description": "Primary host",
+                "ip": "203.0.113.10",
+                "port": 2222,
+                "user": "root",
+                "team_id": 1,
+                "private_key_id": 1,
+                "cloud_provider_token_id": 1,
+                "proxy": "{\"type\":\"TRAEFIK\",\"redirect_enabled\":false,\"http_port\":80}",
+                "proxy_error_page": "maintenance",
+                "swarm_cluster": null,
+                "hetzner_server_id": 4242,
+                "vultr_instance_id": "vultr-1",
+                "digitalocean_droplet_id": 5150,
+                "hostinger_virtual_machine_id": 9001
+            }
+        ],
+        "server_settings": [
+            {
+                "id": 1,
+                "server_id": 1,
+                "wildcard_domain": "*.example.com",
+                "is_reachable": true,
+                "is_usable": true,
+                "is_build_server": false,
+                "server_role": "deployment",
+                "is_cloudflare_tunnel": true,
+                "cloudflare_tunnel_integration_token_id": 1,
+                "docker_cleanup_frequency": "0 2 * * *",
+                "docker_cleanup_threshold": 80,
+                "server_disk_usage_notification_threshold": 85,
+                "docker_version": "27.3.1",
+                "docker_version_checked_at": "2026-12-08 09:00:00",
+                "compose_version": "2.29.1",
+                "compose_version_checked_at": "2026-12-08 09:00:00",
+                "logdrain_custom_config": "eyJpdiI6IlEvRjUvMzI2VXpKQTRUOWJxRGRhTmc9PSIsInZhbHVlIjoiVFpWU2svRkVUai9ZekRLVUVQYmZjbjVRMEtuTFJRZWY5ZTU1MllzbWZDOUpMNm9KN21RRjNsazZhRmp2Z0hWMiIsIm1hYyI6ImRmYmM5ZjZkZTkwZTc4ODJiZmQ4Njg2Yzk1OTI0ZTU3YTQ4YzQ3ZWZhNTViOTRmNmY5NWZjMzM4NzI0MDVhMTAiLCJ0YWciOiIifQ==",
+                "geoip_maxmind_license_key": "eyJpdiI6InlkNDI0ZjNrU0dMTVhhZ2VYR3BicGc9PSIsInZhbHVlIjoidGovRE4vTEg5VzJvaGxCVVRDT0hMdz09IiwibWFjIjoiYzNiNzA4NTZiOTNiMDcxYTM1YTMzMzA4ZWEyN2IxZWRmMTEwYjVlMTZkYjkwNTcxYTZmODlhYWM2NzI2ZjliYiIsInRhZyI6IiJ9",
+                "traffic_ip_mode": "full",
+                "image_scan_cpus": 1.5,
+                "is_ssh_host_key_check_enforced": true,
+                "ssh_host_key": "ssh-ed25519 AAAA",
+                "ssh_host_key_source": "scan",
+                "ssh_host_key_trusted_at": "2026-12-01 08:00:00"
+            }
+        ],
+        "standalone_dockers": [
+            {
+                "id": 1,
+                "uuid": "e20bdocker0000000000001",
+                "server_id": 1,
+                "name": "network-1",
+                "network": "coolify"
+            },
+            {
+                "id": 2,
+                "uuid": "e20bdocker0000000000002",
+                "server_id": 1,
+                "name": "network-2",
+                "network": "coolify-2"
+            }
+        ],
+        "swarm_dockers": [
+            {
+                "id": 1,
+                "uuid": "e20bswarm00000000000001",
+                "server_id": 1,
+                "name": "swarm-1",
+                "network": "swarm-network"
+            }
+        ],
+        "cloud_provider_tokens": [
+            {
+                "id": 1,
+                "uuid": "e20bcloud00000000000001",
+                "team_id": 1,
+                "provider": "hetzner",
+                "token": "eyJpdiI6InJCWUplcFUxTWppVHN0WUYrS0NsUnc9PSIsInZhbHVlIjoiZE1vU2pnWU5La3I2akIwek9hT29rZz09IiwibWFjIjoiOTQyM2E1MjJkNjQwNzNmMWY3MjNkNDcwZmRiM2U2ODQyMWNhMmZmYjUzMGM1ZDZhYzJiZjAyMTQwMjVjODBlMCIsInRhZyI6IiJ9",
+                "name": "hetzner-main",
+                "description": "Cloud token"
+            }
+        ],
+        "integration_tokens": [
+            {
+                "id": 1,
+                "uuid": "e20btoken00000000000001",
+                "team_id": 1,
+                "provider": "cloudflare",
+                "name": "tunnel-token",
+                "token": "eyJpdiI6Im9iVUhSd0c5SVE3TE9OY3MxTDRLdEE9PSIsInZhbHVlIjoiM3MrZ2NGVE9Ma0NQQ2ZGaXUzMGc1S0FnN1F6cEVOVVdIQndTQzFBUThsbz0iLCJtYWMiOiJiNzg1NzZkNjA3MDViNDAyMTM2NDU4ODc5YzRhOTQ0Nzc4N2Q5OGJlYzNjZGVkZjM4YzhhNzUyY2U1YTY0YjM1IiwidGFnIjoiIn0=",
+                "capabilities": "[\"tunnel\"]",
+                "metadata": null
+            },
+            {
+                "id": 2,
+                "uuid": "e20btoken00000000000002",
+                "team_id": 1,
+                "provider": "cloudflare",
+                "name": "dns-token",
+                "token": "eyJpdiI6IkpKOVRlcDJHUUpuYXRyTDVxZHpuaXc9PSIsInZhbHVlIjoiWFBzK2c4UUg3YjM1bUx4ZjdoT0Nydz09IiwibWFjIjoiZDA2NmQxMTVjYjVmNjg1ZWI3MzlmZWRmODFkOTVmZTVhZTVkNjBjMWJkNWViZWRjNDJlODAyZTNjOTRmYTYzMiIsInRhZyI6IiJ9",
+                "capabilities": "[\"dns\"]",
+                "metadata": "{\"account\":\"acme\"}"
+            },
+            {
+                "id": 3,
+                "uuid": "e20btoken00000000000003",
+                "team_id": 2,
+                "provider": "cloudflare",
+                "name": "other-team-token",
+                "token": "eyJpdiI6IkhRMzlUTXBiQTlhbkx6MTU3c1ZJYWc9PSIsInZhbHVlIjoiV2tjUnFvdWF2RG1GNFhzOFdpOW9pZz09IiwibWFjIjoiZDQxMTE2MTJiOGM0ODEyMzQyNzk1Nzk3NDg1YzVjNzY0M2JlNGRhYmZiZDI2ZDgzMjk2NGExYWU2MzA1MDc0YiIsInRhZyI6IiJ9",
+                "capabilities": "[\"dns\"]",
+                "metadata": null
+            }
+        ],
+        "dns_provider_zones": [
+            {
+                "id": 1,
+                "uuid": "e20bzone000000000000001",
+                "integration_token_id": 2,
+                "provider_zone_id": "zone-1",
+                "name": "example.com",
+                "account_id": "acct-1",
+                "account_name": "Acme"
+            },
+            {
+                "id": 2,
+                "uuid": "e20bzone000000000000002",
+                "integration_token_id": 3,
+                "provider_zone_id": "zone-2",
+                "name": "other.example",
+                "account_id": "acct-2",
+                "account_name": "Other"
+            }
+        ],
+        "managed_dns_records": [
+            {
+                "id": 1,
+                "uuid": "e20bdns0000000000000001",
+                "team_id": 1,
+                "integration_token_id": 2,
+                "dns_provider_zone_id": 1,
+                "provider_record_id": "rec-1",
+                "type": "A",
+                "name": "app.example.com",
+                "content": "203.0.113.10",
+                "owned": true
+            },
+            {
+                "id": 2,
+                "uuid": "e20bdns0000000000000002",
+                "team_id": 1,
+                "integration_token_id": 2,
+                "dns_provider_zone_id": 1,
+                "provider_record_id": "rec-2",
+                "type": "A",
+                "name": "shared.example.com",
+                "content": "203.0.113.11",
+                "owned": true
+            },
+            {
+                "id": 3,
+                "uuid": "e20bdns0000000000000003",
+                "team_id": 1,
+                "integration_token_id": 3,
+                "dns_provider_zone_id": 2,
+                "provider_record_id": "rec-3",
+                "type": "A",
+                "name": "foreign.example.com",
+                "content": "203.0.113.12",
+                "owned": true
+            }
+        ],
+        "managed_dns_record_references": [
+            {
+                "id": 1,
+                "managed_dns_record_id": 1,
+                "resource_type": "App\\Models\\Server",
+                "resource_id": 1
+            },
+            {
+                "id": 2,
+                "managed_dns_record_id": 2,
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 1
+            },
+            {
+                "id": 3,
+                "managed_dns_record_id": 2,
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 2
+            },
+            {
+                "id": 4,
+                "managed_dns_record_id": 3,
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 1
+            }
+        ],
+        "github_apps": [
+            {
+                "id": 1,
+                "uuid": "e20bghapp00000000000001",
+                "team_id": 1,
+                "private_key_id": 2,
+                "name": "acme-app",
+                "organization": "acme",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "custom_user": "git",
+                "custom_port": 22,
+                "app_id": 101,
+                "installation_id": 202,
+                "installation_account": "acme",
+                "client_id": "gh-client",
+                "client_secret": "eyJpdiI6ImJ5a051RHZiZ3JGM1UvYVVJMFVkVnc9PSIsInZhbHVlIjoiVVQzM2VEYmlaWWQrNGQvaDIrUWtOdz09IiwibWFjIjoiZjIwZDI5MzM4MTNiMDdiNDI5YzU1Y2JmZmU2NjVjYzllNGYzMjAxN2M5YzZlODRiZTFlMzE4NGY2ZDE4M2JlZSIsInRhZyI6IiJ9",
+                "webhook_secret": "eyJpdiI6IjJudDcvaDRRaElBWEI5bnJ5LzcxNUE9PSIsInZhbHVlIjoiVTdEdWpDcEVPaW1yOTFocVlJbE1wQT09IiwibWFjIjoiZDBlM2EwYWI2NmViYTllNGEwMmI5YmNmN2JkMGU5M2FmYTNhMzEyMTAzYmZmNDk0MjIzNmI3YWRkYzk3NzJlYSIsInRhZyI6IiJ9",
+                "is_system_wide": false,
+                "is_public": true,
+                "contents": "read",
+                "metadata": "read",
+                "pull_requests": "write",
+                "deployments": "write",
+                "administration": "read",
+                "organization_self_hosted_runners": "write",
+                "actions": "read",
+                "webhook_events": "[\"push\",\"pull_request\"]",
+                "runner_group_id": 7
+            },
+            {
+                "id": 2,
+                "uuid": "e20bghapp00000000000002",
+                "team_id": 1,
+                "private_key_id": null,
+                "name": "system-app",
+                "organization": "acme",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "custom_user": "git",
+                "custom_port": 22,
+                "app_id": 103,
+                "installation_id": 204,
+                "client_id": "gh-system",
+                "is_system_wide": true,
+                "is_public": false
+            }
+        ],
+        "gitlab_apps": [
+            {
+                "id": 1,
+                "uuid": "e20bglapp00000000000001",
+                "team_id": 1,
+                "private_key_id": 2,
+                "name": "gitlab-main",
+                "organization": "acme",
+                "api_url": "https://gitlab.com/api/v4",
+                "html_url": "https://gitlab.com",
+                "custom_port": 22,
+                "custom_user": "git",
+                "is_system_wide": false,
+                "is_public": false,
+                "app_id": 301,
+                "app_secret": "eyJpdiI6Im8yTnNLc09uMFd4eTdITWJvT3BScGc9PSIsInZhbHVlIjoiWUhPVnZlNXRLS2JYeWtzaWFEaTFSQT09IiwibWFjIjoiZTkxMTFiY2Y3MjkwYzE2MTE0Y2NlYzA0YTY3NTc3MzFkNGQ5OTU4OGI5ZGQ0MWFiZWQxNDMyNTllNDE4MTQ1ZiIsInRhZyI6IiJ9",
+                "oauth_id": 302,
+                "client_id": "gl-client",
+                "client_secret": "eyJpdiI6ImIrRGpVU2hRRURpc1h5TUgzMlJIdWc9PSIsInZhbHVlIjoiK0w2STEvdnZYaXZhajYvWk5MNEFhUT09IiwibWFjIjoiZGFkYTg0Mjk1YmFlMWY5OTMwMWY3NjY5NDU1ZmU5ZDBiOWNjOTIwOTIwNDk1ZGE5MzNkMGU2ZmE3NDkwNjYyZiIsInRhZyI6IiJ9",
+                "access_token": "eyJpdiI6IkFtRTc4T2FvckV5dUJDUDdvYTg0SGc9PSIsInZhbHVlIjoiV2ZQUlBUSFpKK1lBNGxWOXhaWERjZz09IiwibWFjIjoiZGE1OGFiZmFjMmE3YmU2YWZjY2FiNDk4NzdmNDU3NTlmMjEwMzYwMjc1MzI4YmViNzVmZGQ5YTkyZDlkZDU0NSIsInRhZyI6IiJ9",
+                "refresh_token": "eyJpdiI6IlJ0bC82aUtxVFVFWTdLQzFTZUsvNGc9PSIsInZhbHVlIjoidlp2YUFyTWdVTE4wa3JnLzcyQVR1dz09IiwibWFjIjoiOWZiYTQ5YzkwNGMwY2MwZTQwOWY4NWQ3NjI2NDRhNTEzZTQxNzg4NGZkZmVkMDU2ZjQyYmMxZDI3MDJlNDIwOSIsInRhZyI6IiJ9",
+                "expires_at": 1799999999,
+                "redirect_uri": "https://source.example.com/webhooks/source/gitlab/redirect",
+                "group_name": "acme",
+                "public_key": "ssh-rsa AAAA",
+                "webhook_token": "gl-webhook",
+                "deploy_key_id": 303
+            }
+        ],
+        "gitea_apps": [
+            {
+                "id": 1,
+                "uuid": "e20bgtapp00000000000001",
+                "team_id": 1,
+                "private_key_id": 4,
+                "name": "gitea-main",
+                "organization": "acme",
+                "api_url": "https://gitea.example.com/api/v1",
+                "html_url": "https://gitea.example.com",
+                "custom_port": 3000,
+                "custom_user": "git",
+                "is_system_wide": false,
+                "is_public": true,
+                "client_id": "gt-client",
+                "client_secret": "eyJpdiI6Ikh0dEk0QUhkajNKSHZOamVobXl0RlE9PSIsInZhbHVlIjoieGx5dUxwTzZoQ1lFVW9wa2xzbjZCdz09IiwibWFjIjoiYmQ1Y2MxN2UzMjQzN2JhNWI0NGNkYmJkZGI5YTdmYjdlNmE1MzUxZjRjYTlhYWI1MDc3M2QxNzE5OGFmZDljNiIsInRhZyI6IiJ9",
+                "access_token": "eyJpdiI6Ilh3NUV1aDdkdFMvTVRHM1BXZG9CblE9PSIsInZhbHVlIjoicTFHRlhWSlFnNmJOWDltTlI2MVlsUT09IiwibWFjIjoiMmUyMTJkYWZiZGZjMGI0YTc5MGJhNjdhYzdkNzc5YjIwNTFmMjVjNDhkOGM4MmQxNDAzN2VlODkwNzFiMDdhMCIsInRhZyI6IiJ9",
+                "refresh_token": "eyJpdiI6IlBOcFB6TVJMNVk5NDRicll5c2xKZUE9PSIsInZhbHVlIjoiUkcycUpJMUtUTG9sNmhqaTBZaGlKQT09IiwibWFjIjoiMmY2ZjNiMjg4YjEyMmM4MWJhMWVjZWY3M2U0OGM1MGFiODYwYTFmMTVjZmIxZDRmNTkxNmNjOTI3Y2I0NjdiZiIsInRhZyI6IiJ9",
+                "expires_at": 1799999998,
+                "redirect_uri": "https://source.example.com/webhooks/source/gitea/redirect",
+                "webhook_secret": "eyJpdiI6IndUZTJhdlRBMEVSSno5Mk5YZ213Q0E9PSIsInZhbHVlIjoieEdKNDBkUERraC9OOWxtMlNzelNaQT09IiwibWFjIjoiMDg4YjA1ZDI1NTk0YzZiY2EyMjVlMTI3NjY0ZTg3YjY5ZjgyY2JhNmE4OTdlNzE3OGJhN2YwOGRkZGRkZTUwOCIsInRhZyI6IiJ9"
+            }
+        ],
+        "s3_storages": [
+            {
+                "id": 1,
+                "uuid": "e20bs300000000000000001",
+                "team_id": 1,
+                "name": "backup-bucket",
+                "description": "Backups",
+                "region": "eu-central-1",
+                "key": "eyJpdiI6InlrUGg4MjBySkZIUzI4RE05TFg1SVE9PSIsInZhbHVlIjoibEN3SDBiTm5adHpxOEV5QlZTdk1hUT09IiwibWFjIjoiZTNiZjQ0MDg5NDc5ZWYzMDMyNDllMWMxMzRjYjY4OTIwMWU0NjIxNWNiNDY3MGQ4Y2M4YmUzODAzYWFiY2YyNiIsInRhZyI6IiJ9",
+                "secret": "eyJpdiI6IkxOV1ZJUzVIVExqb3VUM3I1VzhkVmc9PSIsInZhbHVlIjoieXBCaFdJSkVaQkpTczNJSGVCLzdWUT09IiwibWFjIjoiNWQ5OTJlMzllYmY4NzI2MGRmMjUzNTk5ZmI2NGNjMzhiYTJmMzVhYjAzZjAxOWI3MjI5NTQwZDE5NThlYTc2MiIsInRhZyI6IiJ9",
+                "bucket": "acme-backups",
+                "endpoint": "https://s3.example.com",
+                "use_path_style_endpoint": true,
+                "type": "s3",
+                "is_usable": true,
+                "skip_tls_verification": false
+            },
+            {
+                "id": 2,
+                "uuid": "e20bs300000000000000002",
+                "team_id": 1,
+                "name": "archive-bucket",
+                "region": "us-east-1",
+                "key": "eyJpdiI6InRxMFh6OXdRT21WdEl5N3JlSWpFemc9PSIsInZhbHVlIjoiZWNsS0NjeW9uZktDN2E1WGhGTExOZz09IiwibWFjIjoiZjQ2YjQ5N2E0ZmYzOWU4MmE4ZTIzOTgyZTBlY2MxMmU5ZmZmZDNjY2Y5ZGE5ZDlmNWMzZmJmYmRmN2IyYzY3NSIsInRhZyI6IiJ9",
+                "secret": "eyJpdiI6IkptK1pGTm53VitCRExIc2R6Z1lUeVE9PSIsInZhbHVlIjoiOWJrWHhVK1l5SzVHSWdNOWlieGM5Zz09IiwibWFjIjoiM2E5Y2U5NWEzNjQ0YTAwYzY1ZjViMjMxMGNjNjZhZGZmMTYwZjZjNTVjMGQ3NmFjYWQ0Y2U5NzFkMjgzODhkMSIsInRhZyI6IiJ9",
+                "bucket": "acme-archive",
+                "endpoint": "https://s3.example.com",
+                "use_path_style_endpoint": false,
+                "type": "s3",
+                "is_usable": true
+            },
+            {
+                "id": 3,
+                "uuid": "e20bs300000000000000003",
+                "team_id": 1,
+                "name": "sftp-store",
+                "region": "us-east-1",
+                "key": "eyJpdiI6IlZadFZ6RUJlbU9Eak5jbUNiR3hLbGc9PSIsInZhbHVlIjoiSVdBL3BiaTFXTXJKNGFFRmN6VUdrZz09IiwibWFjIjoiNWMwNjM0YjdkYjRhMDFhODlmYzg4MGZiNjk2MWIwZDdmNGQ4MTg3YzZjMzM2NmQ3NmJkYjVkZDQwMzAzYjhjNyIsInRhZyI6IiJ9",
+                "secret": "eyJpdiI6IlpaaHJZRE9RdGh1djJJS2FVODVlaGc9PSIsInZhbHVlIjoib1Q2USs3NUx3cEFPRkcydHZRa0poZz09IiwibWFjIjoiZmQyMDNhZDllZjdhOGU3MGVhM2I1Y2UxZjY1YzYwZjhmNmY1MTU3MjkwYWFjMGU2MjAzYjMxNmI3MjYxMjUxMiIsInRhZyI6IiJ9",
+                "bucket": null,
+                "endpoint": "sftp://backup.example.com:22",
+                "use_path_style_endpoint": true,
+                "type": "sftp",
+                "private_key_id": 3,
+                "sftp_host_key": "ssh-ed25519 AAAA",
+                "is_usable": true
+            }
+        ],
+        "projects": [
+            {
+                "id": 1,
+                "uuid": "e20bproject00000000001",
+                "team_id": 1,
+                "name": "Acme Platform",
+                "description": "Main project",
+                "icon_path": "project-icons/e20bproject00000000001/icon.jpg"
+            }
+        ],
+        "environments": [
+            {
+                "id": 1,
+                "uuid": "e20benv000000000000001",
+                "project_id": 1,
+                "name": "production",
+                "description": "Live",
+                "canvas_positions": "{\"e20bapp0000000000000001\":{\"x\":10,\"y\":20},\"e20bapp0000000000000002\":{\"x\":30,\"y\":40}}"
+            }
+        ],
+        "applications": [
+            {
+                "id": 1,
+                "uuid": "e20bapp0000000000000001",
+                "name": "api",
+                "fqdn": "https://api.example.com",
+                "git_repository": "acme/api",
+                "git_branch": "main",
+                "git_commit_sha": "abc123",
+                "build_pack": "nixpacks",
+                "static_image": "ghcr.io/acme/api:latest",
+                "ports_exposes": "3000",
+                "ports_mappings": "8080:3000",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 1,
+                "source_type": "App\\Models\\GithubApp",
+                "source_id": 1,
+                "private_key_id": 2,
+                "status": "running:healthy",
+                "is_http_basic_auth_enabled": true,
+                "http_basic_auth_username": "admin",
+                "http_basic_auth_password": "eyJpdiI6InlPbEU3ZlZyZ1V3Y01JNWsxeFcwR1E9PSIsInZhbHVlIjoibmVraGl6S21oc29PRlhhb3QzMThQdz09IiwibWFjIjoiM2UzOWQ4YWQ4Y2IwODI3NGE4ZjhiNDU5MjlmY2NhOWIyMWNlNDI0Mjk4MzdiZDhjYWRmYjlhYjYwYjM3NTc2MyIsInRhZyI6IiJ9",
+                "manual_webhook_secret_github": "eyJpdiI6IjlhSUR6eU10MWEvL1FiRXVGUWpoeHc9PSIsInZhbHVlIjoiTWZVbUk5SERJNytDMkEvbTJJR3BNZz09IiwibWFjIjoiN2U2MTMzYjU1Y2M2NWQ4MzEzZjhjODZmMzZkOGEyN2MwNzMzODBiYmY2Zjk2MDMzMDkwYWRkZjY1ZjMxZWY2OCIsInRhZyI6IiJ9",
+                "manual_webhook_secret_gitlab": "eyJpdiI6InpDTGlFYUZ3VjNRN2pzWG42eWF0dkE9PSIsInZhbHVlIjoiUUlYMjE3QTVlcldRYis3d01sMkJCZz09IiwibWFjIjoiZGJiYzRmMzZiNWJlZjE5ZDE3YzQyYThhOWQ4NjI5ZjNkMTg0MjJkYWExNjI4MzhhMDIzYzhlNDQzYWY1OWViMyIsInRhZyI6IiJ9",
+                "manual_webhook_secret_bitbucket": "eyJpdiI6ImRDVFVBa0toZndoVFJwdkxRWWJObmc9PSIsInZhbHVlIjoiM2RhNEdzNlFyaFRmbmRmMXoydHBOQT09IiwibWFjIjoiZTEwNjNiMjJmZTI2ZTYzOTE5NTg5ZWZkNmVjZWEyMmQ5MzRhMjBkMTllYmY4ODg3NmIzMDNmMTY2NjBmNTI5NyIsInRhZyI6IiJ9",
+                "manual_webhook_secret_gitea": "eyJpdiI6ImVaandCNnhNcWNpM0grZk1vT2RLb1E9PSIsInZhbHVlIjoiMEIrN2tPelFSLzNxSnZManFsQXFZdz09IiwibWFjIjoiY2Y1NWVmNjdlNzk2ZDRlYzgzNzRiYjE1NmNhYTMzOTU3NTM0YzM1Mjc4YjQ1NmM0ZTMyMjRhZWE4YmZhOTJlYyIsInRhZyI6IiJ9",
+                "dockerfile": "FROM node:22\nCMD [\"node\", \"server.js\"]",
+                "custom_labels": "traefik.enable=true",
+                "is_maintenance_enabled": true,
+                "maintenance_page": "<p>Back soon</p>",
+                "health_check_enabled": true,
+                "health_check_path": "/health",
+                "health_check_response_text": "OK",
+                "noindex_domains": "[\"api.example.com\"]",
+                "domain_port_overrides": "{\"api.example.com\":3000}",
+                "docker_compose_domains": null,
+                "compose_parsing_version": "5",
+                "preview_url_template": "{{pr_id}}.{{domain}}"
+            },
+            {
+                "id": 2,
+                "uuid": "e20bapp0000000000000002",
+                "name": "legacy",
+                "fqdn": "https://legacy.example.com",
+                "git_repository": "acme/legacy",
+                "git_branch": "main",
+                "build_pack": "nixpacks",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 99,
+                "source_type": null,
+                "source_id": null,
+                "status": "exited:unhealthy"
+            },
+            {
+                "id": 3,
+                "uuid": "e20bapp0000000000000003",
+                "name": "worker",
+                "fqdn": null,
+                "git_repository": "acme/worker",
+                "git_branch": "main",
+                "build_pack": "railpack",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 2,
+                "source_type": "App\\Models\\GithubApp",
+                "source_id": 2,
+                "status": "running"
+            },
+            {
+                "id": 4,
+                "uuid": "e20bapp0000000000000004",
+                "name": "dashboard",
+                "fqdn": "https://dashboard.example.com",
+                "git_repository": "acme/dashboard",
+                "git_branch": "main",
+                "build_pack": "dockerfile",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\SwarmDocker",
+                "destination_id": 1,
+                "source_type": "App\\Models\\GitlabApp",
+                "source_id": 1,
+                "status": "running"
+            },
+            {
+                "id": 5,
+                "uuid": "e20bapp0000000000000005",
+                "name": "docs",
+                "fqdn": "https://docs.example.com",
+                "git_repository": "acme/docs",
+                "git_branch": "main",
+                "build_pack": "static",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 1,
+                "source_type": "App\\Models\\GiteaApp",
+                "source_id": 1,
+                "private_key_id": 4,
+                "status": "running"
+            }
+        ],
+        "application_settings": [
+            {
+                "id": 1,
+                "application_id": 1,
+                "is_auto_deploy_enabled": true,
+                "is_preview_deployments_enabled": true,
+                "is_gzip_enabled": true,
+                "is_stripprefix_enabled": false,
+                "docker_images_to_keep": 5,
+                "is_env_sorting_enabled": true,
+                "is_container_label_readonly_enabled": false,
+                "is_preserve_repository_enabled": true
+            },
+            {
+                "id": 2,
+                "application_id": 2,
+                "is_auto_deploy_enabled": false
+            },
+            {
+                "id": 3,
+                "application_id": 3,
+                "is_auto_deploy_enabled": false
+            },
+            {
+                "id": 4,
+                "application_id": 4,
+                "is_auto_deploy_enabled": false
+            },
+            {
+                "id": 5,
+                "application_id": 5,
+                "is_auto_deploy_enabled": false
+            }
+        ],
+        "application_previews": [
+            {
+                "id": 1,
+                "uuid": "e20bpreview00000000001",
+                "application_id": 1,
+                "pull_request_id": 12,
+                "pull_request_html_url": "https://github.com/acme/api/pull/12",
+                "pull_request_issue_comment_id": "4711",
+                "fqdn": "https://pr-12.api.example.com",
+                "status": "running",
+                "git_type": "github",
+                "docker_registry_image_tag": "pr-12",
+                "keeps_production_values": true,
+                "is_same_repository": true,
+                "max_restart_count": 3
+            }
+        ],
+        "environment_variables": [
+            {
+                "id": 1,
+                "uuid": "e20benvvar000000000001",
+                "key": "APP_KEY",
+                "value": "eyJpdiI6IjdwMmQ1SVhKbFdIOXppQmtIWERrYXc9PSIsInZhbHVlIjoiU0V6SU1xZmM5T29Ha3hkSE8xOXpXVTYzYWZIdWExMjRWQnBuT3h5eUFvMD0iLCJtYWMiOiI4M2RjM2Y2MTFlMDA5NWUwODdjZDhiMjA4YWU5NmZhYzExMDNhNzNkNDM5ZGU5MGEyMGIwYmFhNDEzNWRjY2QxIiwidGFnIjoiIn0=",
+                "resourceable_type": "App\\Models\\Application",
+                "resourceable_id": 1,
+                "is_preview": false,
+                "is_literal": true,
+                "is_runtime": true,
+                "is_buildtime": true,
+                "is_shown_once": true,
+                "is_shared": true,
+                "is_required": false,
+                "order": 1,
+                "comment": "App key",
+                "version": "4.7.10",
+                "uses_legacy_escaping": false,
+                "preserve_compose_null": false
+            },
+            {
+                "id": 2,
+                "uuid": "e20benvvar000000000002",
+                "key": "TEAM_URL",
+                "value": "eyJpdiI6IjFuUUtjQlI0Y3BISTI0QlhPblhYenc9PSIsInZhbHVlIjoiZ2NpbEZIMGxOMm5DNmFqUVZscUVTZjhIZTRFK0RjRXJyazNLWjdISVdiSTFwVHJHRzZMNkhWNU5reExHbmxja2xVM1ZueGxIVEZESEdwaVhXQVVlTUE9PSIsIm1hYyI6IjQzZTAwNTNlNjM5OWYwNjgxZmVkMzljYWI0OGVjYTQ3NTEzNmE4NDUyMzZmMTcwYTJkNmM2YmZkYjI3YzkwZTMiLCJ0YWciOiIifQ==",
+                "resourceable_type": "App\\Models\\Application",
+                "resourceable_id": 1,
+                "is_preview": false,
+                "is_literal": false,
+                "order": 2
+            },
+            {
+                "id": 3,
+                "uuid": "e20benvvar000000000003",
+                "key": "PREVIEW_ONLY",
+                "value": "eyJpdiI6Ilp4TjcwY0RDMDVxNERWOGlGMXdKbWc9PSIsInZhbHVlIjoicDM5NzJ5bHJVckRaMUpUVzF2TWVVdz09IiwibWFjIjoiYWFiYmY5MDZhYmI3MDAzYzY1MzY3NDIzZGVlMDgyOWQ1YzU4MmMyMjE0YThjOGZlOGZhZGU1OTQ5ZGZhYWE5NCIsInRhZyI6IiJ9",
+                "resourceable_type": "App\\Models\\Application",
+                "resourceable_id": 1,
+                "is_preview": true,
+                "is_literal": false
+            },
+            {
+                "id": 4,
+                "uuid": "e20benvvar000000000004",
+                "key": "DB_URL",
+                "value": "eyJpdiI6Ii8vcGFOWmE0RXVycWxGVjJxbzdTWFE9PSIsInZhbHVlIjoidmJvWVIwUFRYOVJQeGRvTWkzL3lFeXowZEh0WDkyRTlQa011SHJ1dFVuQT0iLCJtYWMiOiIxNDJiMDIzM2YzOTk5M2FiZDY1YjhhOWQzMWUzYWZkM2I5OGU3ZTZkZWE0YzlmYTgyOWEwYjVjYzdkZTU0OGEyIiwidGFnIjoiIn0=",
+                "resourceable_type": "App\\Models\\StandalonePostgresql",
+                "resourceable_id": 1,
+                "is_preview": false,
+                "is_literal": false
+            },
+            {
+                "id": 5,
+                "uuid": "e20benvvar000000000005",
+                "key": "SERVICE_MODE",
+                "value": "eyJpdiI6Ijk2U1NUSFpLUkVac3JiZ1M0dk9jYnc9PSIsInZhbHVlIjoiUkZsbWhXb1pjY29kNEJxbHMxOG1kZWRteENRYmtIdjQ1RHpKdjdocXJ1ND0iLCJtYWMiOiI2YjY2MWY0ODliMTgyMDM5YTBjMzQ4NTk1ODRmMmQ5Yzc3NjhjMTM3ZTRjNjJkNDc0OGQxZTlmY2VmMjRmNjk2IiwidGFnIjoiIn0=",
+                "resourceable_type": "App\\Models\\Service",
+                "resourceable_id": 1,
+                "is_preview": false,
+                "is_literal": false
+            },
+            {
+                "id": 6,
+                "uuid": "e20benvvar000000000006",
+                "key": "SVC_APP",
+                "value": "eyJpdiI6ImxCWFpBWFlsZGpJU0VPUkk3UEZXS1E9PSIsInZhbHVlIjoiWXNPRmNwb1BLL0ljcnlYd0pLRlBIdz09IiwibWFjIjoiNTZmMTdhMjVkY2FjNDhkZDFiM2UwZTQ4OWE5M2YxMTQ4YjlmZDdhMGQwZTYxYTBkNmY3OGYyZTFkZWJmYWQ5YSIsInRhZyI6IiJ9",
+                "resourceable_type": "App\\Models\\ServiceApplication",
+                "resourceable_id": 1,
+                "is_preview": false,
+                "is_literal": false
+            }
+        ],
+        "shared_environment_variables": [
+            {
+                "id": 1,
+                "key": "SERVER_REGION",
+                "value": "eyJpdiI6IlFRY0lNWHRBU3pWQWJsN2p0VkE2d0E9PSIsInZhbHVlIjoiNk1jNjYvbHJYMzlrTmFyVGF3aHYxZz09IiwibWFjIjoiYWFjYWRlNTkzY2FiYzI3NzVmOWVjNzg2YjI4NTI2MGNlZTNhMTc1Y2NhYjFmZDk0NjJkMjc1ZGVhZDc2MWZhYiIsInRhZyI6IiJ9",
+                "type": "server",
+                "team_id": 1,
+                "server_id": 1,
+                "is_multiline": false,
+                "is_literal": false,
+                "is_shown_once": false,
+                "version": "4.7.10"
+            },
+            {
+                "id": 2,
+                "key": "COOLIFY_SERVER_UUID",
+                "value": "eyJpdiI6Ik44OFcwTUFtVjc2dkFkK2ltek9JbkE9PSIsInZhbHVlIjoiYW1JS1R6b2V4cUZGTWdXK0pPK3Zidz09IiwibWFjIjoiYzZjZGUzOWQ0ZWU4MWY2NWFlOGIyNjU3YjJhYTlkODJjZDE4OWMzNDk2ZGQ3OWUzYTlkOGE3NDRkOWQwODQwYyIsInRhZyI6IiJ9",
+                "type": "server",
+                "team_id": 1,
+                "server_id": 1
+            },
+            {
+                "id": 3,
+                "key": "SHARED_TOKEN",
+                "value": "eyJpdiI6IkVUV2hPR2M3ajdJRTRlWHFNbXVhQ0E9PSIsInZhbHVlIjoieDh3MHg4VmJPcGk4Q1U2YjIvY0lndz09IiwibWFjIjoiZWE4NGFjMzBjNzY0MDllMjAzZDgyYjMzOGY2OGY3NmVkMTBjMzlhYjgxNzFhNGM3MDcwNzZmM2FhYzViMmM1NSIsInRhZyI6IiJ9",
+                "type": "team",
+                "team_id": 1,
+                "is_multiline": false,
+                "is_literal": true,
+                "comment": "Team token",
+                "version": "4.7.9"
+            },
+            {
+                "id": 4,
+                "key": "UNUSED_TOKEN",
+                "value": "eyJpdiI6Ik9rQWFnK3pzR21qV0RHNTFpWm95Q2c9PSIsInZhbHVlIjoiSWVuVVFDbUZZbC8zMHNFSzdIMVpuQT09IiwibWFjIjoiMWRlOGUwYjI4YjEzODRiZmI4ZDQ3MDNiMmYwN2IyYmIzYTk1NjcxNDMxNDk5OTMxNTU2ZGJhYTFmYTQxMzRkMCIsInRhZyI6IiJ9",
+                "type": "team",
+                "team_id": 1
+            },
+            {
+                "id": 5,
+                "key": "PROJECT_FLAG",
+                "value": "eyJpdiI6Ik9HLzlYdURZT3g2TThwY2hNaXlNRWc9PSIsInZhbHVlIjoiUWZGc3lpb0dlWDI5UUtCWUtQSmFlZz09IiwibWFjIjoiZTZjZjlhYzM2NzM4YjUyZjYyMDJkYzcwZWE0YzE5MDdiMzc5YjMzNTFmZGIwMGY0ODdjMzBiYWQxYTEwMjA4MCIsInRhZyI6IiJ9",
+                "type": "project",
+                "team_id": 1,
+                "project_id": 1
+            },
+            {
+                "id": 6,
+                "key": "ENV_FLAG",
+                "value": "eyJpdiI6IkpPN0dsVGVVUUlKRkxRSmtSVDBTZXc9PSIsInZhbHVlIjoiK0lyRHZoSVZCVXlIUHZMM1JPZ2dBdz09IiwibWFjIjoiYjVjYjQyYTlmZWRlNTJmNzVhMzc5ZDQ4NjEzN2JiNmI4ZmQ0ZDA5MDU4Y2FiY2NlOTY3MDNhYjVkY2RkYTg0YiIsInRhZyI6IiJ9",
+                "type": "environment",
+                "team_id": 1,
+                "project_id": 1,
+                "environment_id": 1
+            },
+            {
+                "id": 7,
+                "key": "MISSING_TOKEN",
+                "value": "eyJpdiI6IjJuR01vRDRWYUNQT2dnUE1sUUJtR0E9PSIsInZhbHVlIjoibFc3ZmRweHdWdkZGT3hMdmtIZnBRSDVINUFaN2VNUVJNRlBGdXRVSXhTTT0iLCJtYWMiOiIzN2ExNjA2YTdhMDlkOTc4YTUxODI4ZjQ5MWFkZjFjNjM2OTIyYzE1OGY0NWYxNGM4MDc1M2QyOGZkZGFiMWVjIiwidGFnIjoiIn0=",
+                "type": "team",
+                "team_id": 1
+            }
+        ],
+        "local_persistent_volumes": [
+            {
+                "id": 1,
+                "uuid": "e20bvolume000000000001",
+                "name": "api-data",
+                "mount_path": "/app/data",
+                "host_path": null,
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 1,
+                "is_preview_suffix_enabled": true,
+                "ignores_compose_driver_options": false
+            },
+            {
+                "id": 2,
+                "uuid": "e20bvolume000000000002",
+                "name": "pg-data",
+                "mount_path": "/var/lib/postgresql/data",
+                "host_path": "/data/pg",
+                "resource_type": "App\\Models\\StandalonePostgresql",
+                "resource_id": 1
+            },
+            {
+                "id": 3,
+                "uuid": "e20bvolume000000000003",
+                "name": "preview-data",
+                "mount_path": "/app/preview",
+                "resource_type": "App\\Models\\ApplicationPreview",
+                "resource_id": 1
+            },
+            {
+                "id": 4,
+                "uuid": "e20bvolume000000000004",
+                "name": "svc-data",
+                "mount_path": "/var/lib/svc",
+                "resource_type": "App\\Models\\ServiceApplication",
+                "resource_id": 1
+            }
+        ],
+        "local_file_volumes": [
+            {
+                "id": 1,
+                "uuid": "e20bfile00000000000001",
+                "fs_path": "/data/config/api.json",
+                "mount_path": "/app/config.json",
+                "content": "eyJpdiI6ImJTdVJXVTc5YTdaMFpEZmVqWnJ3ZXc9PSIsInZhbHVlIjoia0N3K3ZqRXJOVGNUSUZscWJxNFFPUT09IiwibWFjIjoiOGYyMDlhZDNlMzBiNDFhMGRhMzhhOTRhYjMzOThiZTIzYTcxZjQ3ODU3YzAzY2ZiYTJlNDg1MmY3OGJlYmQ1MyIsInRhZyI6IiJ9",
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 1,
+                "is_directory": false,
+                "chown": "1000:1000",
+                "chmod": "0644",
+                "is_based_on_git": true,
+                "fs_path_hash": "hash-1"
+            },
+            {
+                "id": 2,
+                "uuid": "e20bfile00000000000002",
+                "fs_path": "/data/config/db.conf",
+                "mount_path": "/etc/db.conf",
+                "content": "eyJpdiI6IkMrVzdYTzUvbHlDaHlmUjV0Mk5xK2c9PSIsInZhbHVlIjoiVisxWjh0am5BUC82R01kcWRtMTVUSU1ZVTZzb3p3ellJSmsvTHlaWGNFVT0iLCJtYWMiOiJhNjMxMDA0OTZhM2VjMDViMzBiNTAxNDA0MWFkOGZlYmJlMTQ4MjUwZDYyZDYwZWQ4NTQyOTNlY2QyYzA2MWJjIiwidGFnIjoiIn0=",
+                "resource_type": "App\\Models\\StandalonePostgresql",
+                "resource_id": 1,
+                "is_directory": false,
+                "fs_path_hash": "hash-2"
+            }
+        ],
+        "scheduled_volume_backups": [
+            {
+                "id": 1,
+                "uuid": "e20bvbackup000000000001",
+                "backupable_type": "App\\Models\\LocalPersistentVolume",
+                "backupable_id": 1,
+                "team_id": 1,
+                "s3_storage_id": 2,
+                "frequency": "0 3 * * *",
+                "enabled": true,
+                "save_s3": true,
+                "disable_local_backup": false,
+                "stop_during_backup": true,
+                "retention_amount_locally": 7,
+                "retention_days_locally": 14,
+                "retention_max_storage_locally": 5.5,
+                "retention_amount_s3": 30,
+                "retention_days_s3": 90,
+                "retention_max_storage_s3": 100.25,
+                "timeout": 3600,
+                "missing_backup_notification_days": 2
+            },
+            {
+                "id": 2,
+                "uuid": "e20bvbackup000000000002",
+                "backupable_type": "App\\Models\\LocalFileVolume",
+                "backupable_id": 2,
+                "team_id": 1,
+                "s3_storage_id": null,
+                "frequency": "daily",
+                "enabled": true,
+                "save_s3": false,
+                "disable_local_backup": true
+            }
+        ],
+        "scheduled_volume_backup_s3_storage": [
+            {
+                "id": 1,
+                "scheduled_volume_backup_id": 1,
+                "s3_storage_id": 1
+            },
+            {
+                "id": 2,
+                "scheduled_volume_backup_id": 1,
+                "s3_storage_id": 2
+            }
+        ],
+        "scheduled_tasks": [
+            {
+                "id": 1,
+                "uuid": "e20btask00000000000001",
+                "name": "cron-job",
+                "command": "php artisan schedule:run",
+                "frequency": "* * * * *",
+                "container": "api-abc",
+                "timeout": 300,
+                "use_shell": true,
+                "enabled": true,
+                "team_id": 1,
+                "application_id": 1,
+                "service_id": null
+            },
+            {
+                "id": 2,
+                "uuid": "e20btask00000000000002",
+                "name": "cleanup",
+                "command": "rm -rf /tmp/*",
+                "frequency": "0 4 * * *",
+                "container": null,
+                "timeout": 60,
+                "use_shell": false,
+                "enabled": true,
+                "disabled_reason": "Disabled until next release",
+                "team_id": 1,
+                "application_id": null,
+                "service_id": 1
+            }
+        ],
+        "tags": [
+            {
+                "id": 1,
+                "uuid": "e20btag000000000000001",
+                "name": "production",
+                "team_id": 1
+            },
+            {
+                "id": 2,
+                "uuid": "e20btag000000000000002",
+                "name": "public",
+                "team_id": 1
+            }
+        ],
+        "taggables": [
+            {
+                "tag_id": 1,
+                "taggable_type": "App\\Models\\Application",
+                "taggable_id": 1
+            },
+            {
+                "tag_id": 2,
+                "taggable_type": "App\\Models\\Application",
+                "taggable_id": 1
+            },
+            {
+                "tag_id": 1,
+                "taggable_type": "App\\Models\\StandalonePostgresql",
+                "taggable_id": 1
+            },
+            {
+                "tag_id": 2,
+                "taggable_type": "App\\Models\\Service",
+                "taggable_id": 1
+            }
+        ],
+        "scheduled_database_backups": [
+            {
+                "id": 1,
+                "uuid": "e20bdbbackup00000000001",
+                "team_id": 1,
+                "description": "Nightly",
+                "enabled": true,
+                "save_s3": true,
+                "frequency": "0 1 * * *",
+                "database_type": "App\\Models\\StandalonePostgresql",
+                "database_id": 1,
+                "s3_storage_id": 1,
+                "databases_to_backup": "app_db,analytics",
+                "dump_all": false,
+                "database_backup_retention_amount_locally": 5,
+                "database_backup_retention_days_locally": 10,
+                "database_backup_retention_max_storage_locally": 2.5,
+                "database_backup_retention_amount_s3": 20,
+                "database_backup_retention_days_s3": 60,
+                "database_backup_retention_max_storage_s3": 50.75,
+                "timeout": 7200,
+                "disable_local_backup": false,
+                "missing_backup_notification_days": 1
+            }
+        ],
+        "scheduled_database_backup_s3_storage": [
+            {
+                "id": 1,
+                "scheduled_database_backup_id": 1,
+                "s3_storage_id": 1
+            },
+            {
+                "id": 2,
+                "scheduled_database_backup_id": 1,
+                "s3_storage_id": 2
+            }
+        ],
+        "standalone_postgresqls": [
+            {
+                "id": 1,
+                "uuid": "e20bpostgres0000000001",
+                "name": "app-db",
+                "description": "Application database",
+                "postgres_user": "app",
+                "postgres_password": "eyJpdiI6InJzQW5nMVB2b21Ic0VKaDlMK0FVRFE9PSIsInZhbHVlIjoia3RXdE9rd0tsK1R4NjlROEp5YUdzZz09IiwibWFjIjoiMjYzZjAxYzNlOWEzNzdmZDZlYjdhYTFhMDQyOWM0ODgxNzNlYzVjZmJkYjQ1MGNiODc5NjMzYjQ1OTE5MTA5ZSIsInRhZyI6IiJ9",
+                "postgres_db": "app_db",
+                "status": "running:healthy",
+                "image": "postgres:16",
+                "is_public": true,
+                "public_port": 5432,
+                "ports_mappings": "5432:5432",
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 1,
+                "environment_id": 1,
+                "enable_ssl": true,
+                "ssl_mode": "require",
+                "include_coolify_default_variables": true,
+                "limits_memory": "512m"
+            }
+        ],
+        "services": [
+            {
+                "id": 1,
+                "uuid": "e20bservice00000000001",
+                "name": "stack",
+                "description": "A compose stack",
+                "environment_id": 1,
+                "server_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 1,
+                "docker_compose": "services:\n  ui:\n    image: nginx\n",
+                "docker_compose_raw": "services:\n  ui:\n    image: nginx\n",
+                "service_type": "compose",
+                "config_hash": "svc-hash",
+                "connect_to_docker_network": true,
+                "is_maintenance_enabled": false,
+                "include_coolify_default_variables": true
+            }
+        ],
+        "service_applications": [
+            {
+                "id": 1,
+                "uuid": "e20bsvcapp000000000001",
+                "service_id": 1,
+                "name": "ui",
+                "human_name": "UI",
+                "description": "Frontend",
+                "fqdn": "https://ui.example.com",
+                "ports": "80",
+                "exposes": "80",
+                "status": "running",
+                "exclude_from_status": false,
+                "required_fqdn": true,
+                "image": "nginx:1.27",
+                "is_log_drain_enabled": false,
+                "is_include_timestamps": true,
+                "is_gzip_enabled": true,
+                "is_stripprefix_enabled": true,
+                "traefik_certificate_resolver": "letsencrypt"
+            }
+        ],
+        "service_databases": [
+            {
+                "id": 1,
+                "uuid": "e20bsvcdb0000000000001",
+                "service_id": 1,
+                "name": "cache",
+                "human_name": "Cache",
+                "description": "Redis",
+                "ports": "6379",
+                "exposes": "6379",
+                "status": "running",
+                "exclude_from_status": false,
+                "image": "redis:7",
+                "is_public": false,
+                "custom_type": "redis",
+                "public_port_timeout": 5
+            }
+        ],
+        "resource_links": [
+            {
+                "id": 1,
+                "uuid": "e20blink00000000000001",
+                "environment_id": 1,
+                "source_type": "App\\Models\\Application",
+                "source_id": 1,
+                "target_type": "App\\Models\\StandalonePostgresql",
+                "target_id": 1,
+                "label": "reads",
+                "created_by": null
+            },
+            {
+                "id": 2,
+                "uuid": "e20blink00000000000002",
+                "environment_id": 1,
+                "source_type": "App\\Models\\Application",
+                "source_id": 1,
+                "target_type": "App\\Models\\Application",
+                "target_id": 2,
+                "label": "calls",
+                "created_by": null
+            }
+        ],
+        "ssl_certificates": [
+            {
+                "id": 1,
+                "server_id": 1,
+                "ssl_certificate": "eyJpdiI6IjUvZ0VlWjB5Z3ZFc0JLeHhMNTd4YXc9PSIsInZhbHVlIjoiYWFEN3g4SmpoUlRlcWI2bUJiNmE2d3puRmJLMHZ3N3ZPclRKMnROTkFhek1PeHVMVmFBeFNCNVdzcUl0aXFUcC9qYi9WRWp6Mmc2R0NuMjBiTk1wd3c9PSIsIm1hYyI6IjI5NWRlYzU5ZmQyOTcwN2MxM2EzZWJmODIwZTA3ZWRhNGE1MjhiYjgyOWMyMGIyMzA0N2M5OWM1NmM1OTYzNmYiLCJ0YWciOiIifQ==",
+                "ssl_private_key": "eyJpdiI6ImtGbXREQkJ5MFIrSUp6UkhYQ2ZZeGc9PSIsInZhbHVlIjoiYWJjMFgrNUtueWpLbVVFZUMrN1hHcUZjMHdXVERGQ3FYbk5VNDlVak1LdCtkYUxwdEpFSGdCS05IWU1MSWVkYzIwMTNTTC95UjVWMU9uTk4vMzQ3VlE9PSIsIm1hYyI6IjdkNDU1YjE5ZTdkZTczMTM2ZjI5NWY4ZTNhMWYwZDZhNGQ4OTA5Mzk5ODllYjE0MjU3N2NkMTkzZWRlYTExNTgiLCJ0YWciOiIifQ==",
+                "configuration_dir": "/data/coolify/proxy/certs/ca-1",
+                "mount_path": "/etc/ssl/ca-1",
+                "common_name": "Acme CA",
+                "subject_alternative_names": "[]",
+                "valid_until": "2030-01-01 00:00:00",
+                "is_ca_certificate": true,
+                "resource_type": null,
+                "resource_id": null
+            },
+            {
+                "id": 2,
+                "server_id": 1,
+                "ssl_certificate": "eyJpdiI6Ik80Q3VlWDJVQVBVOGNhQVdNWkRTdHc9PSIsInZhbHVlIjoiRUR2WVh1QkdhbTh2UWJXQlZETzQwS0RRVDZMTXBuWWFneFdZcS84ZVIzZDhRRHR5Znd3WE02MCtlWmRPQXlWVmpzUVRIanlJekJxVnpuOHA0TWV3NXc9PSIsIm1hYyI6IjM4MDhhZjU1ODQ3YjVhM2IxMTRhNzdiZDgxNmY5NzlhMDg5ZWQ2YzhjMDZkM2E0MTU1N2UwODk2NzBjNjNjYTgiLCJ0YWciOiIifQ==",
+                "ssl_private_key": "eyJpdiI6IkxaWDkrS1d6Um8vVjllSStQaEx0VVE9PSIsInZhbHVlIjoidWhTUEpvSytGQXBDZnNiWHQzZEJRdDlIdStKSVRjYk1hRHdqRVRwZzQ4KytZUW9PSjBCNlNKbGpSWHhhckRmcno2VXVSb1JYWDRKTUc3VTBGZVA1L2c9PSIsIm1hYyI6IjYyNzY1MDY0NGRhOTM3NTM4MWE5Y2NjOTJkZTRmOTdlNjdiYWEzY2MyM2Y4YzM5YTkwM2MxMzlhOWM5MGNjMzAiLCJ0YWciOiIifQ==",
+                "configuration_dir": "/data/coolify/proxy/certs/app-1",
+                "mount_path": "/etc/ssl/app-1",
+                "common_name": "api.example.com",
+                "subject_alternative_names": "[\"DNS:www.example.com\",\"IP:203.0.113.10\"]",
+                "valid_until": "2027-06-30 12:00:00",
+                "is_ca_certificate": false,
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 1
+            }
+        ],
+        "image_scan_policies": [
+            {
+                "id": 1,
+                "uuid": "e20bpolicy000000000001",
+                "scope_type": null,
+                "scope_id": null,
+                "gate_mode": "off",
+                "on_scan_error": "deploy",
+                "count_medium": false
+            },
+            {
+                "id": 2,
+                "uuid": "e20bpolicy000000000002",
+                "scope_type": "App\\Models\\Team",
+                "scope_id": 1,
+                "gate_mode": "strict",
+                "on_scan_error": "block",
+                "count_medium": true
+            },
+            {
+                "id": 3,
+                "uuid": "e20bpolicy000000000003",
+                "scope_type": "App\\Models\\Server",
+                "scope_id": 1,
+                "gate_mode": null,
+                "on_scan_error": "deploy",
+                "count_medium": null
+            },
+            {
+                "id": 4,
+                "uuid": "e20bpolicy000000000004",
+                "scope_type": "App\\Models\\Application",
+                "scope_id": 3,
+                "gate_mode": "on",
+                "on_scan_error": null,
+                "count_medium": false
+            }
+        ],
+        "image_scan_ignores": [
+            {
+                "id": 1,
+                "uuid": "e20bignore000000000001",
+                "team_id": 1,
+                "resource_type": "App\\Models\\Application",
+                "resource_id": 1,
+                "vulnerability_id": "CVE-2026-0001",
+                "package": "openssl",
+                "reason": "Not reachable",
+                "expires_at": "2027-01-01 00:00:00",
+                "created_by": null
+            },
+            {
+                "id": 2,
+                "uuid": "e20bignore000000000002",
+                "team_id": 1,
+                "resource_type": null,
+                "resource_id": null,
+                "vulnerability_id": "CVE-2026-0002",
+                "package": "zlib",
+                "reason": "Team wide"
+            }
+        ],
+        "github_runner_configs": [
+            {
+                "id": 1,
+                "uuid": "e20brunner000000000001",
+                "server_id": 1,
+                "github_app_id": 1,
+                "labels": "[\"self-hosted\",\"gpu\"]",
+                "is_enabled": true,
+                "is_dedicated": true,
+                "allow_pull_requests": true,
+                "max_runners": 4,
+                "docker_mode": "dind",
+                "runner_image": "ghcr.io/actions/actions-runner:2.320.0",
+                "cpu_limit": "2",
+                "memory_limit": "4g",
+                "capacity_wait_timeout": 120,
+                "idle_timeout": 10,
+                "job_timeout": 90
+            }
+        ],
+        "application_deployment_queues": [
+            {
+                "id": 1,
+                "application_id": "1",
+                "deployment_uuid": "e20bdeployrun0000001",
+                "pull_request_id": 12,
+                "github_deployment_id": 555,
+                "github_deployment_state": "active",
+                "status": "finished"
+            }
+        ],
+        "secret_manager_links": [
+            {
+                "id": 1,
+                "uuid": "e20bsecret00000000001",
+                "resourceable_type": "App\\Models\\Application",
+                "resourceable_id": 1,
+                "integration_token_id": 2,
+                "settings": "{\"path\":\"acme\\/api\",\"project\":\"acme\"}"
+            },
+            {
+                "id": 2,
+                "uuid": "e20bsecret00000000002",
+                "resourceable_type": "App\\Models\\StandalonePostgresql",
+                "resourceable_id": 1,
+                "integration_token_id": 2,
+                "settings": null
+            }
+        ]
+    },
+    "bundle": {
+        "schema_version": 1,
+        "coolify_version": "4.7.10",
+        "exported_at": "2026-12-09T10:30:00+00:00",
+        "export_id": "e20b-fixture",
+        "source_instance": {
+            "url": "https://source.example.com",
+            "name": "Acme Cloud"
+        },
+        "warnings": [
+            "SSH key legacy-key: The private key is invalid. Paste an unencrypted private key, not a public key or a certificate. The key moves unchanged. Rotate it to an Ed25519 key after the transfer.",
+            "Some applications use a system-wide GitHub App, which is not exported. On import, Coolify will re-link to a matching system-wide GitHub App on the target instance (by UUID) if one exists.",
+            "Deployment history is not transferred, so the target instance cannot mark the GitHub Deployments of current preview deployments as inactive when their pull requests close. Mark them as inactive on GitHub, or redeploy the previews on the target instance.",
+            "S3 storage credentials were exported. Confirm endpoint access from the target instance and that bucket policies still apply.",
+            "DNS record foreign.example.com is not transferred, because its DNS provider token belongs to another team. The target instance does not manage it.",
+            "DNS record shared.example.com stays managed by this instance, because a resource that is not transferred also uses it. The target instance does not update or delete it.",
+            "The icon of project Acme Platform cannot be read, so it is not transferred. Upload it again on the target instance.",
+            "Team-wide vulnerability ignores stay on this instance.",
+            "1 link between resources on the environment canvas is not transferred, because one of the linked resources stays on this instance."
+        ],
+        "post_transfer_checklist": [
+            "If a repository of these applications has a manual webhook to Coolify, change its URL to the target: api, docs. Use {target_url}/webhooks/source/github/events/manual, {target_url}/webhooks/source/gitlab/events/manual, {target_url}/webhooks/source/bitbucket/events/manual, or {target_url}/webhooks/source/gitea/events/manual.",
+            "On GitHub, open the settings of GitHub App acme-app. Set the Webhook URL to {target_url}/webhooks/source/github/events, the Setup URL to {target_url}/webhooks/source/github/install, and the Callback URL to {target_url}/login/github/app.",
+            "In GitLab, open Settings > Webhooks of every project that uses GitLab App gitlab-main, and set the webhook URL to {target_url}/webhooks/source/gitlab/events.",
+            "In Gitea, open the OAuth2 application of Gitea App gitea-main and set the redirect URI to {target_url}/webhooks/source/gitea/redirect. Then set the webhook URL of every repository that uses it to {target_url}/webhooks/source/gitea/events.",
+            "After the GitHub App sends webhooks to {target_url}, open this server there, check the runner requirements, and enable GitHub runners. Enabling them stops runners that another Coolify instance started on this server.",
+            "This instance keeps a copy of the SSH key of the server. On {target_url}, open the SSH key of the server in Security > Private Keys and use Rotate key. It moves the server to a new key and removes the old public key from ~/.ssh/authorized_keys on the server."
+        ],
+        "private_key": {
+            "uuid": "e20bkey0000000000000001",
+            "name": "host-key",
+            "description": null,
+            "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDNHd3Nl8fVK1YZ\nb0lvztlzdlRSCp+ROMynyiuLS33yv1nxaJ+Su1iyiGJGGf6YEAvp2NylL56Q+hF+\n412HvD5IytbfDy6p9g4auUB5z4+bNB0pSC6na0y8rr5Ux1fPT8lbRTBp0mYt5/XH\ngK/0apEbLf7lZu77aq4mCyYYYuVxoGKk3R1Twv22JPudeadL4XKgdJstX7jvsqaQ\nPEd6LFNxTIjyHYGLZgOqwobEnCtaxtTmoTelDscqetGzvQW2cmQbTFtBPeTM55r1\nGu13xdafrDFTMGb4Koq2AHRDgVq4swBzQGnHvoQDbCntJj03zjhDVUqGIeRK1obs\nbCCrynT9AgMBAAECggEAIxe7hXu01Ds8WVCpa0gj+vWhOoIXx8REe2aC6auKSlhD\nnqJMPtHvvGfKDH1RChogt6sDIP3TLrGiAagLrffeXhzaA0K5NJnk0tyj89M3mhGh\n9ZikZr9cWyG4bY/HbbAUXpmpTUmScsMvUSkqsXH0Dobhh8UDGR+o2NhqdZyh7bz4\n5jjL9hKw+OKRWlWjkyuDKeciDbsL6n4a6DPVQ5FloZ7cqFv02qyT45jNSyxenP86\nKDdOPs6bYqGdoEiHWlG9agjhAyDw8/oINCXXtHnq9rgSfFs+560VR3ta8aNvi1U/\nU4Z7y61O/DHFEqwCveJXfiYoWaI4cr58jjZXMZVfrwKBgQDzWGffc5zhTJJp57zC\nrH1Mm8VtEXn30HqGvUvlDwY+DwT7VX781dunlKFL6tUkSRuOd/uGBVb44PxE97n+\nr35OlySfE5IIoQcKDYoRK1Bde79GgC7endtpPPE0NJWxLkitahRM2zYujDV1KKZd\nmWNt5zLG7q1mJUy1HyeCL3cqzwKBgQDXyIg7xEGq8t6sT5+aI4EuyZ+ZNyUQL+W0\nTXuCi4JLypYKxRjeTxuXKM0/AbHj7yPJ3S0ZD2cF415IYPSj8PP52XKWbRNvGz6j\nyEBNaS2la1G5zmlaiAqLo304enLydXjXdvOHX3b6Y96UywzfVfhrBslhFhnE79/A\nRiQnlICmcwKBgQDVi0QEA+mskEx/4Vt1HncKTjwO/WIiBPIw4VcDmI6q0PVXNWyt\npWIPik+NVnNaV0l2WXYA4xiyaIUYZKf0hr55aws5CayCJAUQXldFv9PTZW+yB3SZ\n6L8Nd+xXGrot9ObUPx23YDsI2ANlX5m20488d8HIbtT9qUfKPZ+nD84sYwKBgHO0\n3gheVnAaR3jSQVzfyPeTufbocQFbDas/GQmJUVbezNH9mjYq6TqG8HfmqsL0ipZF\n+VbEwZOQtg/NnaEDJXBGP4GV/6PGUjJ0wLZBve5Du9EMc8XNyQnTouPUFSsZ/rBa\n4n8mm5/sSYAz2TUw3kJVo0piFXNaxPpPIjfvE4UtAoGBAJUg/3hpAUqiBogp0rtR\nIhS6Wh0Ng5uz0B2ti8UDHIHcpAs5L/5xJ/lmYRQYBoq4RlkSx5KzehqLfqJdZuwm\nt4JfxOIAXifVY5Bkx9DyRpqr8yiM4x5UMb6b3hjTIKwTSOCjd9J3a6hS2pAFUzNV\n/LRD0oRFD4UmaKAJH2oDmWSK\n-----END PRIVATE KEY-----\n",
+            "is_git_related": false,
+            "fingerprint": "SHA256:server"
+        },
+        "private_keys": [
+            {
+                "uuid": "e20bkey0000000000000001",
+                "name": "host-key",
+                "description": null,
+                "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDNHd3Nl8fVK1YZ\nb0lvztlzdlRSCp+ROMynyiuLS33yv1nxaJ+Su1iyiGJGGf6YEAvp2NylL56Q+hF+\n412HvD5IytbfDy6p9g4auUB5z4+bNB0pSC6na0y8rr5Ux1fPT8lbRTBp0mYt5/XH\ngK/0apEbLf7lZu77aq4mCyYYYuVxoGKk3R1Twv22JPudeadL4XKgdJstX7jvsqaQ\nPEd6LFNxTIjyHYGLZgOqwobEnCtaxtTmoTelDscqetGzvQW2cmQbTFtBPeTM55r1\nGu13xdafrDFTMGb4Koq2AHRDgVq4swBzQGnHvoQDbCntJj03zjhDVUqGIeRK1obs\nbCCrynT9AgMBAAECggEAIxe7hXu01Ds8WVCpa0gj+vWhOoIXx8REe2aC6auKSlhD\nnqJMPtHvvGfKDH1RChogt6sDIP3TLrGiAagLrffeXhzaA0K5NJnk0tyj89M3mhGh\n9ZikZr9cWyG4bY/HbbAUXpmpTUmScsMvUSkqsXH0Dobhh8UDGR+o2NhqdZyh7bz4\n5jjL9hKw+OKRWlWjkyuDKeciDbsL6n4a6DPVQ5FloZ7cqFv02qyT45jNSyxenP86\nKDdOPs6bYqGdoEiHWlG9agjhAyDw8/oINCXXtHnq9rgSfFs+560VR3ta8aNvi1U/\nU4Z7y61O/DHFEqwCveJXfiYoWaI4cr58jjZXMZVfrwKBgQDzWGffc5zhTJJp57zC\nrH1Mm8VtEXn30HqGvUvlDwY+DwT7VX781dunlKFL6tUkSRuOd/uGBVb44PxE97n+\nr35OlySfE5IIoQcKDYoRK1Bde79GgC7endtpPPE0NJWxLkitahRM2zYujDV1KKZd\nmWNt5zLG7q1mJUy1HyeCL3cqzwKBgQDXyIg7xEGq8t6sT5+aI4EuyZ+ZNyUQL+W0\nTXuCi4JLypYKxRjeTxuXKM0/AbHj7yPJ3S0ZD2cF415IYPSj8PP52XKWbRNvGz6j\nyEBNaS2la1G5zmlaiAqLo304enLydXjXdvOHX3b6Y96UywzfVfhrBslhFhnE79/A\nRiQnlICmcwKBgQDVi0QEA+mskEx/4Vt1HncKTjwO/WIiBPIw4VcDmI6q0PVXNWyt\npWIPik+NVnNaV0l2WXYA4xiyaIUYZKf0hr55aws5CayCJAUQXldFv9PTZW+yB3SZ\n6L8Nd+xXGrot9ObUPx23YDsI2ANlX5m20488d8HIbtT9qUfKPZ+nD84sYwKBgHO0\n3gheVnAaR3jSQVzfyPeTufbocQFbDas/GQmJUVbezNH9mjYq6TqG8HfmqsL0ipZF\n+VbEwZOQtg/NnaEDJXBGP4GV/6PGUjJ0wLZBve5Du9EMc8XNyQnTouPUFSsZ/rBa\n4n8mm5/sSYAz2TUw3kJVo0piFXNaxPpPIjfvE4UtAoGBAJUg/3hpAUqiBogp0rtR\nIhS6Wh0Ng5uz0B2ti8UDHIHcpAs5L/5xJ/lmYRQYBoq4RlkSx5KzehqLfqJdZuwm\nt4JfxOIAXifVY5Bkx9DyRpqr8yiM4x5UMb6b3hjTIKwTSOCjd9J3a6hS2pAFUzNV\n/LRD0oRFD4UmaKAJH2oDmWSK\n-----END PRIVATE KEY-----\n",
+                "is_git_related": false,
+                "fingerprint": "SHA256:server"
+            },
+            {
+                "uuid": "e20bkey0000000000000002",
+                "name": "app-key",
+                "description": null,
+                "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDNHd3Nl8fVK1YZ\nb0lvztlzdlRSCp+ROMynyiuLS33yv1nxaJ+Su1iyiGJGGf6YEAvp2NylL56Q+hF+\n412HvD5IytbfDy6p9g4auUB5z4+bNB0pSC6na0y8rr5Ux1fPT8lbRTBp0mYt5/XH\ngK/0apEbLf7lZu77aq4mCyYYYuVxoGKk3R1Twv22JPudeadL4XKgdJstX7jvsqaQ\nPEd6LFNxTIjyHYGLZgOqwobEnCtaxtTmoTelDscqetGzvQW2cmQbTFtBPeTM55r1\nGu13xdafrDFTMGb4Koq2AHRDgVq4swBzQGnHvoQDbCntJj03zjhDVUqGIeRK1obs\nbCCrynT9AgMBAAECggEAIxe7hXu01Ds8WVCpa0gj+vWhOoIXx8REe2aC6auKSlhD\nnqJMPtHvvGfKDH1RChogt6sDIP3TLrGiAagLrffeXhzaA0K5NJnk0tyj89M3mhGh\n9ZikZr9cWyG4bY/HbbAUXpmpTUmScsMvUSkqsXH0Dobhh8UDGR+o2NhqdZyh7bz4\n5jjL9hKw+OKRWlWjkyuDKeciDbsL6n4a6DPVQ5FloZ7cqFv02qyT45jNSyxenP86\nKDdOPs6bYqGdoEiHWlG9agjhAyDw8/oINCXXtHnq9rgSfFs+560VR3ta8aNvi1U/\nU4Z7y61O/DHFEqwCveJXfiYoWaI4cr58jjZXMZVfrwKBgQDzWGffc5zhTJJp57zC\nrH1Mm8VtEXn30HqGvUvlDwY+DwT7VX781dunlKFL6tUkSRuOd/uGBVb44PxE97n+\nr35OlySfE5IIoQcKDYoRK1Bde79GgC7endtpPPE0NJWxLkitahRM2zYujDV1KKZd\nmWNt5zLG7q1mJUy1HyeCL3cqzwKBgQDXyIg7xEGq8t6sT5+aI4EuyZ+ZNyUQL+W0\nTXuCi4JLypYKxRjeTxuXKM0/AbHj7yPJ3S0ZD2cF415IYPSj8PP52XKWbRNvGz6j\nyEBNaS2la1G5zmlaiAqLo304enLydXjXdvOHX3b6Y96UywzfVfhrBslhFhnE79/A\nRiQnlICmcwKBgQDVi0QEA+mskEx/4Vt1HncKTjwO/WIiBPIw4VcDmI6q0PVXNWyt\npWIPik+NVnNaV0l2WXYA4xiyaIUYZKf0hr55aws5CayCJAUQXldFv9PTZW+yB3SZ\n6L8Nd+xXGrot9ObUPx23YDsI2ANlX5m20488d8HIbtT9qUfKPZ+nD84sYwKBgHO0\n3gheVnAaR3jSQVzfyPeTufbocQFbDas/GQmJUVbezNH9mjYq6TqG8HfmqsL0ipZF\n+VbEwZOQtg/NnaEDJXBGP4GV/6PGUjJ0wLZBve5Du9EMc8XNyQnTouPUFSsZ/rBa\n4n8mm5/sSYAz2TUw3kJVo0piFXNaxPpPIjfvE4UtAoGBAJUg/3hpAUqiBogp0rtR\nIhS6Wh0Ng5uz0B2ti8UDHIHcpAs5L/5xJ/lmYRQYBoq4RlkSx5KzehqLfqJdZuwm\nt4JfxOIAXifVY5Bkx9DyRpqr8yiM4x5UMb6b3hjTIKwTSOCjd9J3a6hS2pAFUzNV\n/LRD0oRFD4UmaKAJH2oDmWSK\n-----END PRIVATE KEY-----\n",
+                "is_git_related": true,
+                "fingerprint": "SHA256:app"
+            },
+            {
+                "uuid": "e20bkey0000000000000004",
+                "name": "legacy-key",
+                "description": null,
+                "private_key": "not-a-private-key",
+                "is_git_related": true,
+                "fingerprint": "SHA256:legacy"
+            }
+        ],
+        "github_apps": [
+            {
+                "uuid": "e20bghapp00000000000001",
+                "name": "acme-app",
+                "organization": "acme",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "custom_user": "git",
+                "custom_port": 22,
+                "app_id": 101,
+                "installation_id": 202,
+                "installation_account": "acme",
+                "client_id": "gh-client",
+                "client_secret": "gh-secret",
+                "webhook_secret": "gh-webhook",
+                "is_system_wide": false,
+                "is_public": true,
+                "contents": "read",
+                "metadata": "read",
+                "pull_requests": "write",
+                "deployments": "write",
+                "administration": "read",
+                "organization_self_hosted_runners": "write",
+                "actions": "read",
+                "webhook_events": [
+                    "push",
+                    "pull_request"
+                ],
+                "runner_group_id": 7,
+                "private_key_uuid": "e20bkey0000000000000002",
+                "webhook_url_hint": "/webhooks/source/github/events"
+            }
+        ],
+        "gitlab_apps": [
+            {
+                "uuid": "e20bglapp00000000000001",
+                "name": "gitlab-main",
+                "organization": "acme",
+                "api_url": "https://gitlab.com/api/v4",
+                "html_url": "https://gitlab.com",
+                "custom_port": 22,
+                "custom_user": "git",
+                "is_system_wide": false,
+                "is_public": false,
+                "app_id": 301,
+                "app_secret": "gl-app-secret",
+                "oauth_id": 302,
+                "client_id": "gl-client",
+                "client_secret": "gl-secret",
+                "access_token": "gl-access",
+                "refresh_token": "gl-refresh",
+                "expires_at": 1799999999,
+                "redirect_uri": "https://source.example.com/webhooks/source/gitlab/redirect",
+                "group_name": "acme",
+                "public_key": "ssh-rsa AAAA",
+                "webhook_token": "gl-webhook",
+                "deploy_key_id": 303,
+                "private_key_uuid": "e20bkey0000000000000002",
+                "webhook_url_hint": "/webhooks/source/gitlab/events"
+            }
+        ],
+        "gitea_apps": [
+            {
+                "uuid": "e20bgtapp00000000000001",
+                "name": "gitea-main",
+                "organization": "acme",
+                "api_url": "https://gitea.example.com/api/v1",
+                "html_url": "https://gitea.example.com",
+                "custom_port": 3000,
+                "custom_user": "git",
+                "is_system_wide": false,
+                "is_public": true,
+                "client_id": "gt-client",
+                "client_secret": "gt-secret",
+                "access_token": "gt-access",
+                "refresh_token": "gt-refresh",
+                "expires_at": 1799999998,
+                "redirect_uri": "https://source.example.com/webhooks/source/gitea/redirect",
+                "webhook_secret": "gt-webhook",
+                "private_key_uuid": "e20bkey0000000000000004",
+                "webhook_url_hint": "/webhooks/source/gitea/events"
+            }
+        ],
+        "s3_storages": [
+            {
+                "uuid": "e20bs300000000000000001",
+                "type": "s3",
+                "name": "backup-bucket",
+                "description": "Backups",
+                "region": "eu-central-1",
+                "key": "s3-key",
+                "secret": "s3-secret",
+                "bucket": "acme-backups",
+                "endpoint": "https://s3.example.com",
+                "use_path_style_endpoint": true,
+                "private_key_uuid": null,
+                "sftp_host_key": null,
+                "skip_tls_verification": false,
+                "is_usable": true
+            },
+            {
+                "uuid": "e20bs300000000000000002",
+                "type": "s3",
+                "name": "archive-bucket",
+                "description": null,
+                "region": "us-east-1",
+                "key": "s3-key-2",
+                "secret": "s3-secret-2",
+                "bucket": "acme-archive",
+                "endpoint": "https://s3.example.com",
+                "use_path_style_endpoint": false,
+                "private_key_uuid": null,
+                "sftp_host_key": null,
+                "skip_tls_verification": false,
+                "is_usable": true
+            }
+        ],
+        "cloud_provider_tokens": [
+            {
+                "uuid": "e20bcloud00000000000001",
+                "provider": "hetzner",
+                "token": "hetzner-token",
+                "name": "hetzner-main",
+                "description": "Cloud token"
+            }
+        ],
+        "integration_tokens": [
+            {
+                "uuid": "e20btoken00000000000001",
+                "provider": "cloudflare",
+                "name": "tunnel-token",
+                "token": "cloudflare-token",
+                "capabilities": [
+                    "tunnel"
+                ],
+                "metadata": null
+            },
+            {
+                "uuid": "e20btoken00000000000002",
+                "provider": "cloudflare",
+                "name": "dns-token",
+                "token": "dns-token",
+                "capabilities": [
+                    "dns"
+                ],
+                "metadata": {
+                    "account": "acme"
+                }
+            }
+        ],
+        "dns_zones": [
+            {
+                "uuid": "e20bzone000000000000001",
+                "integration_token_uuid": "e20btoken00000000000002",
+                "provider_zone_id": "zone-1",
+                "name": "example.com",
+                "account_id": "acct-1",
+                "account_name": "Acme"
+            }
+        ],
+        "managed_dns_records": [
+            {
+                "uuid": "e20bdns0000000000000001",
+                "integration_token_uuid": "e20btoken00000000000002",
+                "dns_provider_zone_uuid": "e20bzone000000000000001",
+                "provider_record_id": "rec-1",
+                "type": "A",
+                "name": "app.example.com",
+                "content": "203.0.113.10",
+                "owned": true,
+                "ownership_comment": "managed-by: coolify e20b-instance/e20bdns0000000000000001",
+                "references": [
+                    {
+                        "kind": "server",
+                        "uuid": "e20bserver000000000001"
+                    }
+                ]
+            }
+        ],
+        "ssl_certificates": [
+            {
+                "ssl_certificate": "-----BEGIN CERTIFICATE-----\nCA\n-----END CERTIFICATE-----",
+                "ssl_private_key": "-----BEGIN PRIVATE KEY-----\nCAKEY\n-----END PRIVATE KEY-----",
+                "configuration_dir": "/data/coolify/proxy/certs/ca-1",
+                "mount_path": "/etc/ssl/ca-1",
+                "common_name": "Acme CA",
+                "subject_alternative_names": [],
+                "valid_until": "2030-01-01T00:00:00+00:00",
+                "is_ca_certificate": true,
+                "resource_kind": null,
+                "resource_uuid": null
+            },
+            {
+                "ssl_certificate": "-----BEGIN CERTIFICATE-----\nAPP\n-----END CERTIFICATE-----",
+                "ssl_private_key": "-----BEGIN PRIVATE KEY-----\nAPPKEY\n-----END PRIVATE KEY-----",
+                "configuration_dir": "/data/coolify/proxy/certs/app-1",
+                "mount_path": "/etc/ssl/app-1",
+                "common_name": "api.example.com",
+                "subject_alternative_names": [
+                    "DNS:www.example.com",
+                    "IP:203.0.113.10"
+                ],
+                "valid_until": "2027-06-30T12:00:00+00:00",
+                "is_ca_certificate": false,
+                "resource_kind": "application",
+                "resource_uuid": "e20bapp0000000000000001"
+            }
+        ],
+        "image_scan_policies": [
+            {
+                "scope_kind": "server",
+                "scope_uuid": "e20bserver000000000001",
+                "gate_mode": "strict",
+                "on_scan_error": "deploy",
+                "count_medium": true
+            },
+            {
+                "scope_kind": "application",
+                "scope_uuid": "e20bapp0000000000000003",
+                "gate_mode": "on",
+                "on_scan_error": null,
+                "count_medium": false
+            }
+        ],
+        "image_scan_ignores": [
+            {
+                "resource_kind": "application",
+                "resource_uuid": "e20bapp0000000000000001",
+                "vulnerability_id": "CVE-2026-0001",
+                "package": "openssl",
+                "reason": "Not reachable",
+                "expires_at": "2027-01-01T00:00:00+00:00"
+            }
+        ],
+        "volume_backups": [
+            {
+                "uuid": "e20bvbackup000000000001",
+                "backupable_kind": "persistent_volume",
+                "backupable_uuid": "e20bvolume000000000001",
+                "frequency": "0 3 * * *",
+                "enabled": true,
+                "save_s3": true,
+                "disable_local_backup": false,
+                "stop_during_backup": true,
+                "retention_amount_locally": 7,
+                "retention_days_locally": 14,
+                "retention_max_storage_locally": 5.5,
+                "retention_amount_s3": 30,
+                "retention_days_s3": 90,
+                "retention_max_storage_s3": 100.25,
+                "timeout": 3600,
+                "missing_backup_notification_days": 2,
+                "s3_storage_uuid": "e20bs300000000000000002",
+                "s3_storage_uuids": [
+                    "e20bs300000000000000002",
+                    "e20bs300000000000000001"
+                ],
+                "had_s3_storage": true
+            },
+            {
+                "uuid": "e20bvbackup000000000002",
+                "backupable_kind": "file_volume",
+                "backupable_uuid": "e20bfile00000000000002",
+                "frequency": "daily",
+                "enabled": true,
+                "save_s3": false,
+                "disable_local_backup": true,
+                "stop_during_backup": false,
+                "retention_amount_locally": 7,
+                "retention_days_locally": 0,
+                "retention_max_storage_locally": 0,
+                "retention_amount_s3": 7,
+                "retention_days_s3": 0,
+                "retention_max_storage_s3": 0,
+                "timeout": 36000,
+                "missing_backup_notification_days": 0,
+                "s3_storage_uuid": null,
+                "s3_storage_uuids": [],
+                "had_s3_storage": false
+            }
+        ],
+        "server": {
+            "uuid": "e20bserver000000000001",
+            "name": "web-1",
+            "description": "Primary host",
+            "ip": "203.0.113.10",
+            "port": 2222,
+            "user": "root",
+            "proxy": {
+                "type": "TRAEFIK",
+                "redirect_enabled": false,
+                "http_port": 80
+            },
+            "server_role": "deployment",
+            "is_build_server": false,
+            "cloud_provider_token_uuid": "e20bcloud00000000000001",
+            "hetzner_server_id": 4242,
+            "vultr_instance_id": "vultr-1",
+            "digitalocean_droplet_id": 5150,
+            "hostinger_virtual_machine_id": 9001,
+            "proxy_error_page": "maintenance",
+            "swarm_cluster": null,
+            "settings": {
+                "is_swarm_manager": false,
+                "is_jump_server": false,
+                "is_build_server": false,
+                "wildcard_domain": "*.example.com",
+                "is_cloudflare_tunnel": true,
+                "is_logdrain_newrelic_enabled": false,
+                "logdrain_newrelic_license_key": null,
+                "logdrain_newrelic_base_uri": null,
+                "is_logdrain_axiom_enabled": false,
+                "logdrain_axiom_dataset_name": null,
+                "logdrain_axiom_api_key": null,
+                "is_swarm_worker": false,
+                "is_logdrain_custom_enabled": false,
+                "logdrain_custom_config": "{\"url\":\"https://logs.example.com\"}",
+                "logdrain_custom_config_parser": null,
+                "concurrent_builds": 2,
+                "dynamic_timeout": 3600,
+                "is_metrics_enabled": false,
+                "generate_exact_labels": false,
+                "force_docker_cleanup": true,
+                "docker_cleanup_frequency": "0 2 * * *",
+                "docker_cleanup_threshold": 80,
+                "server_timezone": "UTC",
+                "delete_unused_volumes": false,
+                "delete_unused_networks": false,
+                "sentinel_metrics_refresh_rate_seconds": 10,
+                "sentinel_metrics_history_days": 7,
+                "sentinel_push_interval_seconds": 60,
+                "server_disk_usage_notification_threshold": 85,
+                "server_disk_usage_check_frequency": "0 23 * * *",
+                "is_terminal_enabled": true,
+                "deployment_queue_limit": 25,
+                "disable_application_image_retention": false,
+                "connection_timeout": 10,
+                "is_traffic_analytics_enabled": false,
+                "geoip_maxmind_license_key": "maxmind-secret",
+                "traffic_topn": 50,
+                "traffic_sample_threshold": 0,
+                "traffic_retention_1h_days": 30,
+                "traffic_retention_1d_days": 395,
+                "is_geoip_enabled": true,
+                "geoip_refresh_days": 30,
+                "docker_version": "27.3.1",
+                "docker_version_checked_at": "2026-12-08T09:00:00.000000Z",
+                "compose_version": "2.29.1",
+                "compose_version_checked_at": "2026-12-08T09:00:00.000000Z",
+                "backup_compression_cpu_percentage": 25,
+                "server_role": "deployment",
+                "is_logdrain_cloudwatch_enabled": false,
+                "logdrain_cloudwatch_region": null,
+                "logdrain_cloudwatch_group": null,
+                "logdrain_cloudwatch_stream_prefix": null,
+                "server_disk_usage_notification_interval_hours": 24,
+                "traffic_ip_mode": "full",
+                "cloudflare_tunnel_id": null,
+                "cloudflare_tunnel_account_id": null,
+                "traefik_certificate_resolver": "letsencrypt",
+                "patch_check_frequency": null,
+                "is_auto_security_updates_enabled": false,
+                "auto_security_updates_time": "03:00",
+                "logdrain_axiom_domain": "us-east-1.aws.edge.axiom.co",
+                "is_image_scan_enabled": false,
+                "ssh_host_key": "ssh-ed25519 AAAA",
+                "ssh_host_key_source": "scan",
+                "ssh_host_key_trusted_at": "2026-12-01T08:00:00.000000Z",
+                "is_ssh_host_key_check_disabled": false,
+                "is_ssh_host_key_check_enforced": true,
+                "image_scan_memory_mb": 1024,
+                "image_scan_syft_timeout": 600,
+                "image_scan_grype_timeout": 600,
+                "image_scan_cpus": 1.5,
+                "public_ipv4": null,
+                "public_ipv6": null,
+                "cloudflare_tunnel_integration_token_uuid": "e20btoken00000000000001"
+            }
+        },
+        "destinations": [
+            {
+                "uuid": "e20bdocker0000000000001",
+                "name": "network-1",
+                "network": "coolify",
+                "type": "standalone"
+            },
+            {
+                "uuid": "e20bdocker0000000000002",
+                "name": "network-2",
+                "network": "coolify-2",
+                "type": "standalone"
+            },
+            {
+                "uuid": "e20bswarm00000000000001",
+                "name": "swarm-1",
+                "network": "swarm-network",
+                "type": "swarm"
+            }
+        ],
+        "github_runner_config": {
+            "uuid": "e20brunner000000000001",
+            "github_app_uuid": "e20bghapp00000000000001",
+            "labels": [
+                "self-hosted",
+                "gpu"
+            ],
+            "is_enabled": true,
+            "is_dedicated": true,
+            "allow_pull_requests": true,
+            "max_runners": 4,
+            "docker_mode": "dind",
+            "runner_image": "ghcr.io/actions/actions-runner:2.320.0",
+            "cpu_limit": "2",
+            "memory_limit": "4g",
+            "capacity_wait_timeout": 120,
+            "idle_timeout": 10,
+            "job_timeout": 90
+        },
+        "shared_environment_variables": {
+            "server": [
+                {
+                    "key": "SERVER_REGION",
+                    "value": "eu-central",
+                    "is_multiline": false,
+                    "is_literal": false,
+                    "is_shown_once": false,
+                    "comment": null
+                }
+            ],
+            "team": [
+                {
+                    "key": "SHARED_TOKEN",
+                    "value": "team-secret",
+                    "is_multiline": false,
+                    "is_literal": true,
+                    "is_shown_once": false,
+                    "comment": "Team token"
+                }
+            ]
+        },
+        "projects": [
+            {
+                "uuid": "e20bproject00000000001",
+                "name": "Acme Platform",
+                "description": "Main project",
+                "icon": null,
+                "shared_environment_variables": [
+                    {
+                        "key": "PROJECT_FLAG",
+                        "value": "on",
+                        "is_multiline": false,
+                        "is_literal": false,
+                        "is_shown_once": false,
+                        "comment": null
+                    }
+                ],
+                "environments": [
+                    {
+                        "uuid": "e20benv000000000000001",
+                        "name": "production",
+                        "description": "Live",
+                        "canvas_positions": {
+                            "e20bapp0000000000000001": {
+                                "x": 10,
+                                "y": 20
+                            }
+                        },
+                        "shared_environment_variables": [
+                            {
+                                "key": "ENV_FLAG",
+                                "value": "live",
+                                "is_multiline": false,
+                                "is_literal": false,
+                                "is_shown_once": false,
+                                "comment": null
+                            }
+                        ],
+                        "applications": [
+                            {
+                                "type": "application",
+                                "uuid": "e20bapp0000000000000001",
+                                "destination_uuid": "e20bdocker0000000000001",
+                                "attributes": {
+                                    "name": "api",
+                                    "description": null,
+                                    "fqdn": "https://api.example.com",
+                                    "noindex_domains": [
+                                        "api.example.com"
+                                    ],
+                                    "domain_port_overrides": {
+                                        "api.example.com": 3000
+                                    },
+                                    "git_repository": "acme/api",
+                                    "git_branch": "main",
+                                    "git_commit_sha": "abc123",
+                                    "git_full_url": null,
+                                    "git_ssh_known_hosts": null,
+                                    "git_https_username": null,
+                                    "git_https_password": null,
+                                    "docker_registry_image_name": null,
+                                    "docker_registry_image_tag": null,
+                                    "build_pack": "nixpacks",
+                                    "static_image": "ghcr.io/acme/api:latest",
+                                    "install_command": null,
+                                    "build_command": null,
+                                    "start_command": null,
+                                    "ports_exposes": "3000",
+                                    "ports_mappings": "8080:3000",
+                                    "base_directory": "/",
+                                    "publish_directory": null,
+                                    "health_check_enabled": true,
+                                    "health_check_path": "/health",
+                                    "health_check_port": null,
+                                    "health_check_host": "localhost",
+                                    "health_check_method": "GET",
+                                    "health_check_return_code": 200,
+                                    "health_check_scheme": "http",
+                                    "health_check_response_text": "OK",
+                                    "health_check_interval": 5,
+                                    "health_check_timeout": 5,
+                                    "health_check_retries": 10,
+                                    "health_check_start_period": 5,
+                                    "health_check_type": "http",
+                                    "health_check_command": null,
+                                    "limits_memory": "0",
+                                    "limits_memory_swap": "0",
+                                    "limits_memory_swappiness": 60,
+                                    "limits_memory_reservation": "0",
+                                    "limits_cpus": "0",
+                                    "limits_cpuset": null,
+                                    "limits_cpu_shares": 1024,
+                                    "status": "running:healthy",
+                                    "preview_url_template": "{{pr_id}}.{{domain}}",
+                                    "dockerfile": "FROM node:22\nCMD [\"node\", \"server.js\"]",
+                                    "dockerfile_location": null,
+                                    "dockerfile_target_build": null,
+                                    "custom_labels": "traefik.enable=true",
+                                    "custom_docker_run_options": null,
+                                    "post_deployment_command": null,
+                                    "post_deployment_command_container": null,
+                                    "pre_deployment_command": null,
+                                    "pre_deployment_command_container": null,
+                                    "manual_webhook_secret_github": "wh-github",
+                                    "manual_webhook_secret_gitlab": "wh-gitlab",
+                                    "manual_webhook_secret_bitbucket": "wh-bitbucket",
+                                    "manual_webhook_secret_gitea": "wh-gitea",
+                                    "docker_compose_location": "/docker-compose.yaml",
+                                    "docker_compose": null,
+                                    "docker_compose_raw": null,
+                                    "docker_compose_domains": null,
+                                    "docker_compose_image_overrides": null,
+                                    "domain_dns_statuses": null,
+                                    "docker_compose_custom_start_command": null,
+                                    "docker_compose_custom_build_command": null,
+                                    "swarm_replicas": 1,
+                                    "swarm_placement_constraints": null,
+                                    "watch_paths": null,
+                                    "redirect": "both",
+                                    "compose_parsing_version": "5",
+                                    "custom_nginx_configuration": null,
+                                    "custom_network_aliases": null,
+                                    "custom_healthcheck_found": false,
+                                    "is_http_basic_auth_enabled": true,
+                                    "http_basic_auth_username": "admin",
+                                    "http_basic_auth_password": "basic-secret",
+                                    "http_basic_auth_hash_algorithm": "bcrypt",
+                                    "http_basic_auth_bcrypt_cost": 10,
+                                    "http_basic_auth_argon2id_memory_cost": 65536,
+                                    "http_basic_auth_argon2id_time_cost": 4,
+                                    "config_hash": null,
+                                    "last_online_at": "2026-12-07 17:47:36",
+                                    "restart_count": 0,
+                                    "max_restart_count": 0,
+                                    "restart_limit_reached": false,
+                                    "container_present": null,
+                                    "last_restart_at": null,
+                                    "last_restart_type": null,
+                                    "uuid": "e20bapp0000000000000001",
+                                    "repository_project_id": null,
+                                    "is_maintenance_enabled": true,
+                                    "maintenance_page": "<p>Back soon</p>"
+                                },
+                                "settings": {
+                                    "is_image_scan_enabled": true,
+                                    "image_builds_by_team": null,
+                                    "is_static": false,
+                                    "is_git_submodules_enabled": true,
+                                    "is_git_lfs_enabled": true,
+                                    "is_auto_deploy_enabled": true,
+                                    "is_force_https_enabled": true,
+                                    "is_debug_enabled": false,
+                                    "is_preview_deployments_enabled": true,
+                                    "is_log_drain_enabled": false,
+                                    "is_gpu_enabled": false,
+                                    "gpu_driver": "nvidia",
+                                    "gpu_count": null,
+                                    "gpu_device_ids": null,
+                                    "gpu_options": null,
+                                    "is_include_timestamps": false,
+                                    "is_swarm_only_worker_nodes": true,
+                                    "is_raw_compose_deployment_enabled": false,
+                                    "is_build_server_enabled": false,
+                                    "is_consistent_container_name_enabled": false,
+                                    "is_gzip_enabled": true,
+                                    "traefik_certificate_resolver": null,
+                                    "is_stripprefix_enabled": false,
+                                    "is_permanent_redirect_enabled": false,
+                                    "connect_to_docker_network": false,
+                                    "custom_internal_name": null,
+                                    "custom_container_name_prefix": null,
+                                    "is_container_label_escape_enabled": true,
+                                    "is_env_sorting_enabled": true,
+                                    "include_coolify_default_variables": true,
+                                    "is_container_label_readonly_enabled": false,
+                                    "is_preserve_repository_enabled": true,
+                                    "disable_build_cache": false,
+                                    "is_spa": false,
+                                    "is_git_shallow_clone_enabled": true,
+                                    "is_pr_deployments_public_enabled": false,
+                                    "use_build_secrets": false,
+                                    "redact_all_env_values_in_logs": true,
+                                    "inject_build_args_to_dockerfile": true,
+                                    "include_source_commit_in_build": false,
+                                    "include_network_hosts_in_build": true,
+                                    "docker_images_to_keep": 5,
+                                    "stop_grace_period": null,
+                                    "rolling_update_drain_seconds": 5,
+                                    "is_auto_cancel_queued_deployments_enabled": true,
+                                    "is_auto_cancel_building_deployments_enabled": false
+                                },
+                                "environment_variables": [
+                                    {
+                                        "uuid": "e20benvvar000000000001",
+                                        "key": "APP_KEY",
+                                        "value": "base64:secret",
+                                        "is_literal": true,
+                                        "is_multiline": false,
+                                        "is_preview": false,
+                                        "is_runtime": true,
+                                        "is_buildtime": true,
+                                        "is_shown_once": true,
+                                        "is_shared": false,
+                                        "is_required": false,
+                                        "uses_legacy_escaping": false,
+                                        "preserve_compose_null": false,
+                                        "comment": "App key",
+                                        "order": 1,
+                                        "version": "4.7.10"
+                                    },
+                                    {
+                                        "uuid": "e20benvvar000000000002",
+                                        "key": "TEAM_URL",
+                                        "value": "https://{{team.SHARED_TOKEN}}.example.com",
+                                        "is_literal": false,
+                                        "is_multiline": false,
+                                        "is_preview": false,
+                                        "is_runtime": true,
+                                        "is_buildtime": true,
+                                        "is_shown_once": false,
+                                        "is_shared": false,
+                                        "is_required": false,
+                                        "uses_legacy_escaping": false,
+                                        "preserve_compose_null": false,
+                                        "comment": null,
+                                        "order": 2,
+                                        "version": "4.0.0-beta.239"
+                                    }
+                                ],
+                                "environment_variables_preview": [
+                                    {
+                                        "uuid": "e20benvvar000000000003",
+                                        "key": "PREVIEW_ONLY",
+                                        "value": "preview",
+                                        "is_literal": false,
+                                        "is_multiline": false,
+                                        "is_preview": true,
+                                        "is_runtime": true,
+                                        "is_buildtime": true,
+                                        "is_shown_once": false,
+                                        "is_shared": false,
+                                        "is_required": false,
+                                        "uses_legacy_escaping": false,
+                                        "preserve_compose_null": false,
+                                        "comment": null,
+                                        "order": null,
+                                        "version": "4.0.0-beta.239"
+                                    }
+                                ],
+                                "persistent_storages": [
+                                    {
+                                        "uuid": "e20bvolume000000000001",
+                                        "name": "api-data",
+                                        "mount_path": "/app/data",
+                                        "host_path": null,
+                                        "is_preview_suffix_enabled": true,
+                                        "ignores_compose_driver_options": false,
+                                        "standalone_sqlite_uuid": null
+                                    }
+                                ],
+                                "file_storages": [
+                                    {
+                                        "uuid": "e20bfile00000000000001",
+                                        "fs_path": "/data/config/api.json",
+                                        "mount_path": "/app/config.json",
+                                        "content": "{\"debug\":false}",
+                                        "is_directory": false,
+                                        "is_host_file": false,
+                                        "chown": "1000:1000",
+                                        "chmod": "0644",
+                                        "is_based_on_git": true,
+                                        "is_preview_suffix_enabled": true
+                                    }
+                                ],
+                                "scheduled_tasks": [
+                                    {
+                                        "uuid": "e20btask00000000000001",
+                                        "name": "cron-job",
+                                        "command": "php artisan schedule:run",
+                                        "frequency": "* * * * *",
+                                        "container": "api-abc",
+                                        "timeout": 300,
+                                        "use_shell": true,
+                                        "enabled": true,
+                                        "disabled_reason": null
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "uuid": "e20btag000000000000001",
+                                        "name": "production"
+                                    },
+                                    {
+                                        "uuid": "e20btag000000000000002",
+                                        "name": "public"
+                                    }
+                                ],
+                                "previews": [
+                                    {
+                                        "uuid": "e20bpreview00000000001",
+                                        "pull_request_id": 12,
+                                        "pull_request_html_url": "https://github.com/acme/api/pull/12",
+                                        "pull_request_issue_comment_id": "4711",
+                                        "fqdn": "https://pr-12.api.example.com",
+                                        "status": "running",
+                                        "git_type": "github",
+                                        "docker_compose_domains": null,
+                                        "docker_registry_image_tag": "pr-12",
+                                        "domain_port_overrides": null,
+                                        "max_restart_count": 3,
+                                        "keeps_production_values": true,
+                                        "is_same_repository": true,
+                                        "persistent_storages": [
+                                            {
+                                                "uuid": "e20bvolume000000000003",
+                                                "name": "preview-data",
+                                                "mount_path": "/app/preview",
+                                                "host_path": null,
+                                                "is_preview_suffix_enabled": true,
+                                                "ignores_compose_driver_options": false,
+                                                "standalone_sqlite_uuid": null
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "secret_manager_link": {
+                                    "uuid": "e20bsecret00000000001",
+                                    "integration_token_uuid": "e20btoken00000000000002",
+                                    "settings": {
+                                        "path": "acme/api",
+                                        "project": "acme"
+                                    }
+                                },
+                                "source": {
+                                    "type": "github_app",
+                                    "uuid": "e20bghapp00000000000001",
+                                    "system_wide": false
+                                },
+                                "private_key_uuid": "e20bkey0000000000000002",
+                                "had_git_source": true,
+                                "had_private_key": true,
+                                "checks_health_check_response_text": true
+                            },
+                            {
+                                "type": "application",
+                                "uuid": "e20bapp0000000000000003",
+                                "destination_uuid": "e20bdocker0000000000002",
+                                "attributes": {
+                                    "name": "worker",
+                                    "description": null,
+                                    "fqdn": null,
+                                    "noindex_domains": null,
+                                    "domain_port_overrides": null,
+                                    "git_repository": "acme/worker",
+                                    "git_branch": "main",
+                                    "git_commit_sha": "HEAD",
+                                    "git_full_url": null,
+                                    "git_ssh_known_hosts": null,
+                                    "git_https_username": null,
+                                    "git_https_password": null,
+                                    "docker_registry_image_name": null,
+                                    "docker_registry_image_tag": null,
+                                    "build_pack": "railpack",
+                                    "static_image": "nginx:alpine",
+                                    "install_command": null,
+                                    "build_command": null,
+                                    "start_command": null,
+                                    "ports_exposes": null,
+                                    "ports_mappings": null,
+                                    "base_directory": "/",
+                                    "publish_directory": null,
+                                    "health_check_enabled": false,
+                                    "health_check_path": "/",
+                                    "health_check_port": null,
+                                    "health_check_host": "localhost",
+                                    "health_check_method": "GET",
+                                    "health_check_return_code": 200,
+                                    "health_check_scheme": "http",
+                                    "health_check_response_text": null,
+                                    "health_check_interval": 5,
+                                    "health_check_timeout": 5,
+                                    "health_check_retries": 10,
+                                    "health_check_start_period": 5,
+                                    "health_check_type": "http",
+                                    "health_check_command": null,
+                                    "limits_memory": "0",
+                                    "limits_memory_swap": "0",
+                                    "limits_memory_swappiness": 60,
+                                    "limits_memory_reservation": "0",
+                                    "limits_cpus": "0",
+                                    "limits_cpuset": null,
+                                    "limits_cpu_shares": 1024,
+                                    "status": "running:unhealthy",
+                                    "preview_url_template": "{{pr_id}}.{{domain}}",
+                                    "dockerfile": null,
+                                    "dockerfile_location": null,
+                                    "dockerfile_target_build": null,
+                                    "custom_labels": null,
+                                    "custom_docker_run_options": null,
+                                    "post_deployment_command": null,
+                                    "post_deployment_command_container": null,
+                                    "pre_deployment_command": null,
+                                    "pre_deployment_command_container": null,
+                                    "manual_webhook_secret_github": null,
+                                    "manual_webhook_secret_gitlab": null,
+                                    "manual_webhook_secret_bitbucket": null,
+                                    "manual_webhook_secret_gitea": null,
+                                    "docker_compose_location": "/docker-compose.yaml",
+                                    "docker_compose": null,
+                                    "docker_compose_raw": null,
+                                    "docker_compose_domains": null,
+                                    "docker_compose_image_overrides": null,
+                                    "domain_dns_statuses": null,
+                                    "docker_compose_custom_start_command": null,
+                                    "docker_compose_custom_build_command": null,
+                                    "swarm_replicas": 1,
+                                    "swarm_placement_constraints": null,
+                                    "watch_paths": null,
+                                    "redirect": "both",
+                                    "compose_parsing_version": "1",
+                                    "custom_nginx_configuration": null,
+                                    "custom_network_aliases": null,
+                                    "custom_healthcheck_found": false,
+                                    "is_http_basic_auth_enabled": false,
+                                    "http_basic_auth_username": null,
+                                    "http_basic_auth_password": null,
+                                    "http_basic_auth_hash_algorithm": "bcrypt",
+                                    "http_basic_auth_bcrypt_cost": 10,
+                                    "http_basic_auth_argon2id_memory_cost": 65536,
+                                    "http_basic_auth_argon2id_time_cost": 4,
+                                    "config_hash": null,
+                                    "last_online_at": "2026-12-07 17:47:36",
+                                    "restart_count": 0,
+                                    "max_restart_count": 0,
+                                    "restart_limit_reached": false,
+                                    "container_present": null,
+                                    "last_restart_at": null,
+                                    "last_restart_type": null,
+                                    "uuid": "e20bapp0000000000000003",
+                                    "repository_project_id": null,
+                                    "is_maintenance_enabled": false,
+                                    "maintenance_page": null
+                                },
+                                "settings": {
+                                    "is_image_scan_enabled": true,
+                                    "image_builds_by_team": null,
+                                    "is_static": false,
+                                    "is_git_submodules_enabled": true,
+                                    "is_git_lfs_enabled": true,
+                                    "is_auto_deploy_enabled": false,
+                                    "is_force_https_enabled": true,
+                                    "is_debug_enabled": false,
+                                    "is_preview_deployments_enabled": false,
+                                    "is_log_drain_enabled": false,
+                                    "is_gpu_enabled": false,
+                                    "gpu_driver": "nvidia",
+                                    "gpu_count": null,
+                                    "gpu_device_ids": null,
+                                    "gpu_options": null,
+                                    "is_include_timestamps": false,
+                                    "is_swarm_only_worker_nodes": true,
+                                    "is_raw_compose_deployment_enabled": false,
+                                    "is_build_server_enabled": false,
+                                    "is_consistent_container_name_enabled": false,
+                                    "is_gzip_enabled": true,
+                                    "traefik_certificate_resolver": null,
+                                    "is_stripprefix_enabled": true,
+                                    "is_permanent_redirect_enabled": false,
+                                    "connect_to_docker_network": false,
+                                    "custom_internal_name": null,
+                                    "custom_container_name_prefix": null,
+                                    "is_container_label_escape_enabled": true,
+                                    "is_env_sorting_enabled": false,
+                                    "include_coolify_default_variables": true,
+                                    "is_container_label_readonly_enabled": true,
+                                    "is_preserve_repository_enabled": false,
+                                    "disable_build_cache": false,
+                                    "is_spa": false,
+                                    "is_git_shallow_clone_enabled": true,
+                                    "is_pr_deployments_public_enabled": false,
+                                    "use_build_secrets": false,
+                                    "redact_all_env_values_in_logs": true,
+                                    "inject_build_args_to_dockerfile": true,
+                                    "include_source_commit_in_build": false,
+                                    "include_network_hosts_in_build": true,
+                                    "docker_images_to_keep": 2,
+                                    "stop_grace_period": null,
+                                    "rolling_update_drain_seconds": 5,
+                                    "is_auto_cancel_queued_deployments_enabled": true,
+                                    "is_auto_cancel_building_deployments_enabled": false
+                                },
+                                "environment_variables": [],
+                                "environment_variables_preview": [],
+                                "persistent_storages": [],
+                                "file_storages": [],
+                                "scheduled_tasks": [],
+                                "tags": [],
+                                "previews": [],
+                                "secret_manager_link": null,
+                                "source": {
+                                    "type": "github_app",
+                                    "uuid": "e20bghapp00000000000002",
+                                    "system_wide": true
+                                },
+                                "private_key_uuid": null,
+                                "had_git_source": true,
+                                "had_private_key": false,
+                                "checks_health_check_response_text": true
+                            },
+                            {
+                                "type": "application",
+                                "uuid": "e20bapp0000000000000004",
+                                "destination_uuid": "e20bswarm00000000000001",
+                                "attributes": {
+                                    "name": "dashboard",
+                                    "description": null,
+                                    "fqdn": "https://dashboard.example.com",
+                                    "noindex_domains": null,
+                                    "domain_port_overrides": null,
+                                    "git_repository": "acme/dashboard",
+                                    "git_branch": "main",
+                                    "git_commit_sha": "HEAD",
+                                    "git_full_url": null,
+                                    "git_ssh_known_hosts": null,
+                                    "git_https_username": null,
+                                    "git_https_password": null,
+                                    "docker_registry_image_name": null,
+                                    "docker_registry_image_tag": null,
+                                    "build_pack": "dockerfile",
+                                    "static_image": "nginx:alpine",
+                                    "install_command": null,
+                                    "build_command": null,
+                                    "start_command": null,
+                                    "ports_exposes": null,
+                                    "ports_mappings": null,
+                                    "base_directory": "/",
+                                    "publish_directory": null,
+                                    "health_check_enabled": false,
+                                    "health_check_path": "/",
+                                    "health_check_port": null,
+                                    "health_check_host": "localhost",
+                                    "health_check_method": "GET",
+                                    "health_check_return_code": 200,
+                                    "health_check_scheme": "http",
+                                    "health_check_response_text": null,
+                                    "health_check_interval": 5,
+                                    "health_check_timeout": 5,
+                                    "health_check_retries": 10,
+                                    "health_check_start_period": 5,
+                                    "health_check_type": "http",
+                                    "health_check_command": null,
+                                    "limits_memory": "0",
+                                    "limits_memory_swap": "0",
+                                    "limits_memory_swappiness": 60,
+                                    "limits_memory_reservation": "0",
+                                    "limits_cpus": "0",
+                                    "limits_cpuset": null,
+                                    "limits_cpu_shares": 1024,
+                                    "status": "running:unhealthy",
+                                    "preview_url_template": "{{pr_id}}.{{domain}}",
+                                    "dockerfile": null,
+                                    "dockerfile_location": null,
+                                    "dockerfile_target_build": null,
+                                    "custom_labels": null,
+                                    "custom_docker_run_options": null,
+                                    "post_deployment_command": null,
+                                    "post_deployment_command_container": null,
+                                    "pre_deployment_command": null,
+                                    "pre_deployment_command_container": null,
+                                    "manual_webhook_secret_github": null,
+                                    "manual_webhook_secret_gitlab": null,
+                                    "manual_webhook_secret_bitbucket": null,
+                                    "manual_webhook_secret_gitea": null,
+                                    "docker_compose_location": "/docker-compose.yaml",
+                                    "docker_compose": null,
+                                    "docker_compose_raw": null,
+                                    "docker_compose_domains": null,
+                                    "docker_compose_image_overrides": null,
+                                    "domain_dns_statuses": null,
+                                    "docker_compose_custom_start_command": null,
+                                    "docker_compose_custom_build_command": null,
+                                    "swarm_replicas": 1,
+                                    "swarm_placement_constraints": null,
+                                    "watch_paths": null,
+                                    "redirect": "both",
+                                    "compose_parsing_version": "1",
+                                    "custom_nginx_configuration": null,
+                                    "custom_network_aliases": null,
+                                    "custom_healthcheck_found": false,
+                                    "is_http_basic_auth_enabled": false,
+                                    "http_basic_auth_username": null,
+                                    "http_basic_auth_password": null,
+                                    "http_basic_auth_hash_algorithm": "bcrypt",
+                                    "http_basic_auth_bcrypt_cost": 10,
+                                    "http_basic_auth_argon2id_memory_cost": 65536,
+                                    "http_basic_auth_argon2id_time_cost": 4,
+                                    "config_hash": null,
+                                    "last_online_at": "2026-12-07 17:47:36",
+                                    "restart_count": 0,
+                                    "max_restart_count": 0,
+                                    "restart_limit_reached": false,
+                                    "container_present": null,
+                                    "last_restart_at": null,
+                                    "last_restart_type": null,
+                                    "uuid": "e20bapp0000000000000004",
+                                    "repository_project_id": null,
+                                    "is_maintenance_enabled": false,
+                                    "maintenance_page": null
+                                },
+                                "settings": {
+                                    "is_image_scan_enabled": true,
+                                    "image_builds_by_team": null,
+                                    "is_static": false,
+                                    "is_git_submodules_enabled": true,
+                                    "is_git_lfs_enabled": true,
+                                    "is_auto_deploy_enabled": false,
+                                    "is_force_https_enabled": true,
+                                    "is_debug_enabled": false,
+                                    "is_preview_deployments_enabled": false,
+                                    "is_log_drain_enabled": false,
+                                    "is_gpu_enabled": false,
+                                    "gpu_driver": "nvidia",
+                                    "gpu_count": null,
+                                    "gpu_device_ids": null,
+                                    "gpu_options": null,
+                                    "is_include_timestamps": false,
+                                    "is_swarm_only_worker_nodes": true,
+                                    "is_raw_compose_deployment_enabled": false,
+                                    "is_build_server_enabled": false,
+                                    "is_consistent_container_name_enabled": false,
+                                    "is_gzip_enabled": true,
+                                    "traefik_certificate_resolver": null,
+                                    "is_stripprefix_enabled": true,
+                                    "is_permanent_redirect_enabled": false,
+                                    "connect_to_docker_network": false,
+                                    "custom_internal_name": null,
+                                    "custom_container_name_prefix": null,
+                                    "is_container_label_escape_enabled": true,
+                                    "is_env_sorting_enabled": false,
+                                    "include_coolify_default_variables": true,
+                                    "is_container_label_readonly_enabled": true,
+                                    "is_preserve_repository_enabled": false,
+                                    "disable_build_cache": false,
+                                    "is_spa": false,
+                                    "is_git_shallow_clone_enabled": true,
+                                    "is_pr_deployments_public_enabled": false,
+                                    "use_build_secrets": false,
+                                    "redact_all_env_values_in_logs": true,
+                                    "inject_build_args_to_dockerfile": true,
+                                    "include_source_commit_in_build": false,
+                                    "include_network_hosts_in_build": true,
+                                    "docker_images_to_keep": 2,
+                                    "stop_grace_period": null,
+                                    "rolling_update_drain_seconds": 5,
+                                    "is_auto_cancel_queued_deployments_enabled": true,
+                                    "is_auto_cancel_building_deployments_enabled": false
+                                },
+                                "environment_variables": [],
+                                "environment_variables_preview": [],
+                                "persistent_storages": [],
+                                "file_storages": [],
+                                "scheduled_tasks": [],
+                                "tags": [],
+                                "previews": [],
+                                "secret_manager_link": null,
+                                "source": {
+                                    "type": "gitlab_app",
+                                    "uuid": "e20bglapp00000000000001",
+                                    "system_wide": false
+                                },
+                                "private_key_uuid": null,
+                                "had_git_source": true,
+                                "had_private_key": false,
+                                "checks_health_check_response_text": true
+                            },
+                            {
+                                "type": "application",
+                                "uuid": "e20bapp0000000000000005",
+                                "destination_uuid": "e20bdocker0000000000001",
+                                "attributes": {
+                                    "name": "docs",
+                                    "description": null,
+                                    "fqdn": "https://docs.example.com",
+                                    "noindex_domains": null,
+                                    "domain_port_overrides": null,
+                                    "git_repository": "acme/docs",
+                                    "git_branch": "main",
+                                    "git_commit_sha": "HEAD",
+                                    "git_full_url": null,
+                                    "git_ssh_known_hosts": null,
+                                    "git_https_username": null,
+                                    "git_https_password": null,
+                                    "docker_registry_image_name": null,
+                                    "docker_registry_image_tag": null,
+                                    "build_pack": "static",
+                                    "static_image": "nginx:alpine",
+                                    "install_command": null,
+                                    "build_command": null,
+                                    "start_command": null,
+                                    "ports_exposes": null,
+                                    "ports_mappings": null,
+                                    "base_directory": "/",
+                                    "publish_directory": null,
+                                    "health_check_enabled": false,
+                                    "health_check_path": "/",
+                                    "health_check_port": null,
+                                    "health_check_host": "localhost",
+                                    "health_check_method": "GET",
+                                    "health_check_return_code": 200,
+                                    "health_check_scheme": "http",
+                                    "health_check_response_text": null,
+                                    "health_check_interval": 5,
+                                    "health_check_timeout": 5,
+                                    "health_check_retries": 10,
+                                    "health_check_start_period": 5,
+                                    "health_check_type": "http",
+                                    "health_check_command": null,
+                                    "limits_memory": "0",
+                                    "limits_memory_swap": "0",
+                                    "limits_memory_swappiness": 60,
+                                    "limits_memory_reservation": "0",
+                                    "limits_cpus": "0",
+                                    "limits_cpuset": null,
+                                    "limits_cpu_shares": 1024,
+                                    "status": "running:unhealthy",
+                                    "preview_url_template": "{{pr_id}}.{{domain}}",
+                                    "dockerfile": null,
+                                    "dockerfile_location": null,
+                                    "dockerfile_target_build": null,
+                                    "custom_labels": null,
+                                    "custom_docker_run_options": null,
+                                    "post_deployment_command": null,
+                                    "post_deployment_command_container": null,
+                                    "pre_deployment_command": null,
+                                    "pre_deployment_command_container": null,
+                                    "manual_webhook_secret_github": null,
+                                    "manual_webhook_secret_gitlab": null,
+                                    "manual_webhook_secret_bitbucket": null,
+                                    "manual_webhook_secret_gitea": null,
+                                    "docker_compose_location": "/docker-compose.yaml",
+                                    "docker_compose": null,
+                                    "docker_compose_raw": null,
+                                    "docker_compose_domains": null,
+                                    "docker_compose_image_overrides": null,
+                                    "domain_dns_statuses": null,
+                                    "docker_compose_custom_start_command": null,
+                                    "docker_compose_custom_build_command": null,
+                                    "swarm_replicas": 1,
+                                    "swarm_placement_constraints": null,
+                                    "watch_paths": null,
+                                    "redirect": "both",
+                                    "compose_parsing_version": "1",
+                                    "custom_nginx_configuration": null,
+                                    "custom_network_aliases": null,
+                                    "custom_healthcheck_found": false,
+                                    "is_http_basic_auth_enabled": false,
+                                    "http_basic_auth_username": null,
+                                    "http_basic_auth_password": null,
+                                    "http_basic_auth_hash_algorithm": "bcrypt",
+                                    "http_basic_auth_bcrypt_cost": 10,
+                                    "http_basic_auth_argon2id_memory_cost": 65536,
+                                    "http_basic_auth_argon2id_time_cost": 4,
+                                    "config_hash": null,
+                                    "last_online_at": "2026-12-07 17:47:36",
+                                    "restart_count": 0,
+                                    "max_restart_count": 0,
+                                    "restart_limit_reached": false,
+                                    "container_present": null,
+                                    "last_restart_at": null,
+                                    "last_restart_type": null,
+                                    "uuid": "e20bapp0000000000000005",
+                                    "repository_project_id": null,
+                                    "is_maintenance_enabled": false,
+                                    "maintenance_page": null
+                                },
+                                "settings": {
+                                    "is_image_scan_enabled": true,
+                                    "image_builds_by_team": null,
+                                    "is_static": false,
+                                    "is_git_submodules_enabled": true,
+                                    "is_git_lfs_enabled": true,
+                                    "is_auto_deploy_enabled": false,
+                                    "is_force_https_enabled": true,
+                                    "is_debug_enabled": false,
+                                    "is_preview_deployments_enabled": false,
+                                    "is_log_drain_enabled": false,
+                                    "is_gpu_enabled": false,
+                                    "gpu_driver": "nvidia",
+                                    "gpu_count": null,
+                                    "gpu_device_ids": null,
+                                    "gpu_options": null,
+                                    "is_include_timestamps": false,
+                                    "is_swarm_only_worker_nodes": true,
+                                    "is_raw_compose_deployment_enabled": false,
+                                    "is_build_server_enabled": false,
+                                    "is_consistent_container_name_enabled": false,
+                                    "is_gzip_enabled": true,
+                                    "traefik_certificate_resolver": null,
+                                    "is_stripprefix_enabled": true,
+                                    "is_permanent_redirect_enabled": false,
+                                    "connect_to_docker_network": false,
+                                    "custom_internal_name": null,
+                                    "custom_container_name_prefix": null,
+                                    "is_container_label_escape_enabled": true,
+                                    "is_env_sorting_enabled": false,
+                                    "include_coolify_default_variables": true,
+                                    "is_container_label_readonly_enabled": true,
+                                    "is_preserve_repository_enabled": false,
+                                    "disable_build_cache": false,
+                                    "is_spa": false,
+                                    "is_git_shallow_clone_enabled": true,
+                                    "is_pr_deployments_public_enabled": false,
+                                    "use_build_secrets": false,
+                                    "redact_all_env_values_in_logs": true,
+                                    "inject_build_args_to_dockerfile": true,
+                                    "include_source_commit_in_build": false,
+                                    "include_network_hosts_in_build": true,
+                                    "docker_images_to_keep": 2,
+                                    "stop_grace_period": null,
+                                    "rolling_update_drain_seconds": 5,
+                                    "is_auto_cancel_queued_deployments_enabled": true,
+                                    "is_auto_cancel_building_deployments_enabled": false
+                                },
+                                "environment_variables": [],
+                                "environment_variables_preview": [],
+                                "persistent_storages": [],
+                                "file_storages": [],
+                                "scheduled_tasks": [],
+                                "tags": [],
+                                "previews": [],
+                                "secret_manager_link": null,
+                                "source": {
+                                    "type": "gitea_app",
+                                    "uuid": "e20bgtapp00000000000001",
+                                    "system_wide": false
+                                },
+                                "private_key_uuid": "e20bkey0000000000000004",
+                                "had_git_source": true,
+                                "had_private_key": true,
+                                "checks_health_check_response_text": true
+                            }
+                        ],
+                        "databases": [
+                            {
+                                "type": "StandalonePostgresql",
+                                "model": "App\\Models\\StandalonePostgresql",
+                                "uuid": "e20bpostgres0000000001",
+                                "destination_uuid": "e20bdocker0000000000001",
+                                "attributes": {
+                                    "uuid": "e20bpostgres0000000001",
+                                    "name": "app-db",
+                                    "description": "Application database",
+                                    "postgres_user": "app",
+                                    "postgres_password": "db-password",
+                                    "postgres_db": "app_db",
+                                    "postgres_initdb_args": null,
+                                    "postgres_host_auth_method": null,
+                                    "postgres_conf": null,
+                                    "init_scripts": null,
+                                    "status": "running:healthy",
+                                    "image": "postgres:16",
+                                    "is_public": true,
+                                    "public_port": 5432,
+                                    "ports_mappings": "5432:5432",
+                                    "limits_memory": "512m",
+                                    "limits_memory_swap": "0",
+                                    "limits_memory_swappiness": 60,
+                                    "limits_memory_reservation": "0",
+                                    "limits_cpus": "0",
+                                    "limits_cpuset": null,
+                                    "limits_cpu_shares": 1024,
+                                    "started_at": null,
+                                    "restart_count": 0,
+                                    "last_restart_at": null,
+                                    "last_restart_type": null,
+                                    "last_online_at": "2026-12-07 17:47:36",
+                                    "public_port_timeout": 3600,
+                                    "enable_ssl": true,
+                                    "ssl_mode": "require",
+                                    "is_log_drain_enabled": false,
+                                    "is_include_timestamps": false,
+                                    "custom_docker_run_options": null,
+                                    "health_check_enabled": true,
+                                    "health_check_interval": 15,
+                                    "health_check_timeout": 5,
+                                    "health_check_retries": 5,
+                                    "health_check_start_period": 5,
+                                    "redact_all_env_values_in_logs": true,
+                                    "include_coolify_default_variables": true
+                                },
+                                "environment_variables": [
+                                    {
+                                        "uuid": "e20benvvar000000000004",
+                                        "key": "DB_URL",
+                                        "value": "postgres://db",
+                                        "is_literal": false,
+                                        "is_multiline": false,
+                                        "is_preview": false,
+                                        "is_runtime": true,
+                                        "is_buildtime": true,
+                                        "is_shown_once": false,
+                                        "is_shared": false,
+                                        "is_required": false,
+                                        "uses_legacy_escaping": false,
+                                        "preserve_compose_null": false,
+                                        "comment": null,
+                                        "order": null,
+                                        "version": "4.0.0-beta.239"
+                                    }
+                                ],
+                                "persistent_storages": [
+                                    {
+                                        "uuid": "e20bvolume000000000002",
+                                        "name": "pg-data",
+                                        "mount_path": "/var/lib/postgresql/data",
+                                        "host_path": "/data/pg",
+                                        "is_preview_suffix_enabled": true,
+                                        "ignores_compose_driver_options": false,
+                                        "standalone_sqlite_uuid": null
+                                    }
+                                ],
+                                "file_storages": [
+                                    {
+                                        "uuid": "e20bfile00000000000002",
+                                        "fs_path": "/data/config/db.conf",
+                                        "mount_path": "/etc/db.conf",
+                                        "content": "shared_buffers=256MB",
+                                        "is_directory": false,
+                                        "is_host_file": false,
+                                        "chown": null,
+                                        "chmod": null,
+                                        "is_based_on_git": false,
+                                        "is_preview_suffix_enabled": true
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "uuid": "e20btag000000000000001",
+                                        "name": "production"
+                                    }
+                                ],
+                                "scheduled_backups": [
+                                    {
+                                        "uuid": "e20bdbbackup00000000001",
+                                        "description": "Nightly",
+                                        "enabled": true,
+                                        "save_s3": true,
+                                        "frequency": "0 1 * * *",
+                                        "databases_to_backup": "app_db,analytics",
+                                        "dump_all": false,
+                                        "database_backup_retention_amount_locally": 5,
+                                        "database_backup_retention_days_locally": 10,
+                                        "database_backup_retention_max_storage_locally": 2.5,
+                                        "database_backup_retention_amount_s3": 20,
+                                        "database_backup_retention_days_s3": 60,
+                                        "database_backup_retention_max_storage_s3": 50.75,
+                                        "timeout": 7200,
+                                        "disable_local_backup": false,
+                                        "missing_backup_notification_days": 1,
+                                        "s3_storage_uuid": "e20bs300000000000000001",
+                                        "s3_storage_uuids": [
+                                            "e20bs300000000000000001",
+                                            "e20bs300000000000000002"
+                                        ],
+                                        "had_s3_storage": true
+                                    }
+                                ],
+                                "secret_manager_link": {
+                                    "uuid": "e20bsecret00000000002",
+                                    "integration_token_uuid": "e20btoken00000000000002",
+                                    "settings": null
+                                }
+                            }
+                        ],
+                        "services": [
+                            {
+                                "type": "service",
+                                "uuid": "e20bservice00000000001",
+                                "destination_uuid": "e20bdocker0000000000001",
+                                "attributes": {
+                                    "uuid": "e20bservice00000000001",
+                                    "name": "stack",
+                                    "description": "A compose stack",
+                                    "docker_compose_raw": "services:\n  ui:\n    image: nginx\n",
+                                    "docker_compose": "services:\n  ui:\n    image: nginx\n",
+                                    "connect_to_docker_network": true,
+                                    "service_type": "compose",
+                                    "config_hash": "svc-hash",
+                                    "compose_parsing_version": "2",
+                                    "is_container_label_escape_enabled": true,
+                                    "redact_all_env_values_in_logs": true,
+                                    "is_maintenance_enabled": false,
+                                    "maintenance_page": null,
+                                    "include_coolify_default_variables": true
+                                },
+                                "environment_variables": [
+                                    {
+                                        "uuid": "e20benvvar000000000005",
+                                        "key": "SERVICE_MODE",
+                                        "value": "production",
+                                        "is_literal": false,
+                                        "is_multiline": false,
+                                        "is_preview": false,
+                                        "is_runtime": true,
+                                        "is_buildtime": true,
+                                        "is_shown_once": false,
+                                        "is_shared": false,
+                                        "is_required": false,
+                                        "uses_legacy_escaping": false,
+                                        "preserve_compose_null": false,
+                                        "comment": null,
+                                        "order": null,
+                                        "version": "4.0.0-beta.239"
+                                    }
+                                ],
+                                "scheduled_tasks": [
+                                    {
+                                        "uuid": "e20btask00000000000002",
+                                        "name": "cleanup",
+                                        "command": "rm -rf /tmp/*",
+                                        "frequency": "0 4 * * *",
+                                        "container": null,
+                                        "timeout": 60,
+                                        "use_shell": false,
+                                        "enabled": true,
+                                        "disabled_reason": "Disabled until next release"
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "uuid": "e20btag000000000000002",
+                                        "name": "public"
+                                    }
+                                ],
+                                "secret_manager_link": null,
+                                "applications": [
+                                    {
+                                        "uuid": "e20bsvcapp000000000001",
+                                        "attributes": {
+                                            "name": "ui",
+                                            "human_name": "UI",
+                                            "description": "Frontend",
+                                            "fqdn": "https://ui.example.com",
+                                            "noindex_domains": null,
+                                            "redirect": "both",
+                                            "domain_dns_statuses": null,
+                                            "domain_port_overrides": null,
+                                            "ports": "80",
+                                            "exposes": "80",
+                                            "status": "running",
+                                            "exclude_from_status": false,
+                                            "required_fqdn": true,
+                                            "image": "nginx:1.27",
+                                            "is_log_drain_enabled": false,
+                                            "is_include_timestamps": true,
+                                            "is_gzip_enabled": true,
+                                            "is_stripprefix_enabled": true,
+                                            "is_force_https_enabled": true,
+                                            "is_permanent_redirect_enabled": false,
+                                            "traefik_certificate_resolver": "letsencrypt",
+                                            "last_online_at": "2026-12-07 17:47:36",
+                                            "is_migrated": false,
+                                            "restart_count": 0,
+                                            "max_restart_count": 0,
+                                            "restart_limit_reached": false,
+                                            "last_restart_at": null,
+                                            "last_restart_type": null
+                                        },
+                                        "name": "ui",
+                                        "fqdn": "https://ui.example.com",
+                                        "image": "nginx:1.27",
+                                        "ports": "80",
+                                        "exposes": "80",
+                                        "exclude_from_status": false,
+                                        "required_fqdn": true,
+                                        "human_name": "UI",
+                                        "description": "Frontend",
+                                        "is_log_drain_enabled": false,
+                                        "is_include_timestamps": true,
+                                        "is_gzip_enabled": true,
+                                        "is_stripprefix_enabled": true,
+                                        "traefik_certificate_resolver": "letsencrypt",
+                                        "environment_variables": [
+                                            {
+                                                "uuid": "e20benvvar000000000006",
+                                                "key": "SVC_APP",
+                                                "value": "ui",
+                                                "is_literal": false,
+                                                "is_multiline": false,
+                                                "is_preview": false,
+                                                "is_runtime": true,
+                                                "is_buildtime": true,
+                                                "is_shown_once": false,
+                                                "is_shared": false,
+                                                "is_required": false,
+                                                "uses_legacy_escaping": false,
+                                                "preserve_compose_null": false,
+                                                "comment": null,
+                                                "order": null,
+                                                "version": "4.0.0-beta.239"
+                                            }
+                                        ],
+                                        "persistent_storages": [
+                                            {
+                                                "uuid": "e20bvolume000000000004",
+                                                "name": "svc-data",
+                                                "mount_path": "/var/lib/svc",
+                                                "host_path": null,
+                                                "is_preview_suffix_enabled": true,
+                                                "ignores_compose_driver_options": false,
+                                                "standalone_sqlite_uuid": null
+                                            }
+                                        ],
+                                        "file_storages": []
+                                    }
+                                ],
+                                "databases": [
+                                    {
+                                        "uuid": "e20bsvcdb0000000000001",
+                                        "attributes": {
+                                            "name": "cache",
+                                            "human_name": "Cache",
+                                            "description": "Redis",
+                                            "ports": "6379",
+                                            "exposes": "6379",
+                                            "status": "running",
+                                            "exclude_from_status": false,
+                                            "image": "redis:7",
+                                            "public_port": null,
+                                            "is_public": false,
+                                            "is_log_drain_enabled": false,
+                                            "is_include_timestamps": false,
+                                            "is_gzip_enabled": true,
+                                            "is_stripprefix_enabled": true,
+                                            "last_online_at": "2026-12-07 17:47:36",
+                                            "is_migrated": false,
+                                            "custom_type": "redis",
+                                            "public_port_timeout": 5
+                                        },
+                                        "name": "cache",
+                                        "human_name": "Cache",
+                                        "description": "Redis",
+                                        "image": "redis:7",
+                                        "ports": "6379",
+                                        "exposes": "6379",
+                                        "exclude_from_status": false,
+                                        "is_log_drain_enabled": false,
+                                        "is_include_timestamps": false,
+                                        "is_gzip_enabled": true,
+                                        "is_stripprefix_enabled": true,
+                                        "public_port": null,
+                                        "public_port_timeout": 5,
+                                        "is_public": false,
+                                        "custom_type": "redis",
+                                        "persistent_storages": [],
+                                        "file_storages": [],
+                                        "scheduled_backups": []
+                                    }
+                                ]
+                            }
+                        ],
+                        "resource_links": [
+                            {
+                                "uuid": "e20blink00000000000001",
+                                "label": "reads",
+                                "source": {
+                                    "kind": "application",
+                                    "uuid": "e20bapp0000000000000001"
+                                },
+                                "target": {
+                                    "kind": "database",
+                                    "uuid": "e20bpostgres0000000001"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
