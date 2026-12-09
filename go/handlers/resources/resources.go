@@ -16,6 +16,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/internal/apiresponse"
+	"app/internal/status"
 	"app/middleware"
 	"app/models"
 )
@@ -328,76 +329,20 @@ func a13ServiceStatus(statuses []string) string {
 		if len(excluded) == 0 {
 			return "unknown:unknown:excluded"
 		}
-		status, health := a13Aggregate(excluded)
-		if status == "" || health == "" {
+		state, health, _ := strings.Cut(status.AggregateFromStrings(excluded, 0, false), ":")
+		if state == "" || health == "" {
 			return "exited"
 		}
 
-		return status + ":" + health + ":excluded"
+		return state + ":" + health + ":excluded"
 	}
 
-	status, health := a13Aggregate(included)
-	if health == "" {
-		return status
+	state, health, hasHealth := strings.Cut(status.AggregateFromStrings(included, 0, false), ":")
+	if !hasHealth {
+		return state
 	}
 
-	return status + ":" + health
-}
-
-// a13Aggregate is the status state machine of ContainerStatusAggregator for the
-// status strings of one service. P-14 ports the aggregator for every resource.
-func a13Aggregate(statuses []string) (string, string) {
-	var hasRunning, hasRestarting, hasUnhealthy, hasUnknown, hasHealthStarting bool
-	var hasExited, hasStarting, hasPaused, hasDead, hasDegraded bool
-	for _, status := range statuses {
-		switch {
-		case strings.Contains(status, "degraded"):
-			hasDegraded = true
-			if strings.Contains(status, "unhealthy") {
-				hasUnhealthy = true
-			}
-		case strings.Contains(status, "restarting"):
-			hasRestarting = true
-		case strings.Contains(status, "running"):
-			hasRunning = true
-			hasUnhealthy = hasUnhealthy || strings.Contains(status, "unhealthy")
-			hasUnknown = hasUnknown || strings.Contains(status, "unknown")
-			hasHealthStarting = hasHealthStarting || strings.Contains(status, "starting")
-		case strings.Contains(status, "exited"):
-			hasExited = true
-		case strings.Contains(status, "created") || strings.Contains(status, "starting"):
-			hasStarting = true
-		case strings.Contains(status, "paused"):
-			hasPaused = true
-		case strings.Contains(status, "dead") || strings.Contains(status, "removing"):
-			hasDead = true
-		}
-	}
-
-	switch {
-	case hasDegraded, hasRestarting:
-		return "degraded", "unhealthy"
-	case hasRunning && hasExited:
-		return "degraded", "unhealthy"
-	case hasRunning && hasStarting:
-		return "starting", "unknown"
-	case hasRunning && hasUnhealthy:
-		return "running", "unhealthy"
-	case hasRunning && hasHealthStarting:
-		return "running", "starting"
-	case hasRunning && hasUnknown:
-		return "running", "unknown"
-	case hasRunning:
-		return "running", "healthy"
-	case hasDead:
-		return "degraded", "unhealthy"
-	case hasPaused:
-		return "paused", "unknown"
-	case hasStarting:
-		return "starting", "unknown"
-	}
-
-	return "exited", ""
+	return state + ":" + health
 }
 
 // a13ServerPayload is the array form of a server, with the settings row that

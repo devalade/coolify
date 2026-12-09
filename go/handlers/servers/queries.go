@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
+	"app/internal/status"
 	"app/models"
 )
 
@@ -626,8 +627,7 @@ func a03HasEnabledGithubRunners(ctx context.Context, serverID int64) (bool, erro
 }
 
 // a03ServiceStatus aggregates the statuses of the containers of a service, as
-// ContainerStatusAggregator does for the overall service. The full aggregator
-// is task P-14; this keeps the priority order of that state machine.
+// ContainerStatusAggregator does for the overall service.
 func a03ServiceStatus(ctx context.Context, serviceID int64) (string, error) {
 	applications, err := db.Table("service_applications").WhereEq("service_id", serviceID).WhereNull("deleted_at").Get[a03ServicePart](ctx)
 	if err != nil {
@@ -660,7 +660,7 @@ func a03ServiceStatus(ctx context.Context, serviceID int64) (string, error) {
 
 	if len(statuses) == 0 {
 		if !hasNonExcluded && len(excludedStatuses) > 0 {
-			aggregated := a03AggregateStatuses(excludedStatuses)
+			aggregated := status.AggregateFromStrings(excludedStatuses, 0, false)
 			parts := strings.SplitN(aggregated, ":", 3)
 			if len(parts) == 2 && parts[0] != "" && parts[1] != "" {
 				return aggregated + ":excluded", nil
@@ -672,7 +672,7 @@ func a03ServiceStatus(ctx context.Context, serviceID int64) (string, error) {
 		return "unknown:unknown:excluded", nil
 	}
 
-	return a03AggregateStatuses(statuses), nil
+	return status.AggregateFromStrings(statuses, 0, false), nil
 }
 
 // a03ServicePart is a container of a service.
@@ -680,73 +680,4 @@ type a03ServicePart struct {
 	Status               *string `db:"status"`
 	ExcludeFromStatus    bool    `db:"exclude_from_status"`
 	IsRemovedFromCompose bool    `db:"is_removed_from_compose"`
-}
-
-// a03AggregateStatuses keeps the priority order of the PHP status state
-// machine. Restarting marks the whole service degraded.
-func a03AggregateStatuses(statuses []string) string {
-	if len(statuses) == 0 {
-		return "exited"
-	}
-
-	var hasRunning, hasRestarting, hasUnhealthy, hasUnknown, hasHealthStarting, hasExited, hasStarting, hasPaused, hasDead, hasDegraded bool
-	for _, status := range statuses {
-		switch {
-		case strings.Contains(status, "degraded"):
-			hasDegraded = true
-			if strings.Contains(status, "unhealthy") {
-				hasUnhealthy = true
-			}
-		case strings.Contains(status, "restarting"):
-			hasRestarting = true
-		case strings.Contains(status, "running"):
-			hasRunning = true
-			if strings.Contains(status, "unhealthy") {
-				hasUnhealthy = true
-			}
-			if strings.Contains(status, "unknown") {
-				hasUnknown = true
-			}
-			if strings.Contains(status, "starting") {
-				hasHealthStarting = true
-			}
-		case strings.Contains(status, "exited"):
-			hasExited = true
-		case strings.Contains(status, "created") || strings.Contains(status, "starting"):
-			hasStarting = true
-		case strings.Contains(status, "paused"):
-			hasPaused = true
-		case strings.Contains(status, "dead") || strings.Contains(status, "removing"):
-			hasDead = true
-		}
-	}
-
-	switch {
-	case hasDegraded, hasRestarting:
-		return "degraded:unhealthy"
-	case hasRunning && hasExited:
-		return "degraded:unhealthy"
-	case hasRunning && hasStarting:
-		return "starting:unknown"
-	case hasRunning:
-		if hasUnhealthy {
-			return "running:unhealthy"
-		}
-		if hasHealthStarting {
-			return "running:starting"
-		}
-		if hasUnknown {
-			return "running:unknown"
-		}
-
-		return "running:healthy"
-	case hasDead:
-		return "degraded:unhealthy"
-	case hasPaused:
-		return "paused:unknown"
-	case hasStarting:
-		return "starting:unknown"
-	}
-
-	return "exited"
 }

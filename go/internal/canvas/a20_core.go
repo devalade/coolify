@@ -19,6 +19,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
+	"app/internal/status"
 	"app/models"
 )
 
@@ -572,7 +573,7 @@ func a20ServiceResource(ctx context.Context, service models.Service, environment
 	if err != nil {
 		return resource, err
 	}
-	resource.Status = a20AggregateStatuses(excluded)
+	resource.Status = status.AggregateFromStrings(excluded, 0, false)
 
 	resource.Node = map[string]any{
 		"id":          resource.UUID,
@@ -651,74 +652,6 @@ func a20ContainerCount(count int) string {
 	}
 
 	return strconv.Itoa(count) + " containers"
-}
-
-// a20AggregateStatuses is the status state machine of the PHP
-// ContainerStatusAggregator for the status strings of one service. P-14 ports
-// the aggregator for every resource; this keeps the canvas faithful until then.
-func a20AggregateStatuses(statuses []string) string {
-	relevant := make([]string, 0, len(statuses))
-	for _, status := range statuses {
-		if status == "" {
-			continue
-		}
-		relevant = append(relevant, status)
-	}
-	if len(relevant) == 0 {
-		return "exited"
-	}
-
-	var hasRunning, hasRestarting, hasUnhealthy, hasUnknown, hasHealthStarting bool
-	var hasExited, hasStarting, hasPaused, hasDead, hasDegraded bool
-	for _, status := range relevant {
-		switch {
-		case strings.Contains(status, "degraded"):
-			hasDegraded = true
-			if strings.Contains(status, "unhealthy") {
-				hasUnhealthy = true
-			}
-		case strings.Contains(status, "restarting"):
-			hasRestarting = true
-		case strings.Contains(status, "running"):
-			hasRunning = true
-			hasUnhealthy = hasUnhealthy || strings.Contains(status, "unhealthy")
-			hasUnknown = hasUnknown || strings.Contains(status, "unknown")
-			hasHealthStarting = hasHealthStarting || strings.Contains(status, "starting")
-		case strings.Contains(status, "exited"):
-			hasExited = true
-		case strings.Contains(status, "created") || strings.Contains(status, "starting"):
-			hasStarting = true
-		case strings.Contains(status, "paused"):
-			hasPaused = true
-		case strings.Contains(status, "dead") || strings.Contains(status, "removing"):
-			hasDead = true
-		}
-	}
-
-	switch {
-	case hasDegraded, hasRestarting:
-		return "degraded:unhealthy"
-	case hasRunning && hasExited:
-		return "degraded:unhealthy"
-	case hasRunning && hasStarting:
-		return "starting:unknown"
-	case hasRunning && hasUnhealthy:
-		return "running:unhealthy"
-	case hasRunning && hasHealthStarting:
-		return "running:starting"
-	case hasRunning && hasUnknown:
-		return "running:unknown"
-	case hasRunning:
-		return "running:healthy"
-	case hasDead:
-		return "degraded:unhealthy"
-	case hasPaused:
-		return "paused:unknown"
-	case hasStarting:
-		return "starting:unknown"
-	}
-
-	return "exited"
 }
 
 func a20AdditionalServers(ctx context.Context) (map[int64][]int64, error) {

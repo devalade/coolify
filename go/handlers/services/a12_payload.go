@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/internal/apiresponse"
+	"app/internal/status"
 	"app/middleware"
 	"app/models"
 )
@@ -307,10 +308,10 @@ func a12ServiceStatus(ctx context.Context, service *models.Service, applications
 
 	aggregated := ""
 	if len(included) > 0 {
-		aggregated = a12AggregateStatus(included)
+		aggregated = status.AggregateFromStrings(included, 0, false)
 	}
-	status, health, hasHealth := a12SplitStatus(aggregated)
-	if !hasNonExcluded && status == "" {
+	state, health, hasHealth := a12SplitStatus(aggregated)
+	if !hasNonExcluded && state == "" {
 		excluded := make([]string, 0, len(parts))
 		for _, item := range parts {
 			if item.removedFromCompose {
@@ -324,7 +325,7 @@ func a12ServiceStatus(ctx context.Context, service *models.Service, applications
 		if len(excluded) == 0 {
 			return "unknown:unknown:excluded", nil
 		}
-		excludedStatus, excludedHealth, hasExcludedHealth := a12SplitStatus(a12AggregateStatus(excluded))
+		excludedStatus, excludedHealth, hasExcludedHealth := a12SplitStatus(status.AggregateFromStrings(excluded, 0, false))
 		if excludedStatus != "" && hasExcludedHealth && excludedHealth != "" {
 			return excludedStatus + ":" + excludedHealth + ":excluded", nil
 		}
@@ -334,14 +335,14 @@ func a12ServiceStatus(ctx context.Context, service *models.Service, applications
 
 		return "exited", nil
 	}
-	if status == "" {
+	if state == "" {
 		return "unknown:unknown:excluded", nil
 	}
 	if !hasHealth {
-		return status, nil
+		return state, nil
 	}
 
-	return status + ":" + health, nil
+	return state + ":" + health, nil
 }
 
 // a12StatusWithoutExcluded removes the :excluded suffix before aggregation.
@@ -365,87 +366,6 @@ func a12SplitStatus(aggregated string) (string, string, bool) {
 	}
 
 	return status, health, true
-}
-
-// a12AggregateStatus is ContainerStatusAggregator::aggregateFromStrings() with
-// its default preserveRestarting false. An empty list aggregates to "exited".
-func a12AggregateStatus(statuses []string) string {
-	if len(statuses) == 0 {
-		return "exited"
-	}
-
-	var (
-		hasRunning        bool
-		hasRestarting     bool
-		hasUnhealthy      bool
-		hasUnknown        bool
-		hasHealthStarting bool
-		hasExited         bool
-		hasStarting       bool
-		hasPaused         bool
-		hasDead           bool
-		hasDegraded       bool
-	)
-	for _, status := range statuses {
-		switch {
-		case strings.Contains(status, "degraded"):
-			hasDegraded = true
-			if strings.Contains(status, "unhealthy") {
-				hasUnhealthy = true
-			}
-		case strings.Contains(status, "restarting"):
-			hasRestarting = true
-		case strings.Contains(status, "running"):
-			hasRunning = true
-			if strings.Contains(status, "unhealthy") {
-				hasUnhealthy = true
-			}
-			if strings.Contains(status, "unknown") {
-				hasUnknown = true
-			}
-			if strings.Contains(status, "starting") {
-				hasHealthStarting = true
-			}
-		case strings.Contains(status, "exited"):
-			hasExited = true
-		case strings.Contains(status, "created"), strings.Contains(status, "starting"):
-			hasStarting = true
-		case strings.Contains(status, "paused"):
-			hasPaused = true
-		case strings.Contains(status, "dead"), strings.Contains(status, "removing"):
-			hasDead = true
-		}
-	}
-
-	switch {
-	case hasDegraded:
-		return "degraded:unhealthy"
-	case hasRestarting:
-		return "degraded:unhealthy"
-	case hasRunning && hasExited:
-		return "degraded:unhealthy"
-	case hasRunning && hasStarting:
-		return "starting:unknown"
-	case hasRunning:
-		switch {
-		case hasUnhealthy:
-			return "running:unhealthy"
-		case hasHealthStarting:
-			return "running:starting"
-		case hasUnknown:
-			return "running:unknown"
-		default:
-			return "running:healthy"
-		}
-	case hasDead:
-		return "degraded:unhealthy"
-	case hasPaused:
-		return "paused:unknown"
-	case hasStarting:
-		return "starting:unknown"
-	default:
-		return "exited"
-	}
 }
 
 // a12ServiceIsStarting reports whether a start or restart of the service is

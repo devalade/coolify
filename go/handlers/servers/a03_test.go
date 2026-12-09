@@ -16,24 +16,6 @@ func TestA03DomainHostStripsSchemePathAndPort(t *testing.T) {
 	}
 }
 
-func TestA03AggregateStatusesKeepsThePriorityOrder(t *testing.T) {
-	cases := []struct {
-		statuses []string
-		want     string
-	}{
-		{[]string{"running:healthy", "exited"}, "degraded:unhealthy"},
-		{[]string{"running:healthy", "running:unhealthy"}, "running:unhealthy"},
-		{[]string{"running:unknown"}, "running:unknown"},
-		{[]string{"restarting:unknown"}, "degraded:unhealthy"},
-		{[]string{"exited"}, "exited"},
-	}
-	for _, testCase := range cases {
-		if got := a03AggregateStatuses(testCase.statuses); got != testCase.want {
-			t.Errorf("a03AggregateStatuses(%v) = %q, want %q", testCase.statuses, got, testCase.want)
-		}
-	}
-}
-
 func TestA03CreateErrorsMatchesThePHPValidation(t *testing.T) {
 	errors := a03CreateErrors(map[string]any{
 		"name":        "Invalid",
