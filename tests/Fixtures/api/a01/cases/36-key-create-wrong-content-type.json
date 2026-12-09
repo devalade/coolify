@@ -1,0 +1,24 @@
+{
+    "area": "a01",
+    "sequence": 36,
+    "name": "key-create-wrong-content-type",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "text/plain",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Text Key\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Content-Type must be application/json."
+        },
+        "body_format": "json"
+    }
+}

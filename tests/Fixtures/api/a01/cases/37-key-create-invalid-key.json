@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 37,
+    "name": "key-create-invalid-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Invalid Key\",\"private_key\":\"dGhpcyBpcyBub3QgYSBwcml2YXRlIGtleQ==\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "The private key is invalid. Paste an unencrypted private key, not a public key or a certificate."
+        },
+        "body_format": "json"
+    }
+}

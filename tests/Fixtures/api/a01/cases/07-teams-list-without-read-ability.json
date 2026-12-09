@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 7,
+    "name": "teams-list-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/teams",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

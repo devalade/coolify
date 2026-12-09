@@ -1,0 +1,28 @@
+{
+    "area": "a01",
+    "sequence": 42,
+    "name": "key-update-invalid-name",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/security/keys/a01-key-own",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"a\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The name must be at least 3 characters."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

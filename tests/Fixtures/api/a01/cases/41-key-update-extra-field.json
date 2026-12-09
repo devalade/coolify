@@ -1,0 +1,28 @@
+{
+    "area": "a01",
+    "sequence": 41,
+    "name": "key-update-extra-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/security/keys/a01-key-own",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Renamed Again\",\"team_id\":20}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "team_id": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

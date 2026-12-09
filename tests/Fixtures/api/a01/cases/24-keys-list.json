@@ -1,0 +1,67 @@
+{
+    "area": "a01",
+    "sequence": 24,
+    "name": "keys-list",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 30,
+                "uuid": "a01-key-own",
+                "description": "A key the team uses",
+                "name": "Fixture Own Key",
+                "fingerprint": "c1tq+ylOoRzBADlNvsA4TEmfkqaRxBi8DmGpIoz6AVg",
+                "is_git_related": false,
+                "is_weak": false,
+                "key_bits": 256,
+                "key_type": "ed25519",
+                "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEyEaVxYWjC54qTrmbiF4J4rV0FFNIRLvX514QQyxoSL ",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            },
+            {
+                "id": 31,
+                "uuid": "a01-key-weak",
+                "name": "Fixture Weak Key",
+                "description": null,
+                "fingerprint": "gifPuv5RfO6snntJvd5tyc8WipRLYejx5aIkjwHk3fA",
+                "is_git_related": false,
+                "is_weak": true,
+                "key_bits": 2048,
+                "key_type": "rsa",
+                "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDH2rqku6gTyoIBt7DatJtH+V2afUCBDJj8IzObJSwuj5MtoKCWIdZxlAA/IYmlnoeXFfoULp3Y+uHu1lx0ekIpCNY1LbGQGrxSz7opoHfUAYNoObfwdYEoi5UdrOZEkrBZOKPbae/7QEj8jxrUttxmCaWr3GiA5f/XY8WyV6lTLpY1Y7VdMtyWUGV6hbfdrB29FuJ6soewXfMqRWGOJIBYu6bWuZz4R63Y7cr81U8yg1vuOVN4fIVxSkGzTdULSw9yW3o3L6K5Osz/9krb6ka9LpEhGeL5iw/bxdPx7mvJCuhH2VCxTGT3SYG0F3o4UQ/pQFM1i1FY1icLObjbkNx5 ",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            },
+            {
+                "id": 33,
+                "uuid": "a01-key-delete",
+                "name": "Fixture Deletable Key",
+                "description": null,
+                "fingerprint": "W0z1EVEFfibv0kBOhMxU63UGKk/zSAC+0Uk04RtwAWQ",
+                "is_git_related": false,
+                "is_weak": false,
+                "key_bits": 256,
+                "key_type": "ed25519",
+                "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPeJOTwQ1vjHXvayw0Mvp4N6SRrYfImaY2+QLhV5jbMh ",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

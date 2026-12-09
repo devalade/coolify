@@ -1,0 +1,28 @@
+{
+    "area": "a01",
+    "sequence": 20,
+    "name": "team-update-invalid-type",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/team",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"is_build_server_fallback_enabled\":\"maybe\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_build_server_fallback_enabled": [
+                    "The is build server fallback enabled field must be true or false."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

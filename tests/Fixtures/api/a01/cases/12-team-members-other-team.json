@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 12,
+    "name": "team-members-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/teams/20/members",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Team not found."
+        },
+        "body_format": "json"
+    }
+}

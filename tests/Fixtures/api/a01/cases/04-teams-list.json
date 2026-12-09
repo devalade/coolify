@@ -1,0 +1,38 @@
+{
+    "area": "a01",
+    "sequence": 4,
+    "name": "teams-list",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/teams",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 10,
+                "description": "The team of the fixtures",
+                "name": "Team Alpha",
+                "avatar_path": null,
+                "avatar_s3_storage_id": null,
+                "avatar_storage_type": null,
+                "is_build_server_fallback_enabled": true,
+                "is_mcp_server_enabled": true,
+                "is_two_factor_required": false,
+                "personal_team": false,
+                "scan_images_on_new_servers": false,
+                "show_boarding": false,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

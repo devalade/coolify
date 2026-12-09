@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 39,
+    "name": "key-create",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"New Key\",\"private_key\":\"LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUFNd0FBQUF0emMyZ3RaVwpReU5UVXhPUUFBQUNDZWwxYVJmb0p4Uk9SOXV1SERPMEw4WFNmN2ZldTl4UXNWaDNMMW41cnU3Z0FBQUpBa1FCTmJKRUFUCld3QUFBQXR6YzJndFpXUXlOVFV4T1FBQUFDQ2VsMWFSZm9KeFJPUjl1dUhETzBMOFhTZjdmZXU5eFFzVmgzTDFuNXJ1N2cKQUFBRUQ2eW0zdis2TlJxZVpjSHduTk92N09CRyt2UlFkcDZVYmhQb1Q0MGdlNno1NlhWcEYrZ25GRTVIMjY0Y003UXZ4ZApKL3Q5NjczRkN4V0hjdldmbXU3dUFBQUFDMlpwZUhSMWNtVXRibVYzQVFJPQotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0=\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "jopists9wdctaktbcmksyigo"
+        },
+        "body_format": "json"
+    }
+}

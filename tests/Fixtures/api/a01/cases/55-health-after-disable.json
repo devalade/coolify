@@ -1,0 +1,19 @@
+{
+    "area": "a01",
+    "sequence": 55,
+    "name": "health-after-disable",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/health",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": "OK",
+        "body_format": "text"
+    }
+}

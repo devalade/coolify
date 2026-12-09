@@ -1,18 +1,21 @@
 package routes
 
 import (
-	"os"
-
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/api/other"
 	"app/middleware"
 )
 
 func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
+	route.Get("/health", other.Health)
+	// The v1 healthcheck is public, as it is in the PHP route file: the
+	// upgrade page reads it before anyone has a token.
+	route.Prefix("/v1").Get("/health", other.Health)
 
 	// The REST API of Coolify lives under /api/v1, with the token checks of
 	// the PHP application: a Sanctum token, its team, the instance API switch,
@@ -24,7 +27,9 @@ func API(route *routing.Router, cfg *config.Config) {
 		middleware.APISensitiveData{},
 	)
 
-	v1.Get("/version", coolifyVersion).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Get("/version", other.Version).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+
+	A01(route, v1)
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.
@@ -34,12 +39,4 @@ func API(route *routing.Router, cfg *config.Config) {
 // version is the scaffold endpoint of Laravel Go.
 func version(*web.Request) *web.Response {
 	return web.JSON(map[string]string{"laravel": laravel.Version})
-}
-
-// coolifyVersion answers GET /api/v1/version with the running Coolify version,
-// as OtherController::version does. The production image sets COOLIFY_VERSION;
-// the API fixtures pin it too. A-01 owns the real OtherController and replaces
-// this with the version of config/constants.php.
-func coolifyVersion(*web.Request) *web.Response {
-	return web.Text(os.Getenv("COOLIFY_VERSION"))
 }

@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 32,
+    "name": "key-create-member",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 6|a01-member-write-secret-000000000000000"
+        },
+        "body": "{\"name\":\"Member Key\",\"private_key\":\"LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUFNd0FBQUF0emMyZ3RaVwpReU5UVXhPUUFBQUNDZWwxYVJmb0p4Uk9SOXV1SERPMEw4WFNmN2ZldTl4UXNWaDNMMW41cnU3Z0FBQUpBa1FCTmJKRUFUCld3QUFBQXR6YzJndFpXUXlOVFV4T1FBQUFDQ2VsMWFSZm9KeFJPUjl1dUhETzBMOFhTZjdmZXU5eFFzVmgzTDFuNXJ1N2cKQUFBRUQ2eW0zdis2TlJxZVpjSHduTk92N09CRyt2UlFkcDZVYmhQb1Q0MGdlNno1NlhWcEYrZ25GRTVIMjY0Y003UXZ4ZApKL3Q5NjczRkN4V0hjdldmbXU3dUFBQUFDMlpwZUhSMWNtVXRibVYzQVFJPQotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0=\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "area": "a01",
+    "sequence": 21,
+    "name": "team-update-empty",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/team",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_build_server_fallback_enabled": [
+                    "The is build server fallback enabled field is required when scan images on new servers is not present."
+                ],
+                "scan_images_on_new_servers": [
+                    "The scan images on new servers field is required when is build server fallback enabled is not present."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
