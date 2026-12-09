@@ -31,6 +31,18 @@ func (e *Engine) generateComposeFile(ctx context.Context) error {
 	if err := e.createWorkdir(ctx); err != nil {
 		return err
 	}
+	if e.App.BuildPack == "dockerfile" {
+		// The PHP job reads the Dockerfile here to remember a HEALTHCHECK of the
+		// image. An enabled Coolify healthcheck replaces it in the Compose file,
+		// and a disabled one keeps the image instruction, so the file is read for
+		// the transcript and its healthcheck settings only.
+		path := e.workdir + e.App.DockerfileLocation
+		if output, err := e.runOne(ctx, e01ExecuteInDocker(e.Deployment.UUID, "cat "+path)); err != nil {
+			e.logHidden("Could not read the Dockerfile " + path + ": " + err.Error())
+		} else {
+			e.e02Dockerfile = output
+		}
+	}
 
 	ports := e.mainPorts()
 	labels := e.generateLabelsApplication()
@@ -59,10 +71,12 @@ func (e *Engine) generateComposeFile(ctx context.Context) error {
 		database.Entry{Key: "cpus", Value: e01ParseFloat(e.App.LimitsCpus)},
 		database.Entry{Key: "cpu_shares", Value: e.App.LimitsCpuShares},
 	)
-	if e.App.HealthCheckEnabled {
-		return e01NewDeploymentError("the healthcheck command is not ported yet (E-02)")
-	}
 	service = append(service, database.Entry{Key: "env_file", Value: e01StringList([]string{".env"})})
+	if e.App.HealthCheckEnabled {
+		if healthcheck := e.e02Healthcheck(); healthcheck != nil {
+			service = append(service, database.Entry{Key: "healthcheck", Value: healthcheck})
+		}
+	}
 	service = append(service, database.Entry{Key: "labels", Value: e01StringList(labels)})
 	if mappings := e.portsMappings(); len(mappings) > 0 && e.Deployment.PullRequestID == 0 {
 		service = append(service, database.Entry{Key: "ports", Value: e01StringList(mappings)})
