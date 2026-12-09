@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 3,
+    "name": "patch-unknown-database",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"name\":\"Missing Database\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

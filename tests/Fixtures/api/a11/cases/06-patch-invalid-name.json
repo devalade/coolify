@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 6,
+    "name": "patch-invalid-name",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"name\":\"Wrong Name!\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The name may only contain letters (including Unicode), numbers, spaces, and these characters: - _ . / @ & ( ) # , : +"
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

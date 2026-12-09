@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 48,
+    "name": "update-backup-disable-local-without-s3",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-backup-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"disable_local_backup\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "disable_local_backup": [
+                    "Local backups can only be disabled when save_s3 is true."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

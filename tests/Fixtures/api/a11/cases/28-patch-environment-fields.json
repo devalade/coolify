@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 28,
+    "name": "patch-environment-fields",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"redact_all_env_values_in_logs\":false,\"include_coolify_default_variables\":false}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

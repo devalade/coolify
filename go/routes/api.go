@@ -97,6 +97,8 @@ func API(route *routing.Router, cfg *config.Config) {
 
 	// Task A-10: the databases create and read endpoints.
 	apiA10Databases(v1)
+	// Task A-11: the database update, backup, and action endpoints.
+	apiA11Databases(v1)
 
 	// Shared environment variables (A-15): a team, a project, an environment,
 	// or a server owns a set of variables that its resources reference.

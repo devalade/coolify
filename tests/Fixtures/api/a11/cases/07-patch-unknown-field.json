@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 7,
+    "name": "patch-unknown-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"unknown_field\":\"x\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "unknown_field": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

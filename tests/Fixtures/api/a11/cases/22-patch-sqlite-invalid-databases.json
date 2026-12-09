@@ -1,0 +1,28 @@
+{
+    "area": "a11",
+    "sequence": 22,
+    "name": "patch-sqlite-invalid-databases",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-sqlite",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"sqlite_databases\":\"app,../escape\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "sqlite_databases": [
+                    "The sqlite databases field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

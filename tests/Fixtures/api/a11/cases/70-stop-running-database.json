@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 70,
+    "name": "stop-running-database",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-postgres/stop",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database stopping request queued."
+        },
+        "body_format": "json"
+    }
+}

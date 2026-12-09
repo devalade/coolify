@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 4,
+    "name": "patch-database-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-postgres-b",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"name\":\"Other Team\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

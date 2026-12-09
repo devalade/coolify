@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 63,
+    "name": "delete-backup-unknown",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11-postgres/backups/a11-missing-backup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Backup configuration not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 13,
+    "name": "patch-redis",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-redis",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"description\":\"Updated Redis.\",\"limits_memory\":\"256M\",\"redis_password\":\"a11-new-redis-password\",\"redis_conf\":\"YXBwZW5kb25seSB5ZXM=\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

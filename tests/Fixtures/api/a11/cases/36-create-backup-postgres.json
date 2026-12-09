@@ -1,0 +1,24 @@
+{
+    "area": "a11",
+    "sequence": 36,
+    "name": "create-backup-postgres",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-backup-target/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"hourly\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "bwmocizpnyyqnacfexwonmp2",
+            "message": "Backup configuration created successfully."
+        },
+        "body_format": "json"
+    }
+}

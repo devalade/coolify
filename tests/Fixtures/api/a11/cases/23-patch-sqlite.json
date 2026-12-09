@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 23,
+    "name": "patch-sqlite",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/databases/a11-sqlite",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"sqlite_databases\":\"app2,third\",\"limits_memory\":\"128M\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database updated."
+        },
+        "body_format": "json"
+    }
+}

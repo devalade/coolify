@@ -1,0 +1,22 @@
+{
+    "area": "a11",
+    "sequence": 68,
+    "name": "start-stopped-database",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-stopped-postgres/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database starting request queued."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a11",
+    "sequence": 41,
+    "name": "create-backup-on-redis",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11-redis/backups",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11-write-secret-0000000000000000000000"
+        },
+        "body": "{\"frequency\":\"daily\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Scheduled backups are not supported for this database type."
+        },
+        "body_format": "json"
+    }
+}
