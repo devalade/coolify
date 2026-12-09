@@ -1,0 +1,3361 @@
+{
+    "task": "M-17",
+    "source": "App\\Policies and App\\Services\\Access of the PHP application",
+    "ids": {
+        "users": {
+            "owner": 20,
+            "admin": 21,
+            "flat_member": 22,
+            "project_member": 23,
+            "environment_member": 24,
+            "resource_member": 25,
+            "outsider": 26,
+            "root_owner": 27
+        },
+        "teams": {
+            "root": 0,
+            "alpha": 10,
+            "beta": 11
+        },
+        "projects": {
+            "a": 100,
+            "b": 101
+        },
+        "environments": {
+            "a": 200,
+            "b": 201
+        },
+        "applications": {
+            "a": 300,
+            "b": 301
+        },
+        "application_preview": 305,
+        "application_settings": {
+            "a": 1,
+            "b": 2
+        },
+        "environment_variables": {
+            "a": 2,
+            "b": 4
+        },
+        "services": {
+            "a": 310
+        },
+        "service_application": 311,
+        "service_database": 312,
+        "private_keys": {
+            "root": 30,
+            "a": 31
+        },
+        "databases": {
+            "a": 320,
+            "instance": 0
+        },
+        "servers": {
+            "root": 0,
+            "a": 400
+        },
+        "destinations": {
+            "a": 500,
+            "root": 0
+        },
+        "tags": {
+            "a": 700,
+            "b": 701
+        },
+        "s3_storage": 710,
+        "integration_token": 720,
+        "cloud_provider_token": 730,
+        "cloud_init_script": 740,
+        "github_app": 750,
+        "gitlab_app": 751,
+        "gitea_app": 752,
+        "discord_notification": 2,
+        "scheduled_tasks": {
+            "application": 770,
+            "service": 771
+        },
+        "shared_variables": {
+            "team": 790,
+            "project": 791,
+            "environment": 792,
+            "server": 793
+        },
+        "tokens": {
+            "600": 600,
+            "601": 601,
+            "602": 602,
+            "603": 603,
+            "604": 604,
+            "605": 605
+        }
+    },
+    "cases": [
+        {
+            "name": "owner views the team",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "team.view",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider views the team",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "team.view",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the team",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "team.update",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "admin updates the team",
+            "user": 21,
+            "team": 10,
+            "token": null,
+            "ability": "team.update",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "member updates the team",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "team.update",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner deletes the team",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "team.delete",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "admin deletes the team",
+            "user": 21,
+            "team": 10,
+            "token": null,
+            "ability": "team.delete",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner manages the members",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "team.manageMembers",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "member views the admin panel",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "team.viewAdmin",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "member without grants reads the team variables",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "team.viewSharedVariables",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the team variables",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "team.viewSharedVariables",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member reads the team variables",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "team.viewSharedVariables",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens project A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens project A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens project B",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.b"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member opens project A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens project B",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens project B",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens project A",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates project A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.update",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates project A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "project.update",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member deletes project A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.delete",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner deletes project B",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "project.delete",
+            "args": {
+                "project": "projects.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner creates a project",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "project.create",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member creates a project",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "project.create",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member creates a project",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.create",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the project variables",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.viewSharedVariables",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member reads the project variables",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "project.viewSharedVariables",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the variables of project B",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "project.viewSharedVariables",
+            "args": {
+                "project": "projects.b"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens environment A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member opens environment A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens environment A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens environment B",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.b"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens environment B",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens environment A",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens environment A",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "environment.view",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates environment A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environment.update",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates environment A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environment.update",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deletes environment A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environment.delete",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner creates an environment in project A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "environment.createInProject",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member creates an environment in project A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environment.createInProject",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member creates an environment in project A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environment.createInProject",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens application A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member opens application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens application B",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.b"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens application B",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens application A",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member updates application B",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "application.update",
+            "args": {
+                "application": "applications.b"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need at least admin or owner permissions to update this application."
+            }
+        },
+        {
+            "name": "environment member updates application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.update",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deletes application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.delete",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member deletes application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "application.delete",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner uploads a backup for application A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "application.uploadBackup",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member uploads a backup for application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.uploadBackup",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member uploads a backup for application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "application.uploadBackup",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need at least admin or owner permissions to upload backups for this application."
+            }
+        },
+        {
+            "name": "resource member deploys application B",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "application.deploy",
+            "args": {
+                "application": "applications.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deploys application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.deploy",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member deploys application A",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "application.deploy",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the secrets of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "application.viewSensitive",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member reads the secrets of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.viewSensitive",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member manages the variables of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "application.manageEnvironment",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member manages the variables of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "application.manageEnvironment",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the preview",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.view",
+            "args": {
+                "application_preview": "application_preview"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the preview",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.view",
+            "args": {
+                "application_preview": "application_preview"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens the preview",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.view",
+            "args": {
+                "application_preview": "application_preview"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates the preview",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.update",
+            "args": {
+                "application_preview": "application_preview"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates the preview",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.update",
+            "args": {
+                "application_preview": "application_preview"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need at least admin or owner permissions to update this preview."
+            }
+        },
+        {
+            "name": "resource member deploys the preview",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.deploy",
+            "args": {
+                "application_preview": "application_preview"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner creates a preview",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.create",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member creates a preview",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "applicationPreview.create",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the settings of application A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "applicationSetting.view",
+            "args": {
+                "application_setting": "application_settings.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the settings of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "applicationSetting.view",
+            "args": {
+                "application_setting": "application_settings.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates the settings of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "applicationSetting.update",
+            "args": {
+                "application_setting": "application_settings.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates the settings of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "applicationSetting.update",
+            "args": {
+                "application_setting": "application_settings.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens database A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "database.view",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member opens database A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "database.view",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens database A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "database.view",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens database A",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "database.view",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner opens the instance database",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "database.view",
+            "args": {
+                "database": "databases.instance"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "team owner opens the instance database",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "database.view",
+            "args": {
+                "database": "databases.instance"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner updates the instance database",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "database.update",
+            "args": {
+                "database": "databases.instance"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner deploys database A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "database.deploy",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deploys database A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "database.deploy",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member deploys database A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "database.deploy",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member manages database A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "database.manage",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member manages database A",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "database.manage",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member uploads a backup for database A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "database.uploadBackup",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need at least admin or owner permissions to upload backups for this database."
+            }
+        },
+        {
+            "name": "environment member uploads a backup for database A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "database.uploadBackup",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member manages the variables of database A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "database.manageEnvironment",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the secrets of database A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "database.viewSensitive",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member reads the secrets of database A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "database.viewSensitive",
+            "args": {
+                "database": "databases.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner creates a database in environment A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "database.createInEnvironment",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member creates a database in environment A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "database.createInEnvironment",
+            "args": {
+                "environment": "environments.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens service A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "service.view",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member opens service A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "service.view",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens service A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "service.view",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens service A",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "service.view",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member stops service A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "service.stop",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member stops service A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "service.stop",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member reads the secrets of service A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "service.viewSensitive",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the secrets of service A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "service.viewSensitive",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member uploads a backup for service A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "service.uploadBackup",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates service A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "service.update",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member deletes service A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "service.delete",
+            "args": {
+                "service": "services.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the service application",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "serviceApplication.view",
+            "args": {
+                "service_application": "service_application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates the service application",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "serviceApplication.update",
+            "args": {
+                "service_application": "service_application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates the service application",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "serviceApplication.update",
+            "args": {
+                "service_application": "service_application"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deploys the service application",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "serviceApplication.deploy",
+            "args": {
+                "service_application": "service_application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deletes the service database",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "serviceDatabase.delete",
+            "args": {
+                "service_database": "service_database"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member deletes the service database",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "serviceDatabase.delete",
+            "args": {
+                "service_database": "service_database"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member uploads a backup for the service database",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "serviceDatabase.uploadBackup",
+            "args": {
+                "service_database": "service_database"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens a variable of application A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.view",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens a variable of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.view",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads a value of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.viewSensitive",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member reads a value of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.viewSensitive",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates a variable of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.update",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates a variable of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.update",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member manages the variables of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "environmentVariable.manageEnvironment",
+            "args": {
+                "environment_variable": "environment_variables.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the team variable",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.team"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the team variable",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.team"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens the team variable",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.team"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member reads the team variable",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.viewSensitive",
+            "args": {
+                "shared_variable": "shared_variables.team"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner reads the team variable",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.viewSensitive",
+            "args": {
+                "shared_variable": "shared_variables.team"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the project variable",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.project"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member opens the project variable",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.project"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the project variable",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.update",
+            "args": {
+                "shared_variable": "shared_variables.project"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates the project variable",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.update",
+            "args": {
+                "shared_variable": "shared_variables.project"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the environment variable",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.environment"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the environment variable",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.view",
+            "args": {
+                "shared_variable": "shared_variables.environment"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates the environment variable",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.update",
+            "args": {
+                "shared_variable": "shared_variables.environment"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the server variable",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.update",
+            "args": {
+                "shared_variable": "shared_variables.server"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates the server variable",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "sharedEnvironmentVariable.update",
+            "args": {
+                "shared_variable": "shared_variables.server"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner uses a team credential",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "resourceCreate.useTeamCredentials",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member uses a team credential",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "resourceCreate.useTeamCredentials",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": "You need write access on the whole team to use team credentials, such as private keys, git sources, and S3 storages."
+            }
+        },
+        {
+            "name": "environment member uses a team credential",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "resourceCreate.useTeamCredentials",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": "You need write access on the whole team to use team credentials, such as private keys, git sources, and S3 storages."
+            }
+        },
+        {
+            "name": "owner uses a build server",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "resourceCreate.useBuildServers",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member uses a build server",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "resourceCreate.useBuildServers",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": "You need write access on the whole team to build on the build servers of the team."
+            }
+        },
+        {
+            "name": "owner opens the task of application A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.view",
+            "args": {
+                "scheduled_task": "scheduled_tasks.application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the task of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.view",
+            "args": {
+                "scheduled_task": "scheduled_tasks.application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens the task of application A",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.view",
+            "args": {
+                "scheduled_task": "scheduled_tasks.application"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates the task of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.update",
+            "args": {
+                "scheduled_task": "scheduled_tasks.application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates the task of application A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.update",
+            "args": {
+                "scheduled_task": "scheduled_tasks.application"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need at least admin or owner permissions to update this scheduled task."
+            }
+        },
+        {
+            "name": "environment member deletes the task of application A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.delete",
+            "args": {
+                "scheduled_task": "scheduled_tasks.application"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the task of the service",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.view",
+            "args": {
+                "scheduled_task": "scheduled_tasks.service"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens the task of the service",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.view",
+            "args": {
+                "scheduled_task": "scheduled_tasks.service"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens the task of the service",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "scheduledTask.view",
+            "args": {
+                "scheduled_task": "scheduled_tasks.service"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens server A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.view",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens server A",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "server.view",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner reads the server variables",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.viewSharedVariables",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member reads the server variables",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "server.viewSharedVariables",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates server A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.update",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "admin updates server A",
+            "user": 21,
+            "team": 10,
+            "token": null,
+            "ability": "server.update",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates server A",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "server.update",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner transfers server A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.transfer",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "admin transfers server A",
+            "user": 21,
+            "team": 10,
+            "token": null,
+            "ability": "server.transfer",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner deletes server A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.delete",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner manages the proxy of server A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.manageProxy",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member manages the proxy of server A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "server.manageProxy",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner places a resource on server A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member places a resource on server A",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need write access on the whole team, or on a resource that already runs on this server, to place resources on it."
+            }
+        },
+        {
+            "name": "environment member places a resource on server A",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member places a resource on server A",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need write access on the whole team, or on a resource that already runs on this server, to place resources on it."
+            }
+        },
+        {
+            "name": "flat member places a resource on server A",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": "You need write access on the whole team, or on a resource that already runs on this server, to place resources on it."
+            }
+        },
+        {
+            "name": "environment member places a resource on the Coolify host",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.root"
+            },
+            "expected": {
+                "allow": false,
+                "message": "Only an admin can place resources on the server that runs Coolify."
+            }
+        },
+        {
+            "name": "team owner places a resource on the Coolify host",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.root"
+            },
+            "expected": {
+                "allow": false,
+                "message": "Only an admin can place resources on the server that runs Coolify."
+            }
+        },
+        {
+            "name": "root owner places a resource on the Coolify host",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "server.placeResource",
+            "args": {
+                "server": "servers.root"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens a server key",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.view",
+            "args": {
+                "private_key": "private_keys.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens a server key",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.view",
+            "args": {
+                "private_key": "private_keys.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates a server key",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.update",
+            "args": {
+                "private_key": "private_keys.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates a server key",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.update",
+            "args": {
+                "private_key": "private_keys.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner opens the system key",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "privateKey.view",
+            "args": {
+                "private_key": "private_keys.root"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "team owner opens the system key",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.view",
+            "args": {
+                "private_key": "private_keys.root"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner updates the system key",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "privateKey.update",
+            "args": {
+                "private_key": "private_keys.root"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner creates a key",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "privateKey.create",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member creates a key",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.create",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the S3 storage",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "s3Storage.view",
+            "args": {
+                "s3_storage": "s3_storage"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens the S3 storage",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "s3Storage.view",
+            "args": {
+                "s3_storage": "s3_storage"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the S3 storage",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "s3Storage.update",
+            "args": {
+                "s3_storage": "s3_storage"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates the S3 storage",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "s3Storage.update",
+            "args": {
+                "s3_storage": "s3_storage"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the integration token",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "integrationToken.view",
+            "args": {
+                "integration_token": "integration_token"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens the integration token",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "integrationToken.view",
+            "args": {
+                "integration_token": "integration_token"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner lists the integration tokens",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "integrationToken.viewAny",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member lists the integration tokens",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "integrationToken.viewAny",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the integration token",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "integrationToken.update",
+            "args": {
+                "integration_token": "integration_token"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the token of a member",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.view",
+            "args": {
+                "api_token": "tokens.600"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens their token",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.view",
+            "args": {
+                "api_token": "tokens.600"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens the token of another member",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.view",
+            "args": {
+                "api_token": "tokens.601"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates their token",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.update",
+            "args": {
+                "api_token": "tokens.600"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member deletes their token",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.delete",
+            "args": {
+                "api_token": "tokens.600"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member hands out write permissions",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.useWrite",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member hands out root permissions",
+            "user": 23,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.useRoot",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member hands out deploy permissions",
+            "user": 25,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.useDeploy",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member hands out write permissions",
+            "user": 24,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.useWrite",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member hands out write permissions",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.useWrite",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "admin hands out write permissions",
+            "user": 21,
+            "team": 10,
+            "token": null,
+            "ability": "apiToken.useWrite",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the GitHub source",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.view",
+            "args": {
+                "git_app": "github_app"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens the GitHub source",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.view",
+            "args": {
+                "git_app": "github_app"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates the GitHub source",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.update",
+            "args": {
+                "git_app": "github_app"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the GitHub source",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.update",
+            "args": {
+                "git_app": "github_app"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens the shared GitLab source",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.view",
+            "args": {
+                "git_app": "gitlab_app"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the shared GitLab source",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.update",
+            "args": {
+                "git_app": "gitlab_app"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner updates the shared GitLab source",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "gitApp.update",
+            "args": {
+                "git_app": "gitlab_app"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner creates a git source",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.create",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member creates a git source",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.create",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner shares a git source",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "gitApp.makeSystemWide",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner shares a git source",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "gitApp.makeSystemWide",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the cloud token",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "cloudProviderToken.view",
+            "args": {
+                "cloud_provider_token": "cloud_provider_token"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens the cloud token",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "cloudProviderToken.view",
+            "args": {
+                "cloud_provider_token": "cloud_provider_token"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the cloud token",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "cloudProviderToken.update",
+            "args": {
+                "cloud_provider_token": "cloud_provider_token"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member lists the cloud tokens",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "cloudProviderToken.viewAny",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the cloud-init script",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "cloudInitScript.view",
+            "args": {
+                "cloud_init_script": "cloud_init_script"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates the cloud-init script",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "cloudInitScript.update",
+            "args": {
+                "cloud_init_script": "cloud_init_script"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens tag A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "tag.view",
+            "args": {
+                "tag": "tags.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens tag A",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "tag.view",
+            "args": {
+                "tag": "tags.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner creates a tag",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "tag.create",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member creates a tag",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "tag.create",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates tag A",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "tag.update",
+            "args": {
+                "tag": "tags.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates tag A",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "tag.update",
+            "args": {
+                "tag": "tags.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the notification settings",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "notification.view",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens the notification settings",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "notification.view",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the notification settings",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "notification.update",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates the notification settings",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "notification.update",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner opens the instance settings",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "instanceSettings.view",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "team owner opens the instance settings",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "instanceSettings.view",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "root owner updates the instance settings",
+            "user": 27,
+            "team": 0,
+            "token": null,
+            "ability": "instanceSettings.update",
+            "args": {},
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "owner opens the destination",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "docker.view",
+            "args": {
+                "destination": "destinations.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider opens the destination",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "docker.view",
+            "args": {
+                "destination": "destinations.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "owner updates the destination",
+            "user": 20,
+            "team": 10,
+            "token": null,
+            "ability": "docker.update",
+            "args": {
+                "destination": "destinations.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member updates the destination",
+            "user": 22,
+            "team": 10,
+            "token": null,
+            "ability": "docker.update",
+            "args": {
+                "destination": "destinations.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens project A with a token for project B",
+            "user": 22,
+            "team": 10,
+            "token": 605,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member opens project B with a token for project B",
+            "user": 22,
+            "team": 10,
+            "token": 605,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens project A with a token for project A",
+            "user": 23,
+            "team": 10,
+            "token": 601,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens project A with a token for project B",
+            "user": 23,
+            "team": 10,
+            "token": 605,
+            "ability": "project.view",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member updates project A with a team-wide write token",
+            "user": 23,
+            "team": 10,
+            "token": 603,
+            "ability": "project.update",
+            "args": {
+                "project": "projects.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "project member opens application A with a token for project A",
+            "user": 23,
+            "team": 10,
+            "token": 601,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member updates application A with a token for environment A",
+            "user": 24,
+            "team": 10,
+            "token": 602,
+            "ability": "application.update",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "environment member deploys application A with a token for environment A",
+            "user": 24,
+            "team": 10,
+            "token": 602,
+            "ability": "application.deploy",
+            "args": {
+                "application": "applications.a"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member opens application B with a token for application B",
+            "user": 25,
+            "team": 10,
+            "token": 604,
+            "ability": "application.view",
+            "args": {
+                "application": "applications.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "resource member deploys application B with a token for application B",
+            "user": 25,
+            "team": 10,
+            "token": 604,
+            "ability": "application.deploy",
+            "args": {
+                "application": "applications.b"
+            },
+            "expected": {
+                "allow": true,
+                "message": null
+            }
+        },
+        {
+            "name": "flat member reads the team variables with a token for project B",
+            "user": 22,
+            "team": 10,
+            "token": 605,
+            "ability": "team.viewSharedVariables",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        }
+    ]
+}
