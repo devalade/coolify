@@ -1,0 +1,13 @@
+operation: resource.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: "docker stack rm 'goldenapp0000000000001-12'"
+  - via: batch
+    host: golden-server
+    script: |-
+      rm -rf '/data/coolify/applications/goldenapp0000000000001-pr-12'
+      rm -f '/data/coolify/applications/goldenapp0000000000001/docker-compose-pr-12.yaml'
+files: []
+http: []
+error: null

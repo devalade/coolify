@@ -1,0 +1,44 @@
+# Delete an application (the Delete button, or DELETE /api/v1/applications/{uuid}):
+# stop its containers, then remove the configuration directories, the volumes and
+# the proxy network. Deleting the rows of Coolify leaves no remote trace.
+operation: resource.delete
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+destination: { network: coolify }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+application:
+  uuid: goldenapp0000000000001
+  name: golden-app
+  build_pack: dockerfile
+  status: 'running:healthy'
+persistent_storages:
+  - { uuid: goldenappstorage000000001, name: 'app-data-goldenapp0000000000001', mount_path: /app/data }
+options:
+  delete_volumes: true
+  delete_connected_networks: true
+  delete_configurations: true
+  delete_backups: false
+  delete_from_coolify_only: false
+server_replies:
+  - match: 'docker ps -a --filter'
+    stdout: |
+      {"ID":"c0ffee000001","Names":"goldenapp0000000000001-20260101","Labels":"coolify.applicationUuid=goldenapp0000000000001,coolify.pullRequestId=0","State":"running"}
+variants:
+  non-root:
+    server: { user: ubuntu }
+  keep-volumes:
+    options: { delete_volumes: false }
+  keep-configurations:
+    options: { delete_configurations: false }
+  keep-networks:
+    options: { delete_connected_networks: false }
+  local-only:
+    options: { delete_from_coolify_only: true }
+  compose:
+    # A Docker Compose application disconnects its networks as part of the
+    # stop, and the delete removes them again.
+    application: { build_pack: dockercompose }
+  swarm:
+    # A swarm server removes the stack instead of listing containers.
+    server: { settings: { is_swarm_manager: true } }

@@ -1,0 +1,28 @@
+operation: resource.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker stop --time=30 'web-goldenservice0000000001' 'db-goldenservice0000000001'
+      docker rm -f 'web-goldenservice0000000001' 'db-goldenservice0000000001'
+  - via: batch
+    host: golden-server
+    script: 'docker network disconnect goldenservice0000000001 coolify-proxy'
+  - via: batch
+    host: golden-server
+    script: 'docker network rm goldenservice0000000001'
+  - via: batch
+    host: golden-server
+    script: "sh -c 'container_ids=$({ docker ps -a --filter '\\''label=coolify.serviceUuid=goldenservice0000000001'\\'' --format '\\''{{.ID}}'\\''; docker ps -a --filter '\\''label=coolify.serviceId'\\'' --filter '\\''label=com.docker.compose.project=goldenservice0000000001'\\'' --format '\\''{{.ID}}'\\''; } | sort -u); [ -z \"$container_ids\" ] || docker rm -f $container_ids'"
+  - via: batch
+    host: golden-server
+    script: 'docker network disconnect goldenservice0000000001 coolify-proxy'
+  - via: batch
+    host: golden-server
+    script: 'docker network rm goldenservice0000000001'
+  - via: batch
+    host: golden-server
+    script: 'rm -rf /data/coolify/services/goldenservice0000000001'
+files: []
+http: []
+error: null
