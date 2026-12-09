@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 10,
+    "name": "create-postgresql-unknown-environment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"staging\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "You need to provide a valid environment_name or environment_uuid."
+        },
+        "body_format": "json"
+    }
+}

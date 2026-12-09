@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 20,
+    "name": "create-dragonfly",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/dragonfly",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\",\"name\":\"created-dragonfly\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "auor50o9pyhystwgx8yvflhb"
+        },
+        "body_format": "json"
+    }
+}

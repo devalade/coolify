@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 24,
+    "name": "create-postgresql-multiple-destinations-with-uuid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-multi-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\",\"destination_uuid\":\"a10-destination-two\",\"name\":\"created-on-second-destination\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "nrtncum58dco2d9c1w55mj1q"
+        },
+        "body_format": "json"
+    }
+}

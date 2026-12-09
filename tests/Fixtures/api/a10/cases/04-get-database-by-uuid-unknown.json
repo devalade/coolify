@@ -1,0 +1,22 @@
+{
+    "area": "a10",
+    "sequence": 4,
+    "name": "get-database-by-uuid-unknown",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a10-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a10-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

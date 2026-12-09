@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 23,
+    "name": "create-postgresql-multiple-destinations-without-uuid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-multi-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server has multiple destinations and you do not set destination_uuid."
+        },
+        "body_format": "json"
+    }
+}

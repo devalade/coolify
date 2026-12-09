@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 11,
+    "name": "create-postgresql-unknown-server",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-missing-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

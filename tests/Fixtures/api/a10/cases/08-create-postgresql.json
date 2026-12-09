@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 8,
+    "name": "create-postgresql",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\",\"name\":\"created-postgres\",\"postgres_user\":\"app\",\"postgres_password\":\"created-postgres-password\",\"postgres_db\":\"app\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "wwj7gg3hexssk7kkv8dxqabt"
+        },
+        "body_format": "json"
+    }
+}

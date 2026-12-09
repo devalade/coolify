@@ -1,0 +1,24 @@
+{
+    "area": "a10",
+    "sequence": 25,
+    "name": "create-postgresql-without-json-content-type",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "text/plain"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Content-Type must be application/json."
+        },
+        "body_format": "json"
+    }
+}

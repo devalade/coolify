@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 7,
+    "name": "create-postgresql-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a10-read-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\",\"name\":\"created-postgres\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

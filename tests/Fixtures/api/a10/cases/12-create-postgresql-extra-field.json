@@ -1,0 +1,26 @@
+{
+    "area": "a10",
+    "sequence": 12,
+    "name": "create-postgresql-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\",\"unknown_field\":\"x\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": [
+                "unknown_field"
+            ]
+        },
+        "body_format": "json"
+    }
+}
