@@ -1,0 +1,24 @@
+{
+    "area": "a01",
+    "sequence": 45,
+    "name": "key-delete-in-use",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/security/keys/a01-key-own",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a01-delete-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Private Key is in use and cannot be deleted.",
+            "details": "This private key is currently being used by servers, applications, or Git integrations."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 38,
+    "name": "key-create-duplicate",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Duplicate Key\",\"private_key\":\"LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUFNd0FBQUF0emMyZ3RaVwpReU5UVXhPUUFBQUNCTWhHbGNXRm93dWVLazY1bTRoZUNlSzFkQlJUU0VTNzErZGVFRU1zYUVpd0FBQUpCZUtsd3VYaXBjCkxnQUFBQXR6YzJndFpXUXlOVFV4T1FBQUFDQk1oR2xjV0Zvd3VlS2s2NW00aGVDZUsxZEJSVFNFUzcxK2RlRUVNc2FFaXcKQUFBRUFwbEpLdEkwTzZrN3BKRVV2NG95VWxvb0s3MkJsWTBnUmhXYTZMMTBUQTJFeUVhVnhZV2pDNTRxVHJtYmlGNEo0cgpWMEZGTklSTHZYNTE0UVF5eG9TTEFBQUFDMlpwZUhSMWNtVXRiM2R1QVFJPQotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0K\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Private key already exists."
+        },
+        "body_format": "json"
+    }
+}

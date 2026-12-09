@@ -1,0 +1,54 @@
+{
+    "area": "a01",
+    "sequence": 16,
+    "name": "team-current-members-alias",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/teams/current/members",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 10,
+                "name": "Alice Owner",
+                "avatar_path": null,
+                "avatar_s3_storage_id": null,
+                "avatar_storage_type": null,
+                "current_team_id": 10,
+                "email": "alice@example.com",
+                "email_verified_at": "2026-01-01T00:00:00.000000Z",
+                "force_password_reset": false,
+                "marketing_emails": true,
+                "pending_email": null,
+                "two_factor_confirmed_at": null,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            },
+            {
+                "id": 11,
+                "name": "Mia Member",
+                "avatar_path": null,
+                "avatar_s3_storage_id": null,
+                "avatar_storage_type": null,
+                "current_team_id": 10,
+                "email": "mia@example.com",
+                "email_verified_at": null,
+                "force_password_reset": false,
+                "marketing_emails": true,
+                "pending_email": null,
+                "two_factor_confirmed_at": null,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

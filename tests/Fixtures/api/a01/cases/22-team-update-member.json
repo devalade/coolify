@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 22,
+    "name": "team-update-member",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/team",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 6|a01-member-write-secret-000000000000000"
+        },
+        "body": "{\"scan_images_on_new_servers\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

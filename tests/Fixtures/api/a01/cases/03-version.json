@@ -1,0 +1,21 @@
+{
+    "area": "a01",
+    "sequence": 3,
+    "name": "version",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/version",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": "4.0.0-a00",
+        "body_format": "text"
+    }
+}

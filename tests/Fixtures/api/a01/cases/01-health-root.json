@@ -1,0 +1,19 @@
+{
+    "area": "a01",
+    "sequence": 1,
+    "name": "health-root",
+    "request": {
+        "method": "GET",
+        "path": "/api/health",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": "OK",
+        "body_format": "text"
+    }
+}

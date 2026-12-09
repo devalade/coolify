@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 23,
+    "name": "team-update-without-write-ability",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/team",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": "{\"scan_images_on_new_servers\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

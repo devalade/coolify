@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 30,
+    "name": "key-by-uuid-not-found",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/keys/missing-key",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a01-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Private Key not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 53,
+    "name": "mcp-disable",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/mcp/disable",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 9|a01-root-write-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "MCP server disabled."
+        },
+        "body_format": "json"
+    }
+}

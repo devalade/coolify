@@ -1,0 +1,70 @@
+{
+    "area": "a01",
+    "sequence": 25,
+    "name": "keys-list-sensitive",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a01-sensitive-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 30,
+                "uuid": "a01-key-own",
+                "description": "A key the team uses",
+                "name": "Fixture Own Key",
+                "fingerprint": "c1tq+ylOoRzBADlNvsA4TEmfkqaRxBi8DmGpIoz6AVg",
+                "is_git_related": false,
+                "is_weak": false,
+                "key_bits": 256,
+                "key_type": "ed25519",
+                "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACBMhGlcWFowueKk65m4heCeK1dBRTSES71+deEEMsaEiwAAAJBeKlwuXipc\nLgAAAAtzc2gtZWQyNTUxOQAAACBMhGlcWFowueKk65m4heCeK1dBRTSES71+deEEMsaEiw\nAAAEAplJKtI0O6k7pJEUv4oyUlooK72BlY0gRhWa6L10TA2EyEaVxYWjC54qTrmbiF4J4r\nV0FFNIRLvX514QQyxoSLAAAAC2ZpeHR1cmUtb3duAQI=\n-----END OPENSSH PRIVATE KEY-----\n",
+                "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEyEaVxYWjC54qTrmbiF4J4rV0FFNIRLvX514QQyxoSL ",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            },
+            {
+                "id": 31,
+                "uuid": "a01-key-weak",
+                "name": "Fixture Weak Key",
+                "description": null,
+                "fingerprint": "gifPuv5RfO6snntJvd5tyc8WipRLYejx5aIkjwHk3fA",
+                "is_git_related": false,
+                "is_weak": true,
+                "key_bits": 2048,
+                "key_type": "rsa",
+                "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAQEAx9q6pLuoE8qCAbew2rSbR/ldmn1AgQyY/CMzmyUsLo+TLaCgliHW\ncZQAPyGJpZ6HlxX6FC6d2Prh7tZcdHpCKQjWNS2xkBq8Us+6KaB31AGDaDm38HWBKIuVHa\nzmRJKwWTij22nv+0BI/I8a1LbcZgmlq9xogOX/12PFslepUy6WNWO1XTLcllBleoW33awd\nvRbierKHsF3zKkVhjiSAWLum1rmc+Eet2O3K/NVPMoNb7jlTeHyFcUpBs03VC0sPclt6Ny\n+iuTrM//ZK2+pGvS6RIRni+YsP28XT8e5ryQroR9lQsUxk90mBtBd6OFEP6UBTNYtRWNYn\nCzm425DceQAAA8ju63NY7utzWAAAAAdzc2gtcnNhAAABAQDH2rqku6gTyoIBt7DatJtH+V\n2afUCBDJj8IzObJSwuj5MtoKCWIdZxlAA/IYmlnoeXFfoULp3Y+uHu1lx0ekIpCNY1LbGQ\nGrxSz7opoHfUAYNoObfwdYEoi5UdrOZEkrBZOKPbae/7QEj8jxrUttxmCaWr3GiA5f/XY8\nWyV6lTLpY1Y7VdMtyWUGV6hbfdrB29FuJ6soewXfMqRWGOJIBYu6bWuZz4R63Y7cr81U8y\ng1vuOVN4fIVxSkGzTdULSw9yW3o3L6K5Osz/9krb6ka9LpEhGeL5iw/bxdPx7mvJCuhH2V\nCxTGT3SYG0F3o4UQ/pQFM1i1FY1icLObjbkNx5AAAAAwEAAQAAAQAXMo1Nh7anrW7Psjml\n+Sa5APnbb8Rn9kVfptpbnMH3GZU0y5s4Me9JOauZqFPo1HDamaNwakTKJbzJ0zniDzrUto\nDepVIh7uiDGDd8k3K1OgO9uk1ebNU0FpeVXTdRKFGt2YQzeKVxXXHbVuT/YcZNVbtUKn46\nz/eVUbBl1gUCcYYsDv7sbPoA83bzFJrYSKK7UG0d9ZqzEZo4H+IH0iw+RDOdFPGzogvvwQ\ncDTPIQSLEnn4J2IP42BoAifyuMzCAtBCnnIEItYzKKZ0Pa22z+JXx+1HjkrTjhBi9yvQtI\nz8Dd9FzxGFTuy7W9lkfWGIbM4hZeS+ym/Qv86LNEz/GBAAAAgQCrcbWxfAEmjmQpNpl/TR\nl/xkXPIiacgYfrxbMd1gPyGwUG8kWM7oJFfBDkZq0bR06STNEUFL41FP2abgJ5yJjJoXyj\nt4t2aoOWRlePt6REhFwIT72bWbc1JJHPWM70+MxqS4fwj0uajIJ12ecFMyJZf+JI7c6yNf\nsPxRlymcG6kgAAAIEA9msQzXEu4iy2orjPJ8mUM0pdOBcmxlkGlrilUi6uIQW7trw0dYFV\ne1y7jayeULXm2E8YX7xcfS8N0gOVxX/LTbBnR8vJRtonzbFDM38+lk7GTOomo+G9Fxbj2A\nIQHql8X5+bscMeyJ/ZcIZXsbuG9Lwq7H1Eg3J0VsCGgTXgzpEAAACBAM+gJpXT2xvVI/pV\nXWJhlKJUvCQzVIqzCT4H0OtXHAuDT5DBJu60tUyj8SDdhqwyag2fcWFjorI9kWe+jL9ZtA\nVt8az5i6uKW0DPXMMXGZsKz7HhPI1uwrZ/Yv6hviDF796mprkqGvdEq9nPJjWUGVROM797\n7TAAgdGSdY8HAXNpAAAADGZpeHR1cmUtd2VhawECAwQFBg==\n-----END OPENSSH PRIVATE KEY-----\n",
+                "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDH2rqku6gTyoIBt7DatJtH+V2afUCBDJj8IzObJSwuj5MtoKCWIdZxlAA/IYmlnoeXFfoULp3Y+uHu1lx0ekIpCNY1LbGQGrxSz7opoHfUAYNoObfwdYEoi5UdrOZEkrBZOKPbae/7QEj8jxrUttxmCaWr3GiA5f/XY8WyV6lTLpY1Y7VdMtyWUGV6hbfdrB29FuJ6soewXfMqRWGOJIBYu6bWuZz4R63Y7cr81U8yg1vuOVN4fIVxSkGzTdULSw9yW3o3L6K5Osz/9krb6ka9LpEhGeL5iw/bxdPx7mvJCuhH2VCxTGT3SYG0F3o4UQ/pQFM1i1FY1icLObjbkNx5 ",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            },
+            {
+                "id": 33,
+                "uuid": "a01-key-delete",
+                "name": "Fixture Deletable Key",
+                "description": null,
+                "fingerprint": "W0z1EVEFfibv0kBOhMxU63UGKk/zSAC+0Uk04RtwAWQ",
+                "is_git_related": false,
+                "is_weak": false,
+                "key_bits": 256,
+                "key_type": "ed25519",
+                "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACD3iTk8ENb4x172ssNDL6eDekka2HyJmmNvkC4VeY2zIQAAAJCWlwBqlpcA\nagAAAAtzc2gtZWQyNTUxOQAAACD3iTk8ENb4x172ssNDL6eDekka2HyJmmNvkC4VeY2zIQ\nAAAEAW5dAuzsz0Mgiq+FZAOBlYQQVuGO5lzCwDdxnpSdIoyveJOTwQ1vjHXvayw0Mvp4N6\nSRrYfImaY2+QLhV5jbMhAAAADWZpeHR1cmUtb3RoZXI=\n-----END OPENSSH PRIVATE KEY-----\n",
+                "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPeJOTwQ1vjHXvayw0Mvp4N6SRrYfImaY2+QLhV5jbMh ",
+                "team_id": 10,
+                "created_at": "2026-12-08T20:02:42.000000Z",
+                "updated_at": "2026-12-08T20:02:42.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

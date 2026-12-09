@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 48,
+    "name": "key-delete-not-found",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/security/keys/missing-key",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a01-delete-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Private Key not found."
+        },
+        "body_format": "json"
+    }
+}

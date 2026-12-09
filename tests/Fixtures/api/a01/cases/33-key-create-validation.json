@@ -1,0 +1,31 @@
+{
+    "area": "a01",
+    "sequence": 33,
+    "name": "key-create-validation",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/keys",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"a\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The name must be at least 3 characters."
+                ],
+                "private_key": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

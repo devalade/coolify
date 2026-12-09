@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 43,
+    "name": "key-update-not-found",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/security/keys/missing-key",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Missing Key\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Private Key not found."
+        },
+        "body_format": "json"
+    }
+}

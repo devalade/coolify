@@ -1,0 +1,23 @@
+{
+    "area": "a01",
+    "sequence": 40,
+    "name": "key-update",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/security/keys/a01-key-own",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 3|a01-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Renamed Own Key\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "a01-key-own"
+        },
+        "body_format": "json"
+    }
+}
