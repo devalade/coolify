@@ -45,6 +45,9 @@ func U004OAuthRedirect(r *web.Request) *web.Response {
 	if err != nil {
 		return u004SettingFailure(err)
 	}
+	if setting.IsOidc() {
+		return u005OIDCRedirect(r, setting)
+	}
 	client, err := u004Client(r, setting)
 	if err != nil {
 		if errors.Is(err, oauth.ErrUnsupportedProvider) {
@@ -88,6 +91,9 @@ func u004HandleCallback(r *web.Request, provider string) (*web.Response, error) 
 	setting, err := u004EnabledSetting(r, provider)
 	if err != nil {
 		return nil, err
+	}
+	if setting.IsOidc() {
+		return u005OIDCCallback(r, setting)
 	}
 	client, err := u004Client(r, setting)
 	if err != nil {
