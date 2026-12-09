@@ -24,7 +24,7 @@ func ParseComposeDocument(raw string) (*Document, error) {
 	trimmed := strings.TrimPrefix(raw, "\uFEFF")
 
 	var root any
-	if err := yamlUnmarshal([]byte(trimmed), &root); err != nil {
+	if err := p08UnmarshalCompose([]byte(trimmed), &root); err != nil {
 		return nil, err
 	}
 	tree, ok := root.(map[string]any)
@@ -173,6 +173,7 @@ func (p *ServiceParser) Parse() (map[string]any, error) {
 	cleaned := orderTopLevel(topLevel)
 	p.DockerCompose = &cleaned
 
+	p.DockerComposeRaw = p08StripVolumeContent(p.DockerComposeRaw)
 	p.fillBareReferenceDefaults(existingKeys)
 	p.syncRequired()
 
@@ -199,6 +200,10 @@ func (p *ServiceParser) parseService(serviceName string, service map[string]any,
 	environment := p.serviceEnvironment(service)
 
 	application, database := p.resolveServicePart(serviceName, p.isDatabaseImage(image, service))
+	if application != nil && strings.Contains(image, "pocketbase") {
+		// Pocketbase does not need gzip for SSE.
+		application.IsGzipEnabled = false
+	}
 	isDatabase := false
 	if database != nil {
 		if database.IsMigrated {
@@ -283,7 +288,7 @@ func (p *ServiceParser) parseService(serviceName string, service map[string]any,
 	var fqdns []string
 	if application != nil {
 		fqdns = p.generateServiceSpecificFqdns(application)
-		if fqdns == nil && application.FQDN != nil {
+		if fqdns == nil && p08SpecificService(image) == "" && application.FQDN != nil {
 			for _, domain := range strings.Split(*application.FQDN, ",") {
 				if truthy(domain) {
 					fqdns = append(fqdns, domain)

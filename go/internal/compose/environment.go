@@ -382,6 +382,10 @@ func generateEnvValue(command string, parser *ServiceParser) *string {
 		return value(generatedRandom(16))
 	case "LOWERCASEUSER":
 		return value(strings.ToLower(generatedRandom(16)))
+	case "SUPABASEANON":
+		return parser.p08SupabaseJWT("anon")
+	case "SUPABASESERVICE":
+		return parser.p08SupabaseJWT("service_role")
 	default:
 		_ = parser
 

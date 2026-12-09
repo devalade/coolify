@@ -188,10 +188,19 @@ func containsAny(value string, needles ...string) bool {
 }
 
 // serviceRequiredPort is Service::getRequiredPort(): the port of the one-click
-// template of the service. The parser has no template bundle, so a service
-// without a matching template has no port.
+// template of the service. A service type without a matching template has no
+// port.
 func (p *ServiceParser) serviceRequiredPort() *int {
-	return nil
+	if p.ServiceType == nil || strings.TrimSpace(*p.ServiceType) == "" {
+		return nil
+	}
+	key := p08ResolveServiceTemplateKey(*p.ServiceType, p.P08Templates)
+	port, ok := p.P08Templates[key]
+	if !ok {
+		return nil
+	}
+
+	return &port
 }
 
 // applicationRequiredPort is ServiceApplication::getRequiredPort(): the port of
@@ -337,10 +346,11 @@ func escapeDollarSign(value string) string {
 }
 
 // generateServiceSpecificFqdns is generateServiceSpecificFqdns(): the extra
-// domains of MinIO, Logto and Garage. A service without a one-click type has
-// none, and the other types do not occur in the service fixtures.
+// domains of MinIO, Logto and Garage, which serve more than one port of the same
+// container. It fills the empty URL variables of the stack from the generated
+// host and returns each domain with the port it serves.
 func (p *ServiceParser) generateServiceSpecificFqdns(application *Application) []string {
-	return nil
+	return p.p08ServiceSpecificFqdns(application)
 }
 
 // serviceLabels reads the labels of a service in file order, as
