@@ -1,0 +1,155 @@
+package deploy
+
+import (
+	"strconv"
+	"strings"
+
+	"app/internal/compose"
+)
+
+// generateLabelsApplication is generateLabelsApplication(): the proxy labels of
+// the container, followed by the Coolify labels of every container.
+func (e *Engine) generateLabelsApplication() []string {
+	ports := e.mainPorts()
+	var onlyPort *int
+	if len(ports) > 0 {
+		if value, err := strconv.Atoi(ports[0]); err == nil {
+			onlyPort = &value
+		}
+	}
+
+	labels := []string{}
+	domains := e01SplitList(e.App.FQDN)
+	if len(domains) > 0 {
+		traefik := compose.TraefikLabels{
+			UUID:                e.App.UUID,
+			Domains:             domains,
+			ForceHTTPS:          e.App.Settings.ForceHTTPS,
+			OnlyPort:            onlyPort,
+			GzipEnabled:         e.App.Settings.Gzip,
+			StripprefixEnabled:  e.App.Settings.Stripprefix,
+			RedirectDirection:   e.App.Redirect,
+			NoindexDomains:      nil,
+			DomainPortOverrides: nil,
+			CertificateResolver: e.Server.Settings.TraefikCertificateResolver,
+			PermanentRedirect:   e.App.Settings.PermanentRedirect,
+		}
+		caddy := compose.CaddyLabels{
+			UUID:                e.App.UUID,
+			Network:             e.Destination.Network,
+			Domains:             domains,
+			ForceHTTPS:          e.App.Settings.ForceHTTPS,
+			OnlyPort:            onlyPort,
+			GzipEnabled:         e.App.Settings.Gzip,
+			StripprefixEnabled:  e.App.Settings.Stripprefix,
+			RedirectDirection:   e.App.Redirect,
+			NoindexDomains:      nil,
+			DomainPortOverrides: nil,
+			IsTrafficAnalytics:  e.Server.Settings.IsTrafficAnalyticsEnabled,
+			SupportsLogAppend:   e.Server.Settings.CaddySupportsLogAppend,
+		}
+
+		if e.Server.Settings.GenerateExactLabels {
+			switch e.Server.Proxy {
+			case "CADDY":
+				labels = append(labels, compose.FQDNLabelsForCaddy(caddy)...)
+			default:
+				labels = append(labels, compose.FQDNLabelsForTraefik(traefik)...)
+			}
+		} else {
+			labels = append(labels, compose.FQDNLabelsForTraefik(traefik)...)
+			labels = append(labels, compose.FQDNLabelsForCaddy(caddy)...)
+		}
+	}
+
+	labels = e.useDestinationNetworkInCaddyLabels(labels)
+	if e.App.Settings.IsContainerLabelEscape {
+		for index, label := range labels {
+			labels[index] = e01EscapeDollarSign(label)
+		}
+	}
+
+	return append(labels, e.defaultLabels()...)
+}
+
+// useDestinationNetworkInCaddyLabels swaps the network of the labels when a
+// destination differs from the primary network of the application. The core
+// model has one destination, so it is the identity.
+func (e *Engine) useDestinationNetworkInCaddyLabels(labels []string) []string {
+	return labels
+}
+
+// defaultLabels is defaultLabels() for an application.
+func (e *Engine) defaultLabels() []string {
+	return []string{
+		"coolify.managed=true",
+		"coolify.version=" + e.Versions.Coolify,
+		"coolify.applicationUuid=" + e.App.UUID,
+		"coolify.type=application",
+		"coolify.name=" + e01Slug(e.App.UUID),
+		"coolify.resourceName=" + e01Slug(e.App.Name),
+		"coolify.projectName=" + e01Slug(e.App.Environment.ProjectName),
+		"coolify.serviceName=" + e01Slug(e.App.Name),
+		"coolify.environmentName=" + e01Slug(e.App.Environment.Name),
+		"coolify.pullRequestId=" + strconv.Itoa(int(e.Deployment.PullRequestID)),
+	}
+}
+
+// mainPorts is main_port(): the ports that the container exposes.
+func (e *Engine) mainPorts() []string {
+	if e.App.Settings.IsStatic {
+		return []string{"80"}
+	}
+
+	return e01SplitList(e.App.PortsExposes)
+}
+
+// portsMappings are the host port mappings.
+func (e *Engine) portsMappings() []string {
+	return e01SplitList(e.App.PortsMappings)
+}
+
+// customNetworkAliases is custom_network_aliases_array.
+func (e *Engine) customNetworkAliases() []string {
+	return e.App.CustomNetworkAliases
+}
+
+// fqdnValue is productionFqdn(): the domains of the application, comma joined.
+func (e *Engine) fqdnValue() string {
+	return strings.Join(e01SplitList(e.App.FQDN), ",")
+}
+
+// hostsFromFqdn is hostsFromFqdn(): the host names of the domains, without
+// scheme, port or path.
+func (e *Engine) hostsFromFqdn() string {
+	hosts := make([]string, 0)
+	for _, domain := range e01SplitList(e.App.FQDN) {
+		hosts = append(hosts, e01HostOf(domain))
+	}
+
+	return strings.Join(hosts, ",")
+}
+
+// e01HostOf reads the host of a domain the way the PHP Url helper does.
+func e01HostOf(domain string) string {
+	value := strings.TrimSpace(domain)
+	if index := strings.Index(value, "://"); index >= 0 {
+		value = value[index+3:]
+	}
+	if index := strings.IndexAny(value, "/?#"); index >= 0 {
+		value = value[:index]
+	}
+	if index := strings.LastIndex(value, "@"); index >= 0 {
+		value = value[index+1:]
+	}
+	if strings.HasPrefix(value, "[") {
+		if end := strings.Index(value, "]"); end >= 0 {
+			return value[1:end]
+		}
+	}
+	if index := strings.LastIndex(value, ":"); index >= 0 && !strings.Contains(value[index+1:], ":") {
+		value = value[:index]
+	}
+
+	return value
+}
