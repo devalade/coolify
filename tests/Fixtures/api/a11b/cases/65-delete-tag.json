@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 65,
+    "name": "delete-tag",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-clone-postgres/tags/a11b-tag-database",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Tag removed."
+        },
+        "body_format": "json"
+    }
+}

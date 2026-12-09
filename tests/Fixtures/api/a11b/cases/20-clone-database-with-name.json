@@ -1,0 +1,24 @@
+{
+    "area": "a11b",
+    "sequence": 20,
+    "name": "clone-database-with-name",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/clone",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"destination_uuid\":\"a11b-destination-two\",\"name\":\"Named Clone\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "bz3vanaknk3fbrkmqn0lxeit",
+            "message": "Database cloned."
+        },
+        "body_format": "json"
+    }
+}

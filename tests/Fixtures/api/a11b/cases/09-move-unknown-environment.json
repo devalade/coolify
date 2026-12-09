@@ -1,0 +1,23 @@
+{
+    "area": "a11b",
+    "sequence": 9,
+    "name": "move-unknown-environment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-mysql/move",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"environment_uuid\":\"a11b-missing-environment\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Target environment not found or not owned by your team."
+        },
+        "body_format": "json"
+    }
+}

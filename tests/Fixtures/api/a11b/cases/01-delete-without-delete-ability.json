@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 1,
+    "name": "delete-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-delete-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11b-read-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

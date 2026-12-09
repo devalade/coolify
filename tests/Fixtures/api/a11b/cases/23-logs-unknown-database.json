@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 23,
+    "name": "logs-unknown-database",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11b-missing/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a11b-root-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

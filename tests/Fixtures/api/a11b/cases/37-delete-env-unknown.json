@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 37,
+    "name": "delete-env-unknown",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-clone-postgres/envs/a11b-missing-env",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment variable not found."
+        },
+        "body_format": "json"
+    }
+}

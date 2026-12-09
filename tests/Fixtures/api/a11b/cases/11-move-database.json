@@ -1,0 +1,26 @@
+{
+    "area": "a11b",
+    "sequence": 11,
+    "name": "move-database",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-mysql/move",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"environment_uuid\":\"a11b-staging\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database moved successfully.",
+            "uuid": "a11b-mysql",
+            "project_uuid": "a11b-project",
+            "environment_uuid": "a11b-staging"
+        },
+        "body_format": "json"
+    }
+}

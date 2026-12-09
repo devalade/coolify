@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 6,
+    "name": "get-deleted-database",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11b-delete-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11b-read-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

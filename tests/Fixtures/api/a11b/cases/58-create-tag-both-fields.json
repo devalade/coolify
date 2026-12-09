@@ -1,0 +1,28 @@
+{
+    "area": "a11b",
+    "sequence": 58,
+    "name": "create-tag-both-fields",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"tag_name\":\"analytics\",\"tag_names\":[\"analytics\"]}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "tag_name": [
+                    "Provide either tag_name or tag_names, not both."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

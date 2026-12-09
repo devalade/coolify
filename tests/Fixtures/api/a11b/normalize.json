@@ -1,0 +1,8 @@
+{
+    "keys": ["sentinel_token", "id"],
+    "patterns": [
+        { "pattern": "(-clone-)[a-z0-9]{24}", "replacement": "$1<public-id>" },
+        { "pattern": "(@)[a-z0-9]{24}(:)", "replacement": "$1<public-id>$2" },
+        { "pattern": "^[a-z0-9]{24}$", "replacement": "<public-id>" }
+    ]
+}

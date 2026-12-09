@@ -35,7 +35,11 @@ func A10Index(r *web.Request) *web.Response {
 			if err != nil {
 				return web.Fail(err)
 			}
-			array["backup_configs"] = []any{}
+			backups, err := a11bBackupConfigs(r.Context(), teamID, a11bFromRow(row), a10Secrets(r, row))
+			if err != nil {
+				return web.Fail(err)
+			}
+			array["backup_configs"] = backups
 			databases = append(databases, array)
 		}
 	}

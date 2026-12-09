@@ -1,0 +1,23 @@
+{
+    "area": "a11b",
+    "sequence": 42,
+    "name": "create-storage-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/storages",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 1|a11b-read-secret-00000000000000000000000"
+        },
+        "body": "{\"type\":\"persistent\",\"name\":\"data\",\"mount_path\":\"/data\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

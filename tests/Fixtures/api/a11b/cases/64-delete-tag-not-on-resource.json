@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 64,
+    "name": "delete-tag-not-on-resource",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-clone-postgres/tags/a11b-tag-unlinked",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Tag not found on resource."
+        },
+        "body_format": "json"
+    }
+}

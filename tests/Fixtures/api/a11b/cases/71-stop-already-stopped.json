@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 71,
+    "name": "stop-already-stopped",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-stopped-postgres/stop",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11b-deploy-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Database is already stopped."
+        },
+        "body_format": "json"
+    }
+}

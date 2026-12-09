@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 22,
+    "name": "logs-with-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a11b-postgres/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a11b-read-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read:sensitive"
+        },
+        "body_format": "json"
+    }
+}

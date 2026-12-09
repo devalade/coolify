@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 72,
+    "name": "stop-running-database",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-redis/stop",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a11b-deploy-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Database stopping request queued."
+        },
+        "body_format": "json"
+    }
+}

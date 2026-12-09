@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 67,
+    "name": "start-without-deploy-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-stopped-postgres/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

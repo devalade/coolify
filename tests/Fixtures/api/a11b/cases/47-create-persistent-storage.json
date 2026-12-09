@@ -1,0 +1,30 @@
+{
+    "area": "a11b",
+    "sequence": 47,
+    "name": "create-persistent-storage",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/storages",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"type\":\"persistent\",\"name\":\"data\",\"mount_path\":\"/var/lib/postgresql/data2\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "name": "a11b-clone-postgres-data",
+            "mount_path": "/var/lib/postgresql/data2",
+            "resource_id": 14,
+            "resource_type": "App\\Models\\StandalonePostgresql",
+            "uuid": "wl9y1qdhkzef3abh8up8xpsk",
+            "updated_at": "2026-12-09T19:08:39.000000Z",
+            "created_at": "2026-12-09T19:08:39.000000Z",
+            "id": 25
+        },
+        "body_format": "json"
+    }
+}

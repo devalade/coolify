@@ -1,0 +1,22 @@
+{
+    "area": "a11b",
+    "sequence": 3,
+    "name": "delete-database-of-another-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/databases/a11b-postgres-b",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a11b-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

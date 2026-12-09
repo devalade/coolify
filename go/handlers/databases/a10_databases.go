@@ -732,6 +732,9 @@ func a10DatabaseByUUID(ctx context.Context, uuid string, teamID int64) (a10Row, 
 
 // a10Owned reports whether the agent chain of a database leads to teamID.
 func a10Owned(ctx context.Context, row a10Row, teamID int64) (a10Row, bool, error) {
+	if a11bTrashed(row.Model) {
+		return a10Row{}, false, nil
+	}
 	if row.EnvironmentID == nil {
 		return a10Row{}, false, nil
 	}

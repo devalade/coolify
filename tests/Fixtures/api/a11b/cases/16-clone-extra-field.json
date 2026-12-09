@@ -1,0 +1,28 @@
+{
+    "area": "a11b",
+    "sequence": 16,
+    "name": "clone-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a11b-clone-postgres/clone",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a11b-write-secret-0000000000000000000000"
+        },
+        "body": "{\"destination_uuid\":\"a11b-destination\",\"clone_volumes\":\"yes\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "clone_volumes": [
+                    "The clone volumes field must be true or false."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
