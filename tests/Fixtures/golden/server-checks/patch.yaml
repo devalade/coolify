@@ -1,0 +1,43 @@
+# The scheduled package update check on an apt server: refresh the lists, read
+# the upgradable packages, the held and phased ones, the reboot state and the
+# installed kernels.
+operation: server.patch-check
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000012, name: golden-server, ip: 10.0.0.12, user: root, proxy: NONE }
+server_replies:
+  - { match: 'ls /', stdout: '' }
+  - { match: 'cat /etc/os-release', stdout: "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\nID_LIKE=debian" }
+  - { match: 'apt-get update -qq', stdout: '' }
+  - { match: 'apt list --upgradable', stdout: "Listing...\nlibsystemd0/noble-security 255.4-1ubuntu8.18 amd64 [upgradable from: 255.4-1ubuntu8.17]\ncurl/noble-updates 8.5.0-2ubuntu10.6 amd64 [upgradable from: 8.5.0-2ubuntu10.1]" }
+  - { match: 'apt-mark showhold', stdout: '' }
+  - { match: 'APT::Get::Always-Include-Phased-Updates=true', stdout: "Calculating upgrade...\n2 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.\nInst libsystemd0 [255.4-1ubuntu8.17] (255.4-1ubuntu8.18 Ubuntu:24.04/noble-security [amd64])\nInst curl [8.5.0-2ubuntu10.1] (8.5.0-2ubuntu10.6 Ubuntu:24.04/noble-updates [amd64])" }
+  - { match: 'apt-get -s upgrade', stdout: "Calculating upgrade...\n2 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.\nInst libsystemd0 [255.4-1ubuntu8.17] (255.4-1ubuntu8.18 Ubuntu:24.04/noble-security [amd64])\nInst curl [8.5.0-2ubuntu10.1] (8.5.0-2ubuntu10.6 Ubuntu:24.04/noble-updates [amd64])" }
+  - { match: 'REBOOT=', stdout: "REBOOT=no" }
+  - { match: 'uname -r', stdout: "RUNNING|6.8.0-130-generic\nKERNEL|linux-image-6.8.0-130-generic|6.8.0-130.140\nKERNEL|linux-image-6.8.0-139-generic|6.8.0-139.149\nBOOT|newest" }
+variants:
+  dnf:
+    server_replies:
+      - { match: 'ls /', stdout: '' }
+      - { match: 'cat /etc/os-release', stdout: "NAME=\"Rocky Linux\"\nID=\"rocky\"\nVERSION_ID=\"9.5\"" }
+      - { match: 'dnf repoquery', stdout: "openssl x86_64 1:3.5.8-2.el9_8 baseos\n" }
+      - { match: 'rpm -qa', stdout: "openssl x86_64 3.0.1-41.el9_0\n" }
+      - { match: 'dnf updateinfo', stdout: "RLSA-2026:42736 Important/Sec. openssl-1:3.5.8-2.el9_8.x86_64\n" }
+      - { match: 'REBOOT=', stdout: "REBOOT=yes" }
+      - { match: 'uname -r', stdout: "RUNNING|5.14.0-427.13.1.el9_4.x86_64\nKERNEL|kernel-core|5.14.0-427.13.1.el9_4|x86_64\nBOOT|5.14.0-427.13.1.el9_4.x86_64" }
+  alpine:
+    server_replies:
+      - { match: 'ls /', stdout: '' }
+      - { match: 'cat /etc/os-release', stdout: "NAME=\"Alpine Linux\"\nID=alpine\nVERSION_ID=3.20.3" }
+      - { match: 'apk update', stdout: '' }
+      - { match: 'apk list --upgradable', stdout: "zlib-1.3.2-r0 x86_64 {zlib} (Zlib) [upgradable from: zlib-1.3.1-r1]\n" }
+      - { match: 'apk upgrade -s', stdout: "(1/1) Upgrading zlib (1.3.1-r1 -> 1.3.2-r0)\nOK: 8 MiB in 14 packages" }
+      - { match: 'REBOOT=', stdout: "REBOOT=unknown" }
+      - { match: 'uname -r', stdout: "RUNNING|6.6.44-0-lts" }
+  unsupported:
+    server_replies:
+      - { match: 'ls /', stdout: '' }
+      - { match: 'cat /etc/os-release', stdout: "NAME=\"Windows\"\nID=windows" }
+  not-functional:
+    server:
+      settings: { is_reachable: false, is_usable: false }

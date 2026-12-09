@@ -1,0 +1,11 @@
+operation: server.connection-check
+calls:
+  - via: batch
+    host: golden-server
+    script: 'cat /data/coolify/transfer/owner.json 2>/dev/null || true; ls -la / > /dev/null'
+  - via: batch
+    host: golden-server
+    script: 'cat /data/coolify/transfer/owner.json 2>/dev/null || true; ls -la / > /dev/null'
+files: []
+http: []
+error: null

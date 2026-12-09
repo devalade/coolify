@@ -7,6 +7,10 @@ use App\Actions\Server\ValidateServer;
 use App\Enums\ApplicationDeploymentStatus;
 use App\Helpers\SslHelper;
 use App\Jobs\ApplicationDeploymentJob;
+use App\Jobs\ServerCheckJob;
+use App\Jobs\ServerConnectionCheckJob;
+use App\Jobs\ServerPatchCheckJob;
+use App\Jobs\ServerStorageCheckJob;
 use App\Jobs\ValidateAndInstallServerJob;
 use App\Models\Application;
 use App\Models\ApplicationDeploymentQueue;
@@ -33,6 +37,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\Request;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Process;
@@ -259,6 +264,10 @@ final class GoldenHarness
             'application.deploy' => fn () => $this->deployApplication($resource),
             'server.validate' => fn () => $this->validateServer(),
             'server.install' => fn () => $this->validateAndInstallServer(),
+            'server.connection-check' => fn () => $this->e16ServerConnectionCheck(),
+            'server.storage-check' => fn () => $this->e16ServerStorageCheck(),
+            'server.patch-check' => fn () => $this->e16ServerPatchCheck(),
+            'server.check' => fn () => $this->e16ServerCheck(),
             default => throw new \InvalidArgumentException("Unknown golden operation {$key}"),
         };
     }
@@ -294,6 +303,64 @@ final class GoldenHarness
         (new ValidateAndInstallServerJob($this->server, $attempts))->handle();
 
         return $this->serverUserMessage($this->server->fresh()->validation_logs);
+    }
+
+    /**
+     * The scheduled SSH check of a server. The check dispatches events and
+     * notifications; the queue and the notifier are faked, and the retry wait
+     * of the two SSH attempts is skipped.
+     */
+    private function e16ServerConnectionCheck(): ?string
+    {
+        Queue::fake();
+        Event::fake();
+        Notification::fake();
+        Sleep::fake();
+        (new ServerConnectionCheckJob($this->server->fresh()))->handle();
+
+        return null;
+    }
+
+    /**
+     * The scheduled disk usage check of a server.
+     */
+    private function e16ServerStorageCheck(): ?string
+    {
+        Queue::fake();
+        Event::fake();
+        Notification::fake();
+        Sleep::fake();
+        (new ServerStorageCheckJob($this->server->fresh()))->handle();
+
+        return null;
+    }
+
+    /**
+     * The scheduled package update check of a server.
+     */
+    private function e16ServerPatchCheck(): ?string
+    {
+        Queue::fake();
+        Event::fake();
+        Notification::fake();
+        Sleep::fake();
+        (new ServerPatchCheckJob($this->server->fresh()))->handle();
+
+        return null;
+    }
+
+    /**
+     * The scheduled container and proxy check of a server.
+     */
+    private function e16ServerCheck(): ?string
+    {
+        Queue::fake();
+        Event::fake();
+        Notification::fake();
+        Sleep::fake();
+        (new ServerCheckJob($this->server->fresh()))->handle();
+
+        return null;
     }
 
     /**

@@ -1,0 +1,22 @@
+# The scheduled container check: one Docker inspect snapshot. The proxy is NONE
+# and the log drain off, so the check only reads the containers and the
+# Sentinel decision stays inside Coolify.
+operation: server.check
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000013, name: golden-server, ip: 10.0.0.13, user: root, proxy: NONE }
+server_replies:
+  - { match: 'docker container inspect', stdout: '' }
+variants:
+  with-containers:
+    server_replies:
+      - { match: 'docker container inspect', stdout: "{\"Id\":\"c0ffee\",\"Name\":\"/coolify-proxy\",\"RestartCount\":0,\"State\":{\"Status\":\"running\",\"Health\":{\"Status\":\"healthy\"}},\"Config\":{\"Labels\":{\"coolify.managed\":\"true\"}}}" }
+  swarm:
+    server:
+      settings: { is_swarm_manager: true }
+    server_replies:
+      - { match: 'docker service inspect', stdout: '' }
+      - { match: 'docker service ls', stdout: '' }
+  not-functional:
+    server:
+      settings: { is_reachable: false, is_usable: false }

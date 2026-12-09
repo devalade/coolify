@@ -1,0 +1,11 @@
+operation: server.patch-check
+calls:
+  - via: batch
+    host: golden-server
+    script: 'ls /'
+  - via: batch
+    host: golden-server
+    script: 'cat /etc/os-release'
+files: []
+http: []
+error: null

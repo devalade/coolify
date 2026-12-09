@@ -1,0 +1,25 @@
+# The scheduled SSH connection check: probe, then the Docker version commands.
+# The proxy is NONE, so proxy checks stay out of this area.
+operation: server.connection-check
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000010, name: golden-server, ip: 10.0.0.10, user: root, proxy: NONE }
+server_replies:
+  - { match: 'cat /data/coolify/transfer/owner.json', stdout: '' }
+  - { match: 'docker version --format json', stdout: '{"Client":{"Version":"27.3.1"},"Server":{"Version":"27.3.1"}}' }
+  - { match: 'docker compose version --short', stdout: 2.30.3 }
+variants:
+  unreachable:
+    server_replies:
+      - { match: 'ls -la /', stderr: 'ssh: connect to host 10.0.0.10 port 22: Connection refused', exit_code: 255 }
+  docker-missing:
+    server_replies:
+      - { match: 'cat /data/coolify/transfer/owner.json', stdout: '' }
+      - { match: 'docker version', stderr: 'bash: docker: command not found', exit_code: 127 }
+  docker-unreadable:
+    server_replies:
+      - { match: 'cat /data/coolify/transfer/owner.json', stdout: '' }
+      - { match: 'docker version --format json', stdout: "Welcome to Ubuntu 24.04\nnot json" }
+      - { match: 'docker compose version --short', stdout: 2.30.3 }
+  non-root:
+    server: { user: ubuntu }
