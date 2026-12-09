@@ -1,0 +1,28 @@
+operation: resource.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      sudo docker ps -a --filter 'label=coolify.applicationUuid=goldenapp0000000000001' --format '{{json .}}'
+      sudo docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=goldenapp0000000000001' --format '{{json .}}'
+      sudo docker ps -a --filter 'label=coolify.applicationId' --filter 'name=goldenapp0000000000001' --format '{{json .}}'
+  - via: batch
+    host: golden-server
+    script: |-
+      sudo docker stop --time=30 'goldenapp0000000000001-20260101'
+      sudo docker rm -f 'goldenapp0000000000001-20260101'
+  - via: batch
+    host: golden-server
+    script: "sudo rm -rf '/data/coolify/applications/goldenapp0000000000001'"
+  - via: batch
+    host: golden-server
+    script: "sudo docker volume rm -f 'app-data-goldenapp0000000000001'"
+  - via: batch
+    host: golden-server
+    script: 'sudo docker network disconnect goldenapp0000000000001 coolify-proxy'
+  - via: batch
+    host: golden-server
+    script: 'sudo docker network rm goldenapp0000000000001'
+files: []
+http: []
+error: null

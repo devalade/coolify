@@ -1,0 +1,13 @@
+# RemoveContainerJob removes one container after a stop or a rolling update
+# left it behind. The removal tolerates a container that is already gone and is
+# bounded by the host timeout tool.
+operation: container.remove
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+container: goldenapp0000000000001-20250101
+variants:
+  non-root:
+    server: { user: ubuntu }
+  quoted-name:
+    container: 'golden app:1'

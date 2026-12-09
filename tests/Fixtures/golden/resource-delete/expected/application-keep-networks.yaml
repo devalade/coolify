@@ -1,0 +1,22 @@
+operation: resource.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker ps -a --filter 'label=coolify.applicationUuid=goldenapp0000000000001' --format '{{json .}}'
+      docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=goldenapp0000000000001' --format '{{json .}}'
+      docker ps -a --filter 'label=coolify.applicationId' --filter 'name=goldenapp0000000000001' --format '{{json .}}'
+  - via: batch
+    host: golden-server
+    script: |-
+      docker stop --time=30 'goldenapp0000000000001-20260101'
+      docker rm -f 'goldenapp0000000000001-20260101'
+  - via: batch
+    host: golden-server
+    script: "rm -rf '/data/coolify/applications/goldenapp0000000000001'"
+  - via: batch
+    host: golden-server
+    script: "docker volume rm -f 'app-data-goldenapp0000000000001'"
+files: []
+http: []
+error: null

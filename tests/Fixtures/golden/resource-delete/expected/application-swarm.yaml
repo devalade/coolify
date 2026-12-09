@@ -1,0 +1,20 @@
+operation: resource.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: "docker stack rm 'goldenapp0000000000001'"
+  - via: batch
+    host: golden-server
+    script: "rm -rf '/data/coolify/applications/goldenapp0000000000001'"
+  - via: batch
+    host: golden-server
+    script: "docker volume rm -f 'app-data-goldenapp0000000000001'"
+  - via: batch
+    host: golden-server
+    script: 'docker network disconnect goldenapp0000000000001 coolify-proxy'
+  - via: batch
+    host: golden-server
+    script: 'docker network rm goldenapp0000000000001'
+files: []
+http: []
+error: null

@@ -1,0 +1,40 @@
+# Delete a service stack through DeleteResourceJob: stop the containers, remove
+# the containers, volumes, networks and configuration directory, then the rows.
+operation: resource.delete
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+destination: { network: coolify }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+resource: { kind: service }
+service:
+  uuid: goldenservice0000000001
+  name: golden-service
+  connect_to_docker_network: false
+  docker_compose_raw: |
+    services:
+      web:
+        image: nginx:1.27-alpine
+        ports:
+          - '8080:80'
+      db:
+        image: postgres:18-alpine
+        environment:
+          POSTGRES_PASSWORD: fixture-db-password
+  applications:
+    - { uuid: goldenserviceapp0000000001, name: web }
+  databases:
+    - { uuid: goldenservicedb00000000001, name: db }
+persistent_storages:
+  - { uuid: goldenservicestorage000001, name: goldenservice0000000001_db-data, mount_path: /var/lib/postgresql/data, owner: db }
+options:
+  delete_volumes: true
+  delete_connected_networks: true
+  delete_configurations: true
+  delete_backups: false
+  delete_from_coolify_only: false
+variants:
+  non-root:
+    server: { user: ubuntu }
+  keep-volumes:
+    options: { delete_volumes: false }

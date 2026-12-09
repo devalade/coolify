@@ -1,0 +1,16 @@
+operation: resource.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker stop --time=30 goldenmysql0000000000001
+      docker rm -f goldenmysql0000000000001
+  - via: batch
+    host: golden-server
+    script: 'rm -rf /data/coolify/databases/goldenmysql0000000000001'
+  - via: batch
+    host: golden-server
+    script: "docker volume rm -f 'mysql-data-goldenmysql0000000000001'"
+files: []
+http: []
+error: null

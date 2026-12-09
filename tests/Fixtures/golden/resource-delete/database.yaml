@@ -1,0 +1,39 @@
+# Delete a standalone database (the Delete button, or
+# DELETE /api/v1/databases/{uuid}): stop and remove the container, then remove
+# the configuration directory and every volume.
+operation: resource.delete
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+destination: { network: coolify }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+resource: { kind: database }
+database:
+  type: mysql
+  uuid: goldenmysql0000000000001
+  name: golden-mysql
+  image: 'mysql:8.4'
+  status: 'running:healthy'
+  mysql_user: mysql
+  mysql_password: fixture-mysql-password
+  mysql_root_password: fixture-mysql-root-password
+  mysql_database: mysql
+  limits_memory: 512m
+  ports_mappings: '3307:3306'
+# The database model creates this volume on the server; the fixture names it so
+# the Go target removes it without a database.
+persistent_storages:
+  - { name: 'mysql-data-goldenmysql0000000000001', mount_path: /var/lib/mysql }
+options:
+  delete_volumes: true
+  delete_connected_networks: true
+  delete_configurations: true
+  delete_backups: false
+  delete_from_coolify_only: false
+variants:
+  non-root:
+    server: { user: ubuntu }
+  keep-volumes:
+    options: { delete_volumes: false }
+  public:
+    database: { is_public: true, public_port: 13306 }

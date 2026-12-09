@@ -1,0 +1,34 @@
+# Delete a pull request preview: cancel its deployments, stop the containers of
+# that pull request, remove the preview folder and the row.
+operation: resource.delete
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+destination: { network: coolify }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+resource: { kind: preview }
+application:
+  uuid: goldenapp0000000000001
+  name: golden-app
+  build_pack: dockerfile
+  status: 'running:healthy'
+preview:
+  uuid: goldenpreview00000000001
+  pull_request_id: 12
+  pull_request_html_url: 'https://example.com/golden/app/pull/12'
+  status: 'running:healthy'
+options:
+  delete_volumes: true
+  delete_connected_networks: true
+  delete_configurations: true
+  delete_backups: false
+  delete_from_coolify_only: false
+server_replies:
+  - match: 'docker ps -a --filter'
+    stdout: |
+      {"ID":"c0ffee000012","Names":"goldenapp0000000000001-pr-12","Labels":"coolify.applicationUuid=goldenapp0000000000001,coolify.pullRequestId=12","State":"running"}
+variants:
+  non-root:
+    server: { user: ubuntu }
+  swarm:
+    server: { settings: { is_swarm_manager: true } }
