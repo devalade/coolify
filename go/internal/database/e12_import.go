@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"app/internal/backup"
 	"app/internal/docker"
@@ -78,10 +79,6 @@ func NewImportError(message string, status int) ImportError {
 	return ImportError{Message: message, Status: status}
 }
 
-// ErrImportS3NotPorted reports the one import source that waits for the S3
-// storage layer (E-18).
-var ErrImportS3NotPorted = errors.New("S3 database imports are not ported yet; use a backup on the server or an upload")
-
 // ImportSource is where the backup comes from, as the form and the API fill it.
 type ImportSource struct {
 	// Type is "server", "upload" or "s3".
@@ -123,6 +120,9 @@ type ImportResource struct {
 	ServerID int64
 	Server   Server
 	Network  string
+	// ServiceUUID is the uuid of the service stack of a service database. It
+	// names the backup folder of the database.
+	ServiceUUID string
 	// Container is the container name: the uuid of a standalone database or
 	// "<name>-<service uuid>" of a service database.
 	Container string
@@ -135,11 +135,30 @@ type ImportOptions struct {
 	// OperationID names the temporary paths. The caller generates it.
 	OperationID string
 	// HelperImage is the Coolify helper with its version, for compressed
-	// backups. Empty keeps the plain `docker cp` path only.
+	// backups and for an S3 storage. Empty keeps the plain `docker cp` path only.
 	HelperImage string
+	// RcloneImage is the rclone image with its version, for an SFTP, FTPS or
+	// WebDAV storage.
+	RcloneImage string
 	// UploadPath is the staged local file of a completed upload. The caller
 	// removes the staged upload after the import.
 	UploadPath string
+
+	// TeamID is the team of the database. An import without write access on the
+	// whole team may read only the backups of the database.
+	TeamID int64
+	// AllowAnySourcePath reports that the caller allowed any path, from the
+	// useTeamCredentials gate.
+	AllowAnySourcePath bool
+	// Network is the Docker network of the database. Empty means "coolify".
+	Network string
+	// Now is the clock of the presigned URL of a curl transfer.
+	Now time.Time
+	// S3Storage is the storage that serves an s3 source. Nil means that no
+	// usable storage of the team has the uuid of the source.
+	S3Storage *E12bS3Storage
+	// S3Objects reads the object of an s3 source. Nil uses S3Storage over HTTP.
+	S3Objects E12bS3Objects
 }
 
 // ImportCleanup is the data that the finish event needs to remove the helper
@@ -182,9 +201,6 @@ func ImportDatabase(ctx context.Context, transport ImportTransport, resource Imp
 	}
 	if !strings.HasPrefix(resource.Status, "running") {
 		return ImportResult{}, NewImportError("The database must be running before an import can start.", 422)
-	}
-	if source.Type == "s3" {
-		return ImportResult{}, ErrImportS3NotPorted
 	}
 	if !resource.Server.IsFunctional {
 		return ImportResult{}, NewImportError("The database server is not reachable.", 400)
@@ -259,6 +275,12 @@ func ImportDatabase(ctx context.Context, transport ImportTransport, resource Imp
 		commands, err = e12CopyIntoContainer(ctx, transport, source.Path, magic, resource, operationID, containerPath, options, &cleanup)
 		if err != nil {
 			return ImportResult{}, err
+		}
+	case "s3":
+		var storageErr error
+		commands, storageErr = e12bStorageCommands(ctx, transport, resource, source, options, &cleanup)
+		if storageErr != nil {
+			return ImportResult{}, storageErr
 		}
 	}
 

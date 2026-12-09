@@ -1,0 +1,62 @@
+operation: database.import
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker rm -f 's3-restore-11111111-1111-4111-8111-111111111111' 2>/dev/null || true
+      docker run -d --network 'coolify' --name 's3-restore-11111111-1111-4111-8111-111111111111' -e 'MC_REGION=eu-west-1' 'docker.io/coollabsio/coolify-helper:1.0.0-golden' sleep 86400
+  - via: stdin
+    host: golden-server
+    command: "docker exec -i 's3-restore-11111111-1111-4111-8111-111111111111' mc alias set --api S3v4 s3temp 'https://93.184.216.34' >/dev/null"
+    input: |
+      fixture-s3-key
+      fixture-s3-secret
+  - via: batch
+    host: golden-server
+    script: |-
+      docker exec 's3-restore-11111111-1111-4111-8111-111111111111' mc cp 's3temp/golden-bucket/data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql' /tmp/restore
+      docker exec 's3-restore-11111111-1111-4111-8111-111111111111' sh -c 'f='\''/tmp/restore'\''
+      out='\''/tmp/restore.prepared'\''
+      case "$(head -c 6 "$f" | od -An -tx1 | tr -d '\'' \n'\'')" in
+        425a68*) bunzip2 -c "$f" > "$out" || { echo '\''The bz2 backup cannot be decompressed.'\'' >&2; exit 1; } ;;
+        fd377a585a00) unxz -c "$f" > "$out" || { echo '\''The xz backup cannot be decompressed.'\'' >&2; exit 1; } ;;
+        504b0304*)
+          d=$(mktemp -d) && unzip -q "$f" -d "$d" || { echo '\''The zip backup cannot be extracted.'\'' >&2; exit 1; }
+          [ "$(find "$d" -type f | wc -l | tr -d '\'' '\'')" = 1 ] || { echo '\''A zip backup must contain exactly one file.'\'' >&2; exit 1; }
+          mv "$(find "$d" -type f)" "$out" ;;
+        *) mv "$f" "$out" ;;
+      esac'
+      docker exec 's3-restore-11111111-1111-4111-8111-111111111111' cat /tmp/restore.prepared | docker exec -i 'goldenpostgres0000000001' sh -c 'cat > '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' && [ -s '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' ] || { echo '\''The backup is empty or could not be read.'\'' >&2; exit 1; }'
+      docker rm -f 's3-restore-11111111-1111-4111-8111-111111111111' 2>/dev/null || true
+      docker exec goldenpostgres0000000001 sh -c 'command -v awk >/dev/null 2>&1 || { echo '\''Blocked PostgreSQL restore: awk is required to scan the backup.'\''; exit 1; }
+      header=$({ gunzip -cf '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' 2>/dev/null || cat '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\''; } | head -c 5)
+      tar_magic=$({ gunzip -cf '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' 2>/dev/null || cat '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\''; } | head -c 262 | tail -c 5)
+      if [ "$header" = '\''PGDMP'\'' ] || [ "$tar_magic" = '\''ustar'\'' ]; then
+        inspect=$(mktemp)
+        trap '\''rm -f "$inspect"'\'' EXIT
+        if ! { gunzip -cf '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' 2>/dev/null || cat '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\''; } > "$inspect"; then
+          echo '\''Blocked PostgreSQL restore: unable to inspect custom archive.'\''; exit 1
+        fi
+        if ! pg_restore -l "$inspect" >/dev/null 2>&1; then
+          echo '\''Blocked PostgreSQL restore: unable to inspect custom archive.'\''; exit 1
+        fi
+        if { pg_restore -f - "$inspect" 2>/dev/null | LC_ALL=C awk '\''data { if ($0 == "\\.") data = 0; next } { print } /^COPY .* FROM stdin;$/ { data = 1 }'\'' || echo '\''\! from program'\''; } | LC_ALL=C grep -Eiq '\''(^|[^\\])(\\\\)*\\(!|(o|out|gx?|w|write)[[:space:]][^\\]*\||copy[[:space:]].*program|(setenv|e|edit|ef|ev|i|ir|include|include_relative)([[:space:]]|$)|([^nbv[:space:]\\]|[nbv][^[:space:]\\])[^[:space:]\\]*[[:space:]][^\\]*`)'\'' || { pg_restore -f - "$inspect" 2>/dev/null | LC_ALL=C awk '\''data { if ($0 == "\\.") data = 0; next } { print } /^COPY .* FROM stdin;$/ { data = 1 }'\'' || echo '\''\! from program'\''; } | tr -d '\''~'\'' | tr '\''\n\r'\'' '\''~~'\'' | LC_ALL=C grep -Eiq '\''(from|to)([[:space:]]|~|/\*.*\*/|--[^~]*~)+program|lo_(import|export)([[:space:]]|~|/\*.*\*/|--[^~]*~)*\(|alter([[:space:]]|~|/\*.*\*/|--[^~]*~)+system([[:space:]]|~|/\*.*\*/|--[^~]*~)+(set|reset)'\''; then
+          echo '\''Blocked PostgreSQL restore: the backup contains a COPY ... PROGRAM, psql shell command, lo_import/lo_export, or ALTER SYSTEM pattern. If you trust this dump, restore it from the database container terminal.'\''; exit 1
+        fi
+      elif { { gunzip -cf '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' 2>/dev/null || cat '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\''; } | LC_ALL=C awk '\''data { if ($0 == "\\.") data = 0; next } { print } /^COPY .* FROM stdin;$/ { data = 1 }'\'' || echo '\''\! from program'\''; } | LC_ALL=C grep -Eiq '\''(^|[^\\])(\\\\)*\\(!|(o|out|gx?|w|write)[[:space:]][^\\]*\||copy[[:space:]].*program|(setenv|e|edit|ef|ev|i|ir|include|include_relative)([[:space:]]|$)|([^nbv[:space:]\\]|[nbv][^[:space:]\\])[^[:space:]\\]*[[:space:]][^\\]*`)'\'' || { { gunzip -cf '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\'' 2>/dev/null || cat '\''/tmp/restore_11111111-1111-4111-8111-111111111111'\''; } | LC_ALL=C awk '\''data { if ($0 == "\\.") data = 0; next } { print } /^COPY .* FROM stdin;$/ { data = 1 }'\'' || echo '\''\! from program'\''; } | tr -d '\''~'\'' | tr '\''\n\r'\'' '\''~~'\'' | LC_ALL=C grep -Eiq '\''(from|to)([[:space:]]|~|/\*.*\*/|--[^~]*~)+program|lo_(import|export)([[:space:]]|~|/\*.*\*/|--[^~]*~)*\(|alter([[:space:]]|~|/\*.*\*/|--[^~]*~)+system([[:space:]]|~|/\*.*\*/|--[^~]*~)+(set|reset)'\''; then
+        echo '\''Blocked PostgreSQL restore: the backup contains a COPY ... PROGRAM, psql shell command, lo_import/lo_export, or ALTER SYSTEM pattern. If you trust this dump, restore it from the database container terminal.'\''; exit 1
+      fi'
+      echo 'YmFja3VwPScvdG1wL3Jlc3RvcmVfMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExJwpmYWlsKCkgeyBlY2hvICIkMSIgPiYyOyBleGl0IDE7IH0KaXNfZ3ppcCgpIHsgWyAiJChoZWFkIC1jIDIgIiRiYWNrdXAiIHwgb2QgLUFuIC10eDEgfCB0ciAtZCAnIFxuJykiID0gMWY4YiBdOyB9CnN0cmVhbSgpIHsgaWYgaXNfZ3ppcDsgdGhlbiBndW56aXAgLWMgIiRiYWNrdXAiOyBlbHNlIGNhdCAiJGJhY2t1cCI7IGZpOyB9CmhlYWRlcigpIHsgc3RyZWFtIHwgaGVhZCAtYyAiJDEiIHwgb2QgLUFuIC10eDEgfCB0ciAtZCAnIFxuJzsgfQppc190YXIoKSB7IFsgIiQoc3RyZWFtIHwgaGVhZCAtYyAyNjIgfCB0YWlsIC1jIDUpIiA9IHVzdGFyIF07IH0KaXNfdGV4dCgpIHsgWyAiJChzdHJlYW0gfCBoZWFkIC1jIDY1NTM2IHwgdHIgLWQgJ1wwMDAnIHwgd2MgLWMgfCB0ciAtZCAnICcpIiA9ICIkKHN0cmVhbSB8IGhlYWQgLWMgNjU1MzYgfCB3YyAtYyB8IHRyIC1kICcgJykiIF07IH0KZXh0cmFjdF90YXIoKSB7IHdvcms9JChta3RlbXAgLWQpICYmIHRyYXAgJ3JtIC1yZiAiJHdvcmsiJyBFWElUICYmIHN0cmVhbSB8IHRhciAteGYgLSAtQyAiJHdvcmsiIHx8IGZhaWwgJ1RoZSB0YXIgYmFja3VwIGNhbm5vdCBiZSBleHRyYWN0ZWQuJzsgfQp1c2Vfc2luZ2xlX3Rhcl9tZW1iZXIoKSB7IFsgIiQoZmluZCAiJHdvcmsiIC10eXBlIGYgfCB3YyAtbCB8IHRyIC1kICcgJykiID0gMSBdICYmIGJhY2t1cD0kKGZpbmQgIiR3b3JrIiAtdHlwZSBmKTsgfQppZiBpc19nemlwOyB0aGVuCiAgZ3VuemlwIC10ICIkYmFja3VwIiB8fCBmYWlsICdUaGUgZ3ppcCBiYWNrdXAgaXMgY29ycnVwdCBvciBpbmNvbXBsZXRlLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKZmkKcGdfdXNlcj0ke1BPU1RHUkVTX1VTRVI6LSR7UEdVU0VSOi0ke1BPU1RHUkVTUUxfVVNFUk5BTUU6LXBvc3RncmVzfX19CmNoZWNrX2Nvbm5lY3Rpb24oKSB7CiAgcHNxbCAtVSAiJHBnX3VzZXIiIC1kIHRlbXBsYXRlMSAtQXRjICdTRUxFQ1QgMScgPi9kZXYvbnVsbCAyPiYxIHx8IGZhaWwgIkNhbm5vdCBjb25uZWN0IHRvIFBvc3RncmVTUUwgYXMgdXNlciBcIiRwZ191c2VyXCIuIFNldCBQT1NUR1JFU19VU0VSIG9uIHRoZSBkYXRhYmFzZSBjb250YWluZXIgdG8gaXRzIHN1cGVydXNlci4gTm90aGluZyB3YXMgY2hhbmdlZC4iCn0KY2hlY2tfc3VwZXJ1c2VyKCkgewogIFsgIiQocHNxbCAtVSAiJHBnX3VzZXIiIC1kIHRlbXBsYXRlMSAtQXRjICdTRUxFQ1Qgcm9sc3VwZXIgRlJPTSBwZ19yb2xlcyBXSEVSRSByb2xuYW1lID0gY3VycmVudF91c2VyJyAyPi9kZXYvbnVsbCkiID0gdCBdIHx8IGZhaWwgIlJlc3RvcmluZyBhbGwgZGF0YWJhc2VzIG5lZWRzIGEgUG9zdGdyZVNRTCBzdXBlcnVzZXIsIGFuZCBcIiRwZ191c2VyXCIgaXMgbm90IG9uZSBvciBjYW5ub3QgY29ubmVjdC4gU2V0IFBPU1RHUkVTX1VTRVIgb24gdGhlIGRhdGFiYXNlIGNvbnRhaW5lciB0byBpdHMgc3VwZXJ1c2VyLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLiIKfQpkYj0ke1BPU1RHUkVTX0RCOi0kcGdfdXNlcn0KaWYgWyAiJChzdHJlYW0gfCBoZWFkIC1jIDUpIiA9IFBHRE1QIF0gfHwgaXNfdGFyOyB0aGVuCiAga2luZD1hcmNoaXZlCiAgc3RyZWFtIHwgcGdfcmVzdG9yZSAtbCA+L2Rldi9udWxsIDI+JjEgfHwgZmFpbCAncGdfcmVzdG9yZSBjYW5ub3QgcmVhZCB0aGlzIGJhY2t1cCBhcmNoaXZlLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKZWxpZiBpc190ZXh0OyB0aGVuCiAga2luZD1zcWwKZWxzZQogIGZhaWwgJ1Vuc3VwcG9ydGVkIFBvc3RncmVTUUwgYmFja3VwIGZvcm1hdC4gVXNlIGEgcGdfZHVtcCBhcmNoaXZlIChjdXN0b20gb3IgdGFyIGZvcm1hdCkgb3IgYW4gU1FMIGZpbGUuIE5vdGhpbmcgd2FzIGNoYW5nZWQuJwpmaQpjaGVja19zdXBlcnVzZXIKcHNxbCAtVSAiJHBnX3VzZXIiIC1kIHRlbXBsYXRlMSAtYyAiU0VMRUNUIHBnX3Rlcm1pbmF0ZV9iYWNrZW5kKHBpZCkgRlJPTSBwZ19zdGF0X2FjdGl2aXR5IFdIRVJFIGRhdG5hbWUgSVMgTk9UIE5VTEwgQU5EIHBpZCA8PiBwZ19iYWNrZW5kX3BpZCgpIiB8fCBleGl0IDEKcHNxbCAtVSAiJHBnX3VzZXIiIC1kIHRlbXBsYXRlMSAtdCAtYyAiU0VMRUNUIGRhdG5hbWUgRlJPTSBwZ19kYXRhYmFzZSBXSEVSRSBOT1QgZGF0aXN0ZW1wbGF0ZSIgfCB4YXJncyAtSSB7fSBkcm9wZGIgLVUgIiRwZ191c2VyIiAtLW1haW50ZW5hbmNlLWRiPXRlbXBsYXRlMSAtLWlmLWV4aXN0cyB7fSB8fCBleGl0IDEKY3JlYXRlZGIgLVUgIiRwZ191c2VyIiAiJGRiIiB8fCBleGl0IDEKWyAiJGRiIiA9IHBvc3RncmVzIF0gfHwgY3JlYXRlZGIgLVUgIiRwZ191c2VyIiBwb3N0Z3JlcyB8fCBleGl0IDEKaWYgWyAiJGtpbmQiID0gYXJjaGl2ZSBdOyB0aGVuCiAgc3RyZWFtIHwgcGdfcmVzdG9yZSAtVSAiJHBnX3VzZXIiIC1kICIkZGIiCmVsc2UKICBzdHJlYW0gfCBwc3FsIC1VICIkcGdfdXNlciIgLWQgIiRkYiIKZmk=' | base64 -d > '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      chmod +x '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      docker cp '/tmp/restore_11111111-1111-4111-8111-111111111111.sh' 'goldenpostgres0000000001:/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      docker exec 'goldenpostgres0000000001' sh -c '"$0"; status=$?; [ "$status" -ne 124 ] && [ "$status" -ne 255 ] || status=1; exit "$status"' '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+  - via: batch
+    host: golden-server
+    script: |-
+      docker rm -f 's3-restore-11111111-1111-4111-8111-111111111111' 2>/dev/null || true
+      docker exec 'goldenpostgres0000000001' rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111' 2>/dev/null || true
+      docker exec 'goldenpostgres0000000001' rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111.sh' 2>/dev/null || true
+files: []
+http: []
+error: null

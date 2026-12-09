@@ -1,0 +1,5 @@
+operation: database.import
+calls: []
+files: []
+http: []
+error: 'DatabaseImportException: You can import only backups of this database. Importing other files needs write access on the whole team.'

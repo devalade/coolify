@@ -1,0 +1,51 @@
+# Import a backup from an S3 storage into a running standalone PostgreSQL
+# database. The MinIO client in the Coolify helper image downloads the object,
+# the helper streams it into the database container, and the restore script
+# runs there. The endpoint is an IP address, so the helper needs no --resolve.
+operation: database.import
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: postgresql
+  uuid: goldenpostgres0000000001
+  name: golden-postgres
+  image: 'postgres:18-alpine'
+  status: 'running:healthy'
+  postgres_user: postgres
+  postgres_password: fixture-postgres-password
+  postgres_db: postgres
+  limits_memory: 512m
+  ports_mappings: '5433:5432'
+storage:
+  uuid: goldenstorage00000000001
+  name: golden-bucket-storage
+  type: s3
+  bucket: golden-bucket
+  endpoint: 'https://93.184.216.34'
+  region: eu-west-1
+  key: fixture-s3-key
+  secret: fixture-s3-secret
+  use_path_style: true
+  object_size: 2048
+import:
+  source: s3
+  s3_storage_uuid: goldenstorage00000000001
+  path: data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql
+variants:
+  dump-all:
+    import: { dump_all: true }
+  non-root:
+    server: { user: ubuntu }
+  missing-object:
+    storage: { exists: false }
+  too-large:
+    storage: { object_size: 11811160064 }
+  missing-storage:
+    import: { s3_storage_uuid: goldenstorage00000000009 }
+  invalid-bucket:
+    storage: { bucket: 'Golden_Bucket' }
+  other-team-path:
+    import: { path: other-team/backups/databases/golden-2/golden-postgres-goldenpostgres0000000001/dump.sql }

@@ -1,0 +1,30 @@
+{
+    "now": 1767225600,
+    "ttl_seconds": 86400,
+    "cases": [
+        {
+            "name": "path-style",
+            "bucket": "golden-bucket",
+            "endpoint": "https://93.184.216.34",
+            "path_style": true,
+            "key": "data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql",
+            "url": "https://93.184.216.34/golden-bucket/data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=fixture-s3-key%2F20260101%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=51ebc9f332c0e0b29901e294bd24cccf6ea4b57f2e20b30df388976a51f4a2d0"
+        },
+        {
+            "name": "endpoint-path",
+            "bucket": "golden-bucket",
+            "endpoint": "https://s3.example.com/storage/v1/s3",
+            "path_style": true,
+            "key": "data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql",
+            "url": "https://s3.example.com/storage/v1/s3/golden-bucket/data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=fixture-s3-key%2F20260101%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=5b4e34b83422663e91c0bd4f77e4d1dca1e2d84bf6043cf72effe6f591bacdf6"
+        },
+        {
+            "name": "virtual-hosted",
+            "bucket": "golden-bucket",
+            "endpoint": "https://s3.example.com",
+            "path_style": false,
+            "key": "data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql",
+            "url": "https://golden-bucket.s3.example.com/data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=fixture-s3-key%2F20260101%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20260101T000000Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=c8320b304e4745a4dc4d59f8741e0637a899637b39813f9a84e0394e4d21e188"
+        }
+    ]
+}
