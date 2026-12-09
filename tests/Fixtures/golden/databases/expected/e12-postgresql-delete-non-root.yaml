@@ -1,0 +1,16 @@
+operation: database.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      sudo docker stop --time=30 goldenpostgres0000000001
+      sudo docker rm -f goldenpostgres0000000001
+  - via: batch
+    host: golden-server
+    script: 'sudo rm -rf /data/coolify/databases/goldenpostgres0000000001'
+  - via: batch
+    host: golden-server
+    script: "sudo docker volume rm -f 'postgres-data-goldenpostgres0000000001'"
+files: []
+http: []
+error: null

@@ -1,0 +1,18 @@
+# Flush a standalone Dragonfly database. SSL adds the client TLS flags.
+operation: database.flush
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: dragonfly
+  uuid: goldendragonfly000000001
+  name: golden-dragonfly
+  image: 'docker.dragonflydb.io/dragonflydb/dragonfly'
+  status: 'running:healthy'
+  dragonfly_password: fixture-dragonfly-password
+server_replies:
+  - { match: 'FLUSHALL ASYNC', stdout: OK }
+variants:
+  ssl:
+    database: { enable_ssl: true }

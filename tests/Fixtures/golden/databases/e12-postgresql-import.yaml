@@ -1,0 +1,40 @@
+# Import a backup into a running standalone PostgreSQL database (the Import form, or
+# POST /api/v1/databases/{uuid}/imports). The backup already exists on the server; a
+# variant covers a completed upload that Coolify staged.
+operation: database.import
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: postgresql
+  uuid: goldenpostgres0000000001
+  name: golden-postgres
+  image: 'postgres:18-alpine'
+  status: 'running:healthy'
+  postgres_user: postgres
+  postgres_password: fixture-postgres-password
+  postgres_db: postgres
+  limits_memory: 512m
+  ports_mappings: '5433:5432'
+import:
+  source: server
+  path: /data/coolify/backups/databases/golden-1/golden-postgres-goldenpostgres0000000001/dump.sql
+server_replies:
+  - { match: 'stat -c %s', stdout: '2048' }
+  - { match: 'head -c 6', stdout: ' 50 47 44 4d 50 0a' }
+variants:
+  dump-all:
+    import: { dump_all: true }
+  upload:
+    import:
+      source: upload
+      content: "-- golden fixture upload\nSELECT 1;\n"
+  upload-dump-all:
+    import:
+      source: upload
+      content: "-- golden fixture upload\nSELECT 1;\n"
+      dump_all: true
+  non-root:
+    server: { user: ubuntu }

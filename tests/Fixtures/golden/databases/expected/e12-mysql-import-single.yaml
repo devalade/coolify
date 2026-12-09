@@ -1,0 +1,25 @@
+operation: database.import
+calls:
+  - via: batch
+    host: golden-server
+    script: "stat -c %s -- '/data/coolify/backups/databases/golden-1/golden-mysql-goldenmysql0000000000001/all.sql'"
+  - via: batch
+    host: golden-server
+    script: "head -c 6 -- '/data/coolify/backups/databases/golden-1/golden-mysql-goldenmysql0000000000001/all.sql' | od -An -tx1"
+  - via: batch
+    host: golden-server
+    script: |-
+      docker cp '/data/coolify/backups/databases/golden-1/golden-mysql-goldenmysql0000000000001/all.sql' 'goldenmysql0000000000001:/tmp/restore_11111111-1111-4111-8111-111111111111'
+      echo 'YmFja3VwPScvdG1wL3Jlc3RvcmVfMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExJwpmYWlsKCkgeyBlY2hvICIkMSIgPiYyOyBleGl0IDE7IH0KaXNfZ3ppcCgpIHsgWyAiJChoZWFkIC1jIDIgIiRiYWNrdXAiIHwgb2QgLUFuIC10eDEgfCB0ciAtZCAnIFxuJykiID0gMWY4YiBdOyB9CnN0cmVhbSgpIHsgaWYgaXNfZ3ppcDsgdGhlbiBndW56aXAgLWMgIiRiYWNrdXAiOyBlbHNlIGNhdCAiJGJhY2t1cCI7IGZpOyB9CmhlYWRlcigpIHsgc3RyZWFtIHwgaGVhZCAtYyAiJDEiIHwgb2QgLUFuIC10eDEgfCB0ciAtZCAnIFxuJzsgfQppc190YXIoKSB7IFsgIiQoc3RyZWFtIHwgaGVhZCAtYyAyNjIgfCB0YWlsIC1jIDUpIiA9IHVzdGFyIF07IH0KaXNfdGV4dCgpIHsgWyAiJChzdHJlYW0gfCBoZWFkIC1jIDY1NTM2IHwgdHIgLWQgJ1wwMDAnIHwgd2MgLWMgfCB0ciAtZCAnICcpIiA9ICIkKHN0cmVhbSB8IGhlYWQgLWMgNjU1MzYgfCB3YyAtYyB8IHRyIC1kICcgJykiIF07IH0KZXh0cmFjdF90YXIoKSB7IHdvcms9JChta3RlbXAgLWQpICYmIHRyYXAgJ3JtIC1yZiAiJHdvcmsiJyBFWElUICYmIHN0cmVhbSB8IHRhciAteGYgLSAtQyAiJHdvcmsiIHx8IGZhaWwgJ1RoZSB0YXIgYmFja3VwIGNhbm5vdCBiZSBleHRyYWN0ZWQuJzsgfQp1c2Vfc2luZ2xlX3Rhcl9tZW1iZXIoKSB7IFsgIiQoZmluZCAiJHdvcmsiIC10eXBlIGYgfCB3YyAtbCB8IHRyIC1kICcgJykiID0gMSBdICYmIGJhY2t1cD0kKGZpbmQgIiR3b3JrIiAtdHlwZSBmKTsgfQppZiBpc19nemlwOyB0aGVuCiAgZ3VuemlwIC10ICIkYmFja3VwIiB8fCBmYWlsICdUaGUgZ3ppcCBiYWNrdXAgaXMgY29ycnVwdCBvciBpbmNvbXBsZXRlLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKZmkKaWYgaXNfdGFyOyB0aGVuCiAgZXh0cmFjdF90YXIKICB1c2Vfc2luZ2xlX3Rhcl9tZW1iZXIgfHwgZmFpbCAnQSB0YXIgYmFja3VwIG11c3QgY29udGFpbiBleGFjdGx5IG9uZSBTUUwgZHVtcC4gTm90aGluZyB3YXMgY2hhbmdlZC4nCmZpCmlzX3RleHQgfHwgZmFpbCAnVW5zdXBwb3J0ZWQgYmFja3VwIGZvcm1hdC4gVXNlIGFuIFNRTCBkdW1wLiBOb3RoaW5nIHdhcyBjaGFuZ2VkLicKaWYgc3RyZWFtIHwgTENfQUxMPUMgZ3JlcCAtRXEgJyhefFteXFxdKShcXFxcKSpcXFshVFBlLl0nIHx8IHN0cmVhbSB8IExDX0FMTD1DIGdyZXAgLUVpcSAnXltbOnNwYWNlOl1dKihzeXN0ZW18dGVlfHBhZ2VyfGVkaXR8c291cmNlKShbWzpzcGFjZTpdXXw7fCQpJzsgdGhlbgogIGZhaWwgJ0Jsb2NrZWQgcmVzdG9yZTogdGhlIGJhY2t1cCBjb250YWlucyBhIG15c3FsIGNsaWVudCBjb21tYW5kIChzeXN0ZW0sIHRlZSwgcGFnZXIsIGVkaXQgb3Igc291cmNlKS4gSWYgeW91IHRydXN0IHRoaXMgZHVtcCwgcmVzdG9yZSBpdCBmcm9tIHRoZSBkYXRhYmFzZSBjb250YWluZXIgdGVybWluYWwuIE5vdGhpbmcgd2FzIGNoYW5nZWQuJwpmaQpjbGllbnRfc2FmZXR5PQppZiBteXNxbCAtLWhlbHAgMj4vZGV2L251bGwgfCBncmVwIC1xIC1lICctLXNhbmRib3gnOyB0aGVuCiAgY2xpZW50X3NhZmV0eT0tLXNhbmRib3gKZWxpZiBteXNxbCAtLWhlbHAgMj4vZGV2L251bGwgfCBncmVwIC1xIC1lICctLWNvbW1hbmRzJzsgdGhlbgogIGNsaWVudF9zYWZldHk9LS1jb21tYW5kcz1GQUxTRQpmaQppZiBbICIkKHN0cmVhbSB8IGdyZXAgLWMgJ15VU0UgYCcpIiAtZ3QgMSBdOyB0aGVuCiAgZmFpbCAnVGhpcyBiYWNrdXAgY29udGFpbnMgbW9yZSB0aGFuIG9uZSBkYXRhYmFzZS4gU2VsZWN0ICJCYWNrdXAgY29udGFpbnMgYWxsIGRhdGFiYXNlcyIgdG8gcmVzdG9yZSBpdC4gTm90aGluZyB3YXMgY2hhbmdlZC4nCmZpCmlmIFsgLW4gIiR7TVlTUUxfVVNFUjotfSIgXTsgdGhlbgogIHN0cmVhbSB8IG15c3FsICRjbGllbnRfc2FmZXR5IC11ICRNWVNRTF9VU0VSIC1wJE1ZU1FMX1BBU1NXT1JEICRNWVNRTF9EQVRBQkFTRQogIGV4aXQgJD8KZmkKcm9vdF9wYXNzd29yZD0ke01ZU1FMX1JPT1RfUEFTU1dPUkQ6LX0KaWYgISBteXNxbCAtdSByb290ICR7cm9vdF9wYXNzd29yZDorIi1wJHJvb3RfcGFzc3dvcmQifSAtTiAtZSAnU0VMRUNUIDEnID4vZGV2L251bGwgMj4mMSAmJiBteXNxbCAtdSByb290IC1OIC1lICdTRUxFQ1QgMScgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgcm9vdF9wYXNzd29yZD0KZmkKc3RyZWFtIHwgbXlzcWwgJGNsaWVudF9zYWZldHkgLXUgcm9vdCAke3Jvb3RfcGFzc3dvcmQ6KyItcCRyb290X3Bhc3N3b3JkIn0gJE1ZU1FMX0RBVEFCQVNF' | base64 -d > '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      chmod +x '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      docker cp '/tmp/restore_11111111-1111-4111-8111-111111111111.sh' 'goldenmysql0000000000001:/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+      docker exec 'goldenmysql0000000000001' sh -c '"$0"; status=$?; [ "$status" -ne 124 ] && [ "$status" -ne 255 ] || status=1; exit "$status"' '/tmp/restore_11111111-1111-4111-8111-111111111111.sh'
+  - via: batch
+    host: golden-server
+    script: |-
+      docker exec 'goldenmysql0000000000001' rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111' 2>/dev/null || true
+      docker exec 'goldenmysql0000000000001' rm -f '/tmp/restore_11111111-1111-4111-8111-111111111111.sh' 2>/dev/null || true
+files: []
+http: []
+error: null

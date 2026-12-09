@@ -1,0 +1,8 @@
+operation: database.flush
+calls:
+  - via: batch
+    host: golden-server
+    script: 'docker exec goldendragonfly000000001 sh -c ''REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli --tls --cacert /etc/dragonfly/certs/coolify-ca.crt --cert /etc/dragonfly/certs/server.crt --key /etc/dragonfly/certs/server.key FLUSHALL ASYNC'''
+files: []
+http: []
+error: null

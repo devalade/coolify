@@ -1,0 +1,38 @@
+# Import an all-databases MySQL dump into a running standalone MySQL database. The
+# system databases (users and privileges) are skipped unless a variant restores them.
+operation: database.import
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: mysql
+  uuid: goldenmysql0000000000001
+  name: golden-mysql
+  image: 'mysql:8.4'
+  status: 'running:healthy'
+  mysql_root_password: fixture-root-password
+  mysql_user: golden
+  mysql_password: fixture-mysql-password
+  mysql_database: golden
+  limits_memory: 512m
+import:
+  source: server
+  path: /data/coolify/backups/databases/golden-1/golden-mysql-goldenmysql0000000000001/all.sql
+  dump_all: true
+server_replies:
+  - { match: 'stat -c %s', stdout: '4096' }
+  - { match: 'head -c 6', stdout: ' 2d 2d 20 4d 79 53' }
+variants:
+  single:
+    import: { dump_all: false }
+  restore-users:
+    import: { restore_mysql_users: true }
+  upload:
+    import:
+      source: upload
+      content: "-- golden fixture upload\nCREATE TABLE t (id int);\n"
+      dump_all: true
+  non-root:
+    server: { user: ubuntu }
