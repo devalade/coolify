@@ -38,6 +38,9 @@ services:
       CACHE_STORE: redis
       QUEUE_CONNECTION: redis
       REDIS_QUEUE_CONNECTION: default
+      # PHP hashes at cost 10; the Go default is 12, which would rehash (and
+      # rewrite) every user on their first Go login.
+      BCRYPT_ROUNDS: "${BCRYPT_ROUNDS:-10}"
       # Reverb is not ported yet (F-12); log broadcasts instead of refusing to
       # start on the PHP application's BROADCAST_CONNECTION=reverb.
       BROADCAST_CONNECTION: log
