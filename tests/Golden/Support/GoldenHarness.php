@@ -26,6 +26,7 @@ use App\Models\InstanceSettings;
 use App\Models\LocalPersistentVolume;
 use App\Models\PrivateKey;
 use App\Models\Project;
+use App\Models\S3Storage;
 use App\Models\Server;
 use App\Models\StandaloneClickhouse;
 use App\Models\StandaloneDocker;
@@ -38,9 +39,11 @@ use App\Models\StandalonePostgresql;
 use App\Models\StandaloneRedis;
 use App\Models\Team;
 use App\Support\DatabaseImport\DatabaseImportSource;
+use Aws\S3\S3Client;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Client\Request;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Facades\DB;
@@ -53,6 +56,9 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
+use League\Flysystem\FileAttributes;
+use League\Flysystem\Filesystem;
 use Symfony\Component\Yaml\Yaml;
 use Throwable;
 
@@ -86,6 +92,9 @@ use Throwable;
  *                   application.deploy runs
  *   preview         uuid, pull_request_id, pull_request_html_url, and the other fields of a preview deployment
  *                   (fqdn empty: Coolify generates it from the preview URL template)
+ *   storage         uuid, name, type, bucket, endpoint, region, key, secret, use_path_style: the S3 storage of an
+ *                   import from a storage. object_size and exists answer the object lookup of the storage, which
+ *                   the adapter does not send to a provider.
  *   server_replies  [{match, stdout, stderr, exit_code}]: the first reply whose match is a substring of the
  *                   command or its stdin answers; other calls succeed with no output
  *   http_replies    [{match, status, body}]: match is a substring of "<METHOD> <url>"
@@ -321,10 +330,14 @@ final class GoldenHarness
     private function importDatabase(Model $database): mixed
     {
         $fixture = $this->fixture['import'];
+        if (($fixture['source'] ?? null) === 's3') {
+            $this->createImportStorage();
+        }
         $source = new DatabaseImportSource(
             type: $fixture['source'],
             uploadId: $fixture['upload_id'] ?? null,
             path: $fixture['path'] ?? null,
+            s3StorageUuid: $fixture['s3_storage_uuid'] ?? null,
             dumpAll: $fixture['dump_all'] ?? false,
             replaceExisting: $fixture['replace_existing'] ?? false,
             keepOwners: $fixture['keep_owners'] ?? false,
@@ -340,6 +353,29 @@ final class GoldenHarness
         }
 
         return StartDatabaseImport::run($database->fresh(), $source, (int) $database->team()->id);
+    }
+
+    /**
+     * The S3 storage of an import from a storage, as the storage settings page saves it.
+     */
+    private function createImportStorage(): void
+    {
+        $fixture = $this->fixture['storage'] ?? [];
+
+        S3Storage::forceCreate([
+            'team_id' => $this->server->team_id,
+            'uuid' => $fixture['uuid'],
+            'name' => $fixture['name'],
+            'type' => $fixture['type'] ?? 's3',
+            'region' => $fixture['region'] ?? 'eu-west-1',
+            'key' => $fixture['key'] ?? 'fixture-s3-key',
+            'secret' => $fixture['secret'] ?? 'fixture-s3-secret',
+            'bucket' => $fixture['bucket'] ?? 'golden-bucket',
+            'endpoint' => $fixture['endpoint'],
+            'use_path_style_endpoint' => $fixture['use_path_style'] ?? true,
+            'skip_tls_verification' => $fixture['skip_tls_verification'] ?? false,
+            'is_usable' => $fixture['is_usable'] ?? true,
+        ]);
     }
 
     /**
@@ -610,6 +646,8 @@ final class GoldenHarness
 
     private function fakeTransports(): void
     {
+        $this->fakeS3Storage();
+
         $replies = $this->fixture['server_replies'] ?? [];
         Process::fake(function (PendingProcess $process) use ($replies) {
             $command = is_array($process->command) ? implode(' ', $process->command) : (string) $process->command;
@@ -640,6 +678,56 @@ final class GoldenHarness
             }
 
             return Http::response('', 200);
+        });
+    }
+
+    /**
+     * Replaces the S3 driver of the fixture storage with one that answers the
+     * object lookup from the fixture. A provider would answer it over the
+     * network, which a transcript cannot repeat, and the presigned URL is still
+     * signed by the real client, so the transcript keeps the real URL.
+     */
+    private function fakeS3Storage(): void
+    {
+        if (! isset($this->fixture['storage'])) {
+            return;
+        }
+        $fixture = $this->fixture['storage'];
+        $exists = $fixture['exists'] ?? true;
+        $size = (int) ($fixture['object_size'] ?? 2048);
+
+        Storage::extend('s3', function ($app, array $config) use ($exists, $size) {
+            $client = new S3Client([
+                'version' => 'latest',
+                'region' => $config['region'] ?? 'us-east-1',
+                'credentials' => $config['credentials'] ?? ['key' => $config['key'] ?? '', 'secret' => $config['secret'] ?? ''],
+                'use_path_style_endpoint' => (bool) ($config['use_path_style_endpoint'] ?? false),
+                ...($config['endpoint'] ?? null) !== null ? ['endpoint' => $config['endpoint']] : [],
+            ]);
+            $adapter = new class($client, $config['bucket'] ?? '', (bool) $exists, $size) extends AwsS3V3Adapter
+            {
+                public function __construct($client, string $bucket, private readonly bool $objectExists, private readonly int $objectSize)
+                {
+                    parent::__construct($client, $bucket, '', null);
+                }
+
+                public function fileExists(string $path): bool
+                {
+                    return $this->objectExists;
+                }
+
+                public function directoryExists(string $path): bool
+                {
+                    return false;
+                }
+
+                public function fileSize(string $path): FileAttributes
+                {
+                    return new FileAttributes($path, $this->objectSize);
+                }
+            };
+
+            return new FilesystemAdapter(new Filesystem($adapter), $adapter, $config);
         });
     }
 

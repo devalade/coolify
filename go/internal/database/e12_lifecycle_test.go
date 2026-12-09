@@ -70,7 +70,7 @@ func TestFlushDatabaseReturnsTheServerError(t *testing.T) {
 	}
 }
 
-func TestImportDatabaseRefusesTheS3Source(t *testing.T) {
+func TestImportDatabaseRefusesTheS3SourceWithoutAStorage(t *testing.T) {
 	transport := &e12RecordingTransport{}
 	_, err := database.ImportDatabase(context.Background(), transport, database.ImportResource{
 		Type:      "standalone-postgresql",
@@ -82,7 +82,10 @@ func TestImportDatabaseRefusesTheS3Source(t *testing.T) {
 		ServerID:  1,
 	}, database.ImportSource{Type: "s3", Path: "backup.sql"}, database.ImportOptions{OperationID: "11111111-1111-4111-8111-111111111111"})
 
-	if err == nil || err != database.ErrImportS3NotPorted {
-		t.Fatalf("S3 import: got %v", err)
+	if err == nil || err.Error() != "S3 storage was not found or has an invalid bucket." {
+		t.Fatalf("S3 import without a storage: got %v", err)
+	}
+	if len(transport.lines) != 0 {
+		t.Fatalf("S3 import without a storage sent %d calls", len(transport.lines))
 	}
 }
