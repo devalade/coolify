@@ -1,0 +1,5 @@
+operation: proxy.start
+calls: []
+files: []
+http: []
+error: 'ValidationException: The traefik container_name must be coolify-proxy. Coolify uses this name to manage the proxy.'

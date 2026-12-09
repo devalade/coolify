@@ -1,0 +1,24 @@
+# Stop the proxy of a server (the Stop proxy button, or GET /api/v1/servers/{uuid}/proxy/stop).
+operation: proxy.stop
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  settings:
+    docker_version: '27.0.1'
+  proxy_state:
+    status: running
+    force_stop: false
+variants:
+  docker-28:
+    server:
+      settings:
+        docker_version: '28.1.0'
+  non-root:
+    server: { user: ubuntu }
+  caddy:
+    server: { proxy: CADDY }

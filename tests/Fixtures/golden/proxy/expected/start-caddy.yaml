@@ -1,0 +1,85 @@
+operation: proxy.start
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p /data/coolify/proxy/caddy
+      echo '<file /data/coolify/proxy/caddy/docker-compose.yml>' | base64 -d | tee /data/coolify/proxy/caddy/docker-compose.yml > /dev/null
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p /data/coolify/proxy/caddy/dynamic
+      echo '<file /data/coolify/proxy/caddy/dynamic/Caddyfile>' | base64 -d | tee /data/coolify/proxy/caddy/dynamic/Caddyfile > /dev/null
+      echo 'Creating required Docker Compose file.'
+      echo 'Pulling docker image.'
+      docker compose -f /data/coolify/proxy/caddy/docker-compose.yml pull
+      if docker ps -a --format "{{.Names}}" | grep -q "^coolify-proxy$"; then
+          echo 'Stopping and removing existing coolify-proxy.'
+          docker stop --time=30 coolify-proxy 2>/dev/null || true
+          docker rm -f coolify-proxy 2>/dev/null || true
+          # Wait for container to be fully removed
+          for i in {1..10}; do
+              if ! docker ps -a --format "{{.Names}}" | grep -q "^coolify-proxy$"; then
+                  break
+              fi
+              echo "Waiting for coolify-proxy to be removed... ($i/10)"
+              sleep 1
+          done
+          echo 'Successfully stopped and removed existing coolify-proxy.'
+      fi
+      docker rm -f coolify-proxy-logrotate 2>/dev/null || true
+      echo 'Ensuring network 'coolify' exists...'
+      sh -c 'net='\''coolify'\''
+      docker network inspect "$net" >/dev/null 2>&1 && exit 0
+      if docker network create --attachable --ipv6 "$net" >/dev/null 2>&1; then
+          case "$(docker network inspect --format '\''{{range .IPAM.Config}}{{.Gateway}} {{end}}'\'' "$net" 2>/dev/null)" in
+              */*) docker network rm "$net" >/dev/null 2>&1 && docker network create --attachable "$net" >/dev/null ;;
+          esac
+      else
+          docker network create --attachable "$net" >/dev/null
+      fi
+      exit 0'
+      echo 'Starting coolify-proxy.'
+      docker compose -f /data/coolify/proxy/caddy/docker-compose.yml up -d --wait --remove-orphans
+      echo 'Successfully started coolify-proxy.'
+      for network in $(docker inspect $(docker ps -a --filter label=coolify.managed=true --format "{{.ID}}") --format='{{range $network, $_ := .NetworkSettings.Networks}}{{println $network}}{{end}}' 2>/dev/null | sort -u); do
+          if [ -z "$network" ] || [ "$network" = "bridge" ] || [ "$network" = "host" ] || [ "$network" = "none" ] || [ "$network" = "default" ]; then
+              continue
+          fi
+          if docker network inspect "$network" >/dev/null 2>&1; then
+              docker network connect --gw-priority -1 "$network" coolify-proxy >/dev/null 2>&1 || docker network connect "$network" coolify-proxy >/dev/null 2>&1 || true
+          fi
+      done
+files:
+  'golden-server:/data/coolify/proxy/caddy/docker-compose.yml': |-
+    networks:
+        coolify:
+            external: true
+    services:
+        caddy:
+            container_name: coolify-proxy
+            image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'
+            restart: unless-stopped
+            extra_hosts:
+                - 'host.docker.internal:host-gateway'
+            environment:
+                - CADDY_DOCKER_POLLING_INTERVAL=5s
+                - CADDY_DOCKER_CADDYFILE_PATH=/dynamic/Caddyfile
+            networks:
+                - coolify
+            ports:
+                - '80:80'
+                - '443:443'
+                - '443:443/udp'
+            labels:
+                - coolify.managed=true
+                - coolify.proxy=true
+            volumes:
+                - '/var/run/docker.sock:/var/run/docker.sock:ro'
+                - '/data/coolify/proxy/caddy/dynamic:/dynamic'
+                - '/data/coolify/proxy/caddy/config:/config'
+                - '/data/coolify/proxy/caddy/data:/data'
+  'golden-server:/data/coolify/proxy/caddy/dynamic/Caddyfile': |
+    import /dynamic/*.caddy
+http: []
+error: null
