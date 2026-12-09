@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 1,
+    "name": "get-server-proxy",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "proxy_type": "TRAEFIK",
+            "status": "running",
+            "redirect_enabled": true,
+            "redirect_url": "https://example.com",
+            "proxy_error_page": null,
+            "generate_exact_labels": false,
+            "traefik_certificate_resolver": "letsencrypt"
+        },
+        "body_format": "json"
+    }
+}

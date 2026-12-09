@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 15,
+    "name": "save-server-proxy-configuration-not-functional",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/servers/a04-server-a/proxy/configuration",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"configuration\":\"services:\\n  traefik:\\n    image: traefik:v3.1\\n\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server is not functional."
+        },
+        "body_format": "json"
+    }
+}

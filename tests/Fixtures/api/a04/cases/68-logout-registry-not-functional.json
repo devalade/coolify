@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 68,
+    "name": "logout-registry-not-functional",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a04-server-a/registries/ghcr.io",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a04-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "The server is not reachable. Validate the server first."
+        },
+        "body_format": "json"
+    }
+}

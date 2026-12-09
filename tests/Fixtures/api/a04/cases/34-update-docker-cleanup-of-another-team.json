@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 34,
+    "name": "update-docker-cleanup-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-other/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"docker_cleanup_threshold\":70}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

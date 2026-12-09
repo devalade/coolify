@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 20,
+    "name": "restart-server-proxy-not-functional",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-a/proxy/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a04-deploy-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server is not functional."
+        },
+        "body_format": "json"
+    }
+}

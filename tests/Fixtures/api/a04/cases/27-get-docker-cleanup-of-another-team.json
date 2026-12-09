@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 27,
+    "name": "get-docker-cleanup-of-another-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-other/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

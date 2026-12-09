@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 61,
+    "name": "login-registry-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-a/registries",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"registry\":\"ghcr.io\",\"username\":\"octocat\",\"password\":\"registry-token\",\"unexpected\":\"x\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

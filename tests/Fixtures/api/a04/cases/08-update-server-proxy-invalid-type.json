@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 8,
+    "name": "update-server-proxy-invalid-type",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"proxy_type\":\"apache\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "proxy_type": [
+                    "Invalid proxy type."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

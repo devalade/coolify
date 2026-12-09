@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 21,
+    "name": "restart-server-proxy-of-another-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a04-server-other/proxy/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a04-deploy-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

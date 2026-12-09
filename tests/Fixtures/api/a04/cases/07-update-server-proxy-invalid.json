@@ -1,0 +1,34 @@
+{
+    "area": "a04",
+    "sequence": 7,
+    "name": "update-server-proxy-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"redirect_enabled\":\"maybe\",\"traefik_certificate_resolver\":\"not a resolver\",\"unexpected\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "redirect_enabled": [
+                    "The redirect enabled field must be true or false."
+                ],
+                "traefik_certificate_resolver": [
+                    "The traefik certificate resolver field format is invalid."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

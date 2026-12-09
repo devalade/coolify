@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 33,
+    "name": "update-docker-cleanup-invalid-cron",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"docker_cleanup_frequency\":\"not-a-cron\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "docker_cleanup_frequency": [
+                    "Invalid Cron / Human expression for Docker Cleanup Frequency."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

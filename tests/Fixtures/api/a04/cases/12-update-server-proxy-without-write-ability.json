@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 12,
+    "name": "update-server-proxy-without-write-ability",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

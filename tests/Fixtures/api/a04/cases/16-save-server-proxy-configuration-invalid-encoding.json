@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 16,
+    "name": "save-server-proxy-configuration-invalid-encoding",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/servers/a04-server-a/proxy/configuration",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"configuration\":\"/w==\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "configuration": [
+                    "The configuration should be valid base64-encoded UTF-8 text."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "area": "a04",
+    "sequence": 3,
+    "name": "get-server-proxy-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

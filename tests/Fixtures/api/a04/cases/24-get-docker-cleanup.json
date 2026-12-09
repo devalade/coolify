@@ -1,0 +1,27 @@
+{
+    "area": "a04",
+    "sequence": 24,
+    "name": "get-docker-cleanup",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "docker_cleanup_frequency": "0 2 * * *",
+            "docker_cleanup_threshold": 80,
+            "force_docker_cleanup": false,
+            "delete_unused_volumes": false,
+            "delete_unused_networks": true,
+            "disable_application_image_retention": false
+        },
+        "body_format": "json"
+    }
+}

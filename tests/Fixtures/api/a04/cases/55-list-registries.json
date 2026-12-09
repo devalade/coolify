@@ -1,0 +1,68 @@
+{
+    "area": "a04",
+    "sequence": 55,
+    "name": "list-registries",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/registries",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a04-sensitive-secret-0000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "registries": [
+                {
+                    "registry": "docker.io",
+                    "logged_in": false,
+                    "source": null,
+                    "username": null,
+                    "used_by": [
+                        {
+                            "type": "Database",
+                            "name": "Registry DB",
+                            "link": "http://localhost/project/a04-project/environment/a04-environment/database/a04-database"
+                        },
+                        {
+                            "type": "Service",
+                            "name": "Registry Service",
+                            "link": "http://localhost/project/a04-project/environment/a04-environment/service/a04-service"
+                        }
+                    ]
+                },
+                {
+                    "registry": "ghcr.io",
+                    "logged_in": false,
+                    "source": null,
+                    "username": null,
+                    "used_by": [
+                        {
+                            "type": "Application",
+                            "name": "Registry App",
+                            "link": "http://localhost/project/a04-project/environment/a04-environment/application/a04-application"
+                        }
+                    ]
+                },
+                {
+                    "registry": "registry.example.com:5000",
+                    "logged_in": false,
+                    "source": null,
+                    "username": null,
+                    "used_by": [
+                        {
+                            "type": "Service",
+                            "name": "Registry Service",
+                            "link": "http://localhost/project/a04-project/environment/a04-environment/service/a04-service"
+                        }
+                    ]
+                }
+            ],
+            "error": "The server is not reachable. Validate the server to read its registry logins."
+        },
+        "body_format": "json"
+    }
+}

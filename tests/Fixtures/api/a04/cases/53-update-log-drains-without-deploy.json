@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 53,
+    "name": "update-log-drains-without-deploy",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a04-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

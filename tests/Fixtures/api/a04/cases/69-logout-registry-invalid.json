@@ -1,0 +1,27 @@
+{
+    "area": "a04",
+    "sequence": 69,
+    "name": "logout-registry-invalid",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a04-server-a/registries/Bad_Registry",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a04-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "registry": [
+                    "Enter a registry host, for example ghcr.io or registry.example.com:5000."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

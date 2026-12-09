@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 19,
+    "name": "save-server-proxy-configuration-without-token",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/servers/a04-server-a/proxy/configuration",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

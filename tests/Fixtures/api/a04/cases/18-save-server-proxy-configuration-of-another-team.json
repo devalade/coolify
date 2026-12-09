@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 18,
+    "name": "save-server-proxy-configuration-of-another-team",
+    "request": {
+        "method": "PUT",
+        "path": "/api/v1/servers/a04-server-other/proxy/configuration",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"configuration\":\"services:\\n  traefik:\\n    image: traefik:v3.1\\n\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

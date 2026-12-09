@@ -1,0 +1,28 @@
+{
+    "area": "a04",
+    "sequence": 31,
+    "name": "update-docker-cleanup-volume",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"delete_unused_volumes\":true}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "docker_cleanup_frequency": "0 3 * * *",
+            "docker_cleanup_threshold": 75,
+            "force_docker_cleanup": true,
+            "delete_unused_volumes": true,
+            "delete_unused_networks": false,
+            "disable_application_image_retention": true
+        },
+        "body_format": "json"
+    }
+}

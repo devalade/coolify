@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 51,
+    "name": "update-log-drains-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-other/log-drains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"logdrain_cloudwatch_stream_prefix\":\"x-\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

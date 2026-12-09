@@ -1,0 +1,29 @@
+{
+    "area": "a04",
+    "sequence": 6,
+    "name": "update-server-proxy",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-a/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a04-write-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"redirect_enabled\":false,\"redirect_url\":null,\"proxy_error_page\":\"<html><body>Not here</body></html>\",\"generate_exact_labels\":true,\"traefik_certificate_resolver\":\"letsencrypt-prod\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "proxy_type": "TRAEFIK",
+            "status": "running",
+            "redirect_enabled": false,
+            "redirect_url": null,
+            "proxy_error_page": "<html><body>Not here</body></html>",
+            "generate_exact_labels": true,
+            "traefik_certificate_resolver": "letsencrypt-prod"
+        },
+        "body_format": "json"
+    }
+}

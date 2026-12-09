@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 70,
+    "name": "logout-registry-of-another-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a04-server-other/registries/ghcr.io",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a04-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

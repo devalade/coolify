@@ -1,0 +1,22 @@
+{
+    "area": "a04",
+    "sequence": 71,
+    "name": "logout-registry-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a04-server-a/registries/ghcr.io",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

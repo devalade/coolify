@@ -1,0 +1,23 @@
+{
+    "area": "a04",
+    "sequence": 9,
+    "name": "update-server-proxy-type-without-deploy",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a04-server-none/proxy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a04-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"proxy_type\":\"none\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy. Changing the proxy type starts the new proxy on the server, so it needs a token with the deploy permission."
+        },
+        "body_format": "json"
+    }
+}

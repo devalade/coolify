@@ -1,0 +1,37 @@
+{
+    "area": "a04",
+    "sequence": 28,
+    "name": "list-docker-cleanup-executions",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a04-server-a/docker-cleanup/executions",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a04-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "uuid": "a04-cleanup-new",
+                "status": "success",
+                "message": "Docker cleanup executed successfully.",
+                "finished_at": "2026-01-02 03:05:00",
+                "created_at": "2026-01-02T03:04:00.000000Z",
+                "updated_at": "2026-01-02T03:05:00.000000Z"
+            },
+            {
+                "uuid": "a04-cleanup-old",
+                "status": "failed",
+                "message": null,
+                "finished_at": null,
+                "created_at": "2026-01-01T03:04:00.000000Z",
+                "updated_at": "2026-01-01T03:04:00.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}
