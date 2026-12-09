@@ -1,0 +1,1566 @@
+{
+    "env_file": {
+        "input": "# a comment line\nEMPTY_LINE_FOLLOWS\n\nPLAIN=value\nTRAILING=value   # why this is set\nHASH_IN_WORD=abc#def\nDOUBLE_QUOTED=\"a # b\"  # after quotes\nSINGLE_QUOTED='kept # here'\nNO_CLOSING=\"unterminated\nEDGE_SPACES=  padded value\nEQUALS=a=b=c\nEMPTY_VALUE=\nDOTTED.KEY=dotted\nEMPTY_COMMENT=value   #\nQUOTED_NO_COMMENT=\"plain\"\nSINGLE_WITH_EQUALS='x=y'\nDUP_FIRST=one\nAFTER_DUP=x\nDUP_FIRST=two",
+        "expected": {
+            "PLAIN": {
+                "value": "value",
+                "comment": null
+            },
+            "TRAILING": {
+                "value": "value",
+                "comment": "why this is set"
+            },
+            "HASH_IN_WORD": {
+                "value": "abc#def",
+                "comment": null
+            },
+            "DOUBLE_QUOTED": {
+                "value": "a # b",
+                "comment": "after quotes"
+            },
+            "SINGLE_QUOTED": {
+                "value": "kept # here",
+                "comment": null
+            },
+            "NO_CLOSING": {
+                "value": "unterminated",
+                "comment": null
+            },
+            "EDGE_SPACES": {
+                "value": "padded value",
+                "comment": null
+            },
+            "EQUALS": {
+                "value": "a=b=c",
+                "comment": null
+            },
+            "EMPTY_VALUE": {
+                "value": "",
+                "comment": null
+            },
+            "DOTTED.KEY": {
+                "value": "dotted",
+                "comment": null
+            },
+            "EMPTY_COMMENT": {
+                "value": "value",
+                "comment": null
+            },
+            "QUOTED_NO_COMMENT": {
+                "value": "plain",
+                "comment": null
+            },
+            "SINGLE_WITH_EQUALS": {
+                "value": "x=y",
+                "comment": null
+            },
+            "DUP_FIRST": {
+                "value": "two",
+                "comment": null
+            },
+            "AFTER_DUP": {
+                "value": "x",
+                "comment": null
+            }
+        },
+        "order": [
+            "PLAIN",
+            "TRAILING",
+            "HASH_IN_WORD",
+            "DOUBLE_QUOTED",
+            "SINGLE_QUOTED",
+            "NO_CLOSING",
+            "EDGE_SPACES",
+            "EQUALS",
+            "EMPTY_VALUE",
+            "DOTTED.KEY",
+            "EMPTY_COMMENT",
+            "QUOTED_NO_COMMENT",
+            "SINGLE_WITH_EQUALS",
+            "DUP_FIRST",
+            "AFTER_DUP"
+        ]
+    },
+    "dev_view": {
+        "values": [
+            {
+                "value": "plain",
+                "formatted": "plain"
+            },
+            {
+                "value": " padded ",
+                "formatted": "' padded '"
+            },
+            {
+                "value": "two\nlines",
+                "formatted": null
+            },
+            {
+                "value": "\"quoted start",
+                "formatted": "'\"quoted start'"
+            },
+            {
+                "value": "'single start",
+                "formatted": "\"'single start\""
+            },
+            {
+                "value": "has # hash",
+                "formatted": "'has # hash'"
+            },
+            {
+                "value": "has both ' and \"",
+                "formatted": "has both ' and \""
+            },
+            {
+                "value": "",
+                "formatted": ""
+            }
+        ],
+        "text": "# coolify: literal\nLITERAL=true\n# coolify: buildtime=false runtime=false\nPLAIN=value\nQUOTED=\"a # b\"  # the comment\nNEGATIVE=-1",
+        "flags": {
+            "literal": false,
+            "buildtime": true,
+            "runtime": true
+        },
+        "parsed": {
+            "LITERAL": {
+                "value": "true",
+                "comment": null,
+                "settings": {
+                    "is_literal": true
+                }
+            },
+            "PLAIN": {
+                "value": "value",
+                "comment": null,
+                "settings": {
+                    "is_buildtime": false,
+                    "is_runtime": false
+                }
+            },
+            "QUOTED": {
+                "value": "a # b",
+                "comment": "the comment",
+                "settings": []
+            },
+            "NEGATIVE": {
+                "value": "-1",
+                "comment": null,
+                "settings": []
+            }
+        },
+        "errors": [
+            {
+                "name": "directive without a key below it",
+                "text": "# coolify: literal\n\nKEY=value\n",
+                "error": "Line 1: a \"# coolify:\" line must be directly above a KEY=value line."
+            },
+            {
+                "name": "directive at the end",
+                "text": "KEY=value\n# coolify: literal\n",
+                "error": "Line 2: a \"# coolify:\" line must be directly above a KEY=value line."
+            },
+            {
+                "name": "unknown flag",
+                "text": "# coolify: nope\nKEY=value\n",
+                "error": "Line 1: unknown flag \"nope\". Allowed flags: literal, buildtime, runtime."
+            },
+            {
+                "name": "flag without a value name",
+                "text": "# coolify: literal=maybe\nKEY=value\n",
+                "error": "Line 1: the value of \"literal\" must be true or false."
+            },
+            {
+                "name": "directive without flags",
+                "text": "# coolify:\nKEY=value\n",
+                "error": "Line 1: the \"# coolify:\" line has no flags."
+            }
+        ]
+    },
+    "magic": {
+        "SERVICE_PASSWORD_WEB": {
+            "command": "PASSWORD",
+            "for_service": null,
+            "port": null,
+            "command_short": "PASSWORD"
+        },
+        "SERVICE_PASSWORD_64_WEB": {
+            "command": "PASSWORD_64",
+            "for_service": null,
+            "port": null,
+            "command_short": "PASSWORD_64"
+        },
+        "SERVICE_PASSWORDWITHSYMBOLS_WEB": {
+            "command": "PASSWORDWITHSYMBOLS",
+            "for_service": null,
+            "port": null,
+            "command_short": "PASSWORDWITHSYMBOLS"
+        },
+        "SERVICE_PASSWORDWITHSYMBOLS_64_WEB": {
+            "command": "PASSWORDWITHSYMBOLS_64",
+            "for_service": null,
+            "port": null,
+            "command_short": "PASSWORDWITHSYMBOLS_64"
+        },
+        "SERVICE_BASE64_WEB": {
+            "command": "BASE64",
+            "for_service": null,
+            "port": null,
+            "command_short": "BASE64"
+        },
+        "SERVICE_BASE64_32_WEB": {
+            "command": "BASE64_32",
+            "for_service": null,
+            "port": null,
+            "command_short": "BASE64_32"
+        },
+        "SERVICE_BASE64_64_WEB": {
+            "command": "BASE64_64",
+            "for_service": null,
+            "port": null,
+            "command_short": "BASE64_64"
+        },
+        "SERVICE_BASE64_128_WEB": {
+            "command": "BASE64_128",
+            "for_service": null,
+            "port": null,
+            "command_short": "BASE64_128"
+        },
+        "SERVICE_REALBASE64_WEB": {
+            "command": "REALBASE64",
+            "for_service": null,
+            "port": null,
+            "command_short": "REALBASE64"
+        },
+        "SERVICE_REALBASE64_32_WEB": {
+            "command": "REALBASE64_32",
+            "for_service": null,
+            "port": null,
+            "command_short": "REALBASE64_32"
+        },
+        "SERVICE_REALBASE64_64_WEB": {
+            "command": "REALBASE64_64",
+            "for_service": null,
+            "port": null,
+            "command_short": "REALBASE64_64"
+        },
+        "SERVICE_REALBASE64_128_WEB": {
+            "command": "REALBASE64_128",
+            "for_service": null,
+            "port": null,
+            "command_short": "REALBASE64_128"
+        },
+        "SERVICE_HEX_32_WEB": {
+            "command": "HEX_32",
+            "for_service": null,
+            "port": null,
+            "command_short": "HEX_32"
+        },
+        "SERVICE_HEX_64_WEB": {
+            "command": "HEX_64",
+            "for_service": null,
+            "port": null,
+            "command_short": "HEX_64"
+        },
+        "SERVICE_HEX_128_WEB": {
+            "command": "HEX_128",
+            "for_service": null,
+            "port": null,
+            "command_short": "HEX_128"
+        },
+        "SERVICE_USER_WEB": {
+            "command": "USER",
+            "for_service": null,
+            "port": null,
+            "command_short": "USER"
+        },
+        "SERVICE_LOWERCASEUSER_WEB": {
+            "command": "LOWERCASEUSER",
+            "for_service": null,
+            "port": null,
+            "command_short": "LOWERCASEUSER"
+        },
+        "SERVICE_SUPABASEANON_KEY": {
+            "command": "SUPABASEANON",
+            "for_service": null,
+            "port": null,
+            "command_short": "SUPABASEANON"
+        },
+        "SERVICE_SUPABASESERVICE_KEY": {
+            "command": "SUPABASESERVICE",
+            "for_service": null,
+            "port": null,
+            "command_short": "SUPABASESERVICE"
+        },
+        "SERVICE_URL_WEB": {
+            "command": "URL",
+            "for_service": "WEB",
+            "port": null,
+            "command_short": "URL"
+        },
+        "SERVICE_URL_WEB_8080": {
+            "command": "URL",
+            "for_service": "WEB",
+            "port": "8080",
+            "command_short": "URL"
+        },
+        "SERVICE_FQDN_MY_APP": {
+            "command": "FQDN",
+            "for_service": "MY",
+            "port": null,
+            "command_short": "FQDN"
+        },
+        "SERVICE_FQDN_MY_APP_80": {
+            "command": null,
+            "for_service": null,
+            "port": null,
+            "command_short": ""
+        },
+        "SERVICE_FQDN_BLOG_2368": {
+            "command": "FQDN",
+            "for_service": "BLOG",
+            "port": "2368",
+            "command_short": "FQDN"
+        },
+        "SERVICE_FOO_WEB": {
+            "command": "FOO",
+            "for_service": null,
+            "port": null,
+            "command_short": "FOO"
+        },
+        "SERVICE_NAME_WEB": {
+            "command": "NAME",
+            "for_service": null,
+            "port": null,
+            "command_short": "NAME"
+        },
+        "PLAIN_KEY": {
+            "command": null,
+            "for_service": null,
+            "port": null,
+            "command_short": ""
+        }
+    },
+    "generated": {
+        "PASSWORD": {
+            "length": 32,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "PASSWORD_64": {
+            "length": 64,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "PASSWORDWITHSYMBOLS": {
+            "length": 32,
+            "alnum": false,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": false
+        },
+        "PASSWORDWITHSYMBOLS_64": {
+            "length": 64,
+            "alnum": false,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": false
+        },
+        "BASE64": {
+            "length": 32,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "BASE64_32": {
+            "length": 32,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "BASE64_64": {
+            "length": 64,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "BASE64_128": {
+            "length": 128,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "REALBASE64": {
+            "length": 44,
+            "alnum": false,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "REALBASE64_32": {
+            "length": 44,
+            "alnum": false,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "REALBASE64_64": {
+            "length": 88,
+            "alnum": false,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "REALBASE64_128": {
+            "length": 172,
+            "alnum": false,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "HEX_32": {
+            "length": 32,
+            "alnum": true,
+            "lower_alnum": true,
+            "hex": true,
+            "base64": true
+        },
+        "HEX_64": {
+            "length": 64,
+            "alnum": true,
+            "lower_alnum": true,
+            "hex": true,
+            "base64": true
+        },
+        "HEX_128": {
+            "length": 128,
+            "alnum": true,
+            "lower_alnum": true,
+            "hex": true,
+            "base64": true
+        },
+        "USER": {
+            "length": 16,
+            "alnum": true,
+            "lower_alnum": false,
+            "hex": false,
+            "base64": true
+        },
+        "LOWERCASEUSER": {
+            "length": 16,
+            "alnum": true,
+            "lower_alnum": true,
+            "hex": false,
+            "base64": true
+        },
+        "UNKNOWN": null
+    },
+    "supabase": {
+        "key": "p09supabasesigningkey000000000000",
+        "tokens": {
+            "SUPABASEANON": {
+                "role": "anon",
+                "issued_at": 1796725800,
+                "expires_at": 4952399400,
+                "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc5NjcyNTgwMCwiZXhwIjo0OTUyMzk5NDAwLCJyb2xlIjoiYW5vbiJ9.wyto_fID1KNqnnyoukMwgWFD5InSYABmqJI5zOKH6ic"
+            },
+            "SUPABASESERVICE": {
+                "role": "service_role",
+                "issued_at": 1796725800,
+                "expires_at": 4952399400,
+                "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc5NjcyNTgwMCwiZXhwIjo0OTUyMzk5NDAwLCJyb2xlIjoic2VydmljZV9yb2xlIn0.-_T-tFRKDLjSVYkkNSwLD1R5YekkedfNaIwsbauDTps"
+            }
+        }
+    },
+    "remote_secrets": {
+        "contains": {
+            "{{vault.API_KEY}}": true,
+            "prefix-{{ vault.DB_PASSWORD }}-suffix": true,
+            "{{vault.}}": false,
+            "{{secret.API_KEY}}": false,
+            "{{vault.KEY_WITH_DOTS.NAME}}": false,
+            "plain": false,
+            "": false
+        },
+        "keys": {
+            "{{vault.API_KEY}}": [
+                "API_KEY"
+            ],
+            "prefix-{{ vault.DB_PASSWORD }}-suffix": [
+                "DB_PASSWORD"
+            ],
+            "{{vault.}}": [],
+            "{{secret.API_KEY}}": [],
+            "{{vault.KEY_WITH_DOTS.NAME}}": [],
+            "plain": [],
+            "": []
+        },
+        "substitute": [
+            {
+                "value": "{{vault.A}}-{{vault.B}}",
+                "secrets": {
+                    "A": "one",
+                    "B": "two"
+                },
+                "result": "one-two",
+                "missing": []
+            },
+            {
+                "value": "{{vault.A}}-{{vault.MISSING}}",
+                "secrets": {
+                    "A": "one"
+                },
+                "result": "one-{{vault.MISSING}}",
+                "missing": [
+                    "MISSING"
+                ]
+            },
+            {
+                "value": "x{{vault.A}}y{{vault.A}}",
+                "secrets": {
+                    "A": "!"
+                },
+                "result": "x!y!",
+                "missing": []
+            }
+        ]
+    },
+    "shared": {
+        "{{team.DATABASE_PASSWORD}}": [
+            {
+                "text": "{{team.DATABASE_PASSWORD}}",
+                "type": "team",
+                "key": "DATABASE_PASSWORD"
+            }
+        ],
+        "prefix {{ project.API_KEY }} suffix": [
+            {
+                "text": "{{ project.API_KEY }}",
+                "type": "project",
+                "key": "API_KEY"
+            }
+        ],
+        "{{environment.SHARED_KEY}} {{environment.SHARED_KEY}}": [
+            {
+                "text": "{{environment.SHARED_KEY}}",
+                "type": "environment",
+                "key": "SHARED_KEY"
+            },
+            {
+                "text": "{{environment.SHARED_KEY}}",
+                "type": "environment",
+                "key": "SHARED_KEY"
+            }
+        ],
+        "{{server.VAR_WITH.DOT}}": [
+            {
+                "text": "{{server.VAR_WITH.DOT}}",
+                "type": "server",
+                "key": "VAR_WITH.DOT"
+            }
+        ],
+        "{{unknown.TYPE}}": [
+            {
+                "text": "{{unknown.TYPE}}",
+                "type": "unknown",
+                "key": "TYPE"
+            }
+        ],
+        "nothing here": []
+    },
+    "compose": {
+        "parser": {
+            "yaml_comments": [],
+            "hardcoded": [
+                {
+                    "service": "web",
+                    "key": "SERVICE_URL_WEB_8080",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "web",
+                    "key": "LITERAL",
+                    "value": "plain-value",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "BARE_PASSTHROUGH",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "web",
+                    "key": "SELF_REF",
+                    "value": "${SELF_REF}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "WITH_DEFAULT",
+                    "value": "${WITH_DEFAULT:-fallback}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "REQUIRED",
+                    "value": "${REQUIRED:?REQUIRED must be set}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "NO_BRACES",
+                    "value": "$NO_BRACES_VALUE",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "NESTED",
+                    "value": "${NESTED_OUTER:-${NESTED_INNER:-inner-default}}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "NESTED_NO_DEFAULT",
+                    "value": "${NESTED_NO_DEFAULT_OUTER:-${NESTED_NO_DEFAULT_INNER}}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "MAGIC_DEFAULT",
+                    "value": "${MAGIC_DEFAULT_HOST:-${SERVICE_URL_WEB}}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "MAGIC_DEFAULT_NO_BRACES",
+                    "value": "${MAGIC_DEFAULT_NO_BRACES_HOST:-$SERVICE_URL_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "DASH_DEFAULT",
+                    "value": "${DASH_DEFAULT_VAR-dash-default}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "NO_BRACES_DEFAULT",
+                    "value": "$NO_BRACES_DEFAULT_VAR:-no-braces-default",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "SHARED",
+                    "value": "{{environment.SHARED_KEY}}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "SHARED_MISSING",
+                    "value": "{{environment.NOT_DEFINED}}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "INTERPOLATED",
+                    "value": "http://${INTERPOLATED_HOST:-localhost}/path",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "PASSWORD",
+                    "value": "${SERVICE_PASSWORD_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "PASSWORD_64",
+                    "value": "${SERVICE_PASSWORD_64_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "PASSWORD_SYMBOLS",
+                    "value": "${SERVICE_PASSWORDWITHSYMBOLS_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "BASE64",
+                    "value": "${SERVICE_BASE64_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "BASE64_64",
+                    "value": "${SERVICE_BASE64_64_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "REALBASE64_64",
+                    "value": "${SERVICE_REALBASE64_64_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "PASSWORD_SYMBOLS_64",
+                    "value": "${SERVICE_PASSWORDWITHSYMBOLS_64_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "REALBASE64_128",
+                    "value": "${SERVICE_REALBASE64_128_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "HEX_32",
+                    "value": "${SERVICE_HEX_32_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "HEX_128",
+                    "value": "${SERVICE_HEX_128_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "SUPABASE_ANON_WITHOUT_JWT",
+                    "value": "${SERVICE_SUPABASEANON_KEY}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "USER",
+                    "value": "${SERVICE_USER_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "LOWERCASE_USER",
+                    "value": "${SERVICE_LOWERCASEUSER_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "UNKNOWN_MAGIC",
+                    "value": "${SERVICE_FOO_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "web",
+                    "key": "API_URL",
+                    "value": "${SERVICE_URL_API}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "api",
+                    "key": "SERVICE_FQDN_API",
+                    "value": "/api",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "api",
+                    "key": "MAP_LITERAL",
+                    "value": "map-value",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "api",
+                    "key": "MAP_NULL",
+                    "value": null,
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "api",
+                    "key": "GHOST_URL",
+                    "value": "${SERVICE_URL_GHOST}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "api",
+                    "key": "DB_URL",
+                    "value": "postgres://${SERVICE_USER_DB}:${SERVICE_PASSWORD_DB}@db:5432/app",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "my-app",
+                    "key": "SERVICE_URL_MY_APP_80",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "www",
+                    "key": "SERVICE_URL_WWW",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "blog",
+                    "key": "SERVICE_URL_BLOG_2368",
+                    "value": "/blog",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "gateway",
+                    "key": "SERVICE_URL_GATEWAY",
+                    "value": "/",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "gateway-ws",
+                    "key": "SERVICE_URL_GATEWAY",
+                    "value": "/ws",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "worker",
+                    "key": "SERVICE_URL_WEB_8080",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "worker",
+                    "key": "APP_URL",
+                    "value": "${SERVICE_URL_WEB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "scheduler",
+                    "key": "SERVICE_FQDN_WEB_8080",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "db",
+                    "key": "POSTGRES_USER",
+                    "value": "${SERVICE_USER_DB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "db",
+                    "key": "POSTGRES_PASSWORD",
+                    "value": "${SERVICE_PASSWORD_DB}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "db",
+                    "key": "POSTGRES_DB",
+                    "value": "app",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "db",
+                    "key": "SERVICE_URL_DB_5432",
+                    "value": "",
+                    "comment": null,
+                    "passthrough": true
+                }
+            ],
+            "info": {
+                "SERVICE_URL_WEB_8080": {
+                    "services": [
+                        "web",
+                        "worker"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "LITERAL": null,
+                "BARE_PASSTHROUGH": {
+                    "services": [
+                        "web"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "SELF_REF": {
+                    "services": [
+                        "web"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "WITH_DEFAULT": {
+                    "services": [
+                        "web"
+                    ],
+                    "default": "fallback",
+                    "operator": ":-",
+                    "required": false
+                },
+                "REQUIRED": {
+                    "services": [
+                        "web"
+                    ],
+                    "default": null,
+                    "operator": ":?",
+                    "required": true
+                },
+                "NO_BRACES": null,
+                "NESTED": null,
+                "NESTED_NO_DEFAULT": null,
+                "MAGIC_DEFAULT": null,
+                "MAGIC_DEFAULT_NO_BRACES": null,
+                "DASH_DEFAULT": null,
+                "NO_BRACES_DEFAULT": null,
+                "SHARED": null,
+                "SHARED_MISSING": null,
+                "INTERPOLATED": null,
+                "PASSWORD": null,
+                "PASSWORD_64": null,
+                "PASSWORD_SYMBOLS": null,
+                "BASE64": null,
+                "BASE64_64": null,
+                "REALBASE64_64": null,
+                "PASSWORD_SYMBOLS_64": null,
+                "REALBASE64_128": null,
+                "HEX_32": null,
+                "HEX_128": null,
+                "SUPABASE_ANON_WITHOUT_JWT": null,
+                "USER": null,
+                "LOWERCASE_USER": null,
+                "UNKNOWN_MAGIC": null,
+                "API_URL": null,
+                "SERVICE_FQDN_API": null,
+                "MAP_LITERAL": null,
+                "MAP_NULL": {
+                    "services": [
+                        "api"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "GHOST_URL": null,
+                "DB_URL": null,
+                "SERVICE_URL_MY_APP_80": {
+                    "services": [
+                        "my-app"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "SERVICE_URL_WWW": {
+                    "services": [
+                        "www"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "SERVICE_URL_BLOG_2368": null,
+                "SERVICE_URL_GATEWAY": null,
+                "APP_URL": null,
+                "SERVICE_FQDN_WEB_8080": {
+                    "services": [
+                        "scheduler"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "POSTGRES_USER": null,
+                "POSTGRES_PASSWORD": null,
+                "POSTGRES_DB": null,
+                "SERVICE_URL_DB_5432": {
+                    "services": [
+                        "db"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                }
+            },
+            "required": {
+                "SERVICE_URL_WEB_8080": false,
+                "LITERAL": false,
+                "BARE_PASSTHROUGH": false,
+                "SELF_REF": false,
+                "WITH_DEFAULT": false,
+                "REQUIRED": true,
+                "NO_BRACES": false,
+                "NESTED": false,
+                "NESTED_NO_DEFAULT": false,
+                "MAGIC_DEFAULT": false,
+                "MAGIC_DEFAULT_NO_BRACES": false,
+                "DASH_DEFAULT": false,
+                "NO_BRACES_DEFAULT": false,
+                "SHARED": false,
+                "SHARED_MISSING": false,
+                "INTERPOLATED": false,
+                "PASSWORD": false,
+                "PASSWORD_64": false,
+                "PASSWORD_SYMBOLS": false,
+                "BASE64": false,
+                "BASE64_64": false,
+                "REALBASE64_64": false,
+                "PASSWORD_SYMBOLS_64": false,
+                "REALBASE64_128": false,
+                "HEX_32": false,
+                "HEX_128": false,
+                "SUPABASE_ANON_WITHOUT_JWT": false,
+                "USER": false,
+                "LOWERCASE_USER": false,
+                "UNKNOWN_MAGIC": false,
+                "API_URL": false,
+                "SERVICE_FQDN_API": false,
+                "MAP_LITERAL": false,
+                "MAP_NULL": false,
+                "GHOST_URL": false,
+                "DB_URL": false,
+                "SERVICE_URL_MY_APP_80": false,
+                "SERVICE_URL_WWW": false,
+                "SERVICE_URL_BLOG_2368": false,
+                "SERVICE_URL_GATEWAY": false,
+                "APP_URL": false,
+                "SERVICE_FQDN_WEB_8080": false,
+                "POSTGRES_USER": false,
+                "POSTGRES_PASSWORD": false,
+                "POSTGRES_DB": false,
+                "SERVICE_URL_DB_5432": false
+            },
+            "bare_default": {
+                "SERVICE_URL_WEB_8080": null,
+                "LITERAL": null,
+                "BARE_PASSTHROUGH": null,
+                "SELF_REF": null,
+                "WITH_DEFAULT": null,
+                "REQUIRED": null,
+                "NO_BRACES": null,
+                "NESTED": null,
+                "NESTED_NO_DEFAULT": null,
+                "MAGIC_DEFAULT": null,
+                "MAGIC_DEFAULT_NO_BRACES": null,
+                "DASH_DEFAULT": null,
+                "NO_BRACES_DEFAULT": null,
+                "SHARED": null,
+                "SHARED_MISSING": null,
+                "INTERPOLATED": null,
+                "PASSWORD": null,
+                "PASSWORD_64": null,
+                "PASSWORD_SYMBOLS": null,
+                "BASE64": null,
+                "BASE64_64": null,
+                "REALBASE64_64": null,
+                "PASSWORD_SYMBOLS_64": null,
+                "REALBASE64_128": null,
+                "HEX_32": null,
+                "HEX_128": null,
+                "SUPABASE_ANON_WITHOUT_JWT": null,
+                "USER": null,
+                "LOWERCASE_USER": null,
+                "UNKNOWN_MAGIC": null,
+                "API_URL": null,
+                "SERVICE_FQDN_API": null,
+                "MAP_LITERAL": null,
+                "MAP_NULL": null,
+                "GHOST_URL": null,
+                "DB_URL": null,
+                "SERVICE_URL_MY_APP_80": null,
+                "SERVICE_URL_WWW": null,
+                "SERVICE_URL_BLOG_2368": null,
+                "SERVICE_URL_GATEWAY": null,
+                "APP_URL": null,
+                "SERVICE_FQDN_WEB_8080": null,
+                "POSTGRES_USER": null,
+                "POSTGRES_PASSWORD": null,
+                "POSTGRES_DB": null,
+                "SERVICE_URL_DB_5432": null
+            },
+            "should_unset": {
+                "SERVICE_URL_WEB_8080": true,
+                "LITERAL": false,
+                "BARE_PASSTHROUGH": true,
+                "SELF_REF": true,
+                "WITH_DEFAULT": true,
+                "REQUIRED": true,
+                "NO_BRACES": false,
+                "NESTED": false,
+                "NESTED_NO_DEFAULT": false,
+                "MAGIC_DEFAULT": false,
+                "MAGIC_DEFAULT_NO_BRACES": false,
+                "DASH_DEFAULT": false,
+                "NO_BRACES_DEFAULT": false,
+                "SHARED": false,
+                "SHARED_MISSING": false,
+                "INTERPOLATED": false,
+                "PASSWORD": false,
+                "PASSWORD_64": false,
+                "PASSWORD_SYMBOLS": false,
+                "BASE64": false,
+                "BASE64_64": false,
+                "REALBASE64_64": false,
+                "PASSWORD_SYMBOLS_64": false,
+                "REALBASE64_128": false,
+                "HEX_32": false,
+                "HEX_128": false,
+                "SUPABASE_ANON_WITHOUT_JWT": false,
+                "USER": false,
+                "LOWERCASE_USER": false,
+                "UNKNOWN_MAGIC": false,
+                "API_URL": false,
+                "SERVICE_FQDN_API": false,
+                "MAP_LITERAL": false,
+                "MAP_NULL": true,
+                "GHOST_URL": false,
+                "DB_URL": false,
+                "SERVICE_URL_MY_APP_80": true,
+                "SERVICE_URL_WWW": true,
+                "SERVICE_URL_BLOG_2368": false,
+                "SERVICE_URL_GATEWAY": false,
+                "APP_URL": false,
+                "SERVICE_FQDN_WEB_8080": true,
+                "POSTGRES_USER": false,
+                "POSTGRES_PASSWORD": false,
+                "POSTGRES_DB": false,
+                "SERVICE_URL_DB_5432": true
+            },
+            "legacy_keys": [
+                "WITH_DEFAULT",
+                "REQUIRED",
+                "NO_BRACES_VALUE",
+                "NESTED_OUTER",
+                "NESTED_INNER",
+                "NESTED_NO_DEFAULT_OUTER",
+                "NESTED_NO_DEFAULT_INNER",
+                "MAGIC_DEFAULT_HOST",
+                "MAGIC_DEFAULT_NO_BRACES_HOST",
+                "DASH_DEFAULT_VAR"
+            ]
+        },
+        "comments": {
+            "yaml_comments": {
+                "PLAIN_VALUE": "first comment",
+                "QUOTED_VALUE": "quoted comment",
+                "EMPTY_VALUE": "empty value comment",
+                "LIST_VALUE": "list comment",
+                "LIST_BARE": "bare comment",
+                "LIST_EMPTY": "empty list comment",
+                "LIST_HASH": "hash-inside"
+            },
+            "hardcoded": [
+                {
+                    "service": "map-service",
+                    "key": "PLAIN_VALUE",
+                    "value": "plain",
+                    "comment": "first comment",
+                    "passthrough": false
+                },
+                {
+                    "service": "map-service",
+                    "key": "QUOTED_VALUE",
+                    "value": "a # b",
+                    "comment": "quoted comment",
+                    "passthrough": false
+                },
+                {
+                    "service": "map-service",
+                    "key": "EMPTY_VALUE",
+                    "value": null,
+                    "comment": "empty value comment",
+                    "passthrough": true
+                },
+                {
+                    "service": "map-service",
+                    "key": "NO_COMMENT",
+                    "value": "value#not-a-comment",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "map-service",
+                    "key": "MAP_NULL",
+                    "value": null,
+                    "comment": null,
+                    "passthrough": true
+                },
+                {
+                    "service": "list-service",
+                    "key": "LIST_VALUE",
+                    "value": "one",
+                    "comment": "list comment",
+                    "passthrough": false
+                },
+                {
+                    "service": "list-service",
+                    "key": "LIST_BARE",
+                    "value": "",
+                    "comment": "bare comment",
+                    "passthrough": true
+                },
+                {
+                    "service": "list-service",
+                    "key": "LIST_NO_COMMENT",
+                    "value": "two",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "list-service",
+                    "key": "LIST_EMPTY",
+                    "value": "",
+                    "comment": "empty list comment",
+                    "passthrough": false
+                },
+                {
+                    "service": "list-service",
+                    "key": "LIST_HASH",
+                    "value": "x",
+                    "comment": "hash-inside",
+                    "passthrough": false
+                },
+                {
+                    "service": "inline-service",
+                    "key": "INLINE_KEY",
+                    "value": "value",
+                    "comment": null,
+                    "passthrough": false
+                }
+            ],
+            "info": {
+                "PLAIN_VALUE": null,
+                "QUOTED_VALUE": null,
+                "EMPTY_VALUE": {
+                    "services": [
+                        "map-service"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "NO_COMMENT": null,
+                "MAP_NULL": {
+                    "services": [
+                        "map-service"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "LIST_VALUE": null,
+                "LIST_BARE": {
+                    "services": [
+                        "list-service"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "LIST_NO_COMMENT": null,
+                "LIST_EMPTY": null,
+                "LIST_HASH": null,
+                "INLINE_KEY": null
+            },
+            "required": {
+                "PLAIN_VALUE": false,
+                "QUOTED_VALUE": false,
+                "EMPTY_VALUE": false,
+                "NO_COMMENT": false,
+                "MAP_NULL": false,
+                "LIST_VALUE": false,
+                "LIST_BARE": false,
+                "LIST_NO_COMMENT": false,
+                "LIST_EMPTY": false,
+                "LIST_HASH": false,
+                "INLINE_KEY": false
+            },
+            "bare_default": {
+                "PLAIN_VALUE": null,
+                "QUOTED_VALUE": null,
+                "EMPTY_VALUE": null,
+                "NO_COMMENT": null,
+                "MAP_NULL": null,
+                "LIST_VALUE": null,
+                "LIST_BARE": null,
+                "LIST_NO_COMMENT": null,
+                "LIST_EMPTY": null,
+                "LIST_HASH": null,
+                "INLINE_KEY": null
+            },
+            "should_unset": {
+                "PLAIN_VALUE": false,
+                "QUOTED_VALUE": false,
+                "EMPTY_VALUE": true,
+                "NO_COMMENT": false,
+                "MAP_NULL": true,
+                "LIST_VALUE": false,
+                "LIST_BARE": true,
+                "LIST_NO_COMMENT": false,
+                "LIST_EMPTY": false,
+                "LIST_HASH": false,
+                "INLINE_KEY": false
+            },
+            "legacy_keys": []
+        },
+        "references": {
+            "yaml_comments": [],
+            "hardcoded": [
+                {
+                    "service": "one",
+                    "key": "FOO",
+                    "value": "$FOO",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "BAR",
+                    "value": "${BAR:-one-default}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "BAR_BARE",
+                    "value": "${BAR}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "REQ",
+                    "value": "${REQ:?REQ required}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "NEST",
+                    "value": "${NEST:-${NEST_INNER:-nested}}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "DASH",
+                    "value": "${DASH-single-dash}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "SELF",
+                    "value": "${SELF}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "one",
+                    "key": "ESCAPED",
+                    "value": "$$ESCAPED",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "two",
+                    "key": "FOO_DEFAULT",
+                    "value": "${FOO:-the-default}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "two",
+                    "key": "BAR_DEFAULT",
+                    "value": "${BAR:-second}",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "two",
+                    "key": "REQ_BARE",
+                    "value": "$REQ",
+                    "comment": null,
+                    "passthrough": false
+                },
+                {
+                    "service": "two",
+                    "key": "SELF_REF",
+                    "value": "$SELF",
+                    "comment": null,
+                    "passthrough": false
+                }
+            ],
+            "info": {
+                "FOO": {
+                    "services": [
+                        "one",
+                        "two"
+                    ],
+                    "default": "the-default",
+                    "operator": ":-",
+                    "required": false
+                },
+                "BAR": {
+                    "services": [
+                        "one",
+                        "two"
+                    ],
+                    "default": "one-default",
+                    "operator": ":-",
+                    "required": false
+                },
+                "BAR_BARE": null,
+                "REQ": {
+                    "services": [
+                        "one",
+                        "two"
+                    ],
+                    "default": null,
+                    "operator": ":?",
+                    "required": true
+                },
+                "NEST": {
+                    "services": [
+                        "one"
+                    ],
+                    "default": "${NEST_INNER:-nested}",
+                    "operator": ":-",
+                    "required": false
+                },
+                "DASH": {
+                    "services": [
+                        "one"
+                    ],
+                    "default": "single-dash",
+                    "operator": "-",
+                    "required": false
+                },
+                "SELF": {
+                    "services": [
+                        "one",
+                        "two"
+                    ],
+                    "default": null,
+                    "operator": null,
+                    "required": false
+                },
+                "ESCAPED": null,
+                "FOO_DEFAULT": null,
+                "BAR_DEFAULT": null,
+                "REQ_BARE": null,
+                "SELF_REF": null
+            },
+            "required": {
+                "FOO": false,
+                "BAR": false,
+                "BAR_BARE": false,
+                "REQ": true,
+                "NEST": false,
+                "DASH": false,
+                "SELF": false,
+                "ESCAPED": false,
+                "FOO_DEFAULT": false,
+                "BAR_DEFAULT": false,
+                "REQ_BARE": false,
+                "SELF_REF": false
+            },
+            "bare_default": {
+                "FOO": "the-default",
+                "BAR": null,
+                "BAR_BARE": null,
+                "REQ": null,
+                "NEST": null,
+                "DASH": null,
+                "SELF": null,
+                "ESCAPED": null,
+                "FOO_DEFAULT": null,
+                "BAR_DEFAULT": null,
+                "REQ_BARE": null,
+                "SELF_REF": null
+            },
+            "should_unset": {
+                "FOO": true,
+                "BAR": true,
+                "BAR_BARE": false,
+                "REQ": true,
+                "NEST": true,
+                "DASH": true,
+                "SELF": true,
+                "ESCAPED": false,
+                "FOO_DEFAULT": false,
+                "BAR_DEFAULT": false,
+                "REQ_BARE": false,
+                "SELF_REF": false
+            },
+            "legacy_keys": [
+                "BAR",
+                "REQ",
+                "NEST",
+                "NEST_INNER",
+                "DASH",
+                "FOO",
+                "SELF"
+            ]
+        }
+    },
+    "compose_sources": {
+        "parser": "# Reference compose for the service parser (serviceParser + updateCompose).\n# Test-only: tests/Feature/ServiceParserReferenceTest.php parses it and compares the result\n# with service-reference.expected.yaml. Each service covers one group of parser features.\nservices:\n  # Domain with a port, magic secrets, all environment syntaxes, labels, volumes.\n  web:\n    image: nginx:alpine\n    environment:\n      - SERVICE_URL_WEB_8080\n      - LITERAL=plain-value\n      - BARE_PASSTHROUGH\n      - SELF_REF=${SELF_REF}\n      - WITH_DEFAULT=${WITH_DEFAULT:-fallback}\n      - REQUIRED=${REQUIRED:?REQUIRED must be set}\n      - NO_BRACES=$NO_BRACES_VALUE\n      - NESTED=${NESTED_OUTER:-${NESTED_INNER:-inner-default}}\n      - NESTED_NO_DEFAULT=${NESTED_NO_DEFAULT_OUTER:-${NESTED_NO_DEFAULT_INNER}}\n      - MAGIC_DEFAULT=${MAGIC_DEFAULT_HOST:-${SERVICE_URL_WEB}}\n      - MAGIC_DEFAULT_NO_BRACES=${MAGIC_DEFAULT_NO_BRACES_HOST:-$SERVICE_URL_WEB}\n      - DASH_DEFAULT=${DASH_DEFAULT_VAR-dash-default}\n      - NO_BRACES_DEFAULT=$NO_BRACES_DEFAULT_VAR:-no-braces-default\n      - SHARED={{environment.SHARED_KEY}}\n      - SHARED_MISSING={{environment.NOT_DEFINED}}\n      - INTERPOLATED=http://${INTERPOLATED_HOST:-localhost}/path\n      - PASSWORD=${SERVICE_PASSWORD_WEB}\n      - PASSWORD_64=${SERVICE_PASSWORD_64_WEB}\n      - PASSWORD_SYMBOLS=${SERVICE_PASSWORDWITHSYMBOLS_WEB}\n      - BASE64=${SERVICE_BASE64_WEB}\n      - BASE64_64=${SERVICE_BASE64_64_WEB}\n      - REALBASE64_64=${SERVICE_REALBASE64_64_WEB}\n      - PASSWORD_SYMBOLS_64=${SERVICE_PASSWORDWITHSYMBOLS_64_WEB}\n      - REALBASE64_128=${SERVICE_REALBASE64_128_WEB}\n      - HEX_32=${SERVICE_HEX_32_WEB}\n      - HEX_128=${SERVICE_HEX_128_WEB}\n      - SUPABASE_ANON_WITHOUT_JWT=${SERVICE_SUPABASEANON_KEY}\n      - USER=${SERVICE_USER_WEB}\n      - LOWERCASE_USER=${SERVICE_LOWERCASEUSER_WEB}\n      - UNKNOWN_MAGIC=${SERVICE_FOO_WEB}\n      - API_URL=${SERVICE_URL_API}\n    labels:\n      com.example.team: platform\n      com.example.dollar: price-$5\n      traefik.http.middlewares.reference-headers.headers.customresponseheaders.X-Reference: \"1\"\n    volumes:\n      - web-data:/usr/share/nginx/html\n      - ./config:/etc/nginx/conf.d:ro\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n      - /srv/web/${WEB_STAGE:-default}/logs:/var/log/web\n      - type: bind\n        source: ./web-init.sh\n        target: /docker-entrypoint.d/init.sh\n        read_only: true\n        content: |\n          #!/bin/sh\n          echo \"reference fixture\"\n    healthcheck:\n      test: [\"CMD\", \"wget\", \"-qO-\", \"http://127.0.0.1:8080\"]\n      interval: 10s\n    depends_on:\n      db:\n        condition: service_healthy\n    env_file: custom.env\n\n  # Path value with FQDN declaration, map-style environment, build args, ports.\n  api:\n    image: node:22-alpine\n    build:\n      context: .\n      args:\n        - BUILD_VERSION=${BUILD_VERSION:-1.0.0}\n    environment:\n      SERVICE_FQDN_API: /api\n      MAP_LITERAL: map-value\n      MAP_NULL:\n      GHOST_URL: ${SERVICE_URL_GHOST}\n      DB_URL: postgres://${SERVICE_USER_DB}:${SERVICE_PASSWORD_DB}@db:5432/app\n    ports:\n      - \"3000:3000\"\n      - target: 3001\n        published: 3001\n        protocol: tcp\n    volumes:\n      - nfs-data:/mnt/nfs\n      - type: bind\n        source: ./api-data\n        target: /data\n      - type: bind\n        source: ./optional\n        target: /optional\n        bind:\n          create_host_path: false\n    expose:\n      - 3000\n\n  # Hyphenated service name: SERVICE_URL_MY_APP maps to compose service \"my-app\".\n  my-app:\n    image: httpd:2.4-alpine\n    environment:\n      - SERVICE_URL_MY_APP_80\n\n  # Host www.example.com after the custom domain step (redirect to non-www in the settings case).\n  www:\n    image: nginx:alpine\n    environment:\n      - SERVICE_URL_WWW\n\n  # Ghost image with a path domain: extra redirect labels for the path.\n  blog:\n    image: ghost:5-alpine\n    environment:\n      - SERVICE_URL_BLOG_2368=/blog\n\n  # Shared host with path routing (Appwrite style): same variable, different paths.\n  gateway:\n    image: traefik/whoami\n    environment:\n      - SERVICE_URL_GATEWAY=/\n  gateway-ws:\n    image: traefik/whoami\n    environment:\n      - SERVICE_URL_GATEWAY=/ws\n\n  # Exact copy of web's declaration (old Twenty template, #11924): no domain, no variable writes.\n  worker:\n    image: nginx:alpine\n    command: [\"sleep\", \"infinity\"]\n    environment:\n      - SERVICE_URL_WEB_8080\n      - APP_URL=${SERVICE_URL_WEB}\n\n  # SERVICE_FQDN_ twin of web's SERVICE_URL_ declaration: also a copy.\n  scheduler:\n    image: nginx:alpine\n    command: [\"sleep\", \"infinity\"]\n    environment:\n      - SERVICE_FQDN_WEB_8080\n    exclude_from_hc: true\n\n  # Database image: ServiceDatabase row, no domain, no proxy labels.\n  db:\n    image: postgres:16-alpine\n    environment:\n      - POSTGRES_USER=${SERVICE_USER_DB}\n      - POSTGRES_PASSWORD=${SERVICE_PASSWORD_DB}\n      - POSTGRES_DB=app\n      - SERVICE_URL_DB_5432\n    volumes:\n      - db-data:/var/lib/postgresql/data\n      - shared-external:/backups\n    networks:\n      - internal\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U $${POSTGRES_USER}\"]\n      interval: 5s\n\n  # Map-form networks with a null value (the output of `docker compose config`).\n  cache:\n    image: redis:7-alpine\n    networks:\n      internal: null\n      default:\n\n  # restart \"no\": excluded from status checks; shares web's network namespace.\n  sidecar:\n    image: busybox\n    restart: \"no\"\n    network_mode: \"service:web\"\n    command: [\"true\"]\n\n  # Empty ports and volumes lists: left out, not written as {}.\n  empty-lists:\n    image: nginx:alpine\n    ports: []\n    volumes: []\n  # Declared stop_grace_period: kept. The other services get the 30s default.\n  slow-stop:\n    image: nginx:alpine\n    stop_grace_period: 2m\n  # extends: no default, so the service keeps the stop_grace_period it inherits.\n  extended:\n    extends:\n      service: slow-stop\n\nvolumes:\n  web-data:\n  db-data:\n    driver_opts:\n      type: none\n      o: bind\n      device: /srv/db\n  shared-external:\n    external: true\n  nfs-data:\n    driver_opts:\n      type: nfs\n      o: addr=10.0.0.2,rw\n      device: \":/exports/data\"\n\nnetworks:\n  internal:\n  default:\n  # Networks with aliases are not added to every service.\n  aliased:\n    aliases:\n      - alias-name\n",
+        "comments": "services:\n  map-service:\n    environment:\n      PLAIN_VALUE: plain  # first comment\n      QUOTED_VALUE: \"a # b\"  # quoted comment\n      EMPTY_VALUE:  # empty value comment\n      NO_COMMENT: value#not-a-comment\n      MAP_NULL:\n    ports:\n      - \"80:80\"\n  list-service:\n    image: nginx\n    environment:\n      - LIST_VALUE=one  # list comment\n      - LIST_BARE  # bare comment\n      - LIST_NO_COMMENT=two\n      - LIST_EMPTY=  # empty list comment\n      - LIST_HASH=x #hash-inside\n  inline-service:\n    environment: {INLINE_KEY: value}\n    image: nginx",
+        "references": "services:\n  one:\n    environment:\n      - FOO=$FOO\n      - BAR=${BAR:-one-default}\n      - BAR_BARE=${BAR}\n      - REQ=${REQ:?REQ required}\n      - NEST=${NEST:-${NEST_INNER:-nested}}\n      - DASH=${DASH-single-dash}\n      - SELF=${SELF}\n      - ESCAPED=$$ESCAPED\n  two:\n    environment:\n      - FOO_DEFAULT=${FOO:-the-default}\n      - BAR_DEFAULT=${BAR:-second}\n      - REQ_BARE=$REQ\n      - SELF_REF=$SELF"
+    }
+}
