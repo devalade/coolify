@@ -1,0 +1,22 @@
+{
+    "area": "a08",
+    "sequence": 4,
+    "name": "list-envs-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a08-app/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a08-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

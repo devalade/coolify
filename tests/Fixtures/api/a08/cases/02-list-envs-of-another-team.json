@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 2,
+    "name": "list-envs-of-another-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a08-app/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a08-other-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

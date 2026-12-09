@@ -1,0 +1,28 @@
+{
+    "area": "a08",
+    "sequence": 14,
+    "name": "update-application-custom-nginx-configuration-not-base64",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"custom_nginx_configuration\":\"not base64\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "custom_nginx_configuration": [
+                    "The custom_nginx_configuration should be base64 encoded."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

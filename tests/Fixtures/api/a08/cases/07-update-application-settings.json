@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 7,
+    "name": "update-application-settings",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_auto_deploy_enabled\":true,\"is_git_lfs_enabled\":true,\"is_gzip_enabled\":false,\"is_pr_deployments_public_enabled\":true,\"docker_images_to_keep\":5,\"stop_grace_period\":45,\"custom_internal_name\":\"storefront-internal\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a08-app"
+        },
+        "body_format": "json"
+    }
+}

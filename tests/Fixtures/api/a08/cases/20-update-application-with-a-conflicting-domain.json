@@ -1,0 +1,33 @@
+{
+    "area": "a08",
+    "sequence": 20,
+    "name": "update-application-with-a-conflicting-domain",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-image",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"domains\":\"https://storefront.example.com\"}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Domain conflicts detected. Use force_domain_override=true to proceed.",
+            "conflicts": [
+                {
+                    "domain": "https://storefront.example.com",
+                    "resource_name": "Storefront Plus",
+                    "resource_uuid": "a08-app",
+                    "resource_type": "application",
+                    "message": "Domain https://storefront.example.com is already in use by application 'Storefront Plus'"
+                }
+            ],
+            "warning": "Using the same domain for multiple resources can cause routing conflicts and unpredictable behavior."
+        },
+        "body_format": "json"
+    }
+}

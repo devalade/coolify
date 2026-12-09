@@ -1,0 +1,22 @@
+{
+    "area": "a08",
+    "sequence": 40,
+    "name": "delete-env-unknown",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a08-app/envs/a08-env-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 7|a08-delete-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment variable not found."
+        },
+        "body_format": "json"
+    }
+}

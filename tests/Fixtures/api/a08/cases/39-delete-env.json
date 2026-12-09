@@ -1,0 +1,22 @@
+{
+    "area": "a08",
+    "sequence": 39,
+    "name": "delete-env",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a08-app/envs/a08-env-existing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 7|a08-delete-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Environment variable deleted."
+        },
+        "body_format": "json"
+    }
+}
