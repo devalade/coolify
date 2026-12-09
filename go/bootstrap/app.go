@@ -43,6 +43,9 @@ func Options() laravel.Options {
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(middleware.U001ForcePasswordReset{})
+			m.Web.Append(middleware.U006KeepConcurrentTeamSwitch{})
+			m.Web.Append(middleware.U006SwitchToResourceTeam{})
+			m.Web.Append(middleware.U006DecideWhatToDoWithUser{})
 			m.Web.Append(middleware.U002RequireTeamTwoFactor{})
 
 			m.Web.Append(inertia.Middleware{
