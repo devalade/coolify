@@ -1,0 +1,22 @@
+{
+    "area": "a07",
+    "sequence": 5,
+    "name": "show-unknown-application",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a07-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a07-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

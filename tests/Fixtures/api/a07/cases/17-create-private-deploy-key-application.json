@@ -1,0 +1,24 @@
+{
+    "area": "a07",
+    "sequence": 17,
+    "name": "create-private-deploy-key-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/private-deploy-key",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a07-project\",\"environment_name\":\"production\",\"server_uuid\":\"a07-server\",\"git_repository\":\"git@gitlab.com:coolify/private-demo.git\",\"git_branch\":\"main\",\"build_pack\":\"railpack\",\"ports_exposes\":\"3000\",\"private_key_uuid\":\"a07-private-key\",\"name\":\"Deploy Key Demo\",\"autogenerate_domain\":false,\"is_container_label_readonly_enabled\":false}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "xb46eqngkkrp0cjauhkorzgk",
+            "domains": null
+        },
+        "body_format": "json"
+    }
+}

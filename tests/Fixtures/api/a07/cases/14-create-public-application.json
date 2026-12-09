@@ -1,0 +1,24 @@
+{
+    "area": "a07",
+    "sequence": 14,
+    "name": "create-public-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/public",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a07-project\",\"environment_name\":\"production\",\"server_uuid\":\"a07-server\",\"git_repository\":\"https://gitlab.com/coolify/demo\",\"git_branch\":\"main\",\"build_pack\":\"railpack\",\"ports_exposes\":\"3000\",\"name\":\"Public Demo\",\"description\":\"Created through the API.\",\"autogenerate_domain\":false,\"is_container_label_readonly_enabled\":false}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "uzqn4fueboqsoz4pwrvsf8bx",
+            "domains": null
+        },
+        "body_format": "json"
+    }
+}

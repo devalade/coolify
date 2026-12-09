@@ -1,0 +1,23 @@
+{
+    "area": "a07",
+    "sequence": 12,
+    "name": "create-public-application-project-not-found",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/public",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a07-missing-project\",\"environment_name\":\"production\",\"server_uuid\":\"a07-server\",\"git_repository\":\"https://gitlab.com/coolify/demo\",\"git_branch\":\"main\",\"build_pack\":\"railpack\",\"ports_exposes\":\"3000\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Project not found."
+        },
+        "body_format": "json"
+    }
+}

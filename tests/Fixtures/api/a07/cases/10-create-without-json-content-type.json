@@ -1,0 +1,24 @@
+{
+    "area": "a07",
+    "sequence": 10,
+    "name": "create-without-json-content-type",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/public",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a07-write-secret-000000000000000000000",
+            "Content-Type": "text/plain"
+        },
+        "body": "{\"project_uuid\":\"a07-project\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Content-Type must be application/json."
+        },
+        "body_format": "json"
+    }
+}
