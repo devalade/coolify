@@ -1,0 +1,40 @@
+{
+    "app_key": "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "cipher": "aes-256-cbc",
+    "secret": "JBSWY3DPEHPK3PXP",
+    "encrypted_secret": "eyJpdiI6IjRZaEsyNnR4YkV4T29GVmFrSG5TUHc9PSIsInZhbHVlIjoiNisrdVVRTjJWZkNoR2o2bkJ4ODZHMTluY0JFNEtYTnVHQVBOWXk0SWREST0iLCJtYWMiOiI4MzRlNTRmYjZkYzM5MDRiYTI2MmE0ZjIzMDAzMGFkYzdkOTNkNDc1ZTJhNjI0NzcxMTZlM2Q2YmExOTE5ZDAzIiwidGFnIjoiIn0=",
+    "recovery_codes": [
+        "byCHoIoPih-umu3e7IWWP",
+        "DjtkKdiNE7-TopgGqbFkp",
+        "bxRFs2jK1q-25ybIiSHj7",
+        "j3QKMQR4Py-NGlNNK8Hdv",
+        "PAeKQw46OW-DAs2dB6VtO",
+        "OBf785r4rU-0XMsgM5GOi",
+        "F4A7GzVyMr-jB8cYZ1NEi",
+        "8u2fBNpZ8G-7oOjaUJ990"
+    ],
+    "encrypted_recovery_codes": "eyJpdiI6InQ5aE5PbThIYVBWK1NpVGRETlBxS3c9PSIsInZhbHVlIjoiSUVPTnZ4SkdVb2RuSndHOEJ3Sm41VEo5WCtJUktjNDBMdjBkWTN4T0hsb3VITmN5R0YrclNsT1JJbTMwd2p3azlFRWlVd3N1OVhlZ20vZHdvQjBxUG1uSFdYZWNZSXFHZWRiUC9MMXVEUk5NazJJT0daem5qTmplVVJKL2N2ZVljNmZjU3FFWld2cFU4RklGQXlNVlp5UWQ5UXpKZkJadjF1aWlzL2FwTW9peXJTeXZ3bGdFeGk3SFF6cTdvelNwVlU0UmF3RnBVU2lURkl6RHdlS0h1YWRrNzJ2bmpmbm1JM1ZjS0lJcGhuRDdwOS9adGdmT3NqYm5lMlRQMmdJNllMeXNTbHdmUldzYUNBY1dyYUNib2c9PSIsIm1hYyI6ImExNGFkNjk5ZjNiZTY3M2E5MDZlNTMzMzNhYjQxOWQ5MGNhMDFmYjJiMmRkZTVmMTQ4NmZlY2IzYjBkMWNhMzYiLCJ0YWciOiIifQ==",
+    "qr_code_url": "otpauth://totp/Coolify:jane%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Coolify&algorithm=SHA1&digits=6&period=30",
+    "codes": [
+        {
+            "timestamp": 0,
+            "code": "282760"
+        },
+        {
+            "timestamp": 30,
+            "code": "996554"
+        },
+        {
+            "timestamp": 271830,
+            "code": "181538"
+        },
+        {
+            "timestamp": 1797600000,
+            "code": "170601"
+        },
+        {
+            "timestamp": 1797600030,
+            "code": "428987"
+        }
+    ]
+}
