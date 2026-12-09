@@ -68,6 +68,11 @@ func Options() laravel.Options {
 		Listeners: listeners.All,
 		Jobs:      jobs.All,
 
+		// The PHP app registers no morph map, so a type column holds a
+		// model's class name. M16Morphs lists every model such a column may
+		// name, and each model reports the class name as its MorphName.
+		Morphs: models.M16Morphs(),
+
 		NotificationChannels: notifications.DiscordSlackChannels(),
 
 		Services: laravel.BuildServices(services.New),
