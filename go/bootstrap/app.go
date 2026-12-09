@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/inertia"
+	"go.laravel.com/session"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -14,6 +15,7 @@ import (
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
+	"app/internal/phpsession"
 	"app/jobs"
 	"app/listeners"
 	"app/middleware"
@@ -57,6 +59,12 @@ func Options() laravel.Options {
 			}
 		},
 		Views: resources.Views,
+
+		// The PHP application keeps its sessions in the shared table, so the
+		// Go process reads and writes that format too during the move.
+		SessionStores: map[string]session.Store{
+			"database": phpsession.New(),
+		},
 
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
