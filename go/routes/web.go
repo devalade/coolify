@@ -12,12 +12,13 @@ import (
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
-	route.Get("/", welcome.Show)
+	route.Get("/welcome", welcome.Show)
 
 	if cfg.App.Env == "local" {
 		route.Get("/dev/kit", dev.Kit)
 	}
 
+	U00AppShell(route)
 	U001Auth(route)
 	U002TwoFactor(route)
 	U003Passkeys(route)
