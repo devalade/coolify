@@ -1,0 +1,41 @@
+{
+    "area": "a08",
+    "sequence": 32,
+    "name": "update-env",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-app/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"key\":\"A08_EXISTING\",\"value\":\"second\",\"is_literal\":true,\"comment\":\"Updated through the API.\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "a08-env-existing",
+            "comment": "Updated through the API.",
+            "is_buildpack_control": false,
+            "is_buildtime": true,
+            "is_coolify": false,
+            "is_literal": true,
+            "is_multiline": false,
+            "is_preview": false,
+            "is_really_required": false,
+            "is_required": false,
+            "is_runtime": true,
+            "is_shared": false,
+            "is_shown_once": false,
+            "key": "A08_EXISTING",
+            "order": null,
+            "preserve_compose_null": false,
+            "version": "4.0.0-a00",
+            "created_at": "2026-12-09T16:23:34.000000Z",
+            "updated_at": "2026-12-09T16:23:35.000000Z"
+        },
+        "body_format": "json"
+    }
+}

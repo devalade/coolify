@@ -1,0 +1,28 @@
+{
+    "area": "a08",
+    "sequence": 27,
+    "name": "create-env-with-an-invalid-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a08-app/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"key\":\"1INVALID\",\"value\":\"nope\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "key": [
+                    "The key field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

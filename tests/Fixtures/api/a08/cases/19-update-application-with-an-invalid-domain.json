@@ -1,0 +1,26 @@
+{
+    "area": "a08",
+    "sequence": 19,
+    "name": "update-application-with-an-invalid-domain",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-image",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"domains\":\"not a domain\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": [
+                "Invalid URL: not a domain"
+            ]
+        },
+        "body_format": "json"
+    }
+}

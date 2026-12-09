@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 23,
+    "name": "update-unknown-application",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Storefront Plus\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

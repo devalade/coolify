@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 26,
+    "name": "create-env-with-an-existing-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a08-app/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"key\":\"A08_EXISTING\",\"value\":\"another\"}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Environment variable already exists. Use PATCH request to update it."
+        },
+        "body_format": "json"
+    }
+}

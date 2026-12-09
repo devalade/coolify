@@ -1,0 +1,22 @@
+{
+    "area": "a08",
+    "sequence": 47,
+    "name": "restart-unknown-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a08-missing/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a08-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

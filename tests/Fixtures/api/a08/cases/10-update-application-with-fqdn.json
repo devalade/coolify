@@ -1,0 +1,28 @@
+{
+    "area": "a08",
+    "sequence": 10,
+    "name": "update-application-with-fqdn",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"fqdn\":\"https://nope.example.com\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "fqdn": [
+                    "Use the domains field to set application URLs."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

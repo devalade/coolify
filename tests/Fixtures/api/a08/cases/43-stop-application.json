@@ -1,0 +1,22 @@
+{
+    "area": "a08",
+    "sequence": 43,
+    "name": "stop-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a08-image/stop",
+        "query": "docker_cleanup=false",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a08-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Application stopping request queued."
+        },
+        "body_format": "json"
+    }
+}

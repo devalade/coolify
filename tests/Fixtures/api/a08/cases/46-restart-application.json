@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 46,
+    "name": "restart-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a08-image/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a08-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Restart request queued.",
+            "deployment_uuid": "yrmw9tan6jhrstdaxzcmbud8"
+        },
+        "body_format": "json"
+    }
+}

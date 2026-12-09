@@ -77,6 +77,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	v1.Get("/settings/email", instanceemail.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
 	v1.Patch("/settings/email", instanceemail.Update).Middleware(middleware.APIAbility{Abilities: []string{"write:sensitive"}})
 	a07Applications(v1)
+	a08Applications(v1)
 	a12Services(v1)
 	// Servers. A-03 owns ServersController; the rest of the server subsystem
 	// is A-04, A-05, and A-06.

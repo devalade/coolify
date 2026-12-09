@@ -1,0 +1,28 @@
+{
+    "area": "a08",
+    "sequence": 28,
+    "name": "create-env-with-an-unknown-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a08-app/envs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"key\":\"A08_UNKNOWN\",\"value\":\"nope\",\"unknown_field\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "unknown_field": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

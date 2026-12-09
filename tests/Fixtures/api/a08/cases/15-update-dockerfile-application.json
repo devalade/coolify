@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 15,
+    "name": "update-dockerfile-application",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-dockerfile",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"dockerfile\":\"RlJPTSBhbHBpbmU6My4yMApDTUQgWyJucGdpbngiLCAiLWciLCAiZGFlbW9uIG9mZjsiXQo=\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a08-dockerfile"
+        },
+        "body_format": "json"
+    }
+}

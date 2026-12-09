@@ -1,0 +1,29 @@
+{
+    "area": "a08",
+    "sequence": 12,
+    "name": "update-application-with-invalid-ports-exposes",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-app",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"ports_exposes\":\"not-a-port\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "ports_exposes": [
+                    "The ports exposes field format is invalid.",
+                    "Each exposed port must be between 1 and 65535."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

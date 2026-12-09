@@ -1,0 +1,23 @@
+{
+    "area": "a08",
+    "sequence": 36,
+    "name": "bulk-update-envs",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/applications/a08-app/envs/bulk",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a08-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"data\":[{\"key\":\"A08_EXISTING\",\"value\":\"third\"},{\"key\":\"A08_BULK_NEW\",\"value\":\"bulk-value\",\"is_multiline\":true}]}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Bulk data is required."
+        },
+        "body_format": "json"
+    }
+}
