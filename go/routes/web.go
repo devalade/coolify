@@ -22,6 +22,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U002TwoFactor(route)
 	U003Passkeys(route)
 	H05Webhooks(route)
+	H02Webhooks(route)
 
 	A20Canvas(route)
 
