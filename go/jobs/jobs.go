@@ -13,4 +13,5 @@ var All = []any{
 	PrepareFileDownload{},
 	DeleteFileDownload{},
 	ServerFilesFromServer{},
+	H05StripeProcess{},
 }
