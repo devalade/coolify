@@ -1,0 +1,11 @@
+operation: scheduled-task.run
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker ps -a --filter 'label=coolify.applicationUuid=goldenapp0000000000001' --format '{{json .}}'
+      docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=goldenapp0000000000001' --format '{{json .}}'
+      docker ps -a --filter 'label=coolify.applicationId' --filter 'name=goldenapp0000000000001' --format '{{json .}}'
+files: []
+http: []
+error: null

@@ -1,0 +1,17 @@
+operation: scheduled-task.run
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker ps -a --filter 'label=coolify.applicationUuid=goldenapp0000000000001' --format '{{json .}}'
+      docker ps -a --filter 'label=coolify.applicationId' --filter 'label=com.docker.compose.project=goldenapp0000000000001' --format '{{json .}}'
+      docker ps -a --filter 'label=coolify.applicationId' --filter 'name=goldenapp0000000000001' --format '{{json .}}'
+  - via: batch
+    host: golden-server
+    script: |-
+      output_file=$(mktemp); trap 'rm -f "$output_file"' EXIT; set +e; set -o pipefail; docker exec 'goldenapp-abc123' sh -c 'php artisan backup:run' 2>&1 | { head -c 5242881 > "$output_file"; cat > /dev/null; }; exit_code=${PIPESTATUS[0]}; if [ "$(wc -c < "$output_file")" -gt 5242880 ]; then truncate -s 5242880 "$output_file"; printf '
+
+      [... Output truncated at 5MB limit ...]' >> "$output_file"; fi; if [ "$exit_code" -eq 0 ]; then cat "$output_file"; else cat "$output_file" >&2; fi; exit $exit_code
+files: []
+http: []
+error: 'RuntimeException: The database refused the connection.'

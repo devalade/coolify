@@ -1,0 +1,28 @@
+# Run a task in the container that it names when a compose application runs
+# several containers.
+operation: scheduled-task.run
+compare: semantic
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+resource:
+  type: application
+  uuid: goldenapp0000000000001
+  name: golden-app
+  build_pack: dockercompose
+task:
+  uuid: goldentask0000000000002
+  name: nightly-web
+  command: 'php artisan schedule:run'
+  container: goldenapp-web
+  frequency: daily
+  use_shell: true
+  timeout: 300
+server_replies:
+  - { match: 'docker ps', stdout: "{\"ID\":\"web1\",\"Names\":\"/goldenapp-web\",\"State\":\"running\",\"Status\":\"Up 2 hours\",\"CreatedAt\":\"2025-12-31 22:00:00 +0000 UTC\",\"Labels\":\"coolify.applicationUuid=goldenapp0000000000001\"}\n{\"ID\":\"db1\",\"Names\":\"/goldenapp-db\",\"State\":\"running\",\"Status\":\"Up 2 hours\",\"CreatedAt\":\"2025-12-31 22:00:00 +0000 UTC\",\"Labels\":\"coolify.applicationUuid=goldenapp0000000000001\"}" }
+  - { match: 'docker exec', stdout: 'schedule ran' }
+expect:
+  status: success
+  message: 'schedule ran'

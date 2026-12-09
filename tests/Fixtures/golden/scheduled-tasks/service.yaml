@@ -1,0 +1,28 @@
+# Run a task in a service container. The job reads the running sub-containers
+# of the stack instead of asking the server.
+operation: scheduled-task.run
+compare: semantic
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+resource:
+  type: service
+  uuid: goldenservice00000001
+  name: golden-service
+  applications: [{ name: web, status: 'running:healthy' }]
+  databases: [{ name: db, status: 'running:healthy' }]
+task:
+  uuid: goldentask0000000000006
+  name: nightly-web
+  command: 'php artisan schedule:run'
+  container: web
+  frequency: daily
+  use_shell: true
+  timeout: 300
+server_replies:
+  - { match: 'docker exec', stdout: 'schedule ran' }
+expect:
+  status: success
+  message: 'schedule ran'
