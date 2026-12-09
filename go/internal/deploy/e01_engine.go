@@ -21,6 +21,11 @@ type Engine struct {
 	Transport   Transport
 	Hooks       Hooks
 
+	// AppKey is the APP_KEY of the instance. The Railpack build hashes its
+	// build-time variables with it, so the Docker build cache survives a
+	// deployment.
+	AppKey string
+
 	// Sleep waits between health checks. Nil uses a real timer.
 	Sleep func(ctx context.Context, seconds int) error
 
@@ -52,6 +57,8 @@ type Engine struct {
 	newVersionHealthy                 bool
 
 	batch int
+
+	e03UseBuildtimeEnvironmentLauncher bool
 }
 
 // NewEngine builds the engine for one deployment. It is the constructor of the
@@ -151,9 +158,6 @@ func (e *Engine) deploy(ctx context.Context) error {
 	if e.Deployment.PullRequestID != 0 {
 		return e.fail(ctx, e01NewDeploymentError("preview deployments are not ported yet (E-07)"))
 	}
-	if e.App.BuildPack != "dockerimage" {
-		return e.fail(ctx, e01NewDeploymentError("the %s build pack is not ported yet (E-02 to E-05)", e.App.BuildPack))
-	}
 
 	if e.Hooks.StorePrivateKey != nil {
 		if err := e.Hooks.StorePrivateKey(ctx); err != nil {
@@ -175,7 +179,15 @@ func (e *Engine) deploy(ctx context.Context) error {
 		return e.fail(ctx, err)
 	}
 
-	if err := e.deployDockerImage(ctx); err != nil {
+	switch e.App.BuildPack {
+	case "dockerimage":
+		err = e.deployDockerImage(ctx)
+	case "railpack":
+		err = e.e03DeployRailpack(ctx)
+	default:
+		err = e01NewDeploymentError("the %s build pack is not ported yet (E-02 to E-05)", e.App.BuildPack)
+	}
+	if err != nil {
 		return e.fail(ctx, err)
 	}
 

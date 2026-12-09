@@ -730,10 +730,18 @@ func (e *Engine) healthCheckRetries() int {
 	return 10
 }
 
-// rollingUpdateDrainSeconds is rollingUpdateDrainSeconds(); it defaults to 0,
-// so the rollback keeps the old container until the proxy routes the new one.
+// rollingUpdateDrainSeconds is rollingUpdateDrainSeconds(): the seconds after a
+// healthy new container before the old containers stop.
 func (e *Engine) rollingUpdateDrainSeconds() int {
-	return 0
+	seconds := e.App.Settings.RollingUpdateDrainSeconds
+	if seconds < 0 {
+		return 0
+	}
+	if seconds > 300 {
+		return 300
+	}
+
+	return seconds
 }
 
 // e01LastHealthLog is the Output of the last health log entry, when it has one.
