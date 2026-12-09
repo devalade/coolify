@@ -1,0 +1,23 @@
+{
+    "area": "a12",
+    "sequence": 21,
+    "name": "update-unknown-service-database",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12-service/databases/a12-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"human_name\":\"Main database\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service database not found."
+        },
+        "body_format": "json"
+    }
+}

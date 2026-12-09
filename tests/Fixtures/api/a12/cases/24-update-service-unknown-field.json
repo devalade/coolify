@@ -1,0 +1,28 @@
+{
+    "area": "a12",
+    "sequence": 24,
+    "name": "update-service-unknown-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"nope\":\"value\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "nope": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

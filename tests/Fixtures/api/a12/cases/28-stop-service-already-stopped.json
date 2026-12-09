@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 28,
+    "name": "stop-service-already-stopped",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a12-stopped-service/stop",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a12-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Service is already stopped."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 34,
+    "name": "delete-service-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/services/a12-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12-write-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

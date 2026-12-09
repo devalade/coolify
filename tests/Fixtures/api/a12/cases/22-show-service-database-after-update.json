@@ -1,0 +1,44 @@
+{
+    "area": "a12",
+    "sequence": 22,
+    "name": "show-service-database-after-update",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a12-service/databases/a12-db-postgres",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a12-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a12-db-postgres",
+            "description": "Updated through the API.",
+            "name": "postgres",
+            "custom_type": null,
+            "deleted_at": null,
+            "exclude_from_status": false,
+            "exposes": null,
+            "human_name": "Main database",
+            "image": "postgres:16-alpine",
+            "is_gzip_enabled": true,
+            "is_include_timestamps": false,
+            "is_log_drain_enabled": false,
+            "is_migrated": false,
+            "is_public": true,
+            "is_removed_from_compose": false,
+            "is_stripprefix_enabled": true,
+            "last_online_at": "2026-12-09 06:11:48",
+            "ports": null,
+            "public_port": 5433,
+            "public_port_timeout": 3600,
+            "status": "running:healthy",
+            "created_at": "2026-12-09T06:11:48.000000Z",
+            "updated_at": "2026-12-09T06:11:48.000000Z"
+        },
+        "body_format": "json"
+    }
+}

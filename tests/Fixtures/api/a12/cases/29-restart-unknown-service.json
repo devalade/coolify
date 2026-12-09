@@ -1,0 +1,22 @@
+{
+    "area": "a12",
+    "sequence": 29,
+    "name": "restart-unknown-service",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a12-missing/restart",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a12-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}
