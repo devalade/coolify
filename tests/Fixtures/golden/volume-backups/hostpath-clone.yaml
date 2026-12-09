@@ -1,0 +1,19 @@
+# Copy a bind-mount host path into another host path on the same server.
+operation: volume.hostpath-clone
+now: '2026-01-03T04:05:06Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 504, name: Golden Team }
+server: { uuid: e19srv0000000000000004, name: delta, ip: 10.0.0.8, user: root, port: 22, proxy: NONE }
+project: { uuid: e19prj0000000000000004, name: golden, environment: production }
+application: { uuid: e19app0000000000000004, name: app }
+storage: { kind: volume, uuid: e19vol0000000000000031, name: app-host-data, mount_path: /var/lib/app, host_path: /srv/app }
+backup: { id: 7301, uuid: e19bkp0000000000000031 }
+clone: { source: /srv/app, target: /srv/app-copy }
+server_replies:
+  - { match: 'echo NOK', stdout: "OK" }
+  - { match: 'i=0', stdout: "1:directory\n" }
+variants:
+  non-root:
+    server: { user: ubuntu }
+  same-path:
+    clone: { source: /srv/app, target: /srv/app }

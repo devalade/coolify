@@ -13,4 +13,9 @@ var All = []any{
 	PrepareFileDownload{},
 	DeleteFileDownload{},
 	ServerFilesFromServer{},
+	VolumeBackup{},
+	VolumeBackupRecovery{},
+	VolumeClone{},
+	HostPathClone{},
+	CheckMissingVolumeBackups{},
 }

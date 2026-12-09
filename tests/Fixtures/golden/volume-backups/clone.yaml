@@ -1,0 +1,35 @@
+# Copy the data of one Docker volume into another volume on the same server.
+operation: volume.clone
+now: '2026-01-03T04:05:06Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 503, name: Golden Team }
+server: { uuid: e19srv0000000000000003, name: gamma, ip: 10.0.0.7, user: root, port: 22, proxy: NONE }
+project: { uuid: e19prj0000000000000003, name: golden, environment: production }
+application: { uuid: e19app0000000000000003, name: app }
+storage: { kind: volume, uuid: e19vol0000000000000021, name: app-data, mount_path: /var/lib/app }
+backup: { id: 7201, uuid: e19bkp0000000000000021 }
+clone: { source: app-data, target: app-data-copy }
+server_replies:
+  - { match: 'echo NOK', stdout: "OK" }
+  - { match: 'i=0', stdout: "1:directory\n" }
+  - { match: "docker volume inspect 'app-data'", stdout: '[{"Driver":"local","Options":{}}]' }
+variants:
+  non-root:
+    server: { user: ubuntu }
+  bind:
+    server_replies:
+      - { match: 'echo NOK', stdout: "OK" }
+      - { match: 'i=0', stdout: "1:directory\n" }
+      - { match: "docker volume inspect 'app-data'", stdout: '[{"Driver":"local","Options":{"type":"none","o":"bind","device":"/srv/app"}}]' }
+  same-name:
+    clone: { source: app-data, target: app-data }
+  driver-options:
+    server_replies:
+      - { match: 'echo NOK', stdout: "OK" }
+      - { match: 'i=0', stdout: "1:directory\n" }
+      - { match: "docker volume inspect 'app-data'", stdout: '[{"Driver":"local","Options":{"device":"/srv/nfs","o":"addr=10.0.0.9","type":"nfs"}}]' }
+  other-driver:
+    server_replies:
+      - { match: 'echo NOK', stdout: "OK" }
+      - { match: 'i=0', stdout: "1:directory\n" }
+      - { match: "docker volume inspect 'app-data'", stdout: '[{"Driver":"reflink","Options":{}}]' }

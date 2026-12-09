@@ -1,0 +1,44 @@
+{
+    "operation": "volume.backup",
+    "calls": [
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "containers=$(docker ps -q) || exit 1; for container in $containers; do mounts=$(docker inspect --format '{{if not .State.Paused}}{{range .Mounts}}{{println .Source}}{{println .Name}}{{end}}{{end}}' \"$container\" 2>/dev/null) || { remaining=$(docker ps -aq --filter \"id=$container\") || exit 1; [ -z \"$remaining\" ] && continue; docker inspect \"$container\" >/dev/null; exit 1; }; if printf '%s\\n' \"$mounts\" | grep -Fqx -- 'app-data'; then echo \"$container\"; fi; done"
+        },
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "docker volume inspect 'app-data' >/dev/null\nmkdir -p '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000004'\nsh -c 'set -eu\nstate_file='\\''/tmp/coolify-volume-backup-<cuid:1>.stopped'\\''\n: > \"$state_file\"\ncleanup() { status=$?; trap - EXIT HUP INT TERM; while IFS= read -r container; do docker start \"$container\" >/dev/null || status=1; done < \"$state_file\"; [ $status -eq 0 ] && rm -f \"$state_file\"; exit $status; }\ntrap cleanup EXIT\ntrap '\\''exit 129'\\'' HUP\ntrap '\\''exit 130'\\'' INT\ntrap '\\''exit 143'\\'' TERM\nfor container in abc123def456; do echo \"$container\" >> \"$state_file\"; docker stop \"$container\" >/dev/null; done\ndocker run --rm --name '\\''volume-backup-<cuid:1>'\\'' -v '\\''app-data:/volume:ro'\\'' '\\''docker.io/coollabsio/coolify-helper:1.0.0-golden'\\'' sh -c '\\''compressor=$(if command -v pigz >/dev/null 2>&1; then printf '\\''\\'\\'''\\''pigz -3 -p %s'\\''\\'\\'''\\'' \"$(( ($(nproc) * 25 + 99) / 100 ))\"; else printf '\\''\\'\\'''\\''gzip -3'\\''\\'\\'''\\''; fi); { tar -I \"$compressor\" -cf - -C /volume . || { status=$?; [ $status -eq 1 ] || exit $status; }; }'\\'' > '\\''/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000004/volume-app-data-1767413106.tar.gz'\\'''"
+        },
+        {
+            "via": "batch",
+            "host": "alpha",
+            "script": "du -b '/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000004/volume-app-data-1767413106.tar.gz' | cut -f1"
+        }
+    ],
+    "files": {},
+    "http": [],
+    "error": null,
+    "result": null,
+    "state": {
+        "retention_local_deleted": [],
+        "remaining_executions": [
+            1
+        ],
+        "target_type": "Volume",
+        "target_name": "app-data",
+        "source_path": "app-data",
+        "status": "success",
+        "message": null,
+        "size": 1048576,
+        "filename": "/data/coolify/backups/volumes/golden-team-501/e19vol0000000000000004/volume-app-data-1767413106.tar.gz",
+        "local_storage_deleted": false,
+        "s3_cleanup_pending": false,
+        "stop_recovery_pending": false,
+        "stop_container_ids": null,
+        "recovery_error": null,
+        "recovery_needs_attention": false,
+        "finished_at": "2026-01-03T04:05:06Z"
+    }
+}

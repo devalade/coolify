@@ -1,0 +1,42 @@
+# Finish the recovery of an interrupted backup: restart the containers that were
+# stopped for the archive, then clear the pending flags.
+operation: volume.recovery
+now: '2026-01-03T04:05:06Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { id: 502, name: Golden Team }
+server: { uuid: e19srv0000000000000002, name: beta, ip: 10.0.0.6, user: root, port: 22, proxy: NONE }
+project: { uuid: e19prj0000000000000002, name: golden, environment: production }
+application: { uuid: e19app0000000000000002, name: app }
+storage: { kind: volume, uuid: e19vol0000000000000011, name: app-data, mount_path: /var/lib/app }
+backup:
+  id: 7101
+  uuid: e19bkp0000000000000011
+  prior_executions:
+    - id: 7101
+      uuid: e19exe0000000000007101
+      filename: /data/coolify/backups/volumes/golden-team-502/e19vol0000000000000011/volume-app-data-1767326700.tar.gz
+      created_at: '2026-01-02T04:05:06Z'
+      stop_recovery_pending: true
+      stop_container_ids: [abc123def456]
+server_replies:
+  - { match: 'echo NOK', stdout: "OK" }
+  - { match: 'i=0', stdout: "1:directory\n" }
+  - { match: "cat '/tmp/coolify-volume-backup-e19exe0000000000007101.stopped'", stdout: "abc123def456\n" }
+variants:
+  needs-attention:
+    backup:
+      prior_executions:
+        - id: 7102
+          uuid: e19exe0000000000007102
+          filename: /data/coolify/backups/volumes/golden-team-502/e19vol0000000000000011/volume-app-data-1767326700.tar.gz
+          created_at: '2026-01-02T04:05:06Z'
+          stop_recovery_pending: true
+          recovery_needs_attention: true
+          recovery_error: remote_command
+  nothing-pending:
+    backup:
+      prior_executions:
+        - id: 7103
+          uuid: e19exe0000000000007103
+          filename: /data/coolify/backups/volumes/golden-team-502/e19vol0000000000000011/volume-app-data-1767326700.tar.gz
+          created_at: '2026-01-02T04:05:06Z'

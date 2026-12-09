@@ -1,0 +1,40 @@
+{
+    "operation": "volume.clone",
+    "calls": [
+        {
+            "via": "batch",
+            "host": "gamma",
+            "script": "docker volume inspect 'app-data' 2>/dev/null || echo '[]'"
+        },
+        {
+            "via": "batch",
+            "host": "gamma",
+            "script": "sh -c 'docker volume create --opt '\\''device=/srv/nfs'\\'' --opt '\\''o=addr=10.0.0.9'\\'' --opt '\\''type=nfs'\\'' --label '\\''com.docker.compose.project=e19app0000000000000003'\\'' --label '\\''com.docker.compose.volume=app-data-copy'\\'' '\\''app-data-copy'\\'''\ndocker run --rm -v 'app-data':/source -v 'app-data-copy':/target alpine sh -c 'cp -a /source/. /target/'"
+        }
+    ],
+    "files": {},
+    "http": [],
+    "error": null,
+    "result": {
+        "ignores_compose_driver_options": false,
+        "target_server_target": false
+    },
+    "state": {
+        "retention_local_deleted": [],
+        "remaining_executions": [],
+        "target_type": "Volume",
+        "target_name": "app-data",
+        "source_path": "app-data",
+        "status": null,
+        "message": null,
+        "size": null,
+        "filename": null,
+        "local_storage_deleted": null,
+        "s3_cleanup_pending": null,
+        "stop_recovery_pending": null,
+        "stop_container_ids": null,
+        "recovery_error": null,
+        "recovery_needs_attention": null,
+        "finished_at": null
+    }
+}

@@ -1,0 +1,13 @@
+operation: volume.clone
+calls:
+  - via: batch
+    host: gamma
+    script: "sudo docker volume inspect 'app-data' 2>/dev/null || sudo echo '[]'"
+  - via: batch
+    host: gamma
+    script: |-
+      sudo sh -c 'docker volume create --label '\''com.docker.compose.project=e19app0000000000000003'\'' --label '\''com.docker.compose.volume=app-data-copy'\'' '\''app-data-copy'\'''
+      sudo bash -c 'docker run --rm -v '\''app-data'\'':/source -v '\''app-data-copy'\'':/target alpine sh -c '\''cp -a /source/. /target/'\'''
+files: []
+http: []
+error: null

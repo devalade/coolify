@@ -1,0 +1,30 @@
+{
+    "operation": "volume.missing-backups",
+    "calls": [],
+    "files": {},
+    "http": [],
+    "error": null,
+    "result": {
+        "notified": []
+    },
+    "state": {
+        "retention_local_deleted": [],
+        "remaining_executions": [
+            7402
+        ],
+        "target_type": "Volume",
+        "target_name": "app-data",
+        "source_path": "app-data",
+        "status": "success",
+        "message": null,
+        "size": 0,
+        "filename": "/data/coolify/backups/volumes/golden-team-505/e19vol0000000000000041/volume-app-data-1767326700.tar.gz",
+        "local_storage_deleted": false,
+        "s3_cleanup_pending": false,
+        "stop_recovery_pending": false,
+        "stop_container_ids": null,
+        "recovery_error": null,
+        "recovery_needs_attention": false,
+        "finished_at": null
+    }
+}
