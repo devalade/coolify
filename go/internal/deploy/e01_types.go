@@ -216,6 +216,9 @@ type ApplicationSettings struct {
 	IsGitSubmodules             bool
 	IsGitLfs                    bool
 	InjectBuildArgsToDockerfile bool
+	// E-04: the static build pack writes the nginx configuration of a single-page
+	// application instead of the default static one.
+	IsSPA bool
 	// RollingUpdateDrainSeconds is how long the old containers keep running
 	// after the new one is healthy, so the proxy can route to it.
 	RollingUpdateDrainSeconds int
@@ -295,6 +298,11 @@ type Application struct {
 	BuildCommand                   string
 	StartCommand                   string
 	EnvironmentVariables           []EnvironmentVariable
+
+	// E-04: the static build pack copies the repository into the image of this
+	// web server, with an optional custom nginx configuration.
+	StaticImage              string
+	CustomNginxConfiguration string
 
 	Environment Environment
 	Settings    ApplicationSettings

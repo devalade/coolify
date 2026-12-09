@@ -196,8 +196,10 @@ func (e *Engine) deploy(ctx context.Context) error {
 		deployErr = e.e02DeployDockerfileBuildPack(ctx)
 	case "railpack":
 		deployErr = e.e03DeployRailpack(ctx)
+	case "static":
+		deployErr = e.e04DeployStaticBuildPack(ctx)
 	default:
-		deployErr = e01NewDeploymentError("the %s build pack is not ported yet (E-04, E-05)", e.App.BuildPack)
+		deployErr = e01NewDeploymentError("the %s build pack is not ported yet (E-05)", e.App.BuildPack)
 	}
 	if deployErr != nil {
 		return e.fail(ctx, deployErr)
