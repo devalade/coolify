@@ -167,8 +167,8 @@ func (e *Engine) e02SetCoolifyVariables() {
 			variables += "COOLIFY_FQDN=" + e01EscapeShellValue(url) + " "
 		}
 	}
-	if e.App.GitBranch != "" {
-		variables += "COOLIFY_BRANCH=" + e01EscapeShellValue(e.App.GitBranch) + " "
+	if e.e07Branch() != "" {
+		variables += "COOLIFY_BRANCH=" + e01EscapeShellValue(e.e07Branch()) + " "
 	}
 	variables += "COOLIFY_RESOURCE_UUID=" + e01EscapeShellValue(e.App.UUID) + " "
 
@@ -178,7 +178,7 @@ func (e *Engine) e02SetCoolifyVariables() {
 // e02DomainVariables are the COOLIFY_URL and COOLIFY_FQDN values: the domains
 // without their port, and their host names.
 func (e *Engine) e02DomainVariables() (string, string) {
-	domains := e01SplitList(e.App.FQDN)
+	domains := e01SplitList(e.e07Domains())
 	if len(domains) == 0 {
 		return "", ""
 	}

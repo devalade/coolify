@@ -8,12 +8,6 @@ import (
 	"strings"
 )
 
-// e03GitLsRemoteRef is the refspec that ls-remote reads for a deployment of the
-// base branch. A preview deployment is not part of this task.
-func e03GitLsRemoteRef(branch string) string {
-	return "refs/heads/" + branch
-}
-
 // e03GitSshCommand is gitSshCommand(): the ssh invocation that git uses inside
 // the helper container.
 func e03GitSshCommand(deploymentUUID string, port int) string {
@@ -66,7 +60,7 @@ func (e *Engine) e03CheckGitIfBuildNeeded(ctx context.Context) error {
 		return e01NewDeploymentError("the application has no Git repository")
 	}
 	port := e03RepositoryPort(repository)
-	ref := e03GitLsRemoteRef(e.App.GitBranch)
+	ref := e.e07LsRemoteRef()
 
 	output, err := e.runOne(ctx, e01ExecuteInDocker(e.Deployment.UUID, e03GitLsRemoteCommand(e.Deployment.UUID, repository, ref, port)))
 	if err != nil {
@@ -89,7 +83,7 @@ func (e *Engine) e03SetCoolifyVariables() {
 	if e.App.Settings.IncludeSourceCommitInBuild {
 		variables += "SOURCE_COMMIT=" + e01EscapeShellValue(e.Deployment.Commit) + " "
 	}
-	domains := e03ValidDomainsFromFqdn(e.App.FQDN)
+	domains := e03ValidDomainsFromFqdn(e.e07Domains())
 	if len(domains) > 0 {
 		urls := make([]string, 0, len(domains))
 		for _, domain := range domains {
@@ -105,7 +99,7 @@ func (e *Engine) e03SetCoolifyVariables() {
 			variables += "COOLIFY_FQDN=" + e01EscapeShellValue(url) + " "
 		}
 	}
-	variables += "COOLIFY_BRANCH=" + e01EscapeShellValue(e.App.GitBranch) + " "
+	variables += "COOLIFY_BRANCH=" + e01EscapeShellValue(e.e07Branch()) + " "
 	variables += "COOLIFY_RESOURCE_UUID=" + e01EscapeShellValue(e.App.UUID) + " "
 	e.coolifyVariables = variables
 }

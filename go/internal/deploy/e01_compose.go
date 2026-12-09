@@ -120,7 +120,11 @@ func (e *Engine) writeDeploymentConfigurations(ctx context.Context) error {
 		return nil
 	}
 	readme := e01GenerateReadmeFile(e.App.Name, e.Deployment.UpdatedAt.Format("2006-01-02 15:04:05"))
-	composeFileName := e.configurationDir + "/docker-compose.yaml"
+	composeFile := "docker-compose"
+	if e.Deployment.PullRequestID != 0 {
+		composeFile = e01ApplyPreviewSuffix("docker-compose", e.Deployment.PullRequestID)
+	}
+	composeFileName := e.configurationDir + "/" + composeFile + ".yaml"
 
 	if _, err := e.runOne(ctx, "mkdir -p "+e.configurationDir); err != nil {
 		return err

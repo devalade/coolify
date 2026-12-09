@@ -43,7 +43,7 @@ func (e *Engine) generateCoolifyEnvVariables(forBuildTime bool) []keyValue {
 	}
 	if e.App.BuildPack != "dockercompose" || e.App.ComposeParsingVersion <= 2 {
 		if !defined["COOLIFY_BRANCH"] {
-			put("COOLIFY_BRANCH", e.App.GitBranch)
+			put("COOLIFY_BRANCH", e.e07Branch())
 		}
 		if !defined["COOLIFY_RESOURCE_UUID"] {
 			put("COOLIFY_RESOURCE_UUID", e.App.UUID)

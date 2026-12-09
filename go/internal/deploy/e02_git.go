@@ -31,7 +31,7 @@ func e02GitSshCommand(deploymentUUID string, port int) string {
 // e02LsRemoteCommand is gitLsRemoteCommand(): the head of the branch, read
 // before the clone so the deployment pins the commit it builds.
 func (e *Engine) e02LsRemoteCommand() string {
-	ref := "refs/heads/" + e.App.GitBranch
+	ref := e.e07LsRemoteRef()
 
 	return `GIT_SSH_COMMAND="` + e02GitSshCommand(e.Deployment.UUID, e02GitPort) + `" git ls-remote -- ` +
 		e01EscapeShellValue(e.App.GitRepository) + " " + e01EscapeShellValue(ref)
