@@ -8,9 +8,9 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
-	"app/handlers/projects"
 	"app/handlers/instanceemail"
 	"app/handlers/notifications"
+	"app/handlers/projects"
 	"app/handlers/s3storages"
 	"app/handlers/servers"
 	"app/middleware"
