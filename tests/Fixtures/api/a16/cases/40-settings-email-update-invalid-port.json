@@ -1,0 +1,28 @@
+{
+    "area": "a16",
+    "sequence": 40,
+    "name": "settings-email-update-invalid-port",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/settings/email",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 8|a16-root-write-secret-0000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"smtp_port\":\"abc\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "smtp_port": [
+                    "The smtp port field must be an integer."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

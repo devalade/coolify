@@ -1,0 +1,28 @@
+{
+    "area": "a16",
+    "sequence": 27,
+    "name": "notifications-discord-update-not-allowed-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/notifications/discord",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"failure_count\":0}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "failure_count": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

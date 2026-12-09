@@ -1,0 +1,43 @@
+{
+    "area": "a16",
+    "sequence": 25,
+    "name": "notifications-discord-update",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/notifications/discord",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"discord_enabled\":false,\"discord_ping_enabled\":false}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 2,
+            "backup_failure_discord_notifications": true,
+            "backup_success_discord_notifications": false,
+            "deployment_failure_discord_notifications": true,
+            "deployment_success_discord_notifications": false,
+            "discord_enabled": false,
+            "discord_ping_enabled": false,
+            "docker_cleanup_failure_discord_notifications": true,
+            "docker_cleanup_success_discord_notifications": false,
+            "failure_count": 0,
+            "image_vulnerabilities_discord_notifications": false,
+            "restart_limit_reached_discord_notifications": true,
+            "scheduled_task_failure_discord_notifications": true,
+            "scheduled_task_success_discord_notifications": false,
+            "server_disk_usage_discord_notifications": true,
+            "server_patch_discord_notifications": true,
+            "server_reachable_discord_notifications": false,
+            "server_unreachable_discord_notifications": true,
+            "status_change_discord_notifications": false,
+            "team_id": 10,
+            "traefik_outdated_discord_notifications": true
+        },
+        "body_format": "json"
+    }
+}

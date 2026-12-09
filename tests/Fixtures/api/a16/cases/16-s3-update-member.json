@@ -1,0 +1,24 @@
+{
+    "area": "a16",
+    "sequence": 16,
+    "name": "s3-update-member",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/s3-storages/a16-s3-alpha",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 3|a16-member-write-secret-00000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Member Renamed\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

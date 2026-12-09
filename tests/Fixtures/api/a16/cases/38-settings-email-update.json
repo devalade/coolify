@@ -1,0 +1,38 @@
+{
+    "area": "a16",
+    "sequence": 38,
+    "name": "settings-email-update",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/settings/email",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 8|a16-root-write-secret-0000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"smtp_from_name\":\"Instance Mailer\",\"smtp_port\":2525}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "smtp_enabled": true,
+            "smtp_from_address": "noreply@example.com",
+            "smtp_from_name": "Instance Mailer",
+            "smtp_host": "mail.example.com",
+            "smtp_port": 2525,
+            "smtp_encryption": "starttls",
+            "smtp_username": "mailer",
+            "smtp_password": "instance-mail-secret",
+            "smtp_timeout": 10,
+            "resend_enabled": false,
+            "resend_api_key": null,
+            "smtp_ehlo_domain": "coolify.example.com",
+            "notification_from_address": "notify@example.com",
+            "notification_from_name": "Coolify Notify",
+            "resend_from_address": "noreply@example.com",
+            "resend_from_name": "Coolify Mailer"
+        },
+        "body_format": "json"
+    }
+}

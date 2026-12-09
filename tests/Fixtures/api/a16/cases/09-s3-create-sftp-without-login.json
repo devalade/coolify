@@ -1,0 +1,28 @@
+{
+    "area": "a16",
+    "sequence": 9,
+    "name": "s3-create-sftp-without-login",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/s3-storages",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Golf SFTP\",\"type\":\"sftp\",\"endpoint\":\"sftp://1.1.1.1:22/backups\",\"key\":\"backupuser\",\"private_key_uuid\":null}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "secret": [
+                    "The secret field is required when private key uuid is not present."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

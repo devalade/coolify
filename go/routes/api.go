@@ -8,6 +8,9 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/instanceemail"
+	"app/handlers/notifications"
+	"app/handlers/s3storages"
 	"app/middleware"
 )
 
@@ -25,6 +28,32 @@ func API(route *routing.Router, cfg *config.Config) {
 	)
 
 	v1.Get("/version", coolifyVersion).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+
+	// Backup storages (A-16).
+	v1.Get("/s3-storages", s3storages.Index).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/s3-storages", s3storages.Store).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/s3-storages/{uuid}", s3storages.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/s3-storages/{uuid}", s3storages.Update).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/s3-storages/{uuid}", s3storages.Destroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+	v1.Post("/s3-storages/{uuid}/validate", s3storages.Validate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+
+	// Notification settings (A-16).
+	v1.Get("/notifications/email", notifications.Email).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/notifications/email", notifications.UpdateEmail).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/notifications/discord", notifications.Discord).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/notifications/discord", notifications.UpdateDiscord).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/notifications/slack", notifications.Slack).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/notifications/slack", notifications.UpdateSlack).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/notifications/telegram", notifications.Telegram).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/notifications/telegram", notifications.UpdateTelegram).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/notifications/pushover", notifications.Pushover).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/notifications/pushover", notifications.UpdatePushover).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/notifications/webhook", notifications.Webhook).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/notifications/webhook", notifications.UpdateWebhook).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+
+	// Instance email settings (A-16).
+	v1.Get("/settings/email", instanceemail.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/settings/email", instanceemail.Update).Middleware(middleware.APIAbility{Abilities: []string{"write:sensitive"}})
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

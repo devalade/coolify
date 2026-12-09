@@ -1,0 +1,40 @@
+{
+    "area": "a16",
+    "sequence": 12,
+    "name": "s3-create-missing-fields",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/s3-storages",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"No Endpoint\",\"type\":\"s3\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "endpoint": [
+                    "This field is required."
+                ],
+                "bucket": [
+                    "This field is required."
+                ],
+                "region": [
+                    "This field is required."
+                ],
+                "key": [
+                    "This field is required."
+                ],
+                "secret": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

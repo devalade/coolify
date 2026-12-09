@@ -1,0 +1,21 @@
+{
+    "area": "a16",
+    "sequence": 21,
+    "name": "s3-validate-no-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/s3-storages/a16-s3-alpha/validate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

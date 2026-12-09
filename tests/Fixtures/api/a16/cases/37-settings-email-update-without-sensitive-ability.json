@@ -1,0 +1,23 @@
+{
+    "area": "a16",
+    "sequence": 37,
+    "name": "settings-email-update-without-sensitive-ability",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/settings/email",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 4|a16-root-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"smtp_port\":2525}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write:sensitive"
+        },
+        "body_format": "json"
+    }
+}

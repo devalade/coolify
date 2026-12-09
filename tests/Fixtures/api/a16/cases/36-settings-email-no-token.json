@@ -1,0 +1,21 @@
+{
+    "area": "a16",
+    "sequence": 36,
+    "name": "settings-email-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/settings/email",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}
