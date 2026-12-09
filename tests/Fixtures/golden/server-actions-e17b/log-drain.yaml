@@ -1,0 +1,79 @@
+# Start the Fluent Bit log drain with the New Relic output. The config, the
+# Compose file, the README and the env file are written to the proxy config
+# path before the running container is replaced.
+operation: server.log-drain-start
+now: '2026-01-01T00:00:00Z'
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  settings:
+    is_reachable: true
+    is_usable: true
+    is_logdrain_newrelic_enabled: true
+    logdrain_newrelic_license_key: golden-license-key
+    logdrain_newrelic_base_uri: https://log-api.newrelic.com/log/v1
+log_drain:
+  networks: []
+variants:
+  axiom:
+    server:
+      settings:
+        is_logdrain_newrelic_enabled: false
+        is_logdrain_axiom_enabled: true
+        logdrain_axiom_domain: eu-central-1.aws.edge.axiom.co
+        logdrain_axiom_dataset_name: golden-dataset
+        logdrain_axiom_api_key: golden-axiom-key
+  axiom-default-domain:
+    server:
+      settings:
+        is_logdrain_newrelic_enabled: false
+        is_logdrain_axiom_enabled: true
+        logdrain_axiom_dataset_name: golden-dataset
+        logdrain_axiom_api_key: golden-axiom-key
+  custom:
+    server:
+      settings:
+        is_logdrain_newrelic_enabled: false
+        is_logdrain_custom_enabled: true
+        logdrain_custom_config: |
+          [SERVICE]
+              Flush     5
+          [INPUT]
+              Name              forward
+              Buffer_Chunk_Size 1M
+          [OUTPUT]
+              Name  stdout
+              Match *
+        logdrain_custom_config_parser: |
+          [PARSER]
+              Name   golden_json
+              Format json
+  custom-invalid:
+    server:
+      settings:
+        is_logdrain_newrelic_enabled: false
+        is_logdrain_custom_enabled: true
+        logdrain_custom_config: |
+          [SERVICE]
+              Flush 5
+          [OUTPUT]
+              Name  stdout
+              Match *
+  cloudwatch:
+    server:
+      settings:
+        is_logdrain_newrelic_enabled: false
+        is_logdrain_cloudwatch_enabled: true
+  none:
+    server:
+      settings:
+        is_logdrain_newrelic_enabled: false
+  networks:
+    log_drain:
+      networks:
+        - golden-network
+        - golden-network
+        - golden-other-network

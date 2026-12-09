@@ -1,0 +1,7 @@
+operation: server.delete
+calls: []
+files: []
+http:
+  - method: DELETE
+    url: 'https://api.digitalocean.com/v2/droplets/8123'
+error: null

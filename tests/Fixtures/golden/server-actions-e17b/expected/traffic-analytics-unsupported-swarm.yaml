@@ -1,0 +1,5 @@
+operation: server.traffic-analytics
+calls: []
+files: []
+http: []
+error: 'Traffic analytics is not supported on Swarm/Build servers.'

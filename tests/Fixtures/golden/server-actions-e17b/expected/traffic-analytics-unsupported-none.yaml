@@ -1,0 +1,5 @@
+operation: server.traffic-analytics
+calls: []
+files: []
+http: []
+error: 'Traffic analytics needs the Traefik or Caddy proxy.'

@@ -1,0 +1,7 @@
+operation: server.delete
+calls: []
+files: []
+http:
+  - method: DELETE
+    url: 'https://api.vultr.com/v2/instances/golden-vultr-instance'
+error: null

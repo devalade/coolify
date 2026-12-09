@@ -1,0 +1,12 @@
+operation: server.delete
+calls:
+  - via: batch
+    host: golden-server
+    script: 'docker rm -f coolify-sentinel'
+files: []
+http:
+  - method: GET
+    url: 'https://developers.hostinger.com/api/vps/v1/virtual-machines/9151'
+  - method: DELETE
+    url: 'https://developers.hostinger.com/api/billing/v1/subscriptions/sub-golden/auto-renewal/disable'
+error: null

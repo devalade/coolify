@@ -1,0 +1,44 @@
+operation: server.traffic-analytics
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p /data/coolify/proxy/caddy
+      echo '<file /data/coolify/proxy/caddy/docker-compose.yml>' | base64 -d | tee /data/coolify/proxy/caddy/docker-compose.yml > /dev/null
+  - via: batch
+    host: golden-server
+    script: 'docker rm -f coolify-sentinel'
+  - via: batch
+    host: golden-server
+    script: |-
+      docker rm -f coolify-sentinel || true
+      mkdir -p /data/coolify/sentinel
+      mkdir -p '/data/coolify/proxy/caddy'
+      touch '/data/coolify/proxy/caddy/access.log'
+      sh -ec 'trap '\''rm -f /data/coolify/sentinel.env'\'' EXIT
+      rm -f /data/coolify/sentinel.env
+      touch /data/coolify/sentinel.env
+      chmod 600 /data/coolify/sentinel.env
+      echo '\''VE9LRU49Z29sZGVuLXNlbnRpbmVsLXRva2VuCkRFQlVHPWZhbHNlClBVU0hfRU5EUE9JTlQ9aHR0cHM6Ly9jb29saWZ5LmV4YW1wbGUuY29tClBVU0hfSU5URVJWQUxfU0VDT05EUz02MApDT0xMRUNUT1JfRU5BQkxFRD1mYWxzZQpDT0xMRUNUT1JfUkVGUkVTSF9SQVRFX1NFQ09ORFM9MzAKQ09MTEVDVE9SX1JFVEVOVElPTl9QRVJJT0RfREFZUz03ClRSQUZGSUNfRU5BQkxFRD10cnVlClRSQUZGSUNfUFJPWFlfVFlQRT1hdXRvClRSQUZGSUNfQUNDRVNTX0xPR19QQVRIPS9kYXRhL2Nvb2xpZnkvcHJveHkvY2FkZHkvYWNjZXNzLmxvZwpUUkFGRklDX1RPUE49NTAKVFJBRkZJQ19TQU1QTEVfVEhSRVNIT0xEPTAKVFJBRkZJQ19SRVRFTlRJT05fMUhfREFZUz0zMApUUkFGRklDX1JFVEVOVElPTl8xRF9EQVlTPTM5NQpHRU9JUF9FTkFCTEVEPWZhbHNlCkdFT0lQX1JFRlJFU0hfREFZUz0zMApUUkFGRklDX0lQX01PREU9ZnVsbAo='\'' | base64 -d | tee /data/coolify/sentinel.env > /dev/null
+      docker run -d --env-file /data/coolify/sentinel.env --name coolify-sentinel --restart unless-stopped -v /var/run/docker.sock:/var/run/docker.sock -v /data/coolify/sentinel:/app/db -v '\''/data/coolify/proxy/caddy:/data/coolify/proxy/caddy:ro'\'' --userns host --pid host --health-cmd "curl --fail http://127.0.0.1:8888/api/health || exit 1" --health-start-period 120s --health-interval 10s --health-retries 3 --add-host=host.docker.internal:host-gateway --label coolify.managed=true docker.io/coollabsio/sentinel:1.1.5-golden
+      rm -f /data/coolify/sentinel.env
+      trap - EXIT'
+      chown -R 9999:root /data/coolify/sentinel
+      chmod -R 700 /data/coolify/sentinel
+files:
+  'golden-server:/data/coolify/proxy/caddy/docker-compose.yml': |
+    services:
+      caddy:
+        image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'
+        container_name: coolify-proxy
+        network_mode: host
+        restart: unless-stopped
+        ports:
+          - '80:80'
+          - '443:443'
+        volumes:
+          - '/var/run/docker.sock:/var/run/docker.sock:ro'
+          - '/data/coolify/proxy/caddy:/data'
+          - '/data/coolify/proxy/caddy:/traffic'
+http: []
+error: null

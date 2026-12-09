@@ -1,0 +1,7 @@
+operation: server.delete
+calls: []
+files: []
+http:
+  - method: DELETE
+    url: 'https://api.hetzner.cloud/v1/servers/4711'
+error: null

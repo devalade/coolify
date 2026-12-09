@@ -1,0 +1,76 @@
+# Turn traffic analytics on for a Traefik proxy. The proxy compose file gets the
+# managed access log flags and the log rotation sidecar, is saved, and Sentinel
+# is recreated with the traffic log mount.
+operation: server.traffic-analytics
+now: '2026-01-01T00:00:00Z'
+server:
+  uuid: goldenserver000000000001
+  name: golden-server
+  ip: 10.0.0.1
+  user: root
+  proxy: TRAEFIK
+  proxy_configuration: |
+    services:
+      traefik:
+        image: 'traefik:v3.6'
+        container_name: coolify-proxy
+        network_mode: host
+        restart: unless-stopped
+        command:
+          - '--providers.docker=true'
+          - '--accesslog=true'
+        ports:
+          - '80:80'
+          - '443:443'
+        volumes:
+          - '/var/run/docker.sock:/var/run/docker.sock:ro'
+  settings:
+    is_reachable: true
+    is_usable: true
+    is_traffic_analytics_enabled: false
+    is_sentinel_enabled: true
+    sentinel_token: golden-sentinel-token
+    sentinel_custom_url: https://coolify.example.com
+    sentinel_metrics_refresh_rate_seconds: 30
+    sentinel_metrics_history_days: 7
+    sentinel_push_interval_seconds: 60
+    traffic_topn: 50
+    traffic_sample_threshold: 0
+    traffic_retention_1h_days: 30
+    traffic_retention_1d_days: 395
+    is_geoip_enabled: false
+    geoip_refresh_days: 30
+traffic_analytics:
+  enable: true
+compare: semantic
+variants:
+  disable:
+    traffic_analytics:
+      enable: false
+  caddy:
+    server:
+      proxy: CADDY
+      proxy_configuration: |
+        services:
+          caddy:
+            image: 'lucaslorentz/caddy-docker-proxy:2.13-alpine'
+            container_name: coolify-proxy
+            network_mode: host
+            restart: unless-stopped
+            ports:
+              - '80:80'
+              - '443:443'
+            volumes:
+              - '/var/run/docker.sock:/var/run/docker.sock:ro'
+              - '/data/coolify/proxy/caddy:/data'
+  unsupported-swarm:
+    server:
+      settings:
+        is_swarm_manager: true
+  unsupported-none:
+    server:
+      proxy: NONE
+  sentinel-off:
+    server:
+      settings:
+        is_sentinel_enabled: false

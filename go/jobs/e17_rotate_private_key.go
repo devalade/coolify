@@ -280,7 +280,7 @@ func (j RemoveRotatedAuthorizedKey) Handle(ctx context.Context) error {
 		return nil
 	}
 	server := &serverValue
-	if err := model.LoadMissing(ctx, server, "Settings", "PrivateKey"); err != nil {
+	if err := model.LoadMissing(ctx, server, "settings", "private_key"); err != nil {
 		return err
 	}
 	if j.serverUsesOldKey(ctx, server) {
