@@ -1,0 +1,32 @@
+# Delete a service stack (the Delete button): stop the containers, remove the
+# containers, volumes, networks and configuration directory, then the rows.
+operation: service.delete
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-beta.420.7, helper: 1.0.0-golden }
+# The Compose file is compared as data, so another YAML writer still matches.
+compare: semantic
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+service:
+  uuid: goldenservice0000000001
+  name: golden-service
+  connect_to_docker_network: false
+  docker_compose_raw: |
+    services:
+      web:
+        image: nginx:1.27-alpine
+        ports:
+          - '8080:80'
+      db:
+        image: postgres:18-alpine
+        environment:
+          POSTGRES_PASSWORD: fixture-db-password
+  applications:
+    - { uuid: goldenserviceapp0000000001, name: web }
+  databases:
+    - { uuid: goldenservicedb00000000001, name: db }
+  persistent_volumes:
+    - { name: goldenservice0000000001_db-data, mount_path: /var/lib/postgresql/data }
+variants:
+  non-root:
+    server: { user: ubuntu }

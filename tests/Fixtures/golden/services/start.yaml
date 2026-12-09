@@ -1,0 +1,51 @@
+# Start a service stack (the Start button, or POST /api/v1/services/{uuid}/start).
+operation: service.start
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-beta.420.7, helper: 1.0.0-golden }
+# The Compose file is compared as data, so another YAML writer still matches.
+compare: semantic
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+service:
+  uuid: goldenservice0000000001
+  name: golden-service
+  connect_to_docker_network: false
+  docker_compose_raw: |
+    services:
+      web:
+        image: nginx:1.27-alpine
+        ports:
+          - '8080:80'
+      db:
+        image: postgres:18-alpine
+        environment:
+          POSTGRES_PASSWORD: fixture-db-password
+variants:
+  non-root:
+    server: { user: ubuntu }
+  caddy:
+    server: { proxy: CADDY }
+  log-drain:
+    server: { settings: { is_logdrain_custom_enabled: true } }
+    service: { connect_to_docker_network: true }
+  network:
+    service: { connect_to_docker_network: true }
+  domain:
+    service:
+      docker_compose_raw: |
+        services:
+          web:
+            image: nginx:1.27-alpine
+            environment:
+              - SERVICE_FQDN_WEB
+          db:
+            image: postgres:18-alpine
+            environment:
+              POSTGRES_PASSWORD: fixture-db-password
+  removed-volume:
+    # The running container mounts a Coolify volume that the user deleted in
+    # Coolify, so `docker compose up` would restore the old data.
+    server_replies:
+      - match: 'label=com.docker.compose.project=goldenservice0000000001'
+        stdout: |
+          {"name":"/web-goldenservice0000000001","service":"web","imageVolumes":{"/var/lib/nginx":{}},"mounts":[{"Type":"volume","Name":"goldenservice0000000001_nginx-data","Destination":"/var/lib/nginx"}]}

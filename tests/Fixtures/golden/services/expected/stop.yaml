@@ -1,0 +1,10 @@
+operation: service.stop
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      docker stop --time=30 'web-goldenservice0000000001' 'db-goldenservice0000000001'
+      docker rm -f 'web-goldenservice0000000001' 'db-goldenservice0000000001'
+files: []
+http: []
+error: null

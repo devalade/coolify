@@ -1,0 +1,112 @@
+operation: service.start
+calls:
+  - via: batch
+    host: golden-server
+    script: 'mkdir -p /data/coolify/services/goldenservice0000000001'
+  - via: stdin
+    host: golden-server
+    command: "tee '/data/coolify/services/goldenservice0000000001/docker-compose.yml' > /dev/null"
+    input: '<file /data/coolify/services/goldenservice0000000001/docker-compose.yml>'
+  - via: stdin
+    host: golden-server
+    command: "tee '/data/coolify/services/goldenservice0000000001/<env.tmp>' > /dev/null"
+    input: '<file /data/coolify/services/goldenservice0000000001/<env.tmp>>'
+  - via: batch
+    host: golden-server
+    script: 'mv /data/coolify/services/goldenservice0000000001/<env.tmp> /data/coolify/services/goldenservice0000000001/.env'
+  - via: batch
+    host: golden-server
+    script: 'docker ps -aq --filter ''label=com.docker.compose.project=goldenservice0000000001'' | xargs -r docker inspect --format ''{"name":{{json .Name}},"service":{{json (index .Config.Labels "com.docker.compose.service")}},"imageVolumes":{{json .Config.Volumes}},"mounts":{{json .Mounts}}}'' 2>/dev/null || true'
+  - via: batch
+    host: golden-server
+    script: |-
+      echo 'Saved configuration files to /data/coolify/services/goldenservice0000000001.'
+      touch /data/coolify/services/goldenservice0000000001/.env
+      echo 'Creating Docker network.'
+      docker network inspect goldenservice0000000001 >/dev/null 2>&1 || docker network create --attachable goldenservice0000000001
+      echo Starting service.
+      docker compose --project-directory /data/coolify/services/goldenservice0000000001 -f /data/coolify/services/goldenservice0000000001/docker-compose.yml --project-name goldenservice0000000001 up -d --remove-orphans --force-recreate --build < /dev/null
+      docker network connect --gw-priority -1 'goldenservice0000000001' coolify-proxy >/dev/null 2>&1 || docker network connect 'goldenservice0000000001' coolify-proxy >/dev/null 2>&1 || true
+  - via: batch
+    host: golden-server
+    script: "sh -c 'container_ids=$({ docker ps -a --filter '\\''label=coolify.serviceUuid=goldenservice0000000001'\\'' --format '\\''{{.ID}}'\\''; docker ps -a --filter '\\''label=coolify.serviceId'\\'' --filter '\\''label=com.docker.compose.project=goldenservice0000000001'\\'' --format '\\''{{.ID}}'\\''; } | sort -u); [ -z \"$container_ids\" ] || docker container inspect $container_ids --format '\\''{{json .}}'\\'''"
+files:
+  'golden-server:/data/coolify/services/goldenservice0000000001/<env.tmp>': |-
+    SERVICE_NAME_WEB=web
+    SERVICE_NAME_DB=db
+    COOLIFY_RESOURCE_UUID=goldenservice0000000001
+  'golden-server:/data/coolify/services/goldenservice0000000001/docker-compose.yml': |
+    services:
+      web:
+        image: 'nginx:1.27-alpine'
+        ports:
+          - '8080:80'
+        container_name: web-goldenservice0000000001
+        restart: unless-stopped
+        labels:
+          - coolify.managed=true
+          - coolify.version=4.0.0-beta.420.7
+          - coolify.serviceUuid=goldenservice0000000001
+          - coolify.type=service
+          - coolify.name=web-goldenservice0000000001
+          - coolify.resourceName=golden-service
+          - coolify.projectName=golden-project
+          - coolify.serviceName=web
+          - coolify.environmentName=production
+          - coolify.pullRequestId=0
+          - coolify.service.subUuid=<cuid:1>
+          - coolify.service.subType=application
+          - coolify.service.subName=web
+        stop_grace_period: 30s
+        networks:
+          goldenservice0000000001: null
+        environment:
+          COOLIFY_RESOURCE_UUID: goldenservice0000000001
+          COOLIFY_CONTAINER_NAME: web-goldenservice0000000001
+          COOLIFY_APP_NAME: golden-service
+          COOLIFY_PROJECT_NAME: 'Golden Project'
+          COOLIFY_ENVIRONMENT_NAME: production
+          COOLIFY_SERVER_IP: 10.0.0.1
+          SERVICE_NAME_WEB: web
+          SERVICE_NAME_DB: db
+        env_file:
+          - .env
+      db:
+        image: 'postgres:18-alpine'
+        environment:
+          POSTGRES_PASSWORD: fixture-db-password
+          COOLIFY_RESOURCE_UUID: goldenservice0000000001
+          COOLIFY_CONTAINER_NAME: db-goldenservice0000000001
+          COOLIFY_APP_NAME: golden-service
+          COOLIFY_PROJECT_NAME: 'Golden Project'
+          COOLIFY_ENVIRONMENT_NAME: production
+          COOLIFY_SERVER_IP: 10.0.0.1
+          SERVICE_NAME_WEB: web
+          SERVICE_NAME_DB: db
+        container_name: db-goldenservice0000000001
+        restart: unless-stopped
+        labels:
+          - coolify.managed=true
+          - coolify.version=4.0.0-beta.420.7
+          - coolify.serviceUuid=goldenservice0000000001
+          - coolify.type=service
+          - coolify.name=db-goldenservice0000000001
+          - coolify.resourceName=golden-service
+          - coolify.projectName=golden-project
+          - coolify.serviceName=db
+          - coolify.environmentName=production
+          - coolify.pullRequestId=0
+          - coolify.service.subUuid=<cuid:2>
+          - coolify.service.subType=database
+          - coolify.service.subName=db
+        stop_grace_period: 30s
+        networks:
+          goldenservice0000000001: null
+        env_file:
+          - .env
+    networks:
+      goldenservice0000000001:
+        name: goldenservice0000000001
+        external: true
+http: []
+error: null
