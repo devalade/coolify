@@ -1,0 +1,35 @@
+# Deploy an application from a Docker Compose file: Coolify parses the file, builds the
+# services that have a build section, pulls the registry images, and starts the project.
+operation: application.deploy
+compare: semantic
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-beta.420.7, helper: 1.0.0-golden }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+deployment: { uuid: goldendeploy000000000001 }
+application:
+  uuid: goldencompose000000000001
+  name: golden-compose
+  build_pack: dockercompose
+  git_repository: 'https://github.com/coollabsio/coolify-examples'
+  git_branch: main
+  base_directory: /
+  docker_compose_location: /docker-compose.yaml
+  compose_parsing_version: 5
+  docker_compose_raw: |
+    services:
+      web:
+        image: nginx:alpine
+        environment:
+          - APP_ENV=production
+      worker:
+        build:
+          context: ./worker
+        environment:
+          - WORKER_MODE=default
+server_replies:
+  - { match: 'docker version --format', stdout: 27.0.1 }
+  - { match: 'docker buildx version', stdout: available }
+  - { match: 'echo $HOME', stdout: /root }
+  - { match: 'git ls-remote', stdout: "0123456789abcdef0123456789abcdef01234567\trefs/heads/main" }
+  - { match: 'git cat-file blob', stdout: "services:\n  web:\n    image: nginx:alpine\n    environment:\n      - APP_ENV=production\n  worker:\n    build:\n      context: ./worker\n    environment:\n      - WORKER_MODE=default" }

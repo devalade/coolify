@@ -68,6 +68,9 @@ type Engine struct {
 	batch int
 
 	e03UseBuildtimeEnvironmentLauncher bool
+
+	// e05 is the state of the Docker Compose build pack.
+	e05 *e05State
 }
 
 // NewEngine builds the engine for one deployment. It is the constructor of the
@@ -198,8 +201,10 @@ func (e *Engine) deploy(ctx context.Context) error {
 		deployErr = e.e03DeployRailpack(ctx)
 	case "static":
 		deployErr = e.e04DeployStaticBuildPack(ctx)
+	case "dockercompose":
+		deployErr = e.e05DeployDockerComposeBuildPack(ctx)
 	default:
-		deployErr = e01NewDeploymentError("the %s build pack is not ported yet (E-05)", e.App.BuildPack)
+		deployErr = e01NewDeploymentError("the %s build pack is not ported yet", e.App.BuildPack)
 	}
 	if deployErr != nil {
 		return e.fail(ctx, deployErr)

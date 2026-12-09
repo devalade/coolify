@@ -222,6 +222,9 @@ type ApplicationSettings struct {
 	// RollingUpdateDrainSeconds is how long the old containers keep running
 	// after the new one is healthy, so the proxy can route to it.
 	RollingUpdateDrainSeconds int
+	// E-05: the Compose build fingerprint reads the sorting of the environment
+	// variables of the application.
+	IsEnvSortingEnabled bool
 }
 
 // DefaultApplicationSettings are the column defaults of application_settings.
@@ -303,6 +306,12 @@ type Application struct {
 	// web server, with an optional custom nginx configuration.
 	StaticImage              string
 	CustomNginxConfiguration string
+
+	// E-05: the Compose build pack reads the Compose file of the repository and
+	// the custom commands that replace its build and start commands.
+	DockerComposeRaw                string
+	DockerComposeCustomStartCommand string
+	DockerComposeCustomBuildCommand string
 
 	Environment Environment
 	Settings    ApplicationSettings
