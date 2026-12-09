@@ -60,6 +60,7 @@ func (e *Engine) generateLabelsApplication() []string {
 			labels = append(labels, compose.FQDNLabelsForTraefik(traefik)...)
 			labels = append(labels, compose.FQDNLabelsForCaddy(caddy)...)
 		}
+		labels = e06RawRedirectReplacement(labels)
 	}
 
 	labels = e.useDestinationNetworkInCaddyLabels(labels)
@@ -114,9 +115,17 @@ func (e *Engine) customNetworkAliases() []string {
 	return e.App.CustomNetworkAliases
 }
 
-// fqdnValue is productionFqdn(): the domains of the application, comma joined.
+// fqdnValue is the COOLIFY_URL value that set_coolify_variables() writes: the
+// domains of the application comma joined, each without its port
+// (Url::withPort(null)).
 func (e *Engine) fqdnValue() string {
-	return strings.Join(e01SplitList(e.App.FQDN), ",")
+	domains := e01SplitList(e.App.FQDN)
+	urls := make([]string, 0, len(domains))
+	for _, domain := range domains {
+		urls = append(urls, e02WithoutPort(domain))
+	}
+
+	return strings.Join(urls, ",")
 }
 
 // hostsFromFqdn is hostsFromFqdn(): the host names of the domains, without
