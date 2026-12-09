@@ -1,0 +1,40 @@
+operation: server.cloudflared-configure
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p /data/coolify/cloudflared
+      cd /data/coolify/cloudflared
+      echo '<file docker-compose.yml>' | base64 -d | tee docker-compose.yml > /dev/null
+      echo Pulling latest Cloudflare Tunnel image.
+      docker compose pull
+      echo Stopping existing Cloudflare Tunnel container.
+      docker rm -f coolify-cloudflared || true
+      echo Starting new Cloudflare Tunnel container.
+      docker compose up --wait --wait-timeout 180 --remove-orphans || timeout -k 5s 30s docker logs coolify-cloudflared
+files:
+  'golden-server:docker-compose.yml': |
+    services:
+      coolify-cloudflared:
+        container_name: coolify-cloudflared
+        image: 'cloudflare/cloudflared:latest'
+        restart: unless-stopped
+        network_mode: host
+        command: 'tunnel run'
+        environment:
+          - TUNNEL_TOKEN=golden-tunnel-token
+          - 'TUNNEL_METRICS=127.0.0.1:60123'
+        healthcheck:
+          test:
+            - CMD
+            - cloudflared
+            - tunnel
+            - '--metrics'
+            - '127.0.0.1:60123'
+            - ready
+          interval: 5s
+          timeout: 30s
+          retries: 5
+          start_period: 120s
+http: []
+error: null

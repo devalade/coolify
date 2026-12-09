@@ -1,0 +1,39 @@
+operation: server.keys-remove
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      if [ ! -d "$HOME/.ssh" ]; then mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"; fi
+      lock="$HOME/.ssh/.coolify-authorized-keys.lock"
+      stale() { [ -n "$(find "$1" -maxdepth 0 -mmin +10 2>/dev/null)" ]; }
+      if stale "$lock.break"; then rm -f "$lock.break"; fi
+      if stale "$lock" && (set -C; : > "$lock.break") 2>/dev/null; then
+      if stale "$lock"; then rm -rf "$lock"; fi
+      rm -f "$lock.break"
+      fi
+      attempt=0
+      free=0
+      until err=$( (set -C; : > "$lock") 2>&1 ); do
+      if [ ! -e "$lock" ]; then
+      free=$((free + 1))
+      if [ "$free" -ge 3 ]; then echo "Cannot create the lock file in ~/.ssh of the SSH user: $err" >&2; exit 1; fi
+      continue
+      fi
+      attempt=$((attempt + 1))
+      if [ "$attempt" -ge 30 ]; then echo "Another authorized_keys edit is running; try again later." >&2; exit 1; fi
+      sleep 1
+      done
+      tmp=""
+      trap '[ -z "$tmp" ] || rm -f "$tmp" "$tmp.lines"; rm -f "$lock"' EXIT
+      trap 'exit 1' HUP INT TERM
+      f="$HOME/.ssh/authorized_keys"
+      if [ ! -f "$f" ]; then exit 0; fi
+      tmp=$(mktemp "$f.cpk-XXXXXX")
+      cp -p "$f" "$tmp"
+      rc=0
+      grep -vF -- 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINs+u4lZSFgaNulqjU02PK7NolLefLMHbn+b//ggb6mU' "$f" > "$tmp" || rc=$?
+      if [ "$rc" -gt 1 ]; then exit 1; fi
+      mv -f "$tmp" "$f"
+files: []
+http: []
+error: null

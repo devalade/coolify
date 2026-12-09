@@ -1,0 +1,8 @@
+operation: server.cleanup
+calls:
+  - via: batch
+    host: golden-server
+    script: 'df / --output=pcent | tr -cd 0-9'
+files: []
+http: []
+error: null

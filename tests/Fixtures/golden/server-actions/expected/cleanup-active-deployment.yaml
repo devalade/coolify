@@ -1,0 +1,20 @@
+operation: server.cleanup
+calls:
+  - via: batch
+    host: golden-server
+    script: "docker ps -a --format '{{.Names}}#{{.Image}}' 2>/dev/null || true"
+  - via: batch
+    host: golden-server
+    script: "docker images --format '{{.Repository}}#{{.Tag}}#{{.CreatedAt}}' 2>/dev/null || true"
+  - via: batch
+    host: golden-server
+    script: 'docker ps -a --filter status=created --filter status=exited --filter status=dead --filter label=coolify.managed=true --format ''{{.ID}} coolify.proxy={{.Label "coolify.proxy"}} coolify.type={{.Label "coolify.type"}}'' | grep -v -E ''coolify\.proxy=true |coolify\.type=(database|application|service)$'' | awk ''{print $1}'' | xargs -r docker rm'
+  - via: batch
+    host: golden-server
+    script: 'docker image prune -f && docker images --digests --format ''{{if eq .Tag "<none>"}}{{.Repository}}@{{.Digest}}{{else}}{{.Repository}}:{{.Tag}}{{end}}'' | grep -v ''<none>'' | grep -v -E ''^(goldenapp0000000000001)[_:@].+'' | grep -v -E ''((^|/)coollabsio/coolify-helper:1\.0\.0-golden$)|(@sha256:2687085f718d3c628f7fdfb77c52a1d344332aed543110bb88088f2c70d43eb5$)'' | xargs -r -I {} sh -c ''docker inspect --format "{{index .Config.Labels \"coolify.managed\"}}" "{}" 2>/dev/null | grep -q true || docker rmi "{}" 2>/dev/null'' || true'
+  - via: batch
+    host: golden-server
+    script: "docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '(^|/)coollabsio/(coolify-helper|coolify-realtime|sentinel):' | grep -v -E ':<none>$|(^|/)coollabsio/coolify-helper:1\\.0\\.0-golden$' | xargs -r docker rmi 2>/dev/null || true"
+files: []
+http: []
+error: null

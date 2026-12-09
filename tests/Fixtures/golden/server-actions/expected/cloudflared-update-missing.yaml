@@ -1,0 +1,8 @@
+operation: server.cloudflared-update
+calls:
+  - via: batch
+    host: golden-server
+    script: 'for dir in /data/coolify/cloudflared /tmp/cloudflared; do if [ -f "$dir/docker-compose.yml" ]; then echo "$dir"; break; fi; done'
+files: []
+http: []
+error: 'The cloudflared configuration was not found on the server. Configure the tunnel again with the automated setup.'

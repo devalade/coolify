@@ -1,0 +1,8 @@
+# Stop the Sentinel container without sudo, as a user of the server does.
+operation: server.sentinel-stop
+now: '2026-01-01T00:00:00Z'
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root, proxy: NONE }
+instance: { id: '', url: 'http://localhost' }
+variants:
+  non-root:
+    server: { user: ubuntu }

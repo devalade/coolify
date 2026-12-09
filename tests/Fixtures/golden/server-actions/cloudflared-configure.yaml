@@ -1,0 +1,6 @@
+# Start the Cloudflare Tunnel container from a generated Compose file.
+operation: server.cloudflared-configure
+now: '2026-01-01T00:00:00Z'
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root, proxy: NONE }
+instance: { id: '', url: 'http://localhost' }
+tunnel: { token: golden-tunnel-token, ssh_domain: ssh.example.com }
