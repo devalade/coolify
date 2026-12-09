@@ -1,0 +1,22 @@
+{
+    "area": "a02",
+    "sequence": 30,
+    "name": "delete-environment-not-found",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/projects/a02-project/environments/preview",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a02-delete-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Environment not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a02",
+    "sequence": 39,
+    "name": "update-project-not-found",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/projects/a02-unknown-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Renamed Project\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Project not found."
+        },
+        "body_format": "json"
+    }
+}

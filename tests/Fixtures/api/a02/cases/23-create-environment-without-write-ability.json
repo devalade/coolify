@@ -1,0 +1,23 @@
+{
+    "area": "a02",
+    "sequence": 23,
+    "name": "create-environment-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a02-project/environments",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a02-read-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Preview Three\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

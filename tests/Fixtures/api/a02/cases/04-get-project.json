@@ -1,0 +1,54 @@
+{
+    "area": "a02",
+    "sequence": 4,
+    "name": "get-project",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a02-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a02-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 10,
+            "uuid": "a02-project",
+            "description": "The first project.",
+            "name": "Project Alpha",
+            "canvas_position": null,
+            "environments": [
+                {
+                    "id": 1,
+                    "name": "production",
+                    "project_id": 10,
+                    "created_at": "2026-12-08T20:03:38.000000Z",
+                    "updated_at": "2026-12-08T20:03:38.000000Z",
+                    "description": null,
+                    "uuid": "a02-env-production",
+                    "canvas_positions": null
+                },
+                {
+                    "id": 11,
+                    "name": "staging",
+                    "project_id": 10,
+                    "created_at": "2026-12-08T20:03:38.000000Z",
+                    "updated_at": "2026-12-08T20:03:38.000000Z",
+                    "description": null,
+                    "uuid": "a02-env-staging",
+                    "canvas_positions": null
+                }
+            ],
+            "icon_path": null,
+            "icon_s3_storage_id": null,
+            "icon_storage_type": null,
+            "team_id": 10,
+            "created_at": "2026-12-08T20:03:38.000000Z",
+            "updated_at": "2026-12-08T20:03:38.000000Z"
+        },
+        "body_format": "json"
+    }
+}

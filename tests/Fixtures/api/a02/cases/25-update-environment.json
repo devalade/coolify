@@ -1,0 +1,25 @@
+{
+    "area": "a02",
+    "sequence": 25,
+    "name": "update-environment",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/projects/a02-project/environments/a02-env-staging",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"description\":\"QA environment\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a02-env-staging",
+            "name": "staging",
+            "description": "QA environment"
+        },
+        "body_format": "json"
+    }
+}

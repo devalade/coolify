@@ -8,6 +8,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/projects"
 	"app/middleware"
 )
 
@@ -25,6 +26,20 @@ func API(route *routing.Router, cfg *config.Config) {
 	)
 
 	v1.Get("/version", coolifyVersion).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+
+	// Projects and the environments inside them (task A-02). The catch-all
+	// environment route comes after the fixed /environments routes; the router
+	// prefers a fixed segment over a parameter.
+	v1.Get("/projects", projects.Index).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/projects", projects.Store).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Get("/projects/{uuid}", projects.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Patch("/projects/{uuid}", projects.Update).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/projects/{uuid}", projects.Destroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+	v1.Get("/projects/{uuid}/environments", projects.EnvironmentsIndex).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/projects/{uuid}/environments", projects.EnvironmentStore).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Patch("/projects/{uuid}/environments/{environment_name_or_uuid}", projects.EnvironmentUpdate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/projects/{uuid}/environments/{environment_name_or_uuid}", projects.EnvironmentDestroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+	v1.Get("/projects/{uuid}/{environment_name_or_uuid}", projects.EnvironmentShow).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

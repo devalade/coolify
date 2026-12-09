@@ -1,0 +1,36 @@
+{
+    "area": "a02",
+    "sequence": 14,
+    "name": "environment-details-by-uuid",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a02-project/a02-env-staging",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a02-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 11,
+            "uuid": "a02-env-staging",
+            "name": "staging",
+            "applications": [],
+            "canvas_positions": null,
+            "description": null,
+            "mariadbs": [],
+            "mongodbs": [],
+            "mysqls": [],
+            "postgresqls": [],
+            "project_id": 10,
+            "redis": [],
+            "services": [],
+            "created_at": "2026-12-08T20:03:38.000000Z",
+            "updated_at": "2026-12-08T20:03:38.000000Z"
+        },
+        "body_format": "json"
+    }
+}

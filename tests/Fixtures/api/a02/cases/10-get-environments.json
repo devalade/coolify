@@ -1,0 +1,31 @@
+{
+    "area": "a02",
+    "sequence": 10,
+    "name": "get-environments",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects/a02-project/environments",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a02-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 1,
+                "uuid": "a02-env-production",
+                "name": "production"
+            },
+            {
+                "id": 11,
+                "uuid": "a02-env-staging",
+                "name": "staging"
+            }
+        ],
+        "body_format": "json"
+    }
+}

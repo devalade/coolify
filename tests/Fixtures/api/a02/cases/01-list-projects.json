@@ -1,0 +1,45 @@
+{
+    "area": "a02",
+    "sequence": 1,
+    "name": "list-projects",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/projects",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a02-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 10,
+                "uuid": "a02-project",
+                "description": "The first project.",
+                "name": "Project Alpha"
+            },
+            {
+                "id": 11,
+                "uuid": "a02-project-beta",
+                "name": "Beta Project",
+                "description": null
+            },
+            {
+                "id": 12,
+                "uuid": "a02-empty-project",
+                "description": "Deleted by the delete case.",
+                "name": "Empty Project"
+            },
+            {
+                "id": 13,
+                "uuid": "a02-update-project",
+                "description": "Renamed by the update case.",
+                "name": "Update Project"
+            }
+        ],
+        "body_format": "json"
+    }
+}

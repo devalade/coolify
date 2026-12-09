@@ -1,0 +1,21 @@
+{
+    "area": "a02",
+    "sequence": 46,
+    "name": "delete-project-no-token",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/projects/a02-update-project",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a02",
+    "sequence": 19,
+    "name": "create-environment-duplicate-name",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/projects/a02-project/environments",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a02-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"preview\"}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Environment with this name already exists."
+        },
+        "body_format": "json"
+    }
+}
