@@ -1,0 +1,50 @@
+{
+    "area": "a16",
+    "sequence": 34,
+    "name": "notifications-email-update",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/notifications/email",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"smtp_enabled\":true,\"smtp_from_address\":\"ops@example.com\",\"smtp_from_name\":\"Ops Mailer\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 2,
+            "backup_failure_email_notifications": true,
+            "backup_success_email_notifications": false,
+            "deployment_commit_details_email_notifications": false,
+            "deployment_failure_email_notifications": true,
+            "deployment_success_email_notifications": false,
+            "docker_cleanup_failure_email_notifications": true,
+            "docker_cleanup_success_email_notifications": false,
+            "failure_count": 0,
+            "image_vulnerabilities_email_notifications": true,
+            "resend_enabled": false,
+            "restart_limit_reached_email_notifications": true,
+            "scheduled_task_failure_email_notifications": true,
+            "scheduled_task_success_email_notifications": false,
+            "server_disk_usage_email_notifications": true,
+            "server_patch_email_notifications": true,
+            "server_reachable_email_notifications": false,
+            "server_unreachable_email_notifications": true,
+            "smtp_ehlo_domain": null,
+            "smtp_enabled": true,
+            "smtp_encryption": null,
+            "smtp_port": null,
+            "smtp_server_name": null,
+            "smtp_timeout": null,
+            "status_change_email_notifications": false,
+            "team_id": 10,
+            "traefik_outdated_email_notifications": true,
+            "use_instance_email_settings": false
+        },
+        "body_format": "json"
+    }
+}

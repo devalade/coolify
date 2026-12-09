@@ -1,0 +1,23 @@
+{
+    "area": "a16",
+    "sequence": 8,
+    "name": "s3-create-sftp",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/s3-storages",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Foxtrot SFTP\",\"type\":\"sftp\",\"endpoint\":\"sftp://1.1.1.1:22/backups\",\"key\":\"backupuser\",\"private_key_uuid\":\"a16-key-alpha\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "qzevobiwfit1t81wikdp0s7s"
+        },
+        "body_format": "json"
+    }
+}

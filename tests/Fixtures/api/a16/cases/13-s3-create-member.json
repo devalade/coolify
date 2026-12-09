@@ -1,0 +1,24 @@
+{
+    "area": "a16",
+    "sequence": 13,
+    "name": "s3-create-member",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/s3-storages",
+        "query": "",
+        "headers": {
+            "Authorization": "Bearer 3|a16-member-write-secret-00000000000000000",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Member Storage\",\"type\":\"s3\",\"endpoint\":\"https://1.1.1.1\",\"bucket\":\"a16-member-bucket\",\"region\":\"us-east-1\",\"key\":\"member-key\",\"secret\":\"member-secret\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

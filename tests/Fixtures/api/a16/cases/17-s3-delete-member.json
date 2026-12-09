@@ -1,0 +1,23 @@
+{
+    "area": "a16",
+    "sequence": 17,
+    "name": "s3-delete-member",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/s3-storages/a16-s3-delete-me",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 7|a16-member-delete-secret-00000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

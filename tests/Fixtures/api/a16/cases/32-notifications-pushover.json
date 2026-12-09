@@ -1,0 +1,41 @@
+{
+    "area": "a16",
+    "sequence": 32,
+    "name": "notifications-pushover",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/notifications/pushover",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a16-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 2,
+            "backup_failure_pushover_notifications": true,
+            "backup_success_pushover_notifications": false,
+            "deployment_failure_pushover_notifications": true,
+            "deployment_success_pushover_notifications": false,
+            "docker_cleanup_failure_pushover_notifications": true,
+            "docker_cleanup_success_pushover_notifications": false,
+            "failure_count": 0,
+            "image_vulnerabilities_pushover_notifications": false,
+            "pushover_enabled": false,
+            "restart_limit_reached_pushover_notifications": true,
+            "scheduled_task_failure_pushover_notifications": true,
+            "scheduled_task_success_pushover_notifications": false,
+            "server_disk_usage_pushover_notifications": true,
+            "server_patch_pushover_notifications": true,
+            "server_reachable_pushover_notifications": false,
+            "server_unreachable_pushover_notifications": true,
+            "status_change_pushover_notifications": false,
+            "team_id": 10,
+            "traefik_outdated_pushover_notifications": true
+        },
+        "body_format": "json"
+    }
+}

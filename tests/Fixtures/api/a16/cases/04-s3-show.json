@@ -1,0 +1,37 @@
+{
+    "area": "a16",
+    "sequence": 4,
+    "name": "s3-show",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/s3-storages/a16-sftp-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a16-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a16-sftp-beta",
+            "name": "Beta SFTP",
+            "bucket": null,
+            "description": null,
+            "endpoint": "sftp://1.1.1.1:22/backups",
+            "is_usable": false,
+            "private_key_uuid": "a16-key-alpha",
+            "region": "us-east-1",
+            "sftp_host_key": null,
+            "skip_tls_verification": false,
+            "team_id": 10,
+            "type": "sftp",
+            "unusable_email_sent": false,
+            "use_path_style_endpoint": true,
+            "created_at": "2026-12-08T20:14:34.000000Z",
+            "updated_at": "2026-12-08T20:14:34.000000Z"
+        },
+        "body_format": "json"
+    }
+}

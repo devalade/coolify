@@ -1,0 +1,41 @@
+{
+    "area": "a16",
+    "sequence": 31,
+    "name": "notifications-telegram",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/notifications/telegram",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a16-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 2,
+            "backup_failure_telegram_notifications": true,
+            "backup_success_telegram_notifications": false,
+            "deployment_failure_telegram_notifications": true,
+            "deployment_success_telegram_notifications": false,
+            "docker_cleanup_failure_telegram_notifications": true,
+            "docker_cleanup_success_telegram_notifications": false,
+            "failure_count": 0,
+            "image_vulnerabilities_telegram_notifications": false,
+            "restart_limit_reached_telegram_notifications": true,
+            "scheduled_task_failure_telegram_notifications": true,
+            "scheduled_task_success_telegram_notifications": false,
+            "server_disk_usage_telegram_notifications": true,
+            "server_patch_telegram_notifications": true,
+            "server_reachable_telegram_notifications": false,
+            "server_unreachable_telegram_notifications": true,
+            "status_change_telegram_notifications": false,
+            "team_id": 10,
+            "telegram_enabled": false,
+            "traefik_outdated_telegram_notifications": true
+        },
+        "body_format": "json"
+    }
+}

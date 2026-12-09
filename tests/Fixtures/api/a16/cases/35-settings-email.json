@@ -1,0 +1,37 @@
+{
+    "area": "a16",
+    "sequence": 35,
+    "name": "settings-email",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/settings/email",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a16-root-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "smtp_enabled": true,
+            "smtp_from_address": "noreply@example.com",
+            "smtp_from_name": "Coolify Mailer",
+            "smtp_host": "mail.example.com",
+            "smtp_port": 587,
+            "smtp_encryption": "starttls",
+            "smtp_username": "mailer",
+            "smtp_password": "instance-mail-secret",
+            "smtp_timeout": 10,
+            "resend_enabled": false,
+            "resend_api_key": null,
+            "smtp_ehlo_domain": "coolify.example.com",
+            "notification_from_address": "notify@example.com",
+            "notification_from_name": "Coolify Notify",
+            "resend_from_address": "noreply@example.com",
+            "resend_from_name": "Coolify Mailer"
+        },
+        "body_format": "json"
+    }
+}

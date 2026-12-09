@@ -1,0 +1,41 @@
+{
+    "area": "a16",
+    "sequence": 30,
+    "name": "notifications-slack",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/notifications/slack",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a16-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 2,
+            "backup_failure_slack_notifications": true,
+            "backup_success_slack_notifications": false,
+            "deployment_failure_slack_notifications": true,
+            "deployment_success_slack_notifications": false,
+            "docker_cleanup_failure_slack_notifications": true,
+            "docker_cleanup_success_slack_notifications": false,
+            "failure_count": 0,
+            "image_vulnerabilities_slack_notifications": false,
+            "restart_limit_reached_slack_notifications": true,
+            "scheduled_task_failure_slack_notifications": true,
+            "scheduled_task_success_slack_notifications": false,
+            "server_disk_usage_slack_notifications": true,
+            "server_patch_slack_notifications": true,
+            "server_reachable_slack_notifications": false,
+            "server_unreachable_slack_notifications": true,
+            "slack_enabled": false,
+            "status_change_slack_notifications": false,
+            "team_id": 10,
+            "traefik_outdated_slack_notifications": true
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a16",
+    "sequence": 6,
+    "name": "s3-show-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/s3-storages/a16-s3-other",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a16-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "S3 storage not found."
+        },
+        "body_format": "json"
+    }
+}

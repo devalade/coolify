@@ -1,0 +1,41 @@
+{
+    "area": "a16",
+    "sequence": 33,
+    "name": "notifications-webhook",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/notifications/webhook",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a16-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 2,
+            "backup_failure_webhook_notifications": true,
+            "backup_success_webhook_notifications": false,
+            "deployment_failure_webhook_notifications": true,
+            "deployment_success_webhook_notifications": false,
+            "docker_cleanup_failure_webhook_notifications": true,
+            "docker_cleanup_success_webhook_notifications": false,
+            "failure_count": 0,
+            "image_vulnerabilities_webhook_notifications": false,
+            "restart_limit_reached_webhook_notifications": true,
+            "scheduled_task_failure_webhook_notifications": true,
+            "scheduled_task_success_webhook_notifications": false,
+            "server_disk_usage_webhook_notifications": true,
+            "server_patch_webhook_notifications": false,
+            "server_reachable_webhook_notifications": false,
+            "server_unreachable_webhook_notifications": true,
+            "status_change_webhook_notifications": false,
+            "team_id": 10,
+            "traefik_outdated_webhook_notifications": true,
+            "webhook_enabled": false
+        },
+        "body_format": "json"
+    }
+}

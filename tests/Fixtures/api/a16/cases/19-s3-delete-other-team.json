@@ -1,0 +1,22 @@
+{
+    "area": "a16",
+    "sequence": 19,
+    "name": "s3-delete-other-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/s3-storages/a16-s3-other",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a16-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "S3 storage not found."
+        },
+        "body_format": "json"
+    }
+}

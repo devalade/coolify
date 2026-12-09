@@ -1,0 +1,22 @@
+{
+    "area": "a16",
+    "sequence": 3,
+    "name": "s3-list-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/s3-storages",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a16-write-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

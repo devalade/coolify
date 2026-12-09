@@ -1,0 +1,38 @@
+{
+    "area": "a16",
+    "sequence": 5,
+    "name": "s3-show-sensitive",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/s3-storages/a16-s3-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a16-sensitive-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a16-s3-alpha",
+            "description": "Primary backups",
+            "name": "Alpha Storage",
+            "bucket": "a16-alpha-bucket",
+            "endpoint": "https://1.1.1.1",
+            "is_usable": true,
+            "key": "alpha-key",
+            "region": "eu-west-1",
+            "secret": "alpha-secret",
+            "sftp_host_key": null,
+            "skip_tls_verification": false,
+            "team_id": 10,
+            "type": "s3",
+            "unusable_email_sent": false,
+            "use_path_style_endpoint": true,
+            "created_at": "2026-12-08T20:14:34.000000Z",
+            "updated_at": "2026-12-08T20:14:34.000000Z"
+        },
+        "body_format": "json"
+    }
+}
