@@ -1,0 +1,27 @@
+# A non-root SSH user lists the containers with sudo, but the task command adds
+# its own sudo to docker exec so no second prefix is applied.
+operation: scheduled-task.run
+compare: semantic
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: ubuntu }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+resource:
+  type: application
+  uuid: goldenapp0000000000001
+  name: golden-app
+  build_pack: nixpacks
+task:
+  uuid: goldentask0000000000004
+  name: nightly-cache
+  command: 'php artisan cache:clear'
+  frequency: daily
+  use_shell: true
+  timeout: 300
+server_replies:
+  - { match: 'docker ps', stdout: '{"ID":"abc123","Names":"/goldenapp-abc123","State":"running","Status":"Up 2 hours","CreatedAt":"2025-12-31 22:00:00 +0000 UTC","Labels":"coolify.applicationUuid=goldenapp0000000000001"}' }
+  - { match: 'docker exec', stdout: 'cache cleared' }
+expect:
+  status: success
+  message: 'cache cleared'
