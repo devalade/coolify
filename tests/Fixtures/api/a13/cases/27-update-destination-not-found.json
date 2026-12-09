@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 27,
+    "name": "update-destination-not-found",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/destinations/a13-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Missing\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No query results for model [App\\Models\\SwarmDocker]."
+        },
+        "body_format": "json"
+    }
+}

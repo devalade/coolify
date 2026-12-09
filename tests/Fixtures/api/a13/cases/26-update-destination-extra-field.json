@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 26,
+    "name": "update-destination-extra-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/destinations/a13-destination-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Alpha Renamed\",\"network\":\"a13-other-net\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "network": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

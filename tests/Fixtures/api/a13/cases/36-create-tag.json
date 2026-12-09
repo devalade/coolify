@@ -1,0 +1,26 @@
+{
+    "area": "a13",
+    "sequence": 36,
+    "name": "create-tag",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"  Staging  \"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "nlhdlrr1ywtloepge6a0fsfj",
+            "name": "staging",
+            "created_at": "2026-12-09T12:33:36.000000Z",
+            "updated_at": "2026-12-09T12:33:36.000000Z"
+        },
+        "body_format": "json"
+    }
+}

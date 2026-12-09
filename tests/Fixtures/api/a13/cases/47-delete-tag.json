@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 47,
+    "name": "delete-tag",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tags/a13-tag-delete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a13-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Tag deleted."
+        },
+        "body_format": "json"
+    }
+}

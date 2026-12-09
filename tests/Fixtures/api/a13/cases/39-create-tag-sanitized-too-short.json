@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 39,
+    "name": "create-tag-sanitized-too-short",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"<b>a</b>\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The tag name must be at least 2 characters after sanitization."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

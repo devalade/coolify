@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 21,
+    "name": "create-destination-duplicate",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-swarm/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"network\":\"a13-swarm-two-net\",\"type\":\"swarm\"}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "A destination with this network already exists on the server."
+        },
+        "body_format": "json"
+    }
+}

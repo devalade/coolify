@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 46,
+    "name": "update-tag-other-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/tags/a13-tag-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"beta renamed\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Tag not found."
+        },
+        "body_format": "json"
+    }
+}

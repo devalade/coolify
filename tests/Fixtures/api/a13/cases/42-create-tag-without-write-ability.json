@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 42,
+    "name": "create-tag-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a13-read-secret-000000000000000000000000"
+        },
+        "body": "{\"name\":\"no-write-tag\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

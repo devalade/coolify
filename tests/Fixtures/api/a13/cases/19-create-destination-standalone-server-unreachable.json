@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 19,
+    "name": "create-destination-standalone-server-unreachable",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-alpha/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"network\":\"a13-standalone-net\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server is not functional."
+        },
+        "body_format": "json"
+    }
+}

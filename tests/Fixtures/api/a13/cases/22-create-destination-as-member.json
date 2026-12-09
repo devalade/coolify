@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 22,
+    "name": "create-destination-as-member",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-swarm/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a13-member-write-secret-00000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"network\":\"a13-member-net\",\"type\":\"swarm\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

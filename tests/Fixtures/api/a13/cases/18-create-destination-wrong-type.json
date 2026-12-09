@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 18,
+    "name": "create-destination-wrong-type",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-swarm/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"network\":\"a13-wrong-type-net\",\"type\":\"standalone\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Destination type must be swarm for this server."
+        },
+        "body_format": "json"
+    }
+}

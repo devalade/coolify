@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 14,
+    "name": "create-destination-missing-network",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-alpha/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"No Network\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "network": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 49,
+    "name": "delete-tag-as-member",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tags/a13-tag-backend",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a13-member-delete-secret-0000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

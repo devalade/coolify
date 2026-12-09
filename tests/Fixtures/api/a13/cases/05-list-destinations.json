@@ -1,0 +1,48 @@
+{
+    "area": "a13",
+    "sequence": 5,
+    "name": "list-destinations",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a13-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "uuid": "a13-destination-alpha",
+                "name": "Alpha Destination",
+                "network": "a13-alpha-net",
+                "type": "standalone",
+                "server_uuid": "a13-server-alpha",
+                "created_at": "2026-12-09T12:33:35.000000Z",
+                "updated_at": "2026-12-09T12:33:35.000000Z"
+            },
+            {
+                "uuid": "2rxtn7qnlxootmxrsfxqeddg",
+                "name": "coolify",
+                "network": "coolify",
+                "type": "standalone",
+                "server_uuid": "a13-server-swarm",
+                "created_at": "2026-12-09T12:33:35.000000Z",
+                "updated_at": "2026-12-09T12:33:35.000000Z"
+            },
+            {
+                "uuid": "a13-swarm-alpha",
+                "name": "Alpha Swarm",
+                "network": "a13-swarm-alpha-net",
+                "type": "swarm",
+                "server_uuid": "a13-server-swarm",
+                "created_at": "2026-12-09T12:33:35.000000Z",
+                "updated_at": "2026-12-09T12:33:35.000000Z"
+            }
+        ],
+        "body_format": "json"
+    }
+}

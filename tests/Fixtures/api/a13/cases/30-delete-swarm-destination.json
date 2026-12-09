@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 30,
+    "name": "delete-swarm-destination",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/destinations/a13-swarm-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a13-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Deleted."
+        },
+        "body_format": "json"
+    }
+}

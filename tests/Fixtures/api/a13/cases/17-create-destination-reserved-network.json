@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 17,
+    "name": "create-destination-reserved-network",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-alpha/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"network\":\"bridge\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "network": [
+                    "The network name is reserved by Docker. Use a different name."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

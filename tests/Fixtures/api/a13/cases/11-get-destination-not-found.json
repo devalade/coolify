@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 11,
+    "name": "get-destination-not-found",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/destinations/a13-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a13-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No query results for model [App\\Models\\SwarmDocker]."
+        },
+        "body_format": "json"
+    }
+}
