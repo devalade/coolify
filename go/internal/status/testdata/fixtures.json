@@ -1,0 +1,1805 @@
+{
+    "container_status": [
+        {
+            "container": {
+                "Id": "7eae5c876e30",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "running",
+                    "Health": {
+                        "Status": "healthy"
+                    }
+                }
+            },
+            "want": "running:healthy"
+        },
+        {
+            "container": {
+                "Id": "3935810b5129",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "running",
+                    "Health": {
+                        "Status": "unhealthy"
+                    }
+                }
+            },
+            "want": "running:unhealthy"
+        },
+        {
+            "container": {
+                "Id": "0c204d38ef6c",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "running",
+                    "Health": {
+                        "Status": "starting"
+                    }
+                }
+            },
+            "want": "running:starting"
+        },
+        {
+            "container": {
+                "Id": "f02b611439cb",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "running"
+                }
+            },
+            "want": "running:unknown"
+        },
+        {
+            "container": {
+                "Id": "f02b611439cb",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "running",
+                    "Health": {
+                        "Status": ""
+                    }
+                }
+            },
+            "want": "running:"
+        },
+        {
+            "container": {
+                "Id": "8b19e8fe82ac",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "exited"
+                }
+            },
+            "want": "exited"
+        },
+        {
+            "container": {
+                "Id": "c70f56df5ff9",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "exited",
+                    "Health": {
+                        "Status": "healthy"
+                    }
+                }
+            },
+            "want": "exited"
+        },
+        {
+            "container": {
+                "Id": "aa50da059148",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "restarting"
+                }
+            },
+            "want": "restarting:unknown"
+        },
+        {
+            "container": {
+                "Id": "5a1c5929a067",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "paused"
+                }
+            },
+            "want": "paused:unknown"
+        },
+        {
+            "container": {
+                "Id": "ebb9b8c5c4fc",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "created"
+                }
+            },
+            "want": "created:unknown"
+        },
+        {
+            "container": {
+                "Id": "b23fdc786563",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "dead"
+                }
+            },
+            "want": "dead:unknown"
+        },
+        {
+            "container": {
+                "Id": "3944973a7039",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                },
+                "State": {
+                    "Status": "removing"
+                }
+            },
+            "want": "removing:unknown"
+        },
+        {
+            "container": {
+                "Id": "ae454aa7fd42",
+                "Name": "/app",
+                "Config": {
+                    "Labels": {}
+                }
+            },
+            "want": ":unknown"
+        }
+    ],
+    "aggregate_from_strings": [
+        {
+            "statuses": [],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "exited"
+        },
+        {
+            "statuses": [
+                "running:healthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": [
+                "running:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:unknown"
+        },
+        {
+            "statuses": [
+                "running:starting"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:starting"
+        },
+        {
+            "statuses": [
+                "running:unhealthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:unhealthy"
+        },
+        {
+            "statuses": [
+                "running:healthy",
+                "running:unhealthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:unhealthy"
+        },
+        {
+            "statuses": [
+                "running:healthy",
+                "running:starting"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:starting"
+        },
+        {
+            "statuses": [
+                "running:unknown",
+                "running:healthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:unknown"
+        },
+        {
+            "statuses": [
+                "running:healthy",
+                "exited"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": [
+                "running:healthy",
+                "starting:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "starting:unknown"
+        },
+        {
+            "statuses": [
+                "restarting:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": [
+                "restarting:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": true,
+            "want": "restarting:unknown"
+        },
+        {
+            "statuses": [
+                "restarting:unknown",
+                "running:healthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": true,
+            "want": "restarting:unknown"
+        },
+        {
+            "statuses": [
+                "degraded:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": [
+                "degraded:unhealthy",
+                "running:healthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": [
+                "paused:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "paused:unknown"
+        },
+        {
+            "statuses": [
+                "paused:unknown",
+                "exited"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "paused:unknown"
+        },
+        {
+            "statuses": [
+                "created"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "starting:unknown"
+        },
+        {
+            "statuses": [
+                "starting:unknown"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "starting:unknown"
+        },
+        {
+            "statuses": [
+                "dead"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": [
+                "removing"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": [
+                "exited",
+                "exited"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "exited"
+        },
+        {
+            "statuses": [
+                "running (healthy)"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": [
+                "running:healthy"
+            ],
+            "max_restart_count": -1,
+            "preserve_restarting": false,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": [
+                "",
+                "running:healthy"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": [
+                "weird"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "exited"
+        },
+        {
+            "statuses": [
+                "starting:unknown",
+                "exited"
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "starting:unknown"
+        }
+    ],
+    "aggregate_from_containers": [
+        {
+            "containers": [
+                {
+                    "Id": "e14b6ada7e08",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:healthy"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "7675aef4672c",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "running"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:unknown"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "89ceee91d61c",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "starting"
+                        }
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:starting"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "b840c94ed240",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "unhealthy"
+                        }
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "running:unhealthy"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "e14b6ada7e08",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "70ad27f9f092",
+                    "Name": "/b",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "exited"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "e14b6ada7e08",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "8102738c85e2",
+                    "Name": "/b",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "created"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "starting:unknown"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "75a4f1b0f2f7",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "restarting"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "75a4f1b0f2f7",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "restarting"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": true,
+            "want": "restarting:unknown"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "0c0c08ba05c2",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "paused"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "paused:unknown"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "a479c2cebfa3",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "created"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "starting:unknown"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "19e868cf694b",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "dead"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "77fa44858300",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "removing"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "c2d1530456f2",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "exited"
+                    }
+                },
+                {
+                    "Id": "70ad27f9f092",
+                    "Name": "/b",
+                    "Config": {
+                        "Labels": {}
+                    },
+                    "State": {
+                        "Status": "exited"
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "exited"
+        },
+        {
+            "containers": [
+                {
+                    "Id": "50d436e30891",
+                    "Name": "/a",
+                    "Config": {
+                        "Labels": {}
+                    }
+                }
+            ],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "exited"
+        },
+        {
+            "containers": [],
+            "max_restart_count": 0,
+            "preserve_restarting": false,
+            "want": "exited"
+        }
+    ],
+    "aggregate_for_compose": [
+        {
+            "statuses": {
+                "web": "running:healthy",
+                "worker": "exited",
+                "cron": "paused:unknown",
+                "sidecar": "running:healthy"
+            },
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n    healthcheck:\n      test: [\"CMD\", \"true\"]\n  worker:\n    image: busybox\n    exclude_from_hc: true\n  cron:\n    image: busybox\n    restart: \"no\"\n  sidecar:\n    image: busybox\n    restart: always",
+            "max_restart_count": 0,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": {
+                "worker": "running:healthy"
+            },
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n    healthcheck:\n      test: [\"CMD\", \"true\"]\n  worker:\n    image: busybox\n    exclude_from_hc: true\n  cron:\n    image: busybox\n    restart: \"no\"\n  sidecar:\n    image: busybox\n    restart: always",
+            "max_restart_count": 0,
+            "want": "running:healthy:excluded"
+        },
+        {
+            "statuses": {
+                "worker": "exited"
+            },
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n    healthcheck:\n      test: [\"CMD\", \"true\"]\n  worker:\n    image: busybox\n    exclude_from_hc: true\n  cron:\n    image: busybox\n    restart: \"no\"\n  sidecar:\n    image: busybox\n    restart: always",
+            "max_restart_count": 0,
+            "want": "exited"
+        },
+        {
+            "statuses": {
+                "worker": "degraded:unhealthy",
+                "cron": "paused:unknown"
+            },
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n    healthcheck:\n      test: [\"CMD\", \"true\"]\n  worker:\n    image: busybox\n    exclude_from_hc: true\n  cron:\n    image: busybox\n    restart: \"no\"\n  sidecar:\n    image: busybox\n    restart: always",
+            "max_restart_count": 0,
+            "want": "degraded:excluded"
+        },
+        {
+            "statuses": {
+                "web": "running:starting",
+                "sidecar": "restarting:unknown"
+            },
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n    healthcheck:\n      test: [\"CMD\", \"true\"]\n  worker:\n    image: busybox\n    exclude_from_hc: true\n  cron:\n    image: busybox\n    restart: \"no\"\n  sidecar:\n    image: busybox\n    restart: always",
+            "max_restart_count": 0,
+            "want": "restarting:unknown"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy"
+            },
+            "docker_compose_raw": null,
+            "max_restart_count": 0,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy",
+                "worker": "exited"
+            },
+            "docker_compose_raw": "",
+            "max_restart_count": 0,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy",
+                "worker": "exited"
+            },
+            "docker_compose_raw": "services: [web, worker]",
+            "max_restart_count": 0,
+            "want": "degraded:unhealthy"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy"
+            },
+            "docker_compose_raw": "services:\n  web: [unclosed",
+            "max_restart_count": 0,
+            "want": "running:healthy"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy"
+            },
+            "docker_compose_raw": "services:\n  web:\n    restart: no\n",
+            "max_restart_count": 0,
+            "want": "running:healthy:excluded"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy"
+            },
+            "docker_compose_raw": "services:\n  web:\n    exclude_from_hc: \"yes\"\n",
+            "max_restart_count": 0,
+            "want": "running:healthy:excluded"
+        },
+        {
+            "statuses": {
+                "web": "running:healthy"
+            },
+            "docker_compose_raw": "services:\n  web:\n    exclude_from_hc: 0\n",
+            "max_restart_count": 0,
+            "want": "running:healthy"
+        }
+    ],
+    "excluded_containers": [
+        {
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n    healthcheck:\n      test: [\"CMD\", \"true\"]\n  worker:\n    image: busybox\n    exclude_from_hc: true\n  cron:\n    image: busybox\n    restart: \"no\"\n  sidecar:\n    image: busybox\n    restart: always",
+            "want": [
+                "worker",
+                "cron"
+            ]
+        },
+        {
+            "docker_compose_raw": null,
+            "want": []
+        },
+        {
+            "docker_compose_raw": "",
+            "want": []
+        },
+        {
+            "docker_compose_raw": "services:\n  web:\n    image: nginx\n",
+            "want": []
+        },
+        {
+            "docker_compose_raw": "services:\n  first:\n    exclude_from_hc: true\n  second:\n    restart: 'no'\n",
+            "want": [
+                "first",
+                "second"
+            ]
+        },
+        {
+            "docker_compose_raw": "services:\n  web:\n    exclude_from_hc: false\n    restart: always\n",
+            "want": []
+        },
+        {
+            "docker_compose_raw": "not: [valid",
+            "want": []
+        }
+    ],
+    "excluded_status_from_strings": [
+        {
+            "statuses": [
+                "running:healthy"
+            ],
+            "want": "running:healthy:excluded"
+        },
+        {
+            "statuses": [
+                "running:unhealthy"
+            ],
+            "want": "running:unhealthy:excluded"
+        },
+        {
+            "statuses": [
+                "running:unknown"
+            ],
+            "want": "running:unknown:excluded"
+        },
+        {
+            "statuses": [
+                "running:healthy",
+                "running:unhealthy"
+            ],
+            "want": "running:unhealthy:excluded"
+        },
+        {
+            "statuses": [
+                "degraded:unhealthy"
+            ],
+            "want": "degraded:excluded"
+        },
+        {
+            "statuses": [
+                "paused:unknown"
+            ],
+            "want": "paused:excluded"
+        },
+        {
+            "statuses": [
+                "starting:unknown"
+            ],
+            "want": "starting:excluded"
+        },
+        {
+            "statuses": [
+                "exited"
+            ],
+            "want": "exited"
+        },
+        {
+            "statuses": [
+                "running:starting"
+            ],
+            "want": "running:starting:excluded"
+        }
+    ],
+    "restart_evaluate": [
+        {
+            "previous": 0,
+            "observed": 0,
+            "max": 0,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 0,
+                "restart_count_changed": false,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 0,
+            "observed": 0,
+            "max": 3,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 0,
+                "restart_count_changed": false,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 0,
+            "observed": 3,
+            "max": 5,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 3,
+                "restart_count_changed": true,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 3,
+            "observed": 3,
+            "max": 5,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 3,
+                "restart_count_changed": false,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 3,
+            "observed": 5,
+            "max": 5,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 5,
+                "restart_count_changed": true,
+                "restart_limit_reached": true,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 5,
+            "observed": 1,
+            "max": 0,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 5,
+                "restart_count_changed": false,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 5,
+            "observed": 1,
+            "max": 2,
+            "new_generation_confirmed": true,
+            "want": {
+                "restart_count": 1,
+                "restart_count_changed": true,
+                "restart_limit_reached": false,
+                "new_generation": true
+            }
+        },
+        {
+            "previous": 5,
+            "observed": 1,
+            "max": 2,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 5,
+                "restart_count_changed": false,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 2,
+            "observed": 2,
+            "max": 2,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 2,
+                "restart_count_changed": false,
+                "restart_limit_reached": true,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 0,
+            "observed": 10,
+            "max": 3,
+            "new_generation_confirmed": false,
+            "want": {
+                "restart_count": 10,
+                "restart_count_changed": true,
+                "restart_limit_reached": true,
+                "new_generation": false
+            }
+        },
+        {
+            "previous": 4,
+            "observed": 4,
+            "max": 0,
+            "new_generation_confirmed": true,
+            "want": {
+                "restart_count": 4,
+                "restart_count_changed": false,
+                "restart_limit_reached": false,
+                "new_generation": false
+            }
+        }
+    ],
+    "service_part_resolution": [
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "application",
+                "coolify.service.subUuid": "app0000000000011",
+                "com.docker.compose.service": "web"
+            },
+            "want": {
+                "id": 11,
+                "uuid": "app0000000000011",
+                "name": "web",
+                "database": false
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "database",
+                "coolify.service.subUuid": "db0000000000021",
+                "com.docker.compose.service": "cache"
+            },
+            "want": {
+                "id": 21,
+                "uuid": "db0000000000021",
+                "name": "cache",
+                "database": true
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "com.docker.compose.service": "web"
+            },
+            "want": {
+                "id": 11,
+                "uuid": "app0000000000011",
+                "name": "web",
+                "database": false
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "com.docker.compose.service": "cache"
+            },
+            "want": {
+                "id": 21,
+                "uuid": "db0000000000021",
+                "name": "cache",
+                "database": true
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "application",
+                "com.docker.compose.service": "cache"
+            },
+            "want": {
+                "id": 21,
+                "uuid": "db0000000000021",
+                "name": "cache",
+                "database": true
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "application",
+                "coolify.service.subUuid": "app0000000000011",
+                "com.docker.compose.service": "renamed"
+            },
+            "want": {
+                "id": 11,
+                "uuid": "app0000000000011",
+                "name": "web",
+                "database": false
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "application",
+                "coolify.service.subUuid": "missing",
+                "com.docker.compose.service": "api"
+            },
+            "want": {
+                "id": 12,
+                "uuid": "app0000000000012",
+                "name": "api",
+                "database": false
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "application",
+                "coolify.service.subId": "21",
+                "com.docker.compose.service": "unknown"
+            },
+            "want": null
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "svc0000000000001",
+                "coolify.service.subType": "application",
+                "coolify.service.subUuid": "app0000000000011",
+                "coolify.service.subId": "21",
+                "com.docker.compose.service": "unknown"
+            },
+            "want": {
+                "id": 11,
+                "uuid": "app0000000000011",
+                "name": "web",
+                "database": false
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceUuid": "other-service",
+                "coolify.service.subUuid": "app0000000000011",
+                "com.docker.compose.service": "web"
+            },
+            "want": null
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceId": "11",
+                "com.docker.compose.project": "svc0000000000001",
+                "com.docker.compose.service": "web"
+            },
+            "want": {
+                "id": 11,
+                "uuid": "app0000000000011",
+                "name": "web",
+                "database": false
+            }
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "coolify.serviceId": "11",
+                "com.docker.compose.project": "other-service",
+                "com.docker.compose.service": "web"
+            },
+            "want": null
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "labels": {
+                "com.docker.compose.service": "web"
+            },
+            "want": null
+        }
+    ],
+    "service_part_aggregation": [
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "containers": [
+                {
+                    "Id": "c3fd44cfbbb8",
+                    "Name": "/web-1",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subType": "application",
+                            "coolify.service.subUuid": "app0000000000011",
+                            "com.docker.compose.service": "web"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "104179d8b9ed",
+                    "Name": "/web-2",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subType": "application",
+                            "coolify.service.subUuid": "app0000000000011",
+                            "com.docker.compose.service": "web-canary"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "starting"
+                        }
+                    }
+                }
+            ],
+            "want": [
+                {
+                    "id": 11,
+                    "uuid": "app0000000000011",
+                    "name": "web",
+                    "database": false,
+                    "status": "running:starting"
+                }
+            ]
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "containers": [
+                {
+                    "Id": "d0c370e361d4",
+                    "Name": "/web",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subUuid": "app0000000000011",
+                            "com.docker.compose.service": "web"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "c7962650b2d0",
+                    "Name": "/cache",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subType": "database",
+                            "coolify.service.subUuid": "db0000000000021",
+                            "com.docker.compose.service": "cache"
+                        }
+                    },
+                    "State": {
+                        "Status": "exited"
+                    }
+                }
+            ],
+            "want": [
+                {
+                    "id": 11,
+                    "uuid": "app0000000000011",
+                    "name": "web",
+                    "database": false,
+                    "status": "running:healthy"
+                },
+                {
+                    "id": 21,
+                    "uuid": "db0000000000021",
+                    "name": "cache",
+                    "database": true,
+                    "status": "exited"
+                }
+            ]
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  job:\n    restart: \"no\"\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "job"
+                    }
+                ]
+            },
+            "containers": [
+                {
+                    "Id": "d0c370e361d4",
+                    "Name": "/web",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subUuid": "app0000000000011",
+                            "com.docker.compose.service": "web"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "fe72b4b4a13d",
+                    "Name": "/job",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subType": "database",
+                            "coolify.service.subUuid": "db0000000000021",
+                            "com.docker.compose.service": "job"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                }
+            ],
+            "want": [
+                {
+                    "id": 11,
+                    "uuid": "app0000000000011",
+                    "name": "web",
+                    "database": false,
+                    "status": "running:healthy"
+                },
+                {
+                    "id": 21,
+                    "uuid": "db0000000000021",
+                    "name": "job",
+                    "database": true,
+                    "status": "running:healthy:excluded"
+                }
+            ]
+        },
+        {
+            "service": {
+                "uuid": "svc0000000000001",
+                "docker_compose_raw": "services:\n  web:\n    image: nginx\n  cache:\n    image: redis\n",
+                "applications": [
+                    {
+                        "id": 11,
+                        "uuid": "app0000000000011",
+                        "name": "web"
+                    },
+                    {
+                        "id": 12,
+                        "uuid": "app0000000000012",
+                        "name": "api"
+                    }
+                ],
+                "databases": [
+                    {
+                        "id": 21,
+                        "uuid": "db0000000000021",
+                        "name": "cache"
+                    }
+                ]
+            },
+            "containers": [
+                {
+                    "Id": "0085f9d5390a",
+                    "Name": "/oneoff",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subUuid": "app0000000000011",
+                            "com.docker.compose.service": "web",
+                            "com.docker.compose.oneoff": "True"
+                        }
+                    },
+                    "State": {
+                        "Status": "exited"
+                    }
+                },
+                {
+                    "Id": "e1684902d92d",
+                    "Name": "/mobile",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subUuid": "app0000000000011"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "d5234298cbbc",
+                    "Name": "/foreign",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "other-service",
+                            "coolify.service.subUuid": "app0000000000011",
+                            "com.docker.compose.service": "web"
+                        }
+                    },
+                    "State": {
+                        "Status": "running",
+                        "Health": {
+                            "Status": "healthy"
+                        }
+                    }
+                },
+                {
+                    "Id": "7dad6d3b9153",
+                    "Name": "/api",
+                    "Config": {
+                        "Labels": {
+                            "coolify.serviceUuid": "svc0000000000001",
+                            "coolify.service.subType": "application",
+                            "com.docker.compose.service": "api"
+                        }
+                    },
+                    "State": {
+                        "Status": "running"
+                    }
+                }
+            ],
+            "want": [
+                {
+                    "id": 12,
+                    "uuid": "app0000000000012",
+                    "name": "api",
+                    "database": false,
+                    "status": "running:unknown"
+                }
+            ]
+        }
+    ]
+}
