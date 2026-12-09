@@ -122,7 +122,7 @@ func TokensStore(r *web.Request) *web.Response {
 	audit.LogRequest(r, "api.cloud_token.created", map[string]any{
 		"team_id":          teamID,
 		"cloud_token_uuid": token.UUID,
-		"cloud_token_name": token.Name,
+		"cloud_token_name": a18AuditName(token.Name),
 		"provider":         token.Provider,
 	}, "info")
 
@@ -163,7 +163,7 @@ func TokensUpdate(r *web.Request) *web.Response {
 	audit.LogRequest(r, "api.cloud_token.updated", map[string]any{
 		"team_id":          teamID,
 		"cloud_token_uuid": token.UUID,
-		"cloud_token_name": token.Name,
+		"cloud_token_name": a18AuditName(token.Name),
 		"provider":         token.Provider,
 		"changed_fields":   []string{"name"},
 	}, "info")
@@ -208,7 +208,7 @@ func TokensDestroy(r *web.Request) *web.Response {
 	audit.LogRequest(r, "api.cloud_token.deleted", map[string]any{
 		"team_id":          teamID,
 		"cloud_token_uuid": uuid,
-		"cloud_token_name": name,
+		"cloud_token_name": a18AuditName(name),
 		"provider":         provider,
 	}, "info")
 
@@ -242,7 +242,7 @@ func TokensValidate(r *web.Request) *web.Response {
 	audit.LogRequest(r, "api.cloud_token.validated", map[string]any{
 		"team_id":          teamID,
 		"cloud_token_uuid": token.UUID,
-		"cloud_token_name": token.Name,
+		"cloud_token_name": a18AuditName(token.Name),
 		"provider":         token.Provider,
 		"valid":            valid,
 	}, "info")
@@ -370,4 +370,12 @@ func a18ValidateProviderToken(ctx context.Context, provider, token string) (bool
 	}
 
 	return false, "Failed to validate token with provider API."
+}
+
+// a18AuditName logs the token name as PHP does: the string, or null when unset.
+func a18AuditName(name *string) any {
+	if name == nil {
+		return nil
+	}
+	return *name
 }

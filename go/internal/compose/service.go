@@ -577,13 +577,19 @@ func (p *ServiceParser) serviceEnvironment(service map[string]any) *keyValues {
 // applyDeclarations handles the SERVICE_URL_/SERVICE_FQDN_ declarations and the
 // magic variables of one service.
 func (p *ServiceParser) applyDeclarations(serviceName string, service map[string]any, image string, environment *keyValues, application *Application, database *Database, services map[string]any, allMagic map[string]bool) {
+	// PHP keeps the magic variables in file order; SUPABASEANON and
+	// SUPABASESERVICE need SERVICE_PASSWORD_JWT created before them.
 	magicEnvironments := map[string]bool{}
+	var magicOrder []string
 
 	for _, key := range environment.keys() {
 		value := environment.values[key]
 		valueText := str(value)
 		for _, reference := range magicReferences(valueText) {
 			if strings.HasPrefix(reference, "SERVICE_") {
+				if !magicEnvironments[reference] {
+					magicOrder = append(magicOrder, reference)
+				}
 				magicEnvironments[reference] = true
 			}
 		}
@@ -666,7 +672,7 @@ func (p *ServiceParser) applyDeclarations(serviceName string, service map[string
 		}
 	}
 
-	for key := range magicEnvironments {
+	for _, key := range magicOrder {
 		allMagic[key] = true
 		command := parseCommandFromMagicEnvVariable(key)
 		switch command {

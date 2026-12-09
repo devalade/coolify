@@ -282,6 +282,7 @@ func A00Seed(t testing.TB, area string) string {
 func A00Env(databaseURL string) map[string]string {
 	return map[string]string{
 		"APP_ENV":                       "testing",
+		"APP_URL":                       "http://localhost",
 		"APP_DEBUG":                     "true",
 		"APP_KEY":                       A00DefaultAppKey,
 		"BCRYPT_ROUNDS":                 "4",

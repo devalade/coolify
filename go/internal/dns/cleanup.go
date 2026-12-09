@@ -50,16 +50,8 @@ func HostnamesFrom(fqdn, composeDomains *string) []string {
 	values := splitURLs(fqdn)
 
 	if composeDomains != nil && *composeDomains != "" {
-		var services map[string]any
-		if json.Unmarshal([]byte(*composeDomains), &services) == nil {
-			for _, service := range services {
-				entry, ok := service.(map[string]any)
-				if !ok {
-					continue
-				}
-				domain, _ := entry["domain"].(string)
-				values = append(values, splitURLs(&domain)...)
-			}
+		for _, domain := range composeDomainsInOrder(*composeDomains) {
+			values = append(values, splitURLs(&domain)...)
 		}
 	}
 
@@ -1054,4 +1046,27 @@ func isLockTimeout(err error) bool {
 
 func auditTokenPresent(ctx context.Context) bool {
 	return audit.TokenFromContext(ctx) != nil
+}
+
+// composeDomainsInOrder reads the "domain" of each service in the order the
+// JSON object lists them, as PHP's json_decode does.
+func composeDomainsInOrder(raw string) []string {
+	decoder := json.NewDecoder(strings.NewReader(raw))
+	if token, err := decoder.Token(); err != nil || token != json.Delim('{') {
+		return nil
+	}
+	var domains []string
+	for decoder.More() {
+		if _, err := decoder.Token(); err != nil {
+			return domains
+		}
+		var entry map[string]any
+		if err := decoder.Decode(&entry); err != nil {
+			continue
+		}
+		if domain, ok := entry["domain"].(string); ok {
+			domains = append(domains, domain)
+		}
+	}
+	return domains
 }

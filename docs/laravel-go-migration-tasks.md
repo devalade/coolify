@@ -104,7 +104,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
-| [ ] E-01 | Deployment pipeline core (queue, helper container, clone, env, logs, status, cancel) | `app/Jobs/ApplicationDeploymentJob.php` (core), `app/Services/DeploymentConfiguration/`, `CancelSupersededDeploymentJob` | `golden/applications/dockerimage.yaml` | P-01, P-03, P-07, P-09 |
+| [x] E-01 | Deployment pipeline core (queue, helper container, clone, env, logs, status, cancel) | `app/Jobs/ApplicationDeploymentJob.php` (core), `app/Services/DeploymentConfiguration/`, `CancelSupersededDeploymentJob` | `golden/applications/dockerimage.yaml` | P-01, P-03, P-07, P-09 |
 | [ ] E-02 | Build pack: Dockerfile | deployment job, Dockerfile branch | `dockerfile.yaml` | E-01 |
 | [ ] E-03 | Build pack: Railpack / Nixpacks | deployment job, build branch | `railpack.yaml` | E-01 |
 | [ ] E-04 | Build pack: static | deployment job, static branch | `static.yaml` | E-01 |
@@ -116,19 +116,24 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] E-10 | Database start: MongoDB, ClickHouse | `app/Actions/Database/` | `mongodb.yaml`, `clickhouse.yaml` | E-08 |
 | [x] E-11 | Database start: Redis, KeyDB, Dragonfly | `app/Actions/Database/` | `redis.yaml`, `keydb.yaml`, `dragonfly.yaml` | E-08 |
 | [x] E-12 | Database stop, restart, delete, import | `app/Actions/Database/`, `app/Support/DatabaseImport/` | New golden fixtures (write against PHP first) | E-08 |
-| [ ] E-12b | Database import from S3 (`s3` source of `StartDatabaseImport`): presigned URLs, mc/curl helpers, using E-18's S3 code | `app/Actions/Database/StartDatabaseImport.php` (s3 branch) | New golden fixture (`e12-*` naming) | E-12, E-18 |
+| [x] E-12b | Database import from S3 (`s3` source of `StartDatabaseImport`): presigned URLs, mc/curl helpers, using E-18's S3 code | `app/Actions/Database/StartDatabaseImport.php` (s3 branch) | New golden fixture (`e12-*` naming) | E-12, E-18 |
 | [x] E-13 | Service start, stop, restart, delete | `app/Actions/Service/` | New golden fixtures | P-06, P-01 |
 | [x] E-14 | Proxy start, stop, restart, config, version check | `app/Actions/Proxy/`, `RestartProxyJob`, `CheckTraefikVersion*Job` | New golden fixtures | P-05 |
 | [x] E-15 | Server validate and install (Docker, prerequisites) | `app/Actions/Server/` (validate/install), `ValidateAndInstallServerJob` | New golden fixtures | P-01 |
 | [x] E-16 | Server checks (status, storage, patch, connection, limits) | `ServerCheckJob`, `ServerStorageCheckJob`, `ServerPatchCheckJob`, `ServerConnectionCheckJob`, `ServerLimitCheckJob`, `ServerManagerJob` | New golden fixtures | E-15 |
 | [x] E-17 | Remaining server actions (cleanup, Sentinel, keys rotation, cloudflare tunnel) | `app/Actions/Server/` rest, `DockerCleanupJob`, `CheckAndStartSentinelJob`, `RotatePrivateKeyJob`, `RemoveRotatedAuthorizedKeyJob`, `app/Services/CloudflareTunnelService.php` | New golden fixtures | E-15 |
-| [ ] E-17b | Server actions left from E-17: `CheckUpdates`, `DeleteServer`, `StartLogDrain`, `UpdateCoolify`, `ConfigureTrafficAnalytics`, plus DB integration tests for the E-17 jobs | `app/Actions/Server/` (those files) | New golden fixtures | E-17 |
+| [x] E-17b | Server actions left from E-17: `CheckUpdates`, `DeleteServer`, `StartLogDrain`, `UpdateCoolify`, `ConfigureTrafficAnalytics`, plus DB integration tests for the E-17 jobs | `app/Actions/Server/` (those files) | New golden fixtures | E-17 |
 | [x] E-18 | Database backups + S3 replicas + restore | `DatabaseBackupJob`, `CheckMissingDatabaseBackupsJob` | New golden fixtures | P-15, M-10 |
 | [x] E-19 | Volume backups, recovery, clone | `VolumeBackupJob`, `VolumeBackupRecoveryJob`, `VolumeCloneJob`, `HostPathCloneJob`, `CheckMissingVolumeBackupsJob` | New golden fixtures | P-15 |
-| [ ] E-20 | Server transfer and resource migration | `app/Services/ServerTransfer/`, `MigrateServerToInstanceJob`, `FinalizeResourceMigrationJob`, `CheckTransferFinishStepsJob` | `scripts/transfer-test/` passes on Go | E-15, E-18, E-19 |
+| [x] E-20 | Server transfer: bundle contract and coverage registry. Split: rest in E-20b..f | `app/Services/ServerTransfer/ServerTransferBundle.php`, coverage maps | Bundles recorded from PHP replay on Go | E-15, E-18, E-19 |
+| [ ] E-20b | Server transfer exporter (dependencies, warnings, post-transfer checklist, icons, env/storage/backup/tag payloads) | `app/Services/ServerTransfer/` exporter classes | Exported bundles match PHP for seeded servers | E-20 |
+| [ ] E-20c | Server transfer importer (uuid keep vs adopt, archive replace, destinations, icons, env vars, storages, backups, SSL/DNS/scan records) | `app/Services/ServerTransfer/` importer classes | Imported rows match PHP for recorded bundles | E-20b |
+| [ ] E-20d | Server transfer migrator and `MigrateServerToInstanceJob` (target handshake, progress in `server_metadata.transfer`, stopped-job reconcile) | migrator, `MigrateServerToInstanceJob` | Golden transcripts from PHP | E-20c |
+| [ ] E-20e | Server transfer claimer and finish checklist (owner marker, Sentinel token, DNS reclaim/park) + `CheckTransferFinishStepsJob`, `FinalizeResourceMigrationJob` | claimer, checklist, two jobs | Golden transcripts from PHP | E-20d |
+| [ ] E-20f | Live `scripts/transfer-test/` pass on Go (needs a Linux host with KVM) | `scripts/transfer-test/` | `scripts/transfer-test/` passes on Go | E-20e |
 | [x] E-21 | Image scanning primitives (parsers, scanner commands, rules, SBOM). Split: rest in E-21b..d | `app/Actions/ImageScan/`, `app/Services/ImageScan/`, `ImageScan*Job`, `ScanResourceImagesJob`, `PrepareImageScannerJob`, `RefreshImageScanSummariesJob` | New golden fixtures | P-03, M-14 |
 | [x] E-21b | Image scan actions: `ScanImage`, `ScanHostPackages`, `RefreshCandidates`, `UpdateResourceImage`, `SetServerImageScanning` (DB, SSH, locks, progress) | `app/Actions/ImageScan/` | New golden fixtures | E-21 |
-| [ ] E-21c | Image scan jobs (8) and the deployment gate (`DeploymentImageScan`) | `app/Jobs/*ImageScan*`, `ScanResourceImagesJob`, `PrepareImageScannerJob`, `RefreshImageScanSummariesJob` | New golden fixtures | E-21b |
+| [x] E-21c | Image scan jobs (8) and the deployment gate (`DeploymentImageScan`) | `app/Jobs/*ImageScan*`, `ScanResourceImagesJob`, `PrepareImageScannerJob`, `RefreshImageScanSummariesJob` | New golden fixtures | E-21b |
 | [x] E-21d | Image scan status and reporting: `SecurityStatus`, `SecurityCard`, `SecuritySentences`, `ResourceScans`, `ResourceSecurity`, `TeamVulnerabilities`, exports | `app/Services/ImageScan/` (status/report files) | PHP-generated fixtures | E-21 |
 | [x] E-22 | GitHub runners | `app/Services/GithubRunner/`, `ProvisionGithubRunnerJob`, `DeregisterGithubRunnerJob`, `ReconcileGithubRunnersJob`, `CleanupGithubRunnerJob` | New golden fixtures | P-13 |
 | [x] E-23 | Managed DNS records | `app/Services/Dns/`, `ConfigureDnsRecordJob`, `CheckDomainDnsJob`, `Release*DnsRecordsJob`, `ReleaseRemovedDnsHostnamesJob` | Recorded HTTP fixtures | M-04 |
@@ -142,7 +147,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
-| [ ] J-01 | Scheduler: every entry in the PHP schedule, same times | `app/Console/Kernel.php`, `routes/console.php`, `ScheduledJobManager`, `DispatchScheduledJobs` | Table test: list of (job, cron) equals PHP list | E-16 |
+| [x] J-01 | Scheduler: every entry in the PHP schedule, same times | `app/Console/Kernel.php`, `routes/console.php`, `ScheduledJobManager`, `DispatchScheduledJobs` | Table test: list of (job, cron) equals PHP list | E-16 |
 | [ ] J-02 | Scheduled tasks (user cron jobs) | `ScheduledTaskJob`, `app/Services/ScheduledJobDeliveryService.php` | Golden fixture | J-01, M-11 |
 | [ ] J-03 | Cleanup jobs | `Cleanup*Job` (helper containers, instance stuff, stale connections, unused SSH keys), `RevalidateUnusableS3StoragesJob` | Unit tests per job | J-01 |
 | [ ] J-04 | Update and template jobs | `CheckForUpdatesJob`, `UpdateCoolifyJob`, `PullChangelog`, `PullTemplatesFromCDN`, `CheckHelperImageJob`, `PushServerUpdateJob`, `RegenerateSslCertJob` | Unit tests | J-01, P-12 |
@@ -184,9 +189,9 @@ Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No run
 | [x] A-16 | `S3StoragesController`, `NotificationsController`, `InstanceEmailSettingsController` | A-00, M-10, M-13 |
 | [ ] A-17b | The A-17 seed starts a fake git provider (`php -S 127.0.0.1:18017`) and never stops it. Stop it when the replay test ends, and reuse a healthy one only when its script path matches | `tests/Fixtures/api/a17/seed.php`, `go/tests/api/` | `go test ./tests/api` twice in a row passes, and no `php -S` is left running after | A-17 |
 | [x] A-17 | `GithubController`, `GitlabController`, `GiteaController` | A-00, P-13 |
-| [ ] A-18 | `HetznerController`, `DigitalOceanController`, `VultrController`, `HostingerController`, `CloudProviderTokensController`, `CloudInitScriptsController` | A-00, X-01 |
-| [ ] A-19 | `DnsController`, `IntegrationTokensController`, `AuditEventsController`, `VulnerabilitiesController` | A-00, E-23, E-21, P-11 |
-| [ ] A-20 | Canvas controllers: `ProjectCanvas`, `EnvironmentCanvas`, `ServerCanvas`, `SharedVariableCanvas`, `TagCanvas` (+ `app/Services/*Canvas.php`) | A-00, A-02, A-03 |
+| [x] A-18 | `HetznerController`, `DigitalOceanController`, `VultrController`, `HostingerController`, `CloudProviderTokensController`, `CloudInitScriptsController` | A-00, X-01 |
+| [x] A-19 | `DnsController`, `IntegrationTokensController`, `AuditEventsController`, `VulnerabilitiesController` | A-00, E-23, E-21, P-11 |
+| [x] A-20 | Canvas controllers: `ProjectCanvas`, `EnvironmentCanvas`, `ServerCanvas`, `SharedVariableCanvas`, `TagCanvas` (+ `app/Services/*Canvas.php`) | A-00, A-02, A-03 |
 | [ ] A-21 | OpenAPI: generate `openapi.json` from Go and diff with the PHP one | `app/Http/Controllers/Api/OpenApi.php` | all A |
 
 ---
@@ -227,7 +232,7 @@ Gate: for each notification, the rendered message per channel equals the PHP out
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
 | [x] U0-00 | Session store compatible with the PHP `sessions` table: Laravel Go's database store writes `last_activity` as a timestamp, the PHP table has an integer (Unix seconds). Write a session store (or adapter) that reads and writes the PHP format, so one login works on both stacks during the move | `config/session.php`, `sessions` table in `tests/Fixtures/schema/pgsql-schema.sql` | Go writes a session PHP reads, and PHP writes one Go reads | F-03, M-01 |
-| [ ] U0-01 | Login, logout, register, password reset, email verification, force password reset | `app/Actions/Fortify/`, `app/Actions/User/`, `CheckForcePasswordReset`, `RequirePassword` | e2e UI login journey | U0-00, F-04, M-01, N-02 |
+| [x] U0-01 | Login, logout, register, password reset, email verification, force password reset | `app/Actions/Fortify/`, `app/Actions/User/`, `CheckForcePasswordReset`, `RequirePassword` | e2e UI login journey | U0-00, F-04, M-01, N-02 |
 | [ ] U0-02 | Two-factor (TOTP + recovery codes) reading the stored Fortify secrets | Fortify 2FA, `RequireTeamTwoFactor`, `TwoFactorRequired` | Existing 2FA user logs in on Go | U0-01, F-03 |
 | [ ] U0-03 | Passkeys | `ConfigurePasskeys`, `app/Support/PasskeyRelyingParty.php` | Existing passkey works | U0-01 |
 | [ ] U0-04 | OAuth: GitHub, GitLab, Google, Microsoft Azure | `OauthController`, `bootstrap/helpers/socialite.php`, `OauthSetting` | Login with a mocked provider | U0-01 |
