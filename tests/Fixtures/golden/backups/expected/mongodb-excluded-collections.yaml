@@ -1,0 +1,13 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-mongo-goldenmongo0000000000001'
+      sh -c 'docker exec '\''goldenmongo0000000000001'\'' mongodump --authenticationDatabase=admin --uri='\''mongodb://root:fixture-mongo-password@10.0.0.9:27017'\'' --db '\''orders'\'' --gzip --excludeCollection '\''audit'\'' --excludeCollection '\''events'\'' --archive > '\''/data/coolify/backups/databases/golden-team-1/golden-mongo-goldenmongo0000000000001/mongo-dump-orders-1767225600-goldenexecution00000010.tar.gz'\'''
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-mongo-goldenmongo0000000000001/mongo-dump-orders-1767225600-goldenexecution00000010.tar.gz' | cut -f1"
+files: []
+http: []
+error: null

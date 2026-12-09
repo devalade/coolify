@@ -1,0 +1,37 @@
+# Back up a standalone MySQL database.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: mysql
+  uuid: goldenmysql000000000001
+  name: golden-mysql
+  image: 'mysql:8'
+  mysql_root_password: fixture-mysql-root-password
+  mysql_database: app
+backup:
+  uuid: goldenbackup00000000002
+  databases: [app]
+  new_execution_uuids: [goldenexecution00000003]
+server_replies:
+  - { match: 'du -b', stdout: '2048' }
+expect:
+  executions:
+    - { database_name: app, status: success, size: 2048, s3_uploaded: null }
+variants:
+  two-databases:
+    backup:
+      databases: [app, orders]
+      new_execution_uuids: [goldenexecution00000004, goldenexecution00000005]
+    expect:
+      executions:
+        - { database_name: app, status: success, size: 2048, s3_uploaded: null }
+        - { database_name: orders, status: success, size: 2048, s3_uploaded: null }
+  dump-all:
+    backup: { dump_all: true, new_execution_uuids: [goldenexecution00000006] }
+    expect:
+      executions:
+        - { database_name: all, status: success, size: 2048, s3_uploaded: null }

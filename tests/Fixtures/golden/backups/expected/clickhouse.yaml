@@ -1,0 +1,18 @@
+operation: database.backup
+calls:
+  - via: batch
+    host: golden-server
+    script: |-
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-clickhouse-goldenclickhouse00000001'
+      mkdir -p '/data/coolify/backups/databases/golden-team-1/golden-clickhouse-goldenclickhouse00000001'
+      docker exec 'goldenclickhouse00000001' clickhouse-client --query 'BACKUP DATABASE `default` TO File('\''clickhouse-backup-1767225600-goldenexecution00000011.zip'\'')'
+      docker cp 'goldenclickhouse00000001:/var/lib/clickhouse/backups/clickhouse-backup-1767225600-goldenexecution00000011.zip' '/data/coolify/backups/databases/golden-team-1/golden-clickhouse-goldenclickhouse00000001/clickhouse-backup-1767225600-goldenexecution00000011.zip'
+  - via: batch
+    host: golden-server
+    script: "docker exec 'goldenclickhouse00000001' rm -f '/var/lib/clickhouse/backups/clickhouse-backup-1767225600-goldenexecution00000011.zip'"
+  - via: batch
+    host: golden-server
+    script: "du -b '/data/coolify/backups/databases/golden-team-1/golden-clickhouse-goldenclickhouse00000001/clickhouse-backup-1767225600-goldenexecution00000011.zip' | cut -f1"
+files: []
+http: []
+error: null

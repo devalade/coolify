@@ -1,0 +1,24 @@
+# A MySQL service database whose container does not name its database. The run
+# records a skipped backup instead of a dump.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: mysql
+  is_service: true
+  uuid: goldenservicedb0000002
+  name: db
+  service_uuid: goldenservice0000000002
+  service_name: Golden MySQL
+  image: 'mysql:8'
+backup:
+  uuid: goldenbackup00000000009
+server_replies:
+  - { match: 'env | grep MYSQL_', stdout: "MYSQL_ROOT_PASSWORD=fixture-service-root-password\nMYSQL_USER=app\nMYSQL_PASSWORD=fixture-service-password" }
+  - { match: ' -N -e ', stdout: 'ok' }
+expect:
+  executions: []
+  undetermined: true

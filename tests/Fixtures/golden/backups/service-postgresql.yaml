@@ -1,0 +1,33 @@
+# Back up the PostgreSQL database of a service stack. The user, the password
+# and the database come from the container environment.
+operation: database.backup
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+team: { name: Golden Team, id: 1 }
+server: { uuid: goldenserver000000000001, name: golden-server, ip: 10.0.0.1, user: root }
+project: { uuid: goldenproject00000000001, name: Golden Project, environment: production }
+database:
+  type: postgresql
+  is_service: true
+  uuid: goldenservicedb0000001
+  name: db
+  service_uuid: goldenservice0000000001
+  service_name: Golden Supabase
+  image: 'supabase/postgres:15'
+backup:
+  uuid: goldenbackup00000000008
+  new_execution_uuids: [goldenexecution00000017]
+server_replies:
+  - { match: 'grep -E', stdout: "POSTGRES_USER=postgres\nPGUSER=postgres\nPOSTGRES_PASSWORD=fixture-service-password\nPOSTGRES_DB=app" }
+  - { match: 'du -b', stdout: '1024' }
+expect:
+  executions:
+    - { database_name: app, status: success, size: 1024, s3_uploaded: null }
+variants:
+  configured-databases:
+    backup: { databases: [orders], new_execution_uuids: [goldenexecution00000018] }
+    expect:
+      executions:
+        - { database_name: orders, status: success, size: 1024, s3_uploaded: null }
+  non-root:
+    server: { user: ubuntu }
