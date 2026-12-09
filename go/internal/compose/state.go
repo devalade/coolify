@@ -140,6 +140,10 @@ type Database struct {
 	IsStripprefixEnabled bool
 }
 
+// P08ServiceTemplates maps a one-click template key to the port that the template
+// declares (the `port` field of the service templates bundle).
+type P08ServiceTemplates map[string]int
+
 // ServiceParser holds the state of one service stack while it parses its
 // compose file, in place of the service row and its relationships.
 type ServiceParser struct {
@@ -148,6 +152,7 @@ type ServiceParser struct {
 	DockerComposeRaw      string
 	ComposeParsingVersion int
 	ServiceType           *string
+	P08Templates          P08ServiceTemplates
 	IncludeCoolifyDefault bool
 	Server                *Server
 	ProjectName           string

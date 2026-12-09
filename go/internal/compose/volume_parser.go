@@ -166,7 +166,7 @@ func (p *ServiceParser) parseVolumes(serviceName string, service map[string]any,
 
 				continue
 			}
-			name := p.UUID + "_" + slug(*source, "-")
+			name := p.UUID + "_" + p08VolumeSlug(*source)
 			if text, ok := entry.(string); ok {
 				parsed, err := parseDockerVolumeString(text, nil)
 				if err != nil {
