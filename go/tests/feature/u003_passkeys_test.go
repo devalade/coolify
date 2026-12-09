@@ -1,0 +1,457 @@
+package feature_test
+
+import (
+	"context"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"net/url"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"go.laravel.com/db"
+	"go.laravel.com/db/postgres"
+	"go.laravel.com/laraveltest"
+	"golang.org/x/crypto/bcrypt"
+
+	"app/bootstrap"
+	"app/internal/webauthn"
+	"app/models"
+)
+
+// These tests are the U0-03 gate: a passkey row the PHP code wrote logs in
+// through the Go routes, and a browser registration the PHP code validated is
+// stored by Go in the same shape.
+
+const u003Origin = "https://coolify.example.com"
+
+var u003Tables = []string{
+	"users",
+	"teams",
+	"team_user",
+	"instance_settings",
+	"passkeys",
+	"audit_events",
+	"oauth_identities",
+	"oauth_settings",
+}
+
+type u003Fixture struct {
+	RPID         string `json:"rp_id"`
+	Origin       string `json:"origin"`
+	AppKey       string `json:"app_key"`
+	UserID       int64  `json:"user_id"`
+	UserHandle   string `json:"user_handle"`
+	Registration struct {
+		OptionsSerialized string         `json:"options_serialized"`
+		Credential        map[string]any `json:"credential"`
+		StoredCredential  map[string]any `json:"stored_credential"`
+	} `json:"registration"`
+	RegistrationAlt struct {
+		OptionsSerialized string         `json:"options_serialized"`
+		Credential        map[string]any `json:"credential"`
+		StoredCredential  map[string]any `json:"stored_credential"`
+	} `json:"registration_alt"`
+	Verification struct {
+		OptionsSerialized string         `json:"options_serialized"`
+		Credential        map[string]any `json:"credential"`
+	} `json:"verification"`
+}
+
+func u003LoadFixture(t *testing.T) u003Fixture {
+	t.Helper()
+
+	data, err := os.ReadFile("../../internal/webauthn/testdata/u003/fixtures.json")
+	if err != nil {
+		t.Fatalf("read the PHP fixture: %v", err)
+	}
+	var fixture u003Fixture
+	if err := json.Unmarshal(data, &fixture); err != nil {
+		t.Fatalf("decode the PHP fixture: %v", err)
+	}
+
+	return fixture
+}
+
+// u003App boots the Go app on the U0-03 database, seeded with the root team, an
+// instance that serves passkeys, and the PHP-written passkey of Jane Cooper.
+func u003App(t *testing.T) (*laraveltest.Client, u003Fixture) {
+	t.Helper()
+
+	fixture := u003LoadFixture(t)
+	dsn := u003Database(t)
+	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(map[string]string{
+		"APP_ENV":           "testing",
+		"APP_DEBUG":         "true",
+		"APP_KEY":           fixture.AppKey,
+		"APP_URL":           u003Origin,
+		"BCRYPT_ROUNDS":     "4",
+		"DATABASE_URL":      dsn,
+		"CACHE_STORE":       "memory",
+		"FEATURE_STORE":     "memory",
+		"INERTIA_SSR":       "false",
+		"MAIL_MAILER":       "log",
+		"OTEL_SDK_DISABLED": "true",
+		"QUEUE_CONNECTION":  "sync",
+		"SEARCH_ENGINE":     "database",
+		"SESSION_DRIVER":    "memory",
+		"SELF_HOSTED":       "true",
+		"SMS_SENDER":        "log",
+		"WORKFLOW_STORE":    "memory",
+	}))
+
+	u003Seed(t, client.Context(), fixture)
+
+	return client, fixture
+}
+
+// u003Database creates the U0-03 database from the PHP schema, one table at a
+// time, and clears it between tests.
+func u003Database(t *testing.T) string {
+	t.Helper()
+
+	baseURL := os.Getenv("DATABASE_URL")
+	if baseURL == "" {
+		t.Skip("set DATABASE_URL to run the passkey tests")
+	}
+	base, err := url.Parse(baseURL)
+	if err != nil {
+		t.Fatalf("DATABASE_URL: %v", err)
+	}
+
+	const name = "coolify_u003"
+
+	adminURL := *base
+	adminURL.Path = "/postgres"
+	admin, err := db.Open(db.Config{URL: adminURL.String()}, postgres.Driver)
+	if err != nil {
+		t.Fatalf("open the Postgres server: %v", err)
+	}
+	defer admin.Close()
+
+	adminCtx := admin.Context(context.Background())
+	existing, err := db.Select[int](adminCtx, "select 1 from pg_database where datname = ?", name)
+	if err != nil {
+		t.Fatalf("list databases: %v", err)
+	}
+	if len(existing) == 0 {
+		if _, err := db.Exec(adminCtx, "create database "+name); err != nil {
+			t.Fatalf("create the %s database: %v", name, err)
+		}
+	}
+
+	targetURL := *base
+	targetURL.Path = "/" + name
+	target, err := db.Open(db.Config{URL: targetURL.String()}, postgres.Driver)
+	if err != nil {
+		t.Fatalf("open the %s database: %v", name, err)
+	}
+	defer target.Close()
+
+	dump, err := os.ReadFile("../../../tests/Fixtures/schema/pgsql-schema.sql")
+	if err != nil {
+		t.Fatalf("read the PHP schema: %v", err)
+	}
+
+	ctx := target.Context(context.Background())
+	for _, table := range u003Tables {
+		exists, err := db.Select[int](ctx, "select 1 from pg_tables where schemaname = 'public' and tablename = ?", table)
+		if err != nil {
+			t.Fatalf("look for %s: %v", table, err)
+		}
+		if len(exists) == 0 {
+			ddl, err := u003CreateTableSQL(string(dump), table)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := db.Exec(ctx, ddl); err != nil {
+				t.Fatalf("create %s: %v", table, err)
+			}
+			if table != "password_reset_tokens" {
+				if _, err := db.Exec(ctx, "alter table public."+table+" alter column id add generated by default as identity"); err != nil {
+					t.Fatalf("add the identity of %s: %v", table, err)
+				}
+			}
+		}
+		if _, err := db.Exec(ctx, "truncate table public."+table+" restart identity cascade"); err != nil {
+			t.Fatalf("clear %s: %v", table, err)
+		}
+	}
+
+	return targetURL.String()
+}
+
+func u003CreateTableSQL(dump, table string) (string, error) {
+	marker := "CREATE TABLE public." + table + " ("
+	start := strings.Index(dump, marker)
+	if start < 0 {
+		return "", fmt.Errorf("the PHP schema has no CREATE TABLE for %s", table)
+	}
+
+	rest := dump[start:]
+	end := strings.Index(rest, "\n)")
+	if end < 0 {
+		return "", fmt.Errorf("the CREATE TABLE for %s has no end", table)
+	}
+	semicolon := strings.Index(rest[end:], ";")
+	if semicolon < 0 {
+		return "", fmt.Errorf("the CREATE TABLE for %s has no terminator", table)
+	}
+
+	return rest[:end+semicolon+1], nil
+}
+
+// u003Seed inserts the install rows and the passkey the PHP fixture registered
+// for user 1.
+func u003Seed(t *testing.T, ctx context.Context, fixture u003Fixture) {
+	t.Helper()
+
+	now := time.Now().UTC()
+	hashed, err := bcrypt.GenerateFromPassword([]byte("Password1!"), 4)
+	if err != nil {
+		t.Fatalf("hash the seed password: %v", err)
+	}
+
+	if err := db.Table("instance_settings").Insert(ctx, db.Values{
+		"id":                 0,
+		"fqdn":               u003Origin,
+		"is_passkey_enabled": true,
+	}); err != nil {
+		t.Fatalf("seed the instance settings: %v", err)
+	}
+	if err := db.Table("teams").Insert(ctx, db.Values{
+		"id":            0,
+		"name":          "Root Team",
+		"personal_team": true,
+		"show_boarding": false,
+	}); err != nil {
+		t.Fatalf("seed the root team: %v", err)
+	}
+	if err := db.Table("users").Insert(ctx, db.Values{
+		"id":                fixture.UserID,
+		"name":              "Jane Cooper",
+		"email":             "jane@example.com",
+		"password":          string(hashed),
+		"email_verified_at": now,
+		"current_team_id":   0,
+		"created_at":        now,
+		"updated_at":        now,
+	}); err != nil {
+		t.Fatalf("seed the account: %v", err)
+	}
+	if err := db.Table("team_user").Insert(ctx, db.Values{
+		"id":         1,
+		"team_id":    0,
+		"user_id":    fixture.UserID,
+		"role":       "owner",
+		"created_at": now,
+		"updated_at": now,
+	}); err != nil {
+		t.Fatalf("seed the team membership: %v", err)
+	}
+
+	credentialID, _ := fixture.Registration.StoredCredential["publicKeyCredentialId"].(string)
+	if err := db.Table("passkeys").Insert(ctx, db.Values{
+		"id":            1,
+		"user_id":       fixture.UserID,
+		"name":          "Laptop",
+		"credential_id": credentialID,
+		"credential":    db.NewJSON(fixture.Registration.StoredCredential),
+		"created_at":    now,
+		"updated_at":    now,
+	}); err != nil {
+		t.Fatalf("seed the PHP passkey: %v", err)
+	}
+
+	// A second account owns a passkey the first account must not delete.
+	if err := db.Table("users").Insert(ctx, db.Values{
+		"id":                2,
+		"name":              "Abigail Moore",
+		"email":             "abigail@example.com",
+		"password":          string(hashed),
+		"email_verified_at": now,
+		"current_team_id":   0,
+		"created_at":        now,
+		"updated_at":        now,
+	}); err != nil {
+		t.Fatalf("seed the second account: %v", err)
+	}
+	if err := db.Table("passkeys").Insert(ctx, db.Values{
+		"id":            2,
+		"user_id":       2,
+		"name":          "Phone",
+		"credential_id": "abigail-credential",
+		"credential":    db.NewJSON(map[string]any{"aaguid": "00000000-0000-0000-0000-000000000000"}),
+		"created_at":    now,
+		"updated_at":    now,
+	}); err != nil {
+		t.Fatalf("seed the other passkey: %v", err)
+	}
+
+	for _, table := range []string{"users", "team_user", "passkeys"} {
+		if _, err := db.Exec(ctx, "select setval(pg_get_serial_sequence('"+table+"', 'id'), greatest((select max(id) from "+table+"), 1))"); err != nil {
+			t.Fatalf("reset the %s sequence: %v", table, err)
+		}
+	}
+}
+
+// TestU003ExistingPasskeyLogsIn is the gate: the passkey row PHP stored, with
+// the assertion PHP signed, signs its user in on Go.
+func TestU003ExistingPasskeyLogsIn(t *testing.T) {
+	client, fixture := u003App(t)
+
+	client.
+		WithSession(map[string]any{webauthn.VerificationOptionsKey: fixture.Verification.OptionsSerialized}).
+		PostJSON(u003Origin+"/passkeys/login", map[string]any{
+			"credential": fixture.Verification.Credential,
+		}).
+		AssertOK().
+		AssertJSONPath("redirect", u003Origin+"/").
+		AssertAuthenticated()
+
+	var row struct {
+		Counter    int        `json:"counter"`
+		LastUsedAt *time.Time `json:"last_used_at"`
+	}
+	credential := db.Table("passkeys").WhereEq("id", 1)
+	passkey, err := credential.First[models.Passkey](client.Context())
+	if err != nil {
+		t.Fatalf("load the used passkey: %v", err)
+	}
+	row.Counter = 0
+	if counter, ok := passkey.Credential.V["counter"].(float64); ok {
+		row.Counter = int(counter)
+	}
+	if row.Counter != 1 {
+		t.Errorf("the signature counter is %d, want 1", row.Counter)
+	}
+	if passkey.LastUsedAt == nil {
+		t.Error("the passkey was not marked as used")
+	}
+
+	// The session the login opened works on an authenticated page.
+	client.Get(u003Origin + "/force-password-reset").AssertRedirect("/")
+
+	events, err := db.Select[int](client.Context(), "select count(*) from audit_events where event = ?", "auth.user.passkey_verified")
+	if err != nil {
+		t.Fatalf("count the audit events: %v", err)
+	}
+	if len(events) != 1 || events[0] != 1 {
+		t.Errorf("audit events for the passkey login = %v, want 1", events)
+	}
+}
+
+// TestU003RegistrationStoresThePHPValidatedCredential registers a passkey with
+// the attestation PHP validated, then reads it back from the database.
+func TestU003RegistrationStoresThePHPValidatedCredential(t *testing.T) {
+	client, fixture := u003App(t)
+
+	user, err := models.UserByEmail(client.Context(), "jane@example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	client.ActingAs(user).
+		WithSession(map[string]any{
+			"currentTeam":                   map[string]any{"id": 0, "name": "Root Team"},
+			"auth.password_confirmed_at":    float64(time.Now().Unix()),
+			webauthn.RegistrationOptionsKey: fixture.RegistrationAlt.OptionsSerialized,
+		}).
+		PostJSON(u003Origin+"/user/passkeys", map[string]any{
+			"name":       "Phone",
+			"credential": fixture.RegistrationAlt.Credential,
+		}).
+		AssertOK().
+		AssertJSONPath("status", "passkey-registered").
+		AssertJSONPath("name", "Phone")
+
+	credentialID, _ := fixture.RegistrationAlt.StoredCredential["publicKeyCredentialId"].(string)
+	stored, err := db.Table("passkeys").WhereEq("credential_id", credentialID).First[models.Passkey](client.Context())
+	if err != nil {
+		t.Fatalf("load the registered passkey: %v", err)
+	}
+	if stored.UserID != user.ID || stored.Name != "Phone" {
+		t.Errorf("stored passkey = %+v, want user %d named Phone", stored, user.ID)
+	}
+
+	record, err := webauthn.ParseRecord(stored.Credential.V)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if record.PublicKeyCredentialID != credentialID || record.UserHandle == "" || len(record.CredentialPublicKey) == 0 {
+		t.Errorf("stored credential = %+v, want the PHP record", record)
+	}
+}
+
+// TestU003OptionsEndpointsAnswerLikePHP checks the ceremony options and the
+// address the relying party resolves for.
+func TestU003OptionsEndpointsAnswerLikePHP(t *testing.T) {
+	client, fixture := u003App(t)
+
+	client.GetJSON(u003Origin+"/passkeys/login/options").
+		AssertOK().
+		AssertJSONPath("options.rpId", fixture.RPID).
+		AssertJSONPath("options.timeout", 60000).
+		AssertJSONPath("options.userVerification", "required").
+		AssertJSONCount("options.allowCredentials", 0)
+
+	user, err := models.UserByEmail(client.Context(), "jane@example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	handle := hmac.New(sha256.New, []byte(fixture.AppKey))
+	fmt.Fprintf(handle, "users|%d", user.ID)
+	wantHandle := webauthn.Encode([]byte(hex.EncodeToString(handle.Sum(nil))))
+
+	client.ActingAs(user).
+		WithSession(map[string]any{
+			"currentTeam":                map[string]any{"id": 0, "name": "Root Team"},
+			"auth.password_confirmed_at": float64(time.Now().Unix()),
+		}).
+		GetJSON(u003Origin+"/user/passkeys/options").
+		AssertOK().
+		AssertJSONPath("options.rp.id", fixture.RPID).
+		AssertJSONPath("options.user.id", wantHandle).
+		AssertJSONPath("options.authenticatorSelection.residentKey", "required").
+		AssertJSONPath("options.excludeCredentials.0.id", fixture.Registration.StoredCredential["publicKeyCredentialId"])
+}
+
+// TestU003GuardsThePasskeyRoutes covers the refusals: passkeys off, an address
+// that cannot hold one, a guest, a missing password confirmation, and another
+// account's passkey.
+func TestU003GuardsThePasskeyRoutes(t *testing.T) {
+	client, _ := u003App(t)
+
+	client.GetJSON("http://203.0.113.10:8000/passkeys/login/options").AssertNotFound()
+
+	client.GetJSON(u003Origin + "/user/passkeys/options").AssertUnauthorized()
+
+	user, err := models.UserByEmail(client.Context(), "jane@example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	client.ActingAs(user).
+		WithSession(map[string]any{"currentTeam": map[string]any{"id": 0, "name": "Root Team"}}).
+		GetJSON(u003Origin + "/user/passkeys/options").
+		AssertRedirect("/user/confirm-password")
+
+	client.ActingAs(user).
+		WithSession(map[string]any{
+			"currentTeam":                map[string]any{"id": 0, "name": "Root Team"},
+			"auth.password_confirmed_at": float64(time.Now().Unix()),
+		}).
+		DeleteJSON(u003Origin + "/user/passkeys/2").
+		AssertForbidden()
+
+	if _, err := db.Table("instance_settings").WhereEq("id", 0).Update(client.Context(), db.Values{"is_passkey_enabled": false}); err != nil {
+		t.Fatalf("turn passkeys off: %v", err)
+	}
+	client.GetJSON(u003Origin + "/passkeys/login/options").AssertNotFound()
+
+	// The login page stays reachable with passkeys off.
+	client.Get(u003Origin + "/login").AssertOK()
+}
