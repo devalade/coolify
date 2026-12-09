@@ -1,0 +1,21 @@
+{
+    "area": "a13",
+    "sequence": 6,
+    "name": "list-destinations-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 29,
+    "name": "delete-destination-with-attached-resources",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/destinations/a13-destination-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a13-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Destination has attached resources, detach first."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "area": "a13",
+    "sequence": 20,
+    "name": "create-swarm-destination",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-swarm/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Alpha Swarm Two\",\"network\":\"a13-swarm-two-net\",\"type\":\"swarm\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "tncclacrhzsvsxzfg2yldnbm",
+            "name": "Alpha Swarm Two",
+            "network": "a13-swarm-two-net",
+            "type": "swarm",
+            "server_uuid": "a13-server-swarm",
+            "created_at": "2026-12-09T12:33:36.000000Z",
+            "updated_at": "2026-12-09T12:33:36.000000Z"
+        },
+        "body_format": "json"
+    }
+}

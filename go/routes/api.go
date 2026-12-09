@@ -84,6 +84,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	a17GitSources(v1)
 	a18CloudProviders(v1)
 	a19Routes(v1)
+	a13Routes(v1)
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

@@ -1,0 +1,21 @@
+{
+    "area": "a13",
+    "sequence": 34,
+    "name": "list-tags-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

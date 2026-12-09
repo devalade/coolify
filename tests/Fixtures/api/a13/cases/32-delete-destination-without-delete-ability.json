@@ -1,0 +1,23 @@
+{
+    "area": "a13",
+    "sequence": 32,
+    "name": "delete-destination-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/destinations/a13-swarm-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

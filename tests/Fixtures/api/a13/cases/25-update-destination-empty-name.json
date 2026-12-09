@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 25,
+    "name": "update-destination-empty-name",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/destinations/a13-destination-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

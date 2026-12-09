@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 15,
+    "name": "create-destination-invalid-network",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a13-server-alpha/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"network\":\"-bad network\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "network": [
+                    "The network field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

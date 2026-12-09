@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 31,
+    "name": "delete-destination-not-found",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/destinations/a13-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a13-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No query results for model [App\\Models\\SwarmDocker]."
+        },
+        "body_format": "json"
+    }
+}

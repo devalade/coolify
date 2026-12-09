@@ -1,0 +1,28 @@
+{
+    "area": "a13",
+    "sequence": 38,
+    "name": "create-tag-too-short",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/tags",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a13-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"a\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "The name field must be at least 2 characters."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

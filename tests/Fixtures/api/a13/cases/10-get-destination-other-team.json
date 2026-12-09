@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 10,
+    "name": "get-destination-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/destinations/a13-destination-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a13-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No query results for model [App\\Models\\SwarmDocker]."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 7,
+    "name": "list-destinations-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/destinations",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a13-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a13",
+    "sequence": 48,
+    "name": "delete-tag-not-found",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tags/a13-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a13-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Tag not found."
+        },
+        "body_format": "json"
+    }
+}
