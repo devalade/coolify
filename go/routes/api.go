@@ -26,6 +26,9 @@ func API(route *routing.Router, cfg *config.Config) {
 
 	v1.Get("/version", coolifyVersion).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
 
+	// Task A-10: the databases create and read endpoints.
+	apiA10Databases(v1)
+
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.
 	v1.Fallback(middleware.APINotFound)

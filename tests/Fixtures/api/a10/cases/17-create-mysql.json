@@ -1,0 +1,23 @@
+{
+    "area": "a10",
+    "sequence": 17,
+    "name": "create-mysql",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/mysql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\",\"name\":\"created-mysql\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "xag4nasbpcgdz7dlzzzwqq6q"
+        },
+        "body_format": "json"
+    }
+}

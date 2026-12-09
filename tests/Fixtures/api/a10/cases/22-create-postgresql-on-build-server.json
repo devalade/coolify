@@ -1,0 +1,28 @@
+{
+    "area": "a10",
+    "sequence": 22,
+    "name": "create-postgresql-on-build-server",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/postgresql",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a10-write-secret-0000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"server_uuid\":\"a10-build-server\",\"project_uuid\":\"a10-project\",\"environment_name\":\"production\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "server_uuid": [
+                    "The specified server is configured as a build server and cannot host resources."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
