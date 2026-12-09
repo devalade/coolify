@@ -99,6 +99,9 @@ func e26SSHTransportFor(server *models.Server) (resourceops.Transport, error) {
 
 // e26RemoteServer is the transport view of a server.
 func e26RemoteServer(server *models.Server) resourceops.Server {
+	if server == nil {
+		return resourceops.Server{IsFunctional: false}
+	}
 	dockerVersion := (*string)(nil)
 	settings := server.Settings
 	if settings == nil {
