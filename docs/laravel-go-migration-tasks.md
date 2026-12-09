@@ -48,7 +48,7 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | [x] F-09 | PHP↔Go job bridge (DB table or internal HTTP, signed) | — | `go/internal/bridge/` + one small PHP class | PHP dispatches, Go job runs once; retries are idempotent | F-02 |
 | [x] F-10 | CI runs `e2e/api` against both stacks | `e2e/playwright.config.ts` | CI workflow | Both runs reported per spec | F-06 |
 | [x] F-11 | Find the intermittent 30 s hang of `GET /api/v1/applications` (a07 replay) seen once in a full `go test -p 2 ./...` run | `go/tests/api` | `go/handlers/` | Ten full runs without a 503 | F-10 |
-| [ ] F-12 | Give every test database a per-checkout name, as F-11 did for the API harness (`coolify_e21b_update`, `coolify_a18_handler`, the shared `coolify` used by `internal/dns` and `commands`) | `go/**/*_test.go` | test helpers | Two checkouts run `go test ./...` at once without failures | F-11 |
+| [ ] F-13 | Give every test database a per-checkout name, as F-11 did for the API harness (`coolify_e21b_update`, `coolify_a18_handler`, the shared `coolify` used by `internal/dns` and `commands`) | `go/**/*_test.go` | test helpers | Two checkouts run `go test ./...` at once without failures | F-11 |
 | [x] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
 | [x] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
 
@@ -111,9 +111,9 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] E-02 | Build pack: Dockerfile | deployment job, Dockerfile branch | `dockerfile.yaml` | E-01 |
 | [x] E-03 | Build pack: Railpack / Nixpacks | deployment job, build branch | `railpack.yaml` | E-01 |
 | [x] E-04 | Build pack: static | deployment job, static branch | `static.yaml` | E-01 |
-| [ ] E-05 | Build pack: Docker Compose applications | deployment job, compose branch | new fixture `compose.yaml` (write against PHP first) | E-01 |
+| [x] E-05 | Build pack: Docker Compose applications | deployment job, compose branch | new fixture `compose.yaml` (write against PHP first) | E-01 |
 | [x] E-06 | Rolling update, health checks, proxy labels | deployment job | `rolling-update.yaml`, `proxy-labels.yaml` | E-01, P-05 |
-| [ ] E-07 | Preview deployments | `ApplicationPullRequestUpdateJob`, `CleanupOrphanedPreviewContainersJob` | `preview.yaml` | E-01 |
+| [x] E-07 | Preview deployments | `ApplicationPullRequestUpdateJob`, `CleanupOrphanedPreviewContainersJob` | `preview.yaml` | E-01 |
 | [x] E-08 | Database start: shared base + PostgreSQL | `app/Actions/Database/` (base + Postgres), `app/Services/DatabaseStartCommandExecutor.php` | `golden/databases/postgresql.yaml` | P-01, M-07 |
 | [x] E-09 | Database start: MySQL, MariaDB | `app/Actions/Database/` | `mysql.yaml`, `mariadb.yaml` | E-08 |
 | [x] E-10 | Database start: MongoDB, ClickHouse | `app/Actions/Database/` | `mongodb.yaml`, `clickhouse.yaml` | E-08 |
@@ -127,10 +127,11 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] E-17 | Remaining server actions (cleanup, Sentinel, keys rotation, cloudflare tunnel) | `app/Actions/Server/` rest, `DockerCleanupJob`, `CheckAndStartSentinelJob`, `RotatePrivateKeyJob`, `RemoveRotatedAuthorizedKeyJob`, `app/Services/CloudflareTunnelService.php` | New golden fixtures | E-15 |
 | [x] E-17b | Server actions left from E-17: `CheckUpdates`, `DeleteServer`, `StartLogDrain`, `UpdateCoolify`, `ConfigureTrafficAnalytics`, plus DB integration tests for the E-17 jobs | `app/Actions/Server/` (those files) | New golden fixtures | E-17 |
 | [x] E-18 | Database backups + S3 replicas + restore | `DatabaseBackupJob`, `CheckMissingDatabaseBackupsJob` | New golden fixtures | P-15, M-10 |
+| [ ] E-18b | Queue job `DatabaseBackupJob` around `internal/backup.RunDatabaseBackup`, and wire `schedule:run-manual` (J-08's `j08DispatchDatabaseBackup` seam) to it | `DatabaseBackupJob` | Job test: a dispatch runs the backup and writes the execution row | E-18, J-08 |
 | [x] E-19 | Volume backups, recovery, clone | `VolumeBackupJob`, `VolumeBackupRecoveryJob`, `VolumeCloneJob`, `HostPathCloneJob`, `CheckMissingVolumeBackupsJob` | New golden fixtures | P-15 |
 | [x] E-20 | Server transfer: bundle contract and coverage registry. Split: rest in E-20b..f | `app/Services/ServerTransfer/ServerTransferBundle.php`, coverage maps | Bundles recorded from PHP replay on Go | E-15, E-18, E-19 |
 | [x] E-20b | Server transfer exporter (dependencies, warnings, post-transfer checklist, icons, env/storage/backup/tag payloads) | `app/Services/ServerTransfer/` exporter classes | Exported bundles match PHP for seeded servers | E-20 |
-| [ ] E-20c | Server transfer importer (uuid keep vs adopt, archive replace, destinations, icons, env vars, storages, backups, SSL/DNS/scan records) | `app/Services/ServerTransfer/` importer classes | Imported rows match PHP for recorded bundles | E-20b |
+| [x] E-20c | Server transfer importer (uuid keep vs adopt, archive replace, destinations, icons, env vars, storages, backups, SSL/DNS/scan records) | `app/Services/ServerTransfer/` importer classes | Imported rows match PHP for recorded bundles | E-20b |
 | [ ] E-20d | Server transfer migrator and `MigrateServerToInstanceJob` (target handshake, progress in `server_metadata.transfer`, stopped-job reconcile) | migrator, `MigrateServerToInstanceJob` | Golden transcripts from PHP | E-20c |
 | [ ] E-20e | Server transfer claimer and finish checklist (owner marker, Sentinel token, DNS reclaim/park) + `CheckTransferFinishStepsJob`, `FinalizeResourceMigrationJob` | claimer, checklist, two jobs | Golden transcripts from PHP | E-20d |
 | [ ] E-20f | Live `scripts/transfer-test/` pass on Go (needs a Linux host with KVM) | `scripts/transfer-test/` | `scripts/transfer-test/` passes on Go | E-20e |
@@ -154,12 +155,12 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] J-02 | Scheduled tasks (user cron jobs) | `ScheduledTaskJob`, `app/Services/ScheduledJobDeliveryService.php` | Golden fixture | J-01, M-11 |
 | [x] J-03 | Cleanup jobs | `Cleanup*Job` (helper containers, instance stuff, stale connections, unused SSH keys), `RevalidateUnusableS3StoragesJob` | Unit tests per job | J-01 |
 | [x] J-04 | Update and template jobs | `CheckForUpdatesJob`, `UpdateCoolifyJob`, `PullChangelog`, `PullTemplatesFromCDN`, `CheckHelperImageJob`, `PushServerUpdateJob`, `RegenerateSslCertJob` | Unit tests | J-01, P-12 |
-| [ ] J-04b | Add J-01 schedule runners for CheckForUpdatesJob, UpdateCoolifyJob, PullChangelog, PullTemplatesFromCDN, CheckHelperImageJob, RegenerateSslCertJob, with the CDN delay formula | `app/Console/Kernel.php` | `go/commands/j01_schedule.go` | J-01 schedule test still matches PHP | J-01, J-04 |
+| [x] J-04b | Add J-01 schedule runners for CheckForUpdatesJob, UpdateCoolifyJob, PullChangelog, PullTemplatesFromCDN, CheckHelperImageJob, RegenerateSslCertJob, with the CDN delay formula | `app/Console/Kernel.php` | `go/commands/j01_schedule.go` | J-01 schedule test still matches PHP | J-01, J-04 |
 | [x] J-05 | Commands: root and admin | `AdminDeleteUser`, `RootChangeEmail`, `RootResetPassword`, `UserAllowSsoLink`, `RekeyOauthIdentities`, `ReencryptWithAppKey` | CLI test per command | M-01 |
 | [x] J-06 | Commands: cleanup | `Cleanup*` commands, `ServicesDelete`, `ReleaseOrphanedManagedDnsRecords` | CLI tests | J-03 |
-| [ ] J-06b | Wire `j06DeleteResource` (cleanup:stucked-resources, services:delete) to E-26's `DeleteResource` job | `go/commands/j06_commands.go` | `go/commands/` | Command tests delete the resources | J-06, E-26 |
-| [ ] J-07 | Commands: init and instance | `Init`, `UpdateChannel`, `UpdateServiceVersions`, `Migration`, `CheckApplicationDeploymentQueue`, `CheckTraefikVersionCommand`, `ClearGlobalSearchCache` | Fresh install boots with Go `init` | J-01 |
-| [ ] J-08 | Commands: diagnostics and dev | `ScheduledJobDiagnostics`, `ViewScheduledLogs`, `RunScheduledJobsManually`, `Dev`, `Seeder`, `Generate/`, `ManageDevelopmentQemuVmCommand`, `SeedDevelopment*` | CLI tests | J-01 |
+| [x] J-06b | Wire `j06DeleteResource` (cleanup:stucked-resources, services:delete) to E-26's `DeleteResource` job | `go/commands/j06_commands.go` | `go/commands/` | Command tests delete the resources | J-06, E-26 |
+| [x] J-07 | Commands: init and instance | `Init`, `UpdateChannel`, `UpdateServiceVersions`, `Migration`, `CheckApplicationDeploymentQueue`, `CheckTraefikVersionCommand`, `ClearGlobalSearchCache` | Fresh install boots with Go `init` | J-01 |
+| [x] J-08 | Commands: diagnostics and dev | `ScheduledJobDiagnostics`, `ViewScheduledLogs`, `RunScheduledJobsManually`, `Dev`, `Seeder`, `Generate/`, `ManageDevelopmentQemuVmCommand`, `SeedDevelopment*` | CLI tests | J-01 |
 | [ ] J-09 | Queue monitoring to replace Horizon (logs, OpenTelemetry, failed job list) | `HorizonManage`, `docs/cloud-horizon-workers.md` | Failed jobs visible and retryable | J-01 |
 
 ---
@@ -180,14 +181,14 @@ Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No run
 | [x] A-02 | `ProjectController` | A-00, M-02 |
 | [x] A-03 | `ServersController` | A-00, M-03, E-15 |
 | [x] A-04 | `ServerProxyController`, `ServerDockerCleanupController`, `ServerDockerRegistriesController`, `ServerLogDrainsController` | A-00, A-03, E-14 |
-| [ ] A-05 | `ServerSentinelController`, `SentinelController`, `ServerCloudflareTunnelController`, `ServerImageScanningController` | A-00, A-03, E-24 |
+| [x] A-05 | `ServerSentinelController`, `SentinelController`, `ServerCloudflareTunnelController`, `ServerImageScanningController` | A-00, A-03, E-24 |
 | [ ] A-06 | `ServerTransferController` | A-00, E-20 |
 | [x] A-07 | `ApplicationsController` create and read | A-00, M-05, M-06 |
-| [ ] A-08 | `ApplicationsController` update, env vars, start/stop/restart | A-00, A-07, E-01 |
+| [x] A-08 | `ApplicationsController` update, env vars, start/stop/restart | A-00, A-07, E-01 |
 | [ ] A-09 | `DeployController`, `ApplicationPreviewsController` | A-00, E-01, E-07 |
 | [x] A-10 | `DatabasesController` create and read | A-00, M-07, M-08 |
 | [x] A-11 | `DatabasesController` update, actions, backups | A-00, A-10, E-12, E-18 |
-| [ ] A-11b | Databases API remainder: `DELETE /databases/{uuid}`, move/migrate/clone, logs, env CRUD, storages, tags; real lifecycle jobs for start/stop/restart; `backup_configs` in `GET /databases` | A-11, E-12, E-26 |
+| [x] A-11b | Databases API remainder: `DELETE /databases/{uuid}`, move/migrate/clone, logs, env CRUD, storages, tags; real lifecycle jobs for start/stop/restart; `backup_configs` in `GET /databases` | A-11, E-12, E-26 |
 | [x] A-12 | `ServicesController`, `ServiceApplicationsController`, `ServiceDatabasesController`: list/show/update/delete and lifecycle refusals. Split: rest in A-12b | A-00, M-09, E-13 |
 | [ ] A-12b | Services API remainder: `POST /services` (template + compose parse), compose reparse on update, lifecycle actions queue real jobs, delete runs `DeleteResourceJob` | A-12, E-13, P-08 |
 | [x] A-13 | `ResourcesController`, `DestinationsController`, `TagsController` | A-00, M-16 |
@@ -211,7 +212,7 @@ Gate: realistic payload and signature headers produce the same queued deployment
 | --- | --- | --- |
 | [ ] H-01 | GitHub (`Webhook/Github.php`, `ProcessGithubPullRequestWebhook`, `GithubAppPermissionJob`, `SyncGithubDeploymentJob`) | E-01, E-07, P-13 |
 | [x] H-02 | GitLab | E-01, P-13 |
-| [ ] H-03 | Bitbucket | E-01 |
+| [x] H-03 | Bitbucket | E-01 |
 | [ ] H-04 | Gitea | E-01, P-13 |
 | [x] H-05 | Stripe (`Webhook/Stripe.php`, `StripeProcessJob`) | X-02 |
 
@@ -243,9 +244,9 @@ Gate: for each notification, the rendered message per channel equals the PHP out
 | [x] U0-02 | Two-factor (TOTP + recovery codes) reading the stored Fortify secrets | Fortify 2FA, `RequireTeamTwoFactor`, `TwoFactorRequired` | Existing 2FA user logs in on Go | U0-01, F-03 |
 | [x] U0-03 | Passkeys | `ConfigurePasskeys`, `app/Support/PasskeyRelyingParty.php` | Existing passkey works | U0-01 |
 | [x] U0-04 | OAuth: GitHub, GitLab, Google, Microsoft Azure | `OauthController`, `bootstrap/helpers/socialite.php`, `OauthSetting` | Login with a mocked provider | U0-01 |
-| [ ] U0-05 | OAuth: Authentik, Clerk, Discord, Infomaniak, Zitadel, generic OIDC | `app/Auth/Oidc/`, socialite providers | Same | U0-04 |
+| [x] U0-05 | OAuth: Authentik, Clerk, Discord, Infomaniak, Zitadel, generic OIDC | `app/Auth/Oidc/`, socialite providers | Same | U0-04 |
 | [x] U0-06 | Teams in session: switch team, team-wide access, resource team switch | `SwitchToResourceTeam`, `KeepConcurrentTeamSwitch`, `EnsureTeamWideAccess`, `DecideWhatToDoWithUser`, `UseSessionTeamApiToken` | e2e team switch journey | U0-01 |
-| [ ] U0-07 | Remaining web middleware (CSRF, maintenance, trust proxies, timing headers, terminal access, create/update resource gates) | `app/Http/Middleware/` rest | Unit tests | U0-01 |
+| [x] U0-07 | Remaining web middleware (CSRF, maintenance, trust proxies, timing headers, terminal access, create/update resource gates) | `app/Http/Middleware/` rest | Unit tests | U0-01 |
 
 ---
 
@@ -256,7 +257,7 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | ID | Area (`app/Livewire/…` + its Blade views) | Files | Needs |
 | --- | --- | --- | --- |
 | [x] U-KIT | Bring in UI SDK from shadcn's starter kit (https://github.com/shadcn/laravel-starter-kits/tree/main/go-react): the 25 components in `resources/js/components/ui`, `lib/utils.ts`, `hooks/`, `components.json`, the theme in `resources/css/app.css`, and its npm deps pinned to exact versions. Map theme tokens to `DESIGN.md` (colors, fonts, radius) | `DESIGN.md`, `resources/css/app.css` (PHP, for the current tokens) | — |
-| [ ] U-00 | App shell: layout, navbar, settings dropdown, team switch, global search, deployments indicator, layout popups, help, upgrade banner | root files in `app/Livewire/` | U0-06, F-12 |
+| [x] U-00 | App shell: layout, navbar, settings dropdown, team switch, global search, deployments indicator, layout popups, help, upgrade banner | root files in `app/Livewire/` | U0-06, F-12 |
 | [ ] U-01 | Dashboard, Fleet, ActivityMonitor, Analytics, DeployCanvas | `Dashboard/`, `Fleet/`, root | U-00 |
 | [ ] U-02 | Onboarding (Boarding) | `Boarding/` | U-00, E-15 |
 | [ ] U-03 | Projects: list, environments, new resource wizard | `Project/` root, `Project/New/`, `Project/Resource/` | U-00, A-02 |
