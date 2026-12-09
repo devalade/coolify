@@ -247,28 +247,28 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [ ] U-01 | Dashboard, Fleet, ActivityMonitor, Analytics, DeployCanvas | `Dashboard/`, `Fleet/`, root | U-00 |
 | [ ] U-02 | Onboarding (Boarding) | `Boarding/` | U-00, E-15 |
 | [ ] U-03 | Projects: list, environments, new resource wizard | `Project/` root, `Project/New/`, `Project/Resource/` | U-00, A-02 |
-| [ ] U-04 | Application: general, build, source, advanced | `Project/Application/` (half) | U-03, E-01 |
-| [ ] U-05 | Application: deployments, previews, logs, rollback | `Project/Application/` (rest) | U-04 |
-| [ ] U-06 | Database screens: general, per-engine config | `Project/Database/` (engine files) | U-03, E-08 |
-| [ ] U-07 | Database backups and import | `Project/Database/` (backup/import files) | U-06, E-18 |
-| [ ] U-08 | Service screens | `Project/Service/` | U-03, E-13 |
-| [ ] U-09 | Shared: environment variables, secret manager links | `Project/Shared/EnvironmentVariable/`, `SecretManagerLinks` | U-04 |
-| [ ] U-10 | Shared: storages, file browser, maintenance | `Project/Shared/Storages/`, `FileBrowser`, `Maintenance` | U-04, E-25 |
-| [ ] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-04, E-24 |
-| [ ] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-04 |
+| [ ] U-04 | Application: general, build, source, advanced | `Project/Application/` (half) | U-00, U-03, E-01 |
+| [ ] U-05 | Application: deployments, previews, logs, rollback | `Project/Application/` (rest) | U-00, U-04 |
+| [ ] U-06 | Database screens: general, per-engine config | `Project/Database/` (engine files) | U-00, U-03, E-08 |
+| [ ] U-07 | Database backups and import | `Project/Database/` (backup/import files) | U-00, U-06, E-18 |
+| [ ] U-08 | Service screens | `Project/Service/` | U-00, U-03, E-13 |
+| [ ] U-09 | Shared: environment variables, secret manager links | `Project/Shared/EnvironmentVariable/`, `SecretManagerLinks` | U-00, U-04 |
+| [ ] U-10 | Shared: storages, file browser, maintenance | `Project/Shared/Storages/`, `FileBrowser`, `Maintenance` | U-00, U-04, E-25 |
+| [ ] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-00, U-04, E-24 |
+| [ ] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-00, U-04 |
 | [ ] U-13 | Servers: list, new server, private keys, CA certificate | `Server/` root, `Server/New/`, `Server/PrivateKey/`, `Server/CaCertificate/` | U-00, A-03 |
-| [ ] U-14 | Server: proxy, Sentinel, analytics | `Server/Proxy/`, `Server/Sentinel/`, `Server/Analytics/` | U-13, E-14 |
-| [ ] U-15 | Server: security, docker registries, cloud provider tokens, remaining server pages | `Server/Security/`, `Server/DockerRegistries/`, `Server/CloudProviderToken/`, other root files | U-13 |
-| [ ] U-16 | Terminal server wiring (keep JS, change backend auth) | `Terminal/`, `app/Services/TerminalSessionService.php` | U-11 |
+| [ ] U-14 | Server: proxy, Sentinel, analytics | `Server/Proxy/`, `Server/Sentinel/`, `Server/Analytics/` | U-00, U-13, E-14 |
+| [ ] U-15 | Server: security, docker registries, cloud provider tokens, remaining server pages | `Server/Security/`, `Server/DockerRegistries/`, `Server/CloudProviderToken/`, other root files | U-00, U-13 |
+| [ ] U-16 | Terminal server wiring (keep JS, change backend auth) | `Terminal/`, `app/Services/TerminalSessionService.php` | U-00, U-11 |
 | [ ] U-17 | Security: API tokens, integration tokens, private keys | `Security/` | U-00 |
 | [ ] U-18 | Team, members, invitations | `Team/` | U-00 |
 | [ ] U-19 | Profile, avatars | `Profile/`, `ProfileAvatarController`, `TeamAvatarController` | U-00 |
 | [ ] U-20 | Instance settings, email, OAuth settings, backup settings | `Settings/`, `SettingsEmail`, `SettingsOauth`, `SettingsBackup` | U-00 |
-| [ ] U-21 | Notification settings | `Notifications/` | N-01 |
-| [ ] U-22 | Git sources | `Source/` | A-17 |
+| [ ] U-21 | Notification settings | `Notifications/` | U-00, N-01 |
+| [ ] U-22 | Git sources | `Source/` | U-00, A-17 |
 | [ ] U-23 | S3 storages, destinations, shared variables | `Storage/`, `Destination/`, `SharedVariables/` | U-00 |
-| [ ] U-24 | Image scan screens | `ImageScan/` | E-21 |
-| [ ] U-25 | Subscription and billing (cloud) | `Subscription/` | X-02 |
+| [ ] U-24 | Image scan screens | `ImageScan/` | U-00, E-21 |
+| [ ] U-25 | Subscription and billing (cloud) | `Subscription/` | U-00, X-02 |
 | [ ] U-26 | Admin, tags, dev pages, forms, Monaco editor, star toggle | `Admin/`, `Tags/`, `Dev/`, `Forms/`, `MonacoEditor`, `StarToggle` | U-00 |
 | [ ] U-27 | Uploads (chunked) and project icons | `UploadController`, `ProjectIconController`, `ReiconSpriteController`, `LimitLivewireUploads` | U-00 |
 
