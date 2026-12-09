@@ -1,0 +1,22 @@
+{
+    "area": "a03",
+    "sequence": 28,
+    "name": "delete-server-without-delete-ability",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a03-server-archive",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: delete"
+        },
+        "body_format": "json"
+    }
+}

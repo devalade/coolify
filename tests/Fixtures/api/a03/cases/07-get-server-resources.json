@@ -1,0 +1,30 @@
+{
+    "area": "a03",
+    "sequence": 7,
+    "name": "get-server-resources",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a03-server-a/resources",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a03-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "id": 10,
+                "uuid": "a03-application",
+                "name": "Application A",
+                "type": "application",
+                "created_at": "2026-12-08T20:03:03.000000Z",
+                "updated_at": "2026-12-08T20:03:03.000000Z",
+                "status": "running:healthy"
+            }
+        ],
+        "body_format": "json"
+    }
+}

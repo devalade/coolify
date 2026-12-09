@@ -1,0 +1,34 @@
+{
+    "area": "a03",
+    "sequence": 11,
+    "name": "create-server-invalid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Invalid\",\"port\":22,\"unexpected\":\"value\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "ip": [
+                    "This field is required."
+                ],
+                "private_key_uuid": [
+                    "This field is required."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

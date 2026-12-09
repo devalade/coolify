@@ -1,0 +1,22 @@
+{
+    "area": "a03",
+    "sequence": 12,
+    "name": "create-server-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

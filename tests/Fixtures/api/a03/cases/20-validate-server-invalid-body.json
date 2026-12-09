@@ -1,0 +1,28 @@
+{
+    "area": "a03",
+    "sequence": 20,
+    "name": "validate-server-invalid-body",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a03-server-ssh/validate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"install\":\"not-a-boolean\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "install": [
+                    "The install field must be true or false."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

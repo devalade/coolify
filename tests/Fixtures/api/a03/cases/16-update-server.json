@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 16,
+    "name": "update-server",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a03-server-a",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Renamed Server\",\"description\":\"Updated description\",\"concurrent_builds\":5,\"server_timezone\":\"Europe/Berlin\",\"connection_timeout\":25,\"server_disk_usage_notification_threshold\":90}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "a03-server-a"
+        },
+        "body_format": "json"
+    }
+}

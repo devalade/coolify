@@ -1,0 +1,24 @@
+{
+    "area": "a03",
+    "sequence": 24,
+    "name": "host-key-reset-clears",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a03-server-ssh/host-key/reset",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Host key reset.",
+            "ssh_host_key_fingerprints": []
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a03",
+    "sequence": 30,
+    "name": "delete-server-archive",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a03-server-archive",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a03-delete-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Server deleted."
+        },
+        "body_format": "json"
+    }
+}

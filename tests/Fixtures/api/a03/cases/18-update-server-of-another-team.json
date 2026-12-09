@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 18,
+    "name": "update-server-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a03-server-other",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Renamed Server\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

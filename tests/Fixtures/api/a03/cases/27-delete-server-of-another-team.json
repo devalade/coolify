@@ -1,0 +1,22 @@
+{
+    "area": "a03",
+    "sequence": 27,
+    "name": "delete-server-of-another-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/servers/a03-server-other",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a03-delete-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "area": "a03",
+    "sequence": 8,
+    "name": "get-server-domains",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a03-server-a/domains",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a03-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "ip": "10.0.0.10",
+                "domains": [
+                    "app.example.com",
+                    "www.app.example.com"
+                ]
+            }
+        ],
+        "body_format": "json"
+    }
+}

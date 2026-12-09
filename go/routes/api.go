@@ -8,6 +8,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/servers"
 	"app/middleware"
 )
 
@@ -25,6 +26,18 @@ func API(route *routing.Router, cfg *config.Config) {
 	)
 
 	v1.Get("/version", coolifyVersion).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+
+	// Servers. A-03 owns ServersController; the rest of the server subsystem
+	// is A-04, A-05, and A-06.
+	v1.Get("/servers", servers.Index).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Get("/servers/{uuid}", servers.Show).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Get("/servers/{uuid}/domains", servers.Domains).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Get("/servers/{uuid}/resources", servers.Resources).Middleware(middleware.APIAbility{Abilities: []string{"read"}})
+	v1.Post("/servers", servers.Store).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Patch("/servers/{uuid}", servers.Update).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Delete("/servers/{uuid}", servers.Destroy).Middleware(middleware.APIAbility{Abilities: []string{"delete"}})
+	v1.Post("/servers/{uuid}/validate", servers.Validate).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
+	v1.Post("/servers/{uuid}/host-key/reset", servers.ResetHostKey).Middleware(middleware.APIAbility{Abilities: []string{"write"}})
 
 	// Until the API wave registers the rest of the endpoints, an unknown v1
 	// path still makes the token decision of its method before it answers 404.

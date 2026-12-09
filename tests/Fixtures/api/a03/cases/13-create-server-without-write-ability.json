@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 13,
+    "name": "create-server-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a03-read-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

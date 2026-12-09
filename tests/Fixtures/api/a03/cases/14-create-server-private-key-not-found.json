@@ -1,0 +1,23 @@
+{
+    "area": "a03",
+    "sequence": 14,
+    "name": "create-server-private-key-not-found",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a03-write-secret-00000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"ip\":\"10.0.0.13\",\"private_key_uuid\":\"missing-key\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Private key not found."
+        },
+        "body_format": "json"
+    }
+}
