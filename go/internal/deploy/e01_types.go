@@ -289,6 +289,11 @@ type Application struct {
 	ComposeParsingVersion          int
 	GitRepository                  string
 	GitBranch                      string
+	GitSource                      string
+	PrivateKeyID                   *int64
+	InstallCommand                 string
+	BuildCommand                   string
+	StartCommand                   string
 	EnvironmentVariables           []EnvironmentVariable
 
 	Environment Environment
@@ -344,6 +349,8 @@ type Hooks struct {
 	StatusChanged func(ctx context.Context, status Status) error
 	// SaveCommitMessage records the commit message of the checkout.
 	SaveCommitMessage func(ctx context.Context, message string) error
+	// SaveGitSSHKnownHosts stores the host keys that SSH added on first use.
+	SaveGitSSHKnownHosts func(ctx context.Context, lines []string) error
 }
 
 // ImageScan is the image scan gate that a deployment runs before it starts the

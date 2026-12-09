@@ -95,7 +95,7 @@ func TestCancelledDeploymentStopsBeforeItStartsTheHelper(t *testing.T) {
 func TestUnsupportedBuildPackFailsTheDeployment(t *testing.T) {
 	transport := &e01FakeTransport{}
 	engine, queue := e01TestEngine(StatusQueued, transport)
-	engine.App.BuildPack = "railpack"
+	engine.App.BuildPack = "static"
 
 	err := engine.Run(context.Background())
 	if err == nil {
@@ -104,7 +104,7 @@ func TestUnsupportedBuildPackFailsTheDeployment(t *testing.T) {
 	if queue.Status() != StatusFailed {
 		t.Fatalf("status is %q, want failed", queue.Status())
 	}
-	if !strings.Contains(err.Error(), "railpack") {
+	if !strings.Contains(err.Error(), "static") {
 		t.Fatalf("error names the build pack: %v", err)
 	}
 }
