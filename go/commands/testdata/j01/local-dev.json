@@ -1,0 +1,202 @@
+{
+    "scenario": {
+        "app_env": "local",
+        "self_hosted": true,
+        "scheduled_jobs_dispatch_mode": null,
+        "update_check_frequency": "0 * * * *",
+        "is_auto_update_enabled": false,
+        "auto_update_frequency": "0 0 * * *",
+        "instance_timezone": "UTC"
+    },
+    "events": [
+        {
+            "name": "cleanup:ssh-keys",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "cleanup:livewire-tmp",
+            "expression": "*/15 * * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "cleanup:ssh-mux",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "versions:refresh-local",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "cleanup:redis --clear-locks",
+            "expression": "0 0 * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "cleanup:scheduled-job-occurrences",
+            "expression": "0 4 * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "cleanup:stucked-resources",
+            "expression": "17 3 * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": true,
+            "overlap_minutes": 60,
+            "run_in_background": true
+        },
+        {
+            "name": "sanctum:prune-expired --hours=1",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "cleanup:database-import-uploads",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "uploads:clear",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "dns:release-orphaned-records",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": true,
+            "overlap_minutes": 60,
+            "run_in_background": true
+        },
+        {
+            "name": "App\\Jobs\\ApiTokenExpirationWarningJob",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\CheckMissingDatabaseBackupsJob",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\CheckMissingVolumeBackupsJob",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\RevalidateUnusableS3StoragesJob",
+            "expression": "0 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\ReconcileGithubRunnersJob",
+            "expression": "* * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "horizon:snapshot",
+            "expression": "* * * * *",
+            "timezone": "UTC",
+            "on_one_server": false,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\CleanupInstanceStuffsJob",
+            "expression": "* * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\CheckHelperImageJob",
+            "expression": "*/10 * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "App\\Jobs\\ServerManagerJob",
+            "expression": "* * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": false,
+            "overlap_minutes": null,
+            "run_in_background": false
+        },
+        {
+            "name": "scheduled:dispatch",
+            "expression": "* * * * *",
+            "timezone": "UTC",
+            "on_one_server": true,
+            "without_overlapping": true,
+            "overlap_minutes": 5,
+            "run_in_background": false
+        }
+    ]
+}
