@@ -1,0 +1,27 @@
+{
+    "area": "a19",
+    "sequence": 8,
+    "name": "audit-events-invalid-source",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/audit-events",
+        "query": "source=bogus",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "source": [
+                    "The selected source is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

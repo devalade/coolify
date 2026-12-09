@@ -1,0 +1,153 @@
+{
+    "area": "a19",
+    "sequence": 3,
+    "name": "audit-events-sensitive",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/audit-events",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a19-sensitive-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "current_page": 1,
+            "data": [
+                {
+                    "id": 6,
+                    "team_id": 10,
+                    "event": "api.deployment.finished",
+                    "source": "api",
+                    "action": "finished",
+                    "level": "info",
+                    "actor_type": "api_token",
+                    "actor_id": 10,
+                    "actor_name": "Jane Cooper",
+                    "resource_type": "application",
+                    "resource_uuid": "a19-app-alpha",
+                    "resource_name": "Alpha App",
+                    "description": "Finished a deployment.",
+                    "created_at": "2026-01-02T03:09:00.000000Z",
+                    "actor_email": "jane@example.com",
+                    "actor_token_id": 1,
+                    "actor_token_name": "fixture",
+                    "metadata": null,
+                    "changes": null,
+                    "ip_address": null,
+                    "user_agent": null
+                },
+                {
+                    "id": 5,
+                    "team_id": 10,
+                    "event": "api.application.deleted",
+                    "source": "api",
+                    "action": "deleted",
+                    "level": "error",
+                    "actor_type": "api_token",
+                    "actor_id": 10,
+                    "actor_name": "Jane Cooper",
+                    "resource_type": "application",
+                    "resource_uuid": "a19-app-quiet",
+                    "resource_name": "Quiet App",
+                    "description": "Deleted Quiet App.",
+                    "created_at": "2026-01-02T03:08:00.000000Z",
+                    "actor_email": "jane@example.com",
+                    "actor_token_id": 1,
+                    "actor_token_name": "fixture",
+                    "metadata": null,
+                    "changes": null,
+                    "ip_address": null,
+                    "user_agent": null
+                },
+                {
+                    "id": 2,
+                    "team_id": 10,
+                    "event": "ui.project.updated",
+                    "source": "ui",
+                    "action": "updated",
+                    "level": "warning",
+                    "actor_type": "user",
+                    "actor_id": 11,
+                    "actor_name": "Alex Doe",
+                    "resource_type": "project",
+                    "resource_uuid": "a19-project-alpha",
+                    "resource_name": "Alpha Project",
+                    "description": "Renamed a project.",
+                    "created_at": "2026-01-02T03:05:00.000000Z",
+                    "actor_email": "alex.doe@example.com",
+                    "actor_token_id": null,
+                    "actor_token_name": null,
+                    "metadata": null,
+                    "changes": null,
+                    "ip_address": null,
+                    "user_agent": null
+                },
+                {
+                    "id": 1,
+                    "team_id": 10,
+                    "event": "api.application.started",
+                    "source": "api",
+                    "action": "started",
+                    "level": "info",
+                    "actor_type": "api_token",
+                    "actor_id": 10,
+                    "actor_name": "Jane Cooper",
+                    "resource_type": "application",
+                    "resource_uuid": "a19-app-alpha",
+                    "resource_name": "Alpha App",
+                    "description": "Started Alpha App.",
+                    "created_at": "2026-01-02T03:04:05.000000Z",
+                    "actor_email": "jane@example.com",
+                    "actor_token_id": 1,
+                    "actor_token_name": "fixture",
+                    "metadata": {
+                        "environment": "production"
+                    },
+                    "changes": {
+                        "status": {
+                            "old": "exited",
+                            "new": "running"
+                        }
+                    },
+                    "ip_address": "198.51.100.9",
+                    "user_agent": "a19-agent/1.0"
+                }
+            ],
+            "first_page_url": "http://localhost/api/v1/audit-events?page=1",
+            "from": 1,
+            "last_page": 1,
+            "last_page_url": "http://localhost/api/v1/audit-events?page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/api/v1/audit-events?page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://localhost/api/v1/audit-events",
+            "per_page": 25,
+            "prev_page_url": null,
+            "to": 4,
+            "total": 4
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "area": "a19",
+    "sequence": 34,
+    "name": "integration-tokens-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

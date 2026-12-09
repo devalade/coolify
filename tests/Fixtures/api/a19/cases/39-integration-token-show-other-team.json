@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 39,
+    "name": "integration-token-show-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/integration-tokens/a19-cf-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Integration token not found."
+        },
+        "body_format": "json"
+    }
+}

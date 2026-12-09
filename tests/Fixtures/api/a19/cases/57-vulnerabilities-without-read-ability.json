@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 57,
+    "name": "vulnerabilities-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/vulnerabilities",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a19-write-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 53,
+    "name": "integration-token-sync-zones-not-cloudflare",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/integration-tokens/a19-doppler-alpha/sync-zones",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Only Cloudflare tokens have DNS zones."
+        },
+        "body_format": "json"
+    }
+}

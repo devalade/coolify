@@ -1,0 +1,6 @@
+{
+  "keys": [],
+  "patterns": [
+    { "pattern": "^https?://[^/]+", "replacement": "<base>" }
+  ]
+}

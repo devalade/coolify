@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 30,
+    "name": "service-dns-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a19-does-not-exist/dns",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "area": "a19",
+    "sequence": 31,
+    "name": "service-dns-release-still-used",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/services/a19-service-alpha/dns/web.example.com",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a19-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "hostname": [
+                    "The resource still uses web.example.com. Remove the domain first; its DNS record is then released."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

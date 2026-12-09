@@ -1,0 +1,40 @@
+{
+    "area": "a19",
+    "sequence": 29,
+    "name": "service-dns",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a19-service-alpha/dns",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "default_address": "198.51.100.7",
+            "public_addresses": [
+                "198.51.100.7"
+            ],
+            "hostnames": [
+                {
+                    "hostname": "web.example.com",
+                    "providers": [
+                        {
+                            "integration_token_uuid": "a19-cf-alpha",
+                            "integration_token_name": "Alpha Cloudflare",
+                            "zone": "example.com",
+                            "automatic_dns": true,
+                            "proxied_dns": false
+                        }
+                    ],
+                    "records": []
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

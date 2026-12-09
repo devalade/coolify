@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 54,
+    "name": "integration-token-sync-zones-other-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/integration-tokens/a19-cf-beta/sync-zones",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Integration token not found."
+        },
+        "body_format": "json"
+    }
+}

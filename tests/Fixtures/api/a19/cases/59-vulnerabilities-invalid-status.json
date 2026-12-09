@@ -1,0 +1,27 @@
+{
+    "area": "a19",
+    "sequence": 59,
+    "name": "vulnerabilities-invalid-status",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/vulnerabilities",
+        "query": "status=bogus",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "status": [
+                    "Allowed values: update_now, update_available, no_fix, check_needed, ok, not_checked."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

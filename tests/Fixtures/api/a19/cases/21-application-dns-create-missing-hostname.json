@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 21,
+    "name": "application-dns-create-missing-hostname",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a19-app-alpha/dns",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"address\":\"198.51.100.7\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "hostname": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

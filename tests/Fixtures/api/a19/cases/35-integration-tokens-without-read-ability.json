@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 35,
+    "name": "integration-tokens-without-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a19-write-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read"
+        },
+        "body_format": "json"
+    }
+}

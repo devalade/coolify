@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 32,
+    "name": "service-dns-create-not-a-domain",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a19-service-alpha/dns",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"hostname\":\"not-saved.example.com\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "hostname": [
+                    "not-saved.example.com is not a domain of this resource."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

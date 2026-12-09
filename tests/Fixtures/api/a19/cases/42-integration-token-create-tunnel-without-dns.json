@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 42,
+    "name": "integration-token-create-tunnel-without-dns",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"provider\":\"cloudflare\",\"name\":\"Tunnel\",\"token\":\"cf-secret\",\"capabilities\":[\"tunnel\"]}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "capabilities": [
+                    "Cloudflare Tunnel also needs the DNS capability."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

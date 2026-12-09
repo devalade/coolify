@@ -1,0 +1,27 @@
+{
+    "area": "a19",
+    "sequence": 9,
+    "name": "audit-events-invalid-per-page",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/audit-events",
+        "query": "per_page=0",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "per_page": [
+                    "The per page field must be at least 1."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

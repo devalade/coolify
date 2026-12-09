@@ -1,0 +1,131 @@
+{
+    "area": "a19",
+    "sequence": 58,
+    "name": "vulnerabilities-filter-status",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/vulnerabilities",
+        "query": "status=not_checked,ok",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "resources": [
+                {
+                    "uuid": "a19-app-alpha",
+                    "name": "Alpha App",
+                    "type": "application",
+                    "project_uuid": "a19-project-alpha",
+                    "environment_uuid": "a19-env-alpha",
+                    "server_uuid": "a19-server-alpha",
+                    "images": {
+                        "update": 0,
+                        "total": 1
+                    },
+                    "security": {
+                        "status": "not_checked",
+                        "label": "Not checked",
+                        "action": "This image has not been scanned yet.",
+                        "check_reason": "not_scanned",
+                        "problem_count": 0,
+                        "exploited_count": 0,
+                        "any_exploited": false,
+                        "critical_count": 0,
+                        "high_count": 0,
+                        "medium_count": 0,
+                        "eol": null,
+                        "checked_at": null,
+                        "actions": []
+                    }
+                },
+                {
+                    "uuid": "a19-db-alpha",
+                    "name": "Alpha DB",
+                    "type": "database",
+                    "project_uuid": "a19-project-alpha",
+                    "environment_uuid": "a19-env-alpha",
+                    "server_uuid": "a19-server-alpha",
+                    "images": {
+                        "update": 0,
+                        "total": 1
+                    },
+                    "security": {
+                        "status": "not_checked",
+                        "label": "Not checked",
+                        "action": "This image has not been scanned yet.",
+                        "check_reason": "not_scanned",
+                        "problem_count": 0,
+                        "exploited_count": 0,
+                        "any_exploited": false,
+                        "critical_count": 0,
+                        "high_count": 0,
+                        "medium_count": 0,
+                        "eol": null,
+                        "checked_at": null,
+                        "actions": []
+                    }
+                },
+                {
+                    "uuid": "a19-service-alpha",
+                    "name": "Alpha Service",
+                    "type": "service",
+                    "project_uuid": "a19-project-alpha",
+                    "environment_uuid": "a19-env-alpha",
+                    "server_uuid": "a19-server-alpha",
+                    "images": {
+                        "update": 0,
+                        "total": 2
+                    },
+                    "security": {
+                        "status": "not_checked",
+                        "label": "Not checked",
+                        "action": "This image has not been scanned yet.",
+                        "check_reason": "not_scanned",
+                        "problem_count": 0,
+                        "exploited_count": 0,
+                        "any_exploited": false,
+                        "critical_count": 0,
+                        "high_count": 0,
+                        "medium_count": 0,
+                        "eol": null,
+                        "checked_at": null,
+                        "actions": []
+                    }
+                },
+                {
+                    "uuid": "a19-app-quiet",
+                    "name": "Quiet App",
+                    "type": "application",
+                    "project_uuid": "a19-project-alpha",
+                    "environment_uuid": "a19-env-alpha",
+                    "server_uuid": "a19-server-alpha",
+                    "images": {
+                        "update": 0,
+                        "total": 0
+                    },
+                    "security": {
+                        "status": "not_checked",
+                        "label": "Not checked",
+                        "action": "Image scanning is off for this app.",
+                        "check_reason": "application",
+                        "problem_count": 0,
+                        "exploited_count": 0,
+                        "any_exploited": false,
+                        "critical_count": 0,
+                        "high_count": 0,
+                        "medium_count": 0,
+                        "eol": null,
+                        "checked_at": null,
+                        "actions": []
+                    }
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}
