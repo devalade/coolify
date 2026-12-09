@@ -211,6 +211,14 @@ type ApplicationSettings struct {
 	IsPreserveRepository           bool
 	IsBuildServerEnabled           bool
 	StopGracePeriod                *int
+	// E-02: the Git import flags and the Dockerfile ARG injection of the build packs.
+	IsGitShallowClone           bool
+	IsGitSubmodules             bool
+	IsGitLfs                    bool
+	InjectBuildArgsToDockerfile bool
+	// RollingUpdateDrainSeconds is how long the old containers keep running
+	// after the new one is healthy, so the proxy can route to it.
+	RollingUpdateDrainSeconds int
 }
 
 // DefaultApplicationSettings are the column defaults of application_settings.
@@ -223,6 +231,11 @@ func DefaultApplicationSettings() ApplicationSettings {
 		IsContainerLabelEscape:         true,
 		IncludeCoolifyDefaultVariables: true,
 		IncludeNetworkHostsInBuild:     true,
+		IsGitShallowClone:              true,
+		IsGitSubmodules:                true,
+		IsGitLfs:                       true,
+		InjectBuildArgsToDockerfile:    true,
+		RollingUpdateDrainSeconds:      5,
 	}
 }
 
@@ -232,25 +245,39 @@ type Application struct {
 	Name string
 	FQDN string
 
-	BuildPack                      string
-	DockerRegistryImageName        string
-	DockerRegistryImageTag         string
-	PortsExposes                   string
-	PortsMappings                  string
-	BaseDirectory                  string
-	DockerComposeLocation          string
-	DockerfileLocation             string
-	LimitsMemory                   string
-	LimitsMemorySwap               string
-	LimitsMemoryReservation        string
-	LimitsMemorySwappiness         int32
-	LimitsCpus                     string
-	LimitsCpuset                   *string
-	LimitsCpuShares                int32
-	HealthCheckEnabled             bool
-	HealthCheckStartPeriod         int32
-	HealthCheckInterval            int32
-	HealthCheckRetries             int32
+	BuildPack               string
+	DockerRegistryImageName string
+	DockerRegistryImageTag  string
+	PortsExposes            string
+	PortsMappings           string
+	BaseDirectory           string
+	DockerComposeLocation   string
+	DockerfileLocation      string
+	DockerfileTargetBuild   string
+	LimitsMemory            string
+	LimitsMemorySwap        string
+	LimitsMemoryReservation string
+	LimitsMemorySwappiness  int32
+	LimitsCpus              string
+	LimitsCpuset            *string
+	LimitsCpuShares         int32
+	HealthCheckEnabled      bool
+	HealthCheckStartPeriod  int32
+	HealthCheckInterval     int32
+	HealthCheckRetries      int32
+
+	// E-02 reads the rest of the health check columns to build the CMD-SHELL of
+	// the Dockerfile build pack.
+	HealthCheckTimeout             int32
+	HealthCheckPath                string
+	HealthCheckPort                string
+	HealthCheckHost                string
+	HealthCheckMethod              string
+	HealthCheckScheme              string
+	HealthCheckType                string
+	HealthCheckCommand             string
+	HealthCheckReturnCode          int
+	HealthCheckResponseText        string
 	CustomLabels                   string
 	CustomNetworkAliases           []string
 	CustomDockerRunOptions         string

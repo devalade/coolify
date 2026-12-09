@@ -24,6 +24,15 @@ type Engine struct {
 	// Sleep waits between health checks. Nil uses a real timer.
 	Sleep func(ctx context.Context, seconds int) error
 
+	// SecretsHashKey is APP_KEY. The build secrets hash uses it as its key, so a
+	// changed build value changes the hash. Empty keeps the hash deterministic;
+	// it then differs from the hash that PHP writes.
+	SecretsHashKey string
+
+	// e02Dockerfile is the Dockerfile that generate_compose_file() reads for the
+	// Dockerfile build pack, so the image scan can read its base image.
+	e02Dockerfile string
+
 	containerName    string
 	basedir          string
 	workdir          string
@@ -151,8 +160,10 @@ func (e *Engine) deploy(ctx context.Context) error {
 	if e.Deployment.PullRequestID != 0 {
 		return e.fail(ctx, e01NewDeploymentError("preview deployments are not ported yet (E-07)"))
 	}
-	if e.App.BuildPack != "dockerimage" {
-		return e.fail(ctx, e01NewDeploymentError("the %s build pack is not ported yet (E-02 to E-05)", e.App.BuildPack))
+	switch e.App.BuildPack {
+	case "dockerimage", "dockerfile":
+	default:
+		return e.fail(ctx, e01NewDeploymentError("the %s build pack is not ported yet (E-03 to E-05)", e.App.BuildPack))
 	}
 
 	if e.Hooks.StorePrivateKey != nil {
@@ -175,8 +186,15 @@ func (e *Engine) deploy(ctx context.Context) error {
 		return e.fail(ctx, err)
 	}
 
-	if err := e.deployDockerImage(ctx); err != nil {
-		return e.fail(ctx, err)
+	var deployErr error
+	switch e.App.BuildPack {
+	case "dockerfile":
+		deployErr = e.e02DeployDockerfileBuildPack(ctx)
+	default:
+		deployErr = e.deployDockerImage(ctx)
+	}
+	if deployErr != nil {
+		return e.fail(ctx, deployErr)
 	}
 
 	return e.postDeployment(ctx)
