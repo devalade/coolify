@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 43,
+    "name": "integration-token-create-not-allowed-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"provider\":\"cloudflare\",\"name\":\"Alpha\",\"token\":\"cf-secret\",\"zone_id\":\"zone-1\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "zone_id": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

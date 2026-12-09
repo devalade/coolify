@@ -1,0 +1,32 @@
+{
+    "area": "a19",
+    "sequence": 67,
+    "name": "database-vulnerabilities",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a19-db-alpha/vulnerabilities",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a19-db-alpha",
+            "type": "database",
+            "off_reason": null,
+            "security": null,
+            "images": [],
+            "findings": [],
+            "pagination": {
+                "page": 1,
+                "per_page": 50,
+                "total": 0
+            }
+        },
+        "body_format": "json"
+    }
+}

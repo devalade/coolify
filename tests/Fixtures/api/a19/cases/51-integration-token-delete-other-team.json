@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 51,
+    "name": "integration-token-delete-other-team",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/security/integration-tokens/a19-cf-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a19-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Integration token not found."
+        },
+        "body_format": "json"
+    }
+}

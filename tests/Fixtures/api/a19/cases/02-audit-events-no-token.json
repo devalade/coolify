@@ -1,0 +1,21 @@
+{
+    "area": "a19",
+    "sequence": 2,
+    "name": "audit-events-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/audit-events",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

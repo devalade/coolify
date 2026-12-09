@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 68,
+    "name": "database-vulnerabilities-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/databases/a19-db-beta/vulnerabilities",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Database not found."
+        },
+        "body_format": "json"
+    }
+}

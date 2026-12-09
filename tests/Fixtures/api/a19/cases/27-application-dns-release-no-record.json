@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 27,
+    "name": "application-dns-release-no-record",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/applications/a19-app-alpha/dns/gone.example.com",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a19-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No managed DNS record of this resource for gone.example.com."
+        },
+        "body_format": "json"
+    }
+}

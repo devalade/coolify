@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 12,
+    "name": "dns-zones",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/dns/zones",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": [
+            {
+                "zone": "example.com",
+                "account_name": "Acme Inc",
+                "integration_token_uuid": "a19-cf-alpha",
+                "integration_token_name": "Alpha Cloudflare",
+                "managed_records_count": 1
+            }
+        ],
+        "body_format": "json"
+    }
+}

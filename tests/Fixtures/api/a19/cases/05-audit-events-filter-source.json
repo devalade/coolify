@@ -1,0 +1,70 @@
+{
+    "area": "a19",
+    "sequence": 5,
+    "name": "audit-events-filter-source",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/audit-events",
+        "query": "source=ui",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a19-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "current_page": 1,
+            "data": [
+                {
+                    "id": 2,
+                    "team_id": 10,
+                    "event": "ui.project.updated",
+                    "source": "ui",
+                    "action": "updated",
+                    "level": "warning",
+                    "actor_type": "user",
+                    "actor_id": 11,
+                    "actor_name": "Alex Doe",
+                    "resource_type": "project",
+                    "resource_uuid": "a19-project-alpha",
+                    "resource_name": "Alpha Project",
+                    "description": "Renamed a project.",
+                    "created_at": "2026-01-02T03:05:00.000000Z"
+                }
+            ],
+            "first_page_url": "http://localhost/api/v1/audit-events?page=1",
+            "from": 1,
+            "last_page": 1,
+            "last_page_url": "http://localhost/api/v1/audit-events?page=1",
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/api/v1/audit-events?page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "next_page_url": null,
+            "path": "http://localhost/api/v1/audit-events",
+            "per_page": 25,
+            "prev_page_url": null,
+            "to": 1,
+            "total": 1
+        },
+        "body_format": "json"
+    }
+}

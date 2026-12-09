@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 22,
+    "name": "application-dns-create-not-allowed-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a19-app-alpha/dns",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"hostname\":\"app.example.com\",\"proxied\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "proxied": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

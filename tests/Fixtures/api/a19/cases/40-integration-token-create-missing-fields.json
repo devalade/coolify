@@ -1,0 +1,31 @@
+{
+    "area": "a19",
+    "sequence": 40,
+    "name": "integration-token-create-missing-fields",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"provider\":\"cloudflare\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "This field is required."
+                ],
+                "token": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

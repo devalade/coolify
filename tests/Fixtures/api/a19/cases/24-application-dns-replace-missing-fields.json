@@ -1,0 +1,31 @@
+{
+    "area": "a19",
+    "sequence": 24,
+    "name": "application-dns-replace-missing-fields",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a19-app-alpha/dns/replace",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"hostname\":\"app.example.com\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "record_id": [
+                    "This field is required."
+                ],
+                "current": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

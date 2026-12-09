@@ -1,0 +1,23 @@
+{
+    "area": "a19",
+    "sequence": 36,
+    "name": "integration-tokens-member",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a19-member-read-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

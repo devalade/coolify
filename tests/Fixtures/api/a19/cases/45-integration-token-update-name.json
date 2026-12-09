@@ -1,0 +1,30 @@
+{
+    "area": "a19",
+    "sequence": 45,
+    "name": "integration-token-update-name",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/security/integration-tokens/a19-doppler-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"name\":\"Alpha Doppler Renamed\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a19-doppler-alpha",
+            "name": "Alpha Doppler Renamed",
+            "provider": "doppler",
+            "capabilities": [
+                "secrets"
+            ],
+            "created_at": "2026-12-09T06:15:37.000000Z",
+            "updated_at": "2026-12-09T06:15:38.000000Z"
+        },
+        "body_format": "json"
+    }
+}

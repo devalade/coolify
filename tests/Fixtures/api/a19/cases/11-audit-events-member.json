@@ -1,0 +1,22 @@
+{
+    "area": "a19",
+    "sequence": 11,
+    "name": "audit-events-member",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/audit-events",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a19-member-read-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Only team admins and owners can view audit logs."
+        },
+        "body_format": "json"
+    }
+}

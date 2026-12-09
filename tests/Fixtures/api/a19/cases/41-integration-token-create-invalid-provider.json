@@ -1,0 +1,28 @@
+{
+    "area": "a19",
+    "sequence": 41,
+    "name": "integration-token-create-invalid-provider",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/security/integration-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"provider\":\"gitlab\",\"name\":\"GitLab\",\"token\":\"secret\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "provider": [
+                    "The selected provider is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

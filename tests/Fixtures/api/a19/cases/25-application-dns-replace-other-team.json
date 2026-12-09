@@ -1,0 +1,23 @@
+{
+    "area": "a19",
+    "sequence": 25,
+    "name": "application-dns-replace-other-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a19-app-beta/dns/replace",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"hostname\":\"app.example.com\",\"record_id\":\"record-a19-alpha\",\"current\":\"198.51.100.7\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

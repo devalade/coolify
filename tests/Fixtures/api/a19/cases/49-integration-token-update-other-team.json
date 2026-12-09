@@ -1,0 +1,23 @@
+{
+    "area": "a19",
+    "sequence": 49,
+    "name": "integration-token-update-other-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/security/integration-tokens/a19-cf-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 4|a19-read-write-secret-000000000000000000"
+        },
+        "body": "{\"name\":\"Not Mine\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Integration token not found."
+        },
+        "body_format": "json"
+    }
+}
