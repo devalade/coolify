@@ -1,0 +1,11 @@
+operation: server.connection-check
+calls:
+  - via: batch
+    host: golden-server
+    script: 'cat /data/coolify/transfer/owner.json 2>/dev/null || true; ls -la / > /dev/null'
+  - via: batch
+    host: golden-server
+    script: 'timeout -k 5s 10s docker version --format json'
+files: []
+http: []
+error: null

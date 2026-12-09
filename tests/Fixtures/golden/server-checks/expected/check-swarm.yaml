@@ -1,0 +1,11 @@
+operation: server.check
+calls:
+  - via: batch
+    host: golden-server
+    script: "timeout -k 5s 15s docker service inspect $(timeout -k 5s 10s docker service ls -q) --format '{{json .}}'"
+  - via: batch
+    host: golden-server
+    script: "timeout -k 5s 20s docker service ls --format '{{json .}}'"
+files: []
+http: []
+error: null

@@ -1,0 +1,24 @@
+# The scheduled disk usage check. The command is one df reading of the root
+# filesystem.
+operation: server.storage-check
+now: '2026-01-01T00:00:00Z'
+versions: { coolify: 4.0.0-golden, helper: 1.0.0-golden }
+server:
+  uuid: goldenserver000000000011
+  name: golden-server
+  ip: 10.0.0.11
+  user: root
+  proxy: NONE
+  settings: { server_disk_usage_notification_threshold: 80 }
+server_replies:
+  - { match: 'df / --output=pcent', stdout: '92' }
+variants:
+  recovered:
+    server_replies:
+      - { match: 'df / --output=pcent', stdout: '40' }
+  no-reading:
+    server_replies:
+      - { match: 'df / --output=pcent', stdout: '' }
+  not-functional:
+    server:
+      settings: { is_reachable: false, is_usable: false }

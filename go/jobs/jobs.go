@@ -13,4 +13,10 @@ var All = []any{
 	PrepareFileDownload{},
 	DeleteFileDownload{},
 	ServerFilesFromServer{},
+	ServerConnectionCheck{},
+	ServerStorageCheck{},
+	ServerPatchCheck{},
+	ServerLimitCheck{},
+	ServerManager{},
+	ServerCheck{},
 }
