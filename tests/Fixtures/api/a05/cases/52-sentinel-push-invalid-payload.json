@@ -1,0 +1,28 @@
+{
+    "area": "a05",
+    "sequence": 52,
+    "name": "sentinel-push-invalid-payload",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer eyJpdiI6IjQzTWpzK1NmdGUwU3BsWUpNVjRXV1E9PSIsInZhbHVlIjoicFNJT0ZzTU43L1VxZWx3ekw1bUNkcmFKYmx1OXlkenZ3R21sMytzZU9pZE4xTm1FN0lDQk1tOU1aNmRzcWVIUSIsIm1hYyI6ImViYTA4Mjk3ZTljNWZjZjE3NWM3MDkzYjEyNDRmMDgzNjcxNzIwODBhYjY3M2Q2NjQ5MTI4ZTc4MTQzMzllZmYiLCJ0YWciOiIifQ==",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":\"everywhere\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "errors": {
+                "containers": [
+                    "The containers field must be an array."
+                ]
+            },
+            "message": "Validation failed."
+        },
+        "body_format": "json"
+    }
+}

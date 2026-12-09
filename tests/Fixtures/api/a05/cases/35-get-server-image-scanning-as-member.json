@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 35,
+    "name": "get-server-image-scanning-as-member",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a05-member-secret-00000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

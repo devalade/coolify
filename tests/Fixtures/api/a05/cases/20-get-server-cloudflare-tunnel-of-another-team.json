@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 20,
+    "name": "get-server-cloudflare-tunnel-of-another-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-other/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a05-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 50,
+    "name": "sentinel-push-server-not-functional",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer eyJpdiI6Ik9pWVlrNU5mTXV5UFdpMVNJRmNCTWc9PSIsInZhbHVlIjoiMTNUYTVTSk5WV2MvTHNnM3BNa1pkaWQ5djd5RzIwQnc2R1AvYlpYdW9yTmNJUnR4VG84ZDh4dkMrbkREbWF6ViIsIm1hYyI6IjhkNmIwNjc2MWViNWY2MjA4ZGZhZGNmMzc5NDM3MzA5ZWM3N2VlNDI1OTM4NjgyN2I0YTNjYzFiMmUyMWVjYWUiLCJ0YWciOiIifQ==",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":[]}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Server is not functional"
+        },
+        "body_format": "json"
+    }
+}

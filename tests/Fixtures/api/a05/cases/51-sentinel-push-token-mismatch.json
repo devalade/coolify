@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 51,
+    "name": "sentinel-push-token-mismatch",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer eyJpdiI6Im1jUlpwQ05rdk1LMDh3S1lEeWc5R2c9PSIsInZhbHVlIjoiMmVUUGhSQXZuVFNZeTlmS0tVMTVaNUNHVHBRTFJXaElCRzdueUExQS9wQzdCdW41ajFRMDFwYUx6d0NNSVVwNSIsIm1hYyI6IjNkNjhkNGE1ZTQ2OWNlZWE4NWYxZjE1ODEyZjE3MjA1OTM5NzJjZTg5N2YxNWFkYTNlYTUxNjVkZmFhMGYxMGYiLCJ0YWciOiIifQ==",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":[]}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

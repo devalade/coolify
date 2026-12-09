@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 53,
+    "name": "sentinel-push",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer eyJpdiI6IjQzTWpzK1NmdGUwU3BsWUpNVjRXV1E9PSIsInZhbHVlIjoicFNJT0ZzTU43L1VxZWx3ekw1bUNkcmFKYmx1OXlkenZ3R21sMytzZU9pZE4xTm1FN0lDQk1tOU1aNmRzcWVIUSIsIm1hYyI6ImViYTA4Mjk3ZTljNWZjZjE3NWM3MDkzYjEyNDRmMDgzNjcxNzIwODBhYjY3M2Q2NjQ5MTI4ZTc4MTQzMzllZmYiLCJ0YWciOiIifQ==",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":[],\"snapshot\":{\"complete\":true},\"filesystem_usage_root\":{\"used_percentage\":10}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "ok"
+        },
+        "body_format": "json"
+    }
+}

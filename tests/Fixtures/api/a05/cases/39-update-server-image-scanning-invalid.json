@@ -1,0 +1,41 @@
+{
+    "area": "a05",
+    "sequence": 39,
+    "name": "update-server-image-scanning-invalid",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"image_scan_memory_mb\":16384,\"image_scan_syft_timeout\":100,\"image_scan_cpus\":16,\"image_scan_grype_timeout\":\"soon\",\"unexpected\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "image_scan_memory_mb": [
+                    "This server allows: 1024, 2048, 4096, 8192. A higher limit is more than the memory of the server."
+                ],
+                "image_scan_syft_timeout": [
+                    "The selected image scan syft timeout is invalid."
+                ],
+                "image_scan_grype_timeout": [
+                    "The image scan grype timeout field must be an integer.",
+                    "The selected image scan grype timeout is invalid."
+                ],
+                "image_scan_cpus": [
+                    "This server allows: 0.5, 1, 2, 4. A higher limit is more than the CPU count of the server."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

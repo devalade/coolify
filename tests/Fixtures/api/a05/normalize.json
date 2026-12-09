@@ -1,0 +1,8 @@
+{
+  "keys": [
+    "scanner_state",
+    "scanner_failed_step",
+    "scanner_built_at",
+    "scanner_disk_used_bytes"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 41,
+    "name": "update-server-image-scanning-without-write",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a05-read-secret-0000000000000000000000000"
+        },
+        "body": "{\"is_image_scan_enabled\":true}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

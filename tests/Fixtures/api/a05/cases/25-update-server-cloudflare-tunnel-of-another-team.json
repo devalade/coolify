@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 25,
+    "name": "update-server-cloudflare-tunnel-of-another-team",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-other/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_cloudflare_tunnel\":true}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

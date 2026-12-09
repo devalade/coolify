@@ -1,0 +1,24 @@
+{
+    "area": "a05",
+    "sequence": 17,
+    "name": "get-server-cloudflare-tunnel",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a05-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_cloudflare_tunnel": false,
+            "ip": "10.0.0.12",
+            "ip_previous": "10.0.0.112"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "area": "a05",
+    "sequence": 27,
+    "name": "update-server-cloudflare-tunnel-enable",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_cloudflare_tunnel\":true}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_cloudflare_tunnel": true,
+            "ip": "10.0.0.12",
+            "ip_previous": "10.0.0.112"
+        },
+        "body_format": "json"
+    }
+}

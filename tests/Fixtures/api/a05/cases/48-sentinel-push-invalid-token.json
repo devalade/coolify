@@ -1,0 +1,23 @@
+{
+    "area": "a05",
+    "sequence": 48,
+    "name": "sentinel-push-invalid-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/sentinel/push",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer not-an-encrypted-value",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"containers\":[]}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Invalid token"
+        },
+        "body_format": "json"
+    }
+}

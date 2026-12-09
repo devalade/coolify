@@ -1,0 +1,31 @@
+{
+    "area": "a05",
+    "sequence": 21,
+    "name": "update-server-cloudflare-tunnel-missing-field",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-cf/cloudflare-tunnel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"unexpected\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "is_cloudflare_tunnel": [
+                    "This field is required."
+                ],
+                "unexpected": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

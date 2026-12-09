@@ -1,0 +1,28 @@
+{
+    "area": "a05",
+    "sequence": 11,
+    "name": "update-server-sentinel-invalid-token",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-a/sentinel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a05-write-deploy-secret-00000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"sentinel_token\":\"bad token!\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "sentinel_token": [
+                    "The sentinel token field format is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

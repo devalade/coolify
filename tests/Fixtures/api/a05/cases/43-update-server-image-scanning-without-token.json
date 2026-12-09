@@ -1,0 +1,22 @@
+{
+    "area": "a05",
+    "sequence": 43,
+    "name": "update-server-image-scanning-without-token",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"is_image_scan_enabled\":true}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

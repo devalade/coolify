@@ -1,0 +1,31 @@
+{
+    "area": "a05",
+    "sequence": 38,
+    "name": "update-server-image-scanning-limits",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/servers/a05-server-scan/image-scanning",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a05-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"image_scan_memory_mb\":2048,\"image_scan_syft_timeout\":1200,\"image_scan_grype_timeout\":300,\"image_scan_cpus\":2}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "is_image_scan_enabled": false,
+            "image_scan_memory_mb": 2048,
+            "image_scan_syft_timeout": 1200,
+            "image_scan_grype_timeout": 300,
+            "image_scan_cpus": 2,
+            "scanner_state": null,
+            "scanner_failed_step": null,
+            "scanner_built_at": null,
+            "scanner_disk_used_bytes": null
+        },
+        "body_format": "json"
+    }
+}
