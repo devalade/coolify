@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 42,
+    "name": "cloud-init-delete-unknown",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/cloud-init-scripts/a18-missing-script",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a18-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud-init script not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 40,
+    "name": "cloud-init-update-member",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/cloud-init-scripts/a18-init-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 5|a18-member-write-secret-0000000000000000"
+        },
+        "body": "{\"name\":\"Member Rename\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

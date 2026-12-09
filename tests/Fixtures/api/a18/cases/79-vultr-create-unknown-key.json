@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 79,
+    "name": "vultr-create-unknown-key",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/vultr",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"cloud_provider_token_uuid\":\"a18-vultr-alpha\",\"region\":\"ams\",\"plan\":\"vc2-1c-1gb\",\"os_id\":1743,\"private_key_uuid\":\"a18-missing-key\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Private key not found."
+        },
+        "body_format": "json"
+    }
+}

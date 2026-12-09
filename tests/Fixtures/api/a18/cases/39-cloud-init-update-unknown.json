@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 39,
+    "name": "cloud-init-update-unknown",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/cloud-init-scripts/a18-missing-script",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Ghost\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud-init script not found."
+        },
+        "body_format": "json"
+    }
+}

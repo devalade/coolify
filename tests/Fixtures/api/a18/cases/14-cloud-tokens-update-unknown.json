@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 14,
+    "name": "cloud-tokens-update-unknown",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/cloud-tokens/a18-missing-token",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Ghost\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}

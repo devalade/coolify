@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 20,
+    "name": "cloud-tokens-delete-member",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/cloud-tokens/a18-delete-token",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a18-member-delete-secret-000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

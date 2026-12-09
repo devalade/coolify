@@ -1,0 +1,31 @@
+{
+    "area": "a18",
+    "sequence": 13,
+    "name": "cloud-tokens-update-missing-name",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/cloud-tokens/a18-hetzner-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"provider\":\"vultr\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "name": [
+                    "This field is required."
+                ],
+                "provider": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

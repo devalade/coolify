@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 19,
+    "name": "cloud-tokens-delete-used",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/cloud-tokens/a18-used-token",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a18-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Cannot delete token that is used by servers, or by a server delete that is still running. Try again when the delete is done."
+        },
+        "body_format": "json"
+    }
+}

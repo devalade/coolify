@@ -1,0 +1,29 @@
+{
+    "area": "a18",
+    "sequence": 6,
+    "name": "cloud-tokens-show",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/cloud-tokens/a18-hetzner-alpha",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a18-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a18-hetzner-alpha",
+            "name": "Hetzner Alpha",
+            "description": null,
+            "provider": "hetzner",
+            "servers_count": 0,
+            "team_id": 10,
+            "created_at": "2026-12-09T06:16:24.000000Z",
+            "updated_at": "2026-12-09T06:16:24.000000Z"
+        },
+        "body_format": "json"
+    }
+}

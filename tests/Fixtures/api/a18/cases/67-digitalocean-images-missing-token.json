@@ -1,0 +1,30 @@
+{
+    "area": "a18",
+    "sequence": 67,
+    "name": "digitalocean-images-missing-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/digitalocean/images",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a18-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "cloud_provider_token_uuid": [
+                    "The cloud provider token uuid field is required when cloud provider token id is not present."
+                ],
+                "cloud_provider_token_id": [
+                    "The cloud provider token id field is required when cloud provider token uuid is not present."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

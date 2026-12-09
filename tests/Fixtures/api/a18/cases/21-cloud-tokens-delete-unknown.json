@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 21,
+    "name": "cloud-tokens-delete-unknown",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/cloud-tokens/a18-missing-token",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a18-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}

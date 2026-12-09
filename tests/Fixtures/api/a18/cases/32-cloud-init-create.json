@@ -1,0 +1,26 @@
+{
+    "area": "a18",
+    "sequence": 32,
+    "name": "cloud-init-create",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/cloud-init-scripts",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"name\":\"Gamma Init\",\"script\":\"#!/bin/bash\\necho gamma\\n\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "ybvvasndvauzcjoikami8n2h",
+            "name": "Gamma Init",
+            "created_at": "2026-12-09T06:16:24.000000Z",
+            "updated_at": "2026-12-09T06:16:24.000000Z"
+        },
+        "body_format": "json"
+    }
+}

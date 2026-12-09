@@ -1,0 +1,21 @@
+{
+    "area": "a18",
+    "sequence": 54,
+    "name": "hetzner-firewalls-no-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/hetzner/firewalls",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

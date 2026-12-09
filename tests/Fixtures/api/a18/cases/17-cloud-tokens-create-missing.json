@@ -1,0 +1,37 @@
+{
+    "area": "a18",
+    "sequence": 17,
+    "name": "cloud-tokens-create-missing",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/cloud-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"extra\":\"value\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "provider": [
+                    "This field is required."
+                ],
+                "token": [
+                    "This field is required."
+                ],
+                "name": [
+                    "This field is required."
+                ],
+                "extra": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

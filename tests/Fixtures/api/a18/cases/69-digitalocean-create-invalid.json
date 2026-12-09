@@ -1,0 +1,46 @@
+{
+    "area": "a18",
+    "sequence": 69,
+    "name": "digitalocean-create-invalid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/digitalocean",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"region\":5,\"size\":null,\"image\":null,\"private_key_uuid\":[1],\"digitalocean_ssh_key_ids\":\"nope\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "cloud_provider_token_uuid": [
+                    "The cloud provider token uuid field is required when cloud provider token id is not present."
+                ],
+                "cloud_provider_token_id": [
+                    "The cloud provider token id field is required when cloud provider token uuid is not present."
+                ],
+                "region": [
+                    "The region field must be a string."
+                ],
+                "size": [
+                    "This field is required."
+                ],
+                "image": [
+                    "This field is required."
+                ],
+                "private_key_uuid": [
+                    "The private key uuid field must be a string."
+                ],
+                "digitalocean_ssh_key_ids": [
+                    "The digitalocean ssh key ids field must be an array."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

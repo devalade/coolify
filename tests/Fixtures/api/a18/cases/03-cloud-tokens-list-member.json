@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 3,
+    "name": "cloud-tokens-list-member",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/cloud-tokens",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a18-member-read-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This action is unauthorized."
+        },
+        "body_format": "json"
+    }
+}

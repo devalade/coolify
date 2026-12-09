@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 43,
+    "name": "cloud-init-delete",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/cloud-init-scripts/a18-init-delete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a18-delete-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Cloud-init script deleted."
+        },
+        "body_format": "json"
+    }
+}

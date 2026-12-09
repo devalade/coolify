@@ -1,0 +1,46 @@
+{
+    "area": "a18",
+    "sequence": 88,
+    "name": "hostinger-create-invalid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/hostinger",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"item_id\":5,\"data_center_id\":\"x\",\"template_id\":null,\"private_key_uuid\":[],\"public_key_ids\":[1],\"post_install_script_id\":\"x\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "cloud_provider_token_uuid": [
+                    "The cloud provider token uuid field is required when cloud provider token id is not present."
+                ],
+                "cloud_provider_token_id": [
+                    "The cloud provider token id field is required when cloud provider token uuid is not present."
+                ],
+                "item_id": [
+                    "The item id field must be a string."
+                ],
+                "data_center_id": [
+                    "The data center id field must be an integer."
+                ],
+                "template_id": [
+                    "This field is required."
+                ],
+                "private_key_uuid": [
+                    "This field is required."
+                ],
+                "post_install_script_id": [
+                    "The post install script id field must be an integer."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

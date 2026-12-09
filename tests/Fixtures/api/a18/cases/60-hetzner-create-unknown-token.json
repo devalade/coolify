@@ -1,0 +1,23 @@
+{
+    "area": "a18",
+    "sequence": 60,
+    "name": "hetzner-create-unknown-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/hetzner",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 2|a18-write-secret-00000000000000000000000"
+        },
+        "body": "{\"cloud_provider_token_uuid\":\"a18-missing-token\",\"location\":\"nbg1\",\"server_type\":\"cx22\",\"image\":15512617,\"private_key_uuid\":\"a18-key-alpha\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Hetzner cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}

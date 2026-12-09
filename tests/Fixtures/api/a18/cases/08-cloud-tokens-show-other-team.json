@@ -1,0 +1,22 @@
+{
+    "area": "a18",
+    "sequence": 8,
+    "name": "cloud-tokens-show-other-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/cloud-tokens/a18-hetzner-beta",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a18-read-secret-000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Cloud provider token not found."
+        },
+        "body_format": "json"
+    }
+}
