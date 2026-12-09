@@ -2,7 +2,6 @@ package auth
 
 import (
 	"fmt"
-	"net/http"
 	"strconv"
 	"strings"
 
@@ -102,15 +101,8 @@ func LoginStore(r *web.Request) *web.Response {
 		return web.Invalid("email", "These credentials do not match our records.")
 	}
 
-	// The second factor is a task of its own. A user who has one must not be
-	// signed in without it.
-	if user.TwoFactorConfirmedAt != nil {
-		return web.Fail(&web.Error{
-			Status:  http.StatusForbidden,
-			Message: "Two-factor authentication is not available on this Coolify version yet.",
-		})
-	}
-
+	// The second factor of an account that confirmed one is a challenge page of
+	// its own; the password check alone must not open the session.
 	if err := model.Update(r, user, db.Values{"updated_at": date.Now(r)}); err != nil {
 		return web.Fail(fmt.Errorf("touch the login time of user %d: %w", user.ID, err))
 	}
@@ -136,12 +128,16 @@ func LoginStore(r *web.Request) *web.Response {
 			team = created
 		}
 	}
+	if team != nil {
+		u001RememberTeam(r, team)
+	}
+
+	if challenge := u002BeginChallenge(r, user, false); challenge != nil {
+		return challenge
+	}
 
 	if err := auth.Login(r, user, false); err != nil {
 		return web.Fail(fmt.Errorf("log in user %d: %w", user.ID, err))
-	}
-	if team != nil {
-		u001RememberTeam(r, team)
 	}
 
 	return u001Home(r)

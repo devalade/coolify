@@ -1,0 +1,611 @@
+package feature_test
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/url"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"go.laravel.com/db"
+	"go.laravel.com/db/postgres"
+	"go.laravel.com/laraveltest"
+	"go.laravel.com/webtest"
+	"golang.org/x/crypto/bcrypt"
+
+	"app/bootstrap"
+	"app/internal/phpcrypt"
+	"app/internal/phpserialize"
+	"app/internal/twofactor"
+	"app/models"
+)
+
+// These tests are the U0-02 gate: an account that enabled two-factor
+// authentication on the PHP application signs in on Go, with a one-time
+// password and with a recovery code, and the team requirement of
+// RequireTeamTwoFactor holds.
+
+const u002Password = "Password1!"
+
+const u002Email = "jane@example.com"
+
+var u002Tables = []string{
+	"users",
+	"teams",
+	"team_user",
+	"instance_settings",
+	"oauth_settings",
+	"oauth_identities",
+	"audit_events",
+}
+
+// u002Fixture is the column values PHP wrote, from the package that owns them.
+type u002Fixture struct {
+	AppKey                 string   `json:"app_key"`
+	Cipher                 string   `json:"cipher"`
+	Secret                 string   `json:"secret"`
+	EncryptedSecret        string   `json:"encrypted_secret"`
+	RecoveryCodes          []string `json:"recovery_codes"`
+	EncryptedRecoveryCodes string   `json:"encrypted_recovery_codes"`
+	Codes                  []struct {
+		Timestamp int64  `json:"timestamp"`
+		Code      string `json:"code"`
+	} `json:"codes"`
+}
+
+func u002LoadFixture(t *testing.T) u002Fixture {
+	t.Helper()
+
+	contents, err := os.ReadFile("../../internal/twofactor/testdata/values.json")
+	if err != nil {
+		t.Fatalf("read the two-factor fixture: %v", err)
+	}
+
+	var fixture u002Fixture
+	if err := json.Unmarshal(contents, &fixture); err != nil {
+		t.Fatalf("decode the two-factor fixture: %v", err)
+	}
+
+	return fixture
+}
+
+// u002SeedOptions is the install shape an individual test needs.
+type u002SeedOptions struct {
+	// TwoFactor stores the PHP-encrypted secret and confirmed timestamp.
+	TwoFactor bool
+	// TeamRequiresTwoFactor sets teams.is_two_factor_required on the root team.
+	TeamRequiresTwoFactor bool
+	// SecondTeam adds team 1, which never requires two-factor authentication.
+	SecondTeam bool
+}
+
+func u002App(t *testing.T, options u002SeedOptions) (*laraveltest.Client, *models.User) {
+	t.Helper()
+
+	fixture := u002LoadFixture(t)
+	dsn := u002Database(t)
+
+	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(map[string]string{
+		"APP_ENV":           "testing",
+		"APP_DEBUG":         "true",
+		"APP_KEY":           fixture.AppKey,
+		"BCRYPT_ROUNDS":     "4",
+		"DATABASE_URL":      dsn,
+		"CACHE_STORE":       "memory",
+		"FEATURE_STORE":     "memory",
+		"INERTIA_SSR":       "false",
+		"MAIL_MAILER":       "log",
+		"OTEL_SDK_DISABLED": "true",
+		"QUEUE_CONNECTION":  "sync",
+		"SEARCH_ENGINE":     "database",
+		"SESSION_DRIVER":    "memory",
+		"SELF_HOSTED":       "true",
+		"SMS_SENDER":        "log",
+		"WORKFLOW_STORE":    "memory",
+	}))
+
+	user := u002Seed(t, client.Context(), fixture, options)
+
+	return client, user
+}
+
+// u002Database creates the U0-02 database from the PHP schema and clears its
+// rows.
+func u002Database(t *testing.T) string {
+	t.Helper()
+
+	baseURL := os.Getenv("DATABASE_URL")
+	if baseURL == "" {
+		t.Skip("set DATABASE_URL to run the two-factor tests")
+	}
+	base, err := url.Parse(baseURL)
+	if err != nil {
+		t.Fatalf("DATABASE_URL: %v", err)
+	}
+
+	const name = "coolify_u002"
+
+	adminURL := *base
+	adminURL.Path = "/postgres"
+	admin, err := db.Open(db.Config{URL: adminURL.String()}, postgres.Driver)
+	if err != nil {
+		t.Fatalf("open the Postgres server: %v", err)
+	}
+	defer admin.Close()
+
+	adminCtx := admin.Context(context.Background())
+	existing, err := db.Select[int](adminCtx, "select 1 from pg_database where datname = ?", name)
+	if err != nil {
+		t.Fatalf("list databases: %v", err)
+	}
+	if len(existing) == 0 {
+		if _, err := db.Exec(adminCtx, "create database "+name); err != nil {
+			t.Fatalf("create the %s database: %v", name, err)
+		}
+	}
+
+	targetURL := *base
+	targetURL.Path = "/" + name
+	target, err := db.Open(db.Config{URL: targetURL.String()}, postgres.Driver)
+	if err != nil {
+		t.Fatalf("open the %s database: %v", name, err)
+	}
+	defer target.Close()
+
+	dump, err := os.ReadFile("../../../tests/Fixtures/schema/pgsql-schema.sql")
+	if err != nil {
+		t.Fatalf("read the PHP schema: %v", err)
+	}
+
+	ctx := target.Context(context.Background())
+	for _, table := range u002Tables {
+		exists, err := db.Select[int](ctx, "select 1 from pg_tables where schemaname = 'public' and tablename = ?", table)
+		if err != nil {
+			t.Fatalf("look for %s: %v", table, err)
+		}
+		if len(exists) == 0 {
+			ddl, err := u002CreateTableSQL(string(dump), table)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := db.Exec(ctx, ddl); err != nil {
+				t.Fatalf("create %s: %v", table, err)
+			}
+			if _, err := db.Exec(ctx, "alter table public."+table+" alter column id add generated by default as identity"); err != nil {
+				t.Fatalf("add the identity of %s: %v", table, err)
+			}
+		}
+		if _, err := db.Exec(ctx, "truncate table public."+table+" restart identity cascade"); err != nil {
+			t.Fatalf("clear %s: %v", table, err)
+		}
+	}
+
+	return targetURL.String()
+}
+
+// u002CreateTableSQL copies one CREATE TABLE statement out of the PHP dump.
+func u002CreateTableSQL(dump, table string) (string, error) {
+	marker := "CREATE TABLE public." + table + " ("
+	start := strings.Index(dump, marker)
+	if start < 0 {
+		return "", fmt.Errorf("the PHP schema has no CREATE TABLE for %s", table)
+	}
+
+	rest := dump[start:]
+	end := strings.Index(rest, "\n)")
+	if end < 0 {
+		return "", fmt.Errorf("the CREATE TABLE for %s has no end", table)
+	}
+	semicolon := strings.Index(rest[end:], ";")
+	if semicolon < 0 {
+		return "", fmt.Errorf("the CREATE TABLE for %s has no terminator", table)
+	}
+
+	return rest[:end+semicolon+1], nil
+}
+
+// u002Seed inserts the install rows and the account of the test.
+func u002Seed(t *testing.T, ctx context.Context, fixture u002Fixture, options u002SeedOptions) *models.User {
+	t.Helper()
+
+	now := time.Now().UTC()
+	hashed, err := bcrypt.GenerateFromPassword([]byte(u002Password), 4)
+	if err != nil {
+		t.Fatalf("hash the seed password: %v", err)
+	}
+
+	if err := db.Table("instance_settings").Insert(ctx, db.Values{
+		"id":                      0,
+		"is_registration_enabled": true,
+	}); err != nil {
+		t.Fatalf("seed the instance settings: %v", err)
+	}
+	if err := db.Table("teams").Insert(ctx, db.Values{
+		"id":                     0,
+		"name":                   "Root Team",
+		"personal_team":          true,
+		"show_boarding":          true,
+		"is_two_factor_required": options.TeamRequiresTwoFactor,
+	}); err != nil {
+		t.Fatalf("seed the root team: %v", err)
+	}
+
+	values := db.Values{
+		"id":                1,
+		"name":              "Jane Cooper",
+		"email":             u002Email,
+		"password":          string(hashed),
+		"email_verified_at": now,
+		"current_team_id":   0,
+		"created_at":        now,
+		"updated_at":        now,
+	}
+	if options.TwoFactor {
+		values["two_factor_secret"] = fixture.EncryptedSecret
+		values["two_factor_recovery_codes"] = fixture.EncryptedRecoveryCodes
+		values["two_factor_confirmed_at"] = now
+	}
+	if err := db.Table("users").Insert(ctx, values); err != nil {
+		t.Fatalf("seed the account: %v", err)
+	}
+	if err := db.Table("team_user").Insert(ctx, db.Values{
+		"id":         1,
+		"team_id":    0,
+		"user_id":    1,
+		"role":       "owner",
+		"created_at": now,
+		"updated_at": now,
+	}); err != nil {
+		t.Fatalf("seed the team membership: %v", err)
+	}
+
+	if options.SecondTeam {
+		if err := db.Table("teams").Insert(ctx, db.Values{
+			"id":                     1,
+			"name":                   "Platform Team",
+			"personal_team":          false,
+			"show_boarding":          false,
+			"is_two_factor_required": false,
+		}); err != nil {
+			t.Fatalf("seed the second team: %v", err)
+		}
+		if err := db.Table("team_user").Insert(ctx, db.Values{
+			"id":         2,
+			"team_id":    1,
+			"user_id":    1,
+			"role":       "member",
+			"created_at": now,
+			"updated_at": now,
+		}); err != nil {
+			t.Fatalf("seed the second membership: %v", err)
+		}
+	}
+
+	u002ResetIdentity(t, ctx, "users")
+	u002ResetIdentity(t, ctx, "teams")
+	u002ResetIdentity(t, ctx, "team_user")
+
+	user, err := models.UserByEmail(ctx, u002Email)
+	if err != nil {
+		t.Fatalf("load the seeded account: %v", err)
+	}
+
+	return user
+}
+
+func u002ResetIdentity(t *testing.T, ctx context.Context, table string) {
+	t.Helper()
+
+	_, err := db.Exec(ctx, "select setval(pg_get_serial_sequence('"+table+"', 'id'), greatest((select max(id) from "+table+"), 1))")
+	if err != nil {
+		t.Fatalf("reset the %s sequence: %v", table, err)
+	}
+}
+
+func u002LoginForm() url.Values {
+	return url.Values{"email": {u002Email}, "password": {u002Password}}
+}
+
+// u002Reload reads the account again, as the database holds it.
+func u002Reload(t *testing.T, ctx context.Context) *models.User {
+	t.Helper()
+
+	user, err := models.UserByEmail(ctx, u002Email)
+	if err != nil {
+		t.Fatalf("load the account: %v", err)
+	}
+
+	return user
+}
+
+// u002DecryptSecret returns the plaintext TOTP secret of the account.
+func u002DecryptSecret(t *testing.T, fixture u002Fixture, user *models.User) string {
+	t.Helper()
+
+	if user.TwoFactorSecret == nil {
+		t.Fatal("the account has no two-factor secret")
+	}
+
+	encrypter, err := phpcrypt.New(fixture.AppKey, nil, fixture.Cipher)
+	if err != nil {
+		t.Fatalf("build the encrypter: %v", err)
+	}
+	plaintext, err := encrypter.DecryptString(*user.TwoFactorSecret)
+	if err != nil {
+		t.Fatalf("decrypt the secret: %v", err)
+	}
+	secret, err := phpserialize.ParseString(plaintext)
+	if err != nil {
+		t.Fatalf("unserialize the secret: %v", err)
+	}
+
+	return secret
+}
+
+// u002DecryptRecoveryCodes returns the plaintext recovery codes of the account.
+func u002DecryptRecoveryCodes(t *testing.T, fixture u002Fixture, user *models.User) []string {
+	t.Helper()
+
+	if user.TwoFactorRecoveryCodes == nil {
+		t.Fatal("the account has no recovery codes")
+	}
+
+	encrypter, err := phpcrypt.New(fixture.AppKey, nil, fixture.Cipher)
+	if err != nil {
+		t.Fatalf("build the encrypter: %v", err)
+	}
+	plaintext, err := encrypter.DecryptString(*user.TwoFactorRecoveryCodes)
+	if err != nil {
+		t.Fatalf("decrypt the recovery codes: %v", err)
+	}
+	encoded, err := phpserialize.ParseString(plaintext)
+	if err != nil {
+		t.Fatalf("unserialize the recovery codes: %v", err)
+	}
+
+	var codes []string
+	if err := json.Unmarshal([]byte(encoded), &codes); err != nil {
+		t.Fatalf("decode the recovery codes: %v", err)
+	}
+
+	return codes
+}
+
+// TestU002ExistingTwoFactorUserLogsInOnGo is the gate: the account Fortify
+// enrolled on PHP finishes its sign-in on Go with a one-time password.
+func TestU002ExistingTwoFactorUserLogsInOnGo(t *testing.T) {
+	fixture := u002LoadFixture(t)
+	client, _ := u002App(t, u002SeedOptions{TwoFactor: true})
+
+	at := time.Unix(fixture.Codes[3].Timestamp, 0)
+	client.TravelTo(at)
+
+	client.Get("/login").AssertOK().AssertInertia("auth/Login")
+
+	// The password check alone must not open the session.
+	client.Post("/login", u002LoginForm()).
+		AssertRedirect("/two-factor-challenge").
+		AssertGuest()
+
+	client.Get("/two-factor-challenge").AssertOK().AssertInertia("auth/TwoFactorChallenge")
+
+	client.Post("/two-factor-challenge", url.Values{"code": {"000000"}}).
+		AssertRedirect("/two-factor-challenge").
+		AssertInvalidMessage("code", "The provided two factor authentication code was invalid.").
+		AssertGuest()
+
+	client.Post("/two-factor-challenge", url.Values{"code": {fixture.Codes[3].Code}}).
+		AssertRedirect("/").
+		AssertAuthenticated().
+		AssertSessionPresent("currentTeam")
+
+	client.Get("/").AssertOK()
+
+	// A code is accepted once: after a logout, the same code is refused.
+	client.Post("/logout", nil).AssertRedirect("/").AssertGuest()
+	client.Post("/login", u002LoginForm()).AssertRedirect("/two-factor-challenge")
+	client.Post("/two-factor-challenge", url.Values{"code": {fixture.Codes[3].Code}}).
+		AssertRedirect("/two-factor-challenge").
+		AssertInvalid("code").
+		AssertGuest()
+}
+
+// TestU002RecoveryCodeSignsInOnce proves the recovery path: any stored code
+// opens the session and is replaced by a fresh one.
+func TestU002RecoveryCodeSignsInOnce(t *testing.T) {
+	fixture := u002LoadFixture(t)
+	client, _ := u002App(t, u002SeedOptions{TwoFactor: true})
+	client.TravelTo(time.Unix(fixture.Codes[3].Timestamp, 0))
+
+	used := fixture.RecoveryCodes[2]
+
+	client.Post("/login", u002LoginForm()).AssertRedirect("/two-factor-challenge")
+	client.Post("/two-factor-challenge", url.Values{"recovery_code": {"not-a-code"}}).
+		AssertRedirect("/two-factor-challenge").
+		AssertInvalidMessage("recovery_code", "The provided two factor recovery code was invalid.").
+		AssertGuest()
+
+	client.Post("/two-factor-challenge", url.Values{"recovery_code": {used}}).
+		AssertRedirect("/").
+		AssertAuthenticated()
+
+	codes := u002DecryptRecoveryCodes(t, fixture, u002Reload(t, client.Context()))
+	if len(codes) != len(fixture.RecoveryCodes) {
+		t.Fatalf("%d recovery codes after use, want %d", len(codes), len(fixture.RecoveryCodes))
+	}
+	for _, code := range codes {
+		if code == used {
+			t.Error("the used recovery code is still stored")
+		}
+	}
+	for index, code := range fixture.RecoveryCodes {
+		if index == 2 {
+			continue
+		}
+		if !strings.Contains(strings.Join(codes, " "), code) {
+			t.Errorf("recovery code %d was replaced along with the used one", index)
+		}
+	}
+
+	// The used code does not work twice.
+	client.Post("/logout", nil).AssertGuest()
+	client.Post("/login", u002LoginForm()).AssertRedirect("/two-factor-challenge")
+	client.Post("/two-factor-challenge", url.Values{"recovery_code": {used}}).
+		AssertRedirect("/two-factor-challenge").
+		AssertInvalid("recovery_code").
+		AssertGuest()
+}
+
+func TestU002ChallengeWithoutAPasswordCheckGoesToLogin(t *testing.T) {
+	client, _ := u002App(t, u002SeedOptions{})
+
+	client.Get("/two-factor-challenge").AssertRedirect("/login")
+	client.Post("/two-factor-challenge", url.Values{"code": {"123456"}}).AssertRedirect("/login")
+}
+
+// TestU002TeamRequirementHoldsUntilTheMemberConfiguresTwoFactor covers the
+// middleware and the setup page: blocked, configure, confirm, allowed.
+func TestU002TeamRequirementHoldsUntilTheMemberConfiguresTwoFactor(t *testing.T) {
+	fixture := u002LoadFixture(t)
+	client, _ := u002App(t, u002SeedOptions{TeamRequiresTwoFactor: true})
+	client.TravelTo(time.Unix(fixture.Codes[3].Timestamp, 0))
+
+	client.Post("/login", u002LoginForm()).AssertRedirect("/")
+
+	client.Get("/").AssertRedirect("/two-factor-required")
+	client.WithHeader("Accept", "application/json").Get("/").AssertForbidden()
+
+	client.Get("/two-factor-required").AssertOK().AssertInertia("auth/TwoFactorRequired").
+		AssertInertiaMatches(func(props *webtest.JSON) {
+			props.Equals("confirmed", false)
+			props.Equals("hasSecret", false)
+		})
+
+	// Fortify guards setup with password.confirm.
+	client.Post("/user/two-factor-authentication", nil).AssertRedirect("/user/confirm-password")
+	client.Post("/user/confirm-password", url.Values{"password": {u002Password}}).AssertRedirect("/")
+
+	client.Post("/user/two-factor-authentication", nil).AssertRedirect("/two-factor-required")
+
+	secret := u002DecryptSecret(t, fixture, u002Reload(t, client.Context()))
+	code, err := twofactor.Code(secret, client.Now())
+	if err != nil {
+		t.Fatalf("code of the new secret: %v", err)
+	}
+
+	client.Get("/two-factor-required").AssertOK().AssertInertia("auth/TwoFactorRequired").
+		AssertInertiaMatches(func(props *webtest.JSON) {
+			props.Equals("hasSecret", true)
+		})
+
+	client.Post("/user/confirmed-two-factor-authentication", url.Values{"code": {code}}).
+		AssertRedirect("/two-factor-required").
+		AssertInertia("auth/TwoFactorRequired").
+		AssertInertiaMatches(func(props *webtest.JSON) {
+			props.Equals("confirmed", true)
+			props.Count("recoveryCodes", twofactor.RecoveryCodeCount)
+		})
+
+	confirmed := u002Reload(t, client.Context())
+	if confirmed.TwoFactorConfirmedAt == nil {
+		t.Fatal("confirming the code did not set two_factor_confirmed_at")
+	}
+
+	// The page shows the recovery codes once, then sends the member home.
+	client.Get("/two-factor-required").AssertRedirect("/")
+
+	client.Get("/").AssertOK().AssertInertia("Welcome")
+}
+
+// TestU002MemberCanSwitchToATeamWithoutTheRequirement covers the escape hatch
+// of the required page.
+func TestU002MemberCanSwitchToATeamWithoutTheRequirement(t *testing.T) {
+	fixture := u002LoadFixture(t)
+	client, _ := u002App(t, u002SeedOptions{TeamRequiresTwoFactor: true, SecondTeam: true})
+	client.TravelTo(time.Unix(fixture.Codes[3].Timestamp, 0))
+
+	client.Post("/login", u002LoginForm()).AssertRedirect("/")
+
+	client.Get("/two-factor-required").AssertOK().AssertInertia("auth/TwoFactorRequired").
+		AssertInertiaMatches(func(props *webtest.JSON) {
+			props.Count("teamsWithoutTwoFactor", 1)
+			props.Equals("teamsWithoutTwoFactor.0.name", "Platform Team")
+		})
+
+	// A team that requires 2FA cannot be picked.
+	client.Post("/two-factor-required/switch-team", url.Values{"team_id": {"0"}}).
+		AssertRedirect("/two-factor-required")
+
+	client.Post("/two-factor-required/switch-team", url.Values{"team_id": {"1"}}).AssertRedirect("/").
+		AssertSessionWhere("currentTeam.id", func(id int64) bool { return id == 1 })
+
+	updated := u002Reload(t, client.Context())
+	if updated.CurrentTeamID == nil || *updated.CurrentTeamID != 1 {
+		t.Errorf("current_team_id = %v, want 1", updated.CurrentTeamID)
+	}
+
+	client.Get("/").AssertOK().AssertInertia("Welcome")
+}
+
+// TestU002SetupEndpointsAnswerTheAccount covers the JSON endpoints Fortify
+// serves to an authenticated browser, which the profile screen reads.
+func TestU002SetupEndpointsAnswerTheAccount(t *testing.T) {
+	fixture := u002LoadFixture(t)
+	client, _ := u002App(t, u002SeedOptions{})
+	client.TravelTo(time.Unix(fixture.Codes[3].Timestamp, 0))
+
+	client.Post("/login", u002LoginForm()).AssertRedirect("/")
+	client.Post("/user/confirm-password", url.Values{"password": {u002Password}}).AssertRedirect("/")
+	client.Post("/user/two-factor-authentication", nil).AssertRedirect("/")
+
+	secret := u002DecryptSecret(t, fixture, u002Reload(t, client.Context()))
+
+	qr := client.Get("/user/two-factor-qr-code").AssertOK()
+	if body := qr.JSON[map[string]string](); !strings.HasPrefix(body["svg"], "<svg") ||
+		body["url"] != twofactor.QRCodeURL("Laravel", u002Email, secret) {
+		t.Errorf("qr-code endpoint answered %v", body)
+	}
+
+	client.Get("/user/two-factor-secret-key").AssertOK().AssertJSONPath("secretKey", secret)
+
+	before := client.Get("/user/two-factor-recovery-codes").AssertOK().JSON[[]string]()
+	if len(before) != twofactor.RecoveryCodeCount {
+		t.Fatalf("%d recovery codes, want %d", len(before), twofactor.RecoveryCodeCount)
+	}
+
+	client.Post("/user/two-factor-recovery-codes", nil).AssertRedirect("/user/two-factor-recovery-codes")
+
+	after := client.Get("/user/two-factor-recovery-codes").AssertOK().JSON[[]string]()
+	if len(after) != len(before) {
+		t.Fatalf("%d recovery codes after regenerating, want %d", len(after), len(before))
+	}
+	for index := range before {
+		if before[index] == after[index] {
+			t.Error("regenerating the recovery codes kept the old list")
+			break
+		}
+	}
+}
+
+// TestU002DisableClearsTheColumns covers the disable endpoint.
+func TestU002DisableClearsTheColumns(t *testing.T) {
+	fixture := u002LoadFixture(t)
+	client, user := u002App(t, u002SeedOptions{TwoFactor: true})
+	client.TravelTo(time.Unix(fixture.Codes[3].Timestamp, 0))
+
+	signedIn := client.
+		WithSession(map[string]any{"currentTeam": map[string]any{"id": 0, "name": "Root Team"}}).
+		ActingAs(user)
+	signedIn.Post("/user/confirm-password", url.Values{"password": {u002Password}}).AssertRedirect("/")
+
+	signedIn.Delete("/user/two-factor-authentication").AssertRedirect("/")
+
+	disabled := u002Reload(t, client.Context())
+	if disabled.TwoFactorSecret != nil || disabled.TwoFactorRecoveryCodes != nil || disabled.TwoFactorConfirmedAt != nil {
+		t.Errorf("disabling left two-factor columns: secret=%v codes=%v confirmed=%v",
+			disabled.TwoFactorSecret, disabled.TwoFactorRecoveryCodes, disabled.TwoFactorConfirmedAt)
+	}
+}
