@@ -25,4 +25,12 @@ var All = []any{
 	HostPathClone{},
 	CheckMissingVolumeBackups{},
 	H05StripeProcess{},
+	ImageRescan{},
+	PrepareImageScanner{},
+	ScanHostPackages{},
+	ScanResourceImages{},
+	RefreshCandidates{},
+	RefreshImageScanSummaries{},
+	ImageScanAlertCheck{},
+	ImageScanDigest{},
 }
