@@ -22,14 +22,18 @@ const H01DefaultDeploymentQueueLimit = 25
 
 // H01DeploymentResult is the admission answer of H01QueueDeployment.
 type H01DeploymentResult struct {
-	Status         string
-	Message        string
-	DeploymentUUID string
+	Status            string
+	Message           string
+	DeploymentUUID    string
+	DeploymentQueueID int64
+	// Started is true when the row was moved to in progress, so the caller
+	// queues the deployment job.
+	Started bool
 }
 
-// H01QueueDeployment admits one webhook deployment. The PHP helper also marks
-// the row in progress and dispatches ApplicationDeploymentJob; the row stays
-// queued here for the job that runs it.
+// H01QueueDeployment admits one webhook deployment. The PHP helper also starts
+// the deployment; the caller dispatches ApplicationDeploymentJob when Started
+// is true.
 func H01QueueDeployment(ctx context.Context, application *models.Application, server *models.Server, deploymentUUID string, pullRequestID int32, commit *string, gitType *string) (H01DeploymentResult, error) {
 	reference := ""
 	if commit != nil {
@@ -131,14 +135,27 @@ func H01QueueDeployment(ctx context.Context, application *models.Application, se
 			return fmt.Errorf("queue the deployment of application %d: %w", application.ID, err)
 		}
 
-		if err := h01CancelSuperseded(ctx, &row, application); err != nil {
+		cancelledBuilding, err := h01CancelSuperseded(ctx, &row, application)
+		if err != nil {
 			return err
+		}
+		started := cancelledBuilding == 0 && h01IsNextQueuable(ctx, &row, server)
+		if started {
+			if _, err := model.Query[models.ApplicationDeploymentQueue]().
+				WhereEq("id", row.ID).
+				WhereEq("status", string(models.DeploymentQueued)).
+				Update(ctx, db.Values{"status": string(models.DeploymentInProgress)}); err != nil {
+				return fmt.Errorf("start deployment %s: %w", deploymentUUID, err)
+			}
+			row.Status = models.DeploymentInProgress
 		}
 
 		result = H01DeploymentResult{
-			Status:         "queued",
-			Message:        "Deployment queued.",
-			DeploymentUUID: deploymentUUID,
+			Status:            "queued",
+			Message:           "Deployment queued.",
+			DeploymentUUID:    deploymentUUID,
+			DeploymentQueueID: row.ID,
+			Started:           started,
 		}
 
 		return nil
@@ -152,10 +169,10 @@ func H01QueueDeployment(ctx context.Context, application *models.Application, se
 
 // h01CancelSuperseded cancels older webhook deployments of the same
 // application, pull request, and server, when the application settings allow
-// it.
-func h01CancelSuperseded(ctx context.Context, current *models.ApplicationDeploymentQueue, application *models.Application) error {
+// it. It returns how many deployments it cancelled while they were building.
+func h01CancelSuperseded(ctx context.Context, current *models.ApplicationDeploymentQueue, application *models.Application) (int, error) {
 	if application.Settings == nil {
-		return nil
+		return 0, nil
 	}
 
 	cancelBuilding := false
@@ -164,7 +181,7 @@ func h01CancelSuperseded(ctx context.Context, current *models.ApplicationDeploym
 		cancelBuilding = true
 	case application.Settings.IsAutoCancelQueuedDeploymentsEnabled:
 	default:
-		return nil
+		return 0, nil
 	}
 
 	serverID := int32(0)
@@ -189,21 +206,52 @@ func h01CancelSuperseded(ctx context.Context, current *models.ApplicationDeploym
 
 	candidates, err := query.Get(ctx)
 	if err != nil {
-		return fmt.Errorf("list the superseded deployments of application %s: %w", current.ApplicationID, err)
+		return 0, fmt.Errorf("list the superseded deployments of application %s: %w", current.ApplicationID, err)
 	}
 
 	now := time.Now().UTC()
+	building := 0
 	for _, candidate := range candidates {
-		if _, err := model.Query[models.ApplicationDeploymentQueue]().
+		wasBuilding := candidate.Status == models.DeploymentInProgress
+		updated, err := model.Query[models.ApplicationDeploymentQueue]().
 			WhereEq("id", candidate.ID).
 			WhereEq("status", string(candidate.Status)).
 			WhereNull("deploy_started_at").
-			Update(ctx, db.Values{"status": models.DeploymentCancelledByUser, "finished_at": now}); err != nil {
-			return fmt.Errorf("cancel superseded deployment %d: %w", candidate.ID, err)
+			Update(ctx, db.Values{"status": models.DeploymentCancelledByUser, "finished_at": now})
+		if err != nil {
+			return building, fmt.Errorf("cancel superseded deployment %d: %w", candidate.ID, err)
+		}
+		if updated == 1 && wasBuilding {
+			building++
 		}
 	}
 
-	return nil
+	return building, nil
+}
+
+// h01IsNextQueuable is next_queuable() for the server concurrency this helper
+// can observe: a deployment of the same application and pull request already
+// runs, or the server has no build slot left.
+func h01IsNextQueuable(ctx context.Context, deployment *models.ApplicationDeploymentQueue, server *models.Server) bool {
+	running, err := model.Query[models.ApplicationDeploymentQueue]().
+		WhereEq("application_id", deployment.ApplicationID).
+		WhereEq("pull_request_id", deployment.PullRequestID).
+		WhereEq("status", string(models.DeploymentInProgress)).
+		Count(ctx)
+	if err != nil || running > 0 {
+		return false
+	}
+
+	concurrent := 2
+	if server.Settings != nil && server.Settings.ConcurrentBuilds > 0 {
+		concurrent = int(server.Settings.ConcurrentBuilds)
+	}
+	active, err := model.Query[models.ApplicationDeploymentQueue]().
+		WhereEq("server_id", server.ID).
+		WhereEq("status", string(models.DeploymentInProgress)).
+		Count(ctx)
+
+	return err == nil && active < concurrent
 }
 
 // h01ValidateGitRef rejects a reference that git could read as a flag.

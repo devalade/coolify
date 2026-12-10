@@ -277,6 +277,11 @@ func h01NormalPush(r *web.Request, application *models.Application, server *mode
 	if err != nil {
 		return append(output, map[string]any{"status": "failed", "message": err.Error()}), nil
 	}
+	if result.Started {
+		if err := jobs.E01BQueueDeploymentJob(r.Context(), result.DeploymentQueueID); err != nil {
+			return append(output, map[string]any{"status": "failed", "message": err.Error()}), nil
+		}
+	}
 	if result.Status == "queue_full" {
 		return output, h01QueueFullResponse(result.Message)
 	}
@@ -626,6 +631,11 @@ func h01ManualPush(r *web.Request, application *models.Application, server *mode
 	result, err := deploy.H01QueueDeployment(r, application, server, h02PublicID(), 0, h01CommitOrDefault(commit), nil)
 	if err != nil {
 		return append(output, map[string]any{"status": "failed", "message": err.Error()}), nil
+	}
+	if result.Started {
+		if err := jobs.E01BQueueDeploymentJob(r.Context(), result.DeploymentQueueID); err != nil {
+			return append(output, map[string]any{"status": "failed", "message": err.Error()}), nil
+		}
 	}
 	if result.Status == "queue_full" {
 		return output, h01QueueFullResponse(result.Message)

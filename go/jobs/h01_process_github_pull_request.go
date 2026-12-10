@@ -212,6 +212,11 @@ func (j ProcessGithubPullRequestWebhook) handleOpen(ctx context.Context, applica
 	if result.Status == "queue_full" {
 		slog.WarnContext(ctx, "the deployment queue is full; the preview deployment stays unqueued", "application_id", application.ID, "server_id", server.ID)
 	}
+	if result.Started {
+		if err := E01BQueueDeploymentJob(ctx, result.DeploymentQueueID); err != nil {
+			return err
+		}
+	}
 
 	return nil
 }
