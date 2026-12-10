@@ -37,7 +37,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/app .
 # =================================================================
 FROM alpine:${ALPINE_VERSION}
 
-RUN apk add --no-cache ca-certificates tzdata \
+RUN apk add --no-cache ca-certificates tzdata openssh-client \
     && addgroup -g 10000 app \
     && adduser -D -u 10000 -G app app
 

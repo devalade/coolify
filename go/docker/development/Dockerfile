@@ -6,8 +6,9 @@
 ARG GO_VERSION=1.27
 FROM golang:${GO_VERSION}-alpine
 
-# Git is needed by some module downloads, and curl by the healthcheck.
-RUN apk add --no-cache ca-certificates curl git tzdata
+# Git is needed by some module downloads, curl by the healthcheck, and
+# openssh-client by the SSH transport, which shells out to ssh.
+RUN apk add --no-cache ca-certificates curl git tzdata openssh-client
 
 # The same reloader version as `npm run dev` in package.json.
 RUN go install github.com/air-verse/air@v1.67.4

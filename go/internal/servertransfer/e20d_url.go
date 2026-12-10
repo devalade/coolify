@@ -254,18 +254,9 @@ func e20dNormalizeTargetURL(ctx context.Context, rawURL string, resolve secretma
 	if err != nil {
 		return "", err
 	}
-	if e20dLocalTarget(validated) && e20dInsideContainer() {
-		parsed, parseErr := url.Parse(validated)
-		if parseErr == nil {
-			switch strings.ToLower(parsed.Hostname()) {
-			case "localhost", "127.0.0.1":
-				parsed.Host = "host.docker.internal"
-				if port := parsed.Port(); port != "" {
-					parsed.Host += ":" + port
-				}
-
-				return parsed.String(), nil
-			}
+	if e20dLocalTarget(validated) {
+		if rewritten, ok := e20gRewriteLoopbackHost(validated, e20gInsideContainer()); ok {
+			return rewritten, nil
 		}
 	}
 

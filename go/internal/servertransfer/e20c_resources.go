@@ -92,7 +92,7 @@ func (im *e20cImporter) importProject(ctx context.Context, payload map[string]an
 			return nil, err
 		}
 		if icon != nil && (existing.IconPath == nil || *existing.IconPath == "") {
-			im.pendingProjectIcons = append(im.pendingProjectIcons, e20cProjectIcon{ProjectID: existing.ID, ProjectName: existing.Name, Icon: icon})
+			im.pendingProjectIcons = append(im.pendingProjectIcons, e20cProjectIcon{ProjectID: existing.ID, ProjectUUID: existing.UUID, ProjectName: existing.Name, Icon: icon})
 		}
 
 		return &e20cProject{ID: existing.ID, UUID: existing.UUID, TeamID: existing.TeamID}, nil
@@ -138,7 +138,7 @@ func (im *e20cImporter) importProject(ctx context.Context, payload map[string]an
 		return nil, err
 	}
 	if icon != nil {
-		im.pendingProjectIcons = append(im.pendingProjectIcons, e20cProjectIcon{ProjectID: id, ProjectName: name, Icon: icon})
+		im.pendingProjectIcons = append(im.pendingProjectIcons, e20cProjectIcon{ProjectID: id, ProjectUUID: uuid, ProjectName: name, Icon: icon})
 	}
 
 	return &e20cProject{ID: id, UUID: uuid, TeamID: im.opts.TeamID}, nil
