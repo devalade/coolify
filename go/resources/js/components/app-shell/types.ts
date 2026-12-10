@@ -2,6 +2,7 @@ export interface ShellUser {
     name: string;
     email: string;
     initial: string;
+    avatarUrl: string;
 }
 
 export interface ShellTeam {
