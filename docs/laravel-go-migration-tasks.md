@@ -279,7 +279,8 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [x] U-10 | Shared: storages, file browser, maintenance | `Project/Shared/Storages/`, `FileBrowser`, `Maintenance` | U-00, U-04, E-25 |
 | [ ] U-10b | U-10 follow-ups: port the FileBrowser (needs a running container and the SSH target for its e2e), and sync the maintenance page to the proxy (`HasMaintenancePage::syncMaintenancePage()`: HTML + Traefik/Caddy dynamic config) | `Project/Shared/` (storage) | U-10, U-14b |
 | [x] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-00, U-04, E-24 | (live terminal session waits on U-16)
-| [ ] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-00, U-04 |
+| [ ] U-11c | Runtime pages show a plain error naming the server, never the raw SSH error (key path, command, stderr); full error to the server log | `go/handlers/runtimeui` | U-11 | (written by SubQ Savant 1.4 Free, reviewed by Claude)
+| [x] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-00, U-04 |
 | [x] U-13 | Servers: list, new server, private keys, CA certificate | `Server/` root, `Server/New/`, `Server/PrivateKey/`, `Server/CaCertificate/` | U-00, A-03 |
 | [ ] U-13b | Server cloud provisioning pages: `Server/New/` ByHetzner, ByDigitalOcean, ByVultr, ByHostinger (API side is in A-18) | U-13, A-18 |
 | [x] U-14 | Server: proxy, Sentinel, analytics | `Server/Proxy/`, `Server/Sentinel/`, `Server/Analytics/` | U-00, U-13, E-14 |
