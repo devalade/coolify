@@ -106,6 +106,8 @@ func API(route *routing.Router, cfg *config.Config) {
 	apiA11Databases(v1)
 	// Task A-11b: the rest of the databases API.
 	apiA11bDatabases(v1)
+	// Task X-04c: the routes behind the MCP action table.
+	x04cRoutes(v1)
 
 	// Shared environment variables (A-15): a team, a project, an environment,
 	// or a server owns a set of variables that its resources reference.
