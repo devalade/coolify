@@ -115,7 +115,9 @@ func U03Create(r *web.Request) *web.Response {
 	}
 	props["typeLabel"] = card.Name
 
-	serverID, _ := strconv.ParseInt(r.URL.Query().Get("server_id"), 10, 64)
+	// Server 0 is the localhost server Coolify seeds, so only a missing or
+	// malformed parameter means no server is chosen yet.
+	serverID, serverErr := strconv.ParseInt(r.URL.Query().Get("server_id"), 10, 64)
 	destinationUUID := strings.TrimSpace(r.URL.Query().Get("destination"))
 
 	servers, buildServers, err := u03WizardServers(r, project.TeamID)
@@ -124,7 +126,7 @@ func U03Create(r *web.Request) *web.Response {
 	}
 	props["onlyBuildServerAvailable"] = len(servers) == 0 && len(buildServers) > 0
 
-	if serverID == 0 {
+	if serverErr != nil {
 		props["step"] = "servers"
 		props["servers"] = servers
 		props["buildServers"] = buildServers
@@ -954,9 +956,7 @@ func u03AuthorizeCreateResource(r *web.Request, project *models.Project, environ
 func u03WizardURL(projectUUID, environmentUUID, resourceType string, serverID int64, destination string) string {
 	values := url.Values{}
 	values.Set("type", resourceType)
-	if serverID != 0 {
-		values.Set("server_id", strconv.FormatInt(serverID, 10))
-	}
+	values.Set("server_id", strconv.FormatInt(serverID, 10))
 	if destination != "" {
 		values.Set("destination", destination)
 	}

@@ -577,3 +577,36 @@ func u03ResetSequences(t *testing.T, ctx context.Context) {
 		}
 	}
 }
+
+// Server 0 is the localhost server Coolify seeds; choosing it must not send the
+// user back to the server step.
+func TestU03TheWizardAcceptsServerZero(t *testing.T) {
+	client, user := u03Client(t)
+	ctx := client.Context()
+	if err := db.Table("servers").Insert(ctx, db.Values{
+		"id": 0, "uuid": "u03-server-0000", "name": "coolify-host", "ip": "host.docker.internal", "team_id": 0, "private_key_id": 0,
+	}); err != nil {
+		t.Fatalf("seed server 0: %v", err)
+	}
+	if err := db.Table("server_settings").Insert(ctx, db.Values{
+		"id": 0, "server_id": 0, "is_reachable": true, "is_usable": true,
+	}); err != nil {
+		t.Fatalf("seed the settings of server 0: %v", err)
+	}
+	if err := db.Table("standalone_dockers").Insert(ctx, db.Values{
+		"id": 0, "uuid": "u03-destination-0000", "name": "coolify", "network": "coolify", "server_id": 0,
+	}); err != nil {
+		t.Fatalf("seed the destination of server 0: %v", err)
+	}
+
+	response := client.ActingAs(user).
+		WithoutRedirects().
+		Get("/project/u03-project-0001/environment/u03-environment-0001/new?type=docker-image&server_id=0")
+	if response.Status != 302 {
+		t.Fatalf("status = %d, want a redirect to the form step: %s", response.Status, response.Body)
+	}
+	location := response.Header.Get("Location")
+	if !strings.Contains(location, "server_id=0") || !strings.Contains(location, "destination=u03-destination-0000") {
+		t.Fatalf("Location = %q, want server 0 and its destination", location)
+	}
+}
