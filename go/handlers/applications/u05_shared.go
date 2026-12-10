@@ -1025,6 +1025,12 @@ type u05QueueOptions struct {
 	DockerRegistryTag   *string
 	ScanGateBypassedBy  *int64
 	ScanGatePinnedImage *string
+	// Server, Destination and OnlyThisServer are the server, destination
+	// and only_this_server arguments of queue_application_deployment(). Nil
+	// means the main server and destination of the application.
+	Server         *models.Server
+	Destination    *models.StandaloneDocker
+	OnlyThisServer bool
 }
 
 // u05QueueDeployment admits one deployment of the page, like
@@ -1041,9 +1047,13 @@ func u05QueueDeployment(ctx context.Context, application *models.Application, op
 	if commit != "HEAD" && (!u05GitRef.MatchString(commit) || strings.HasPrefix(commit, "-")) {
 		return "", fmt.Errorf("invalid deployment commit %q", commit)
 	}
-	server, err := application.DestinationServer(ctx)
-	if err != nil {
-		return "", err
+	server := options.Server
+	if server == nil {
+		var err error
+		server, err = application.DestinationServer(ctx)
+		if err != nil {
+			return "", err
+		}
 	}
 	if server == nil {
 		return "", fmt.Errorf("application %s has no destination server", application.UUID)
@@ -1068,7 +1078,7 @@ func u05QueueDeployment(ctx context.Context, application *models.Application, op
 	started := false
 	startedID := int64(0)
 
-	err = db.Transaction(ctx, func(ctx context.Context) error {
+	err := db.Transaction(ctx, func(ctx context.Context) error {
 		if _, err := model.Query[models.Application]().WhereEq("id", application.ID).LockForUpdate().First(ctx); err != nil && !db.IsNotFound(err) {
 			return fmt.Errorf("lock application %d: %w", application.ID, err)
 		}
@@ -1117,6 +1127,9 @@ func u05QueueDeployment(ctx context.Context, application *models.Application, op
 		if application.DestinationID != nil {
 			destinationID = fmt.Sprint(*application.DestinationID)
 		}
+		if options.Destination != nil {
+			destinationID = fmt.Sprint(options.Destination.ID)
+		}
 		row := models.ApplicationDeploymentQueue{
 			ApplicationID:          applicationID,
 			DeploymentUUID:         options.DeploymentUUID,
@@ -1131,6 +1144,7 @@ func u05QueueDeployment(ctx context.Context, application *models.Application, op
 			GitType:                options.GitType,
 			DockerRegistryImageTag: options.DockerRegistryTag,
 			ScanGateBypassedBy:     options.ScanGateBypassedBy,
+			OnlyThisServer:         options.OnlyThisServer,
 		}
 		if deploymentURL != "" {
 			row.DeploymentURL = &deploymentURL

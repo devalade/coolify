@@ -737,48 +737,6 @@ type U15VulnerabilitiesQuery struct {
 	ShowOther string `query:"showOther"`
 }
 
-// U15VulnerabilitiesPage answers GET /server/{server_uuid}/security/vulnerabilities.
-func U15VulnerabilitiesPage(r *web.Request) *web.Response {
-	query, err := r.Query[U15VulnerabilitiesQuery]()
-	if err != nil {
-		return web.Fail(err)
-	}
-	teamID, ok := u13TeamID(r)
-	if !ok {
-		return web.RedirectRoute("dashboard")
-	}
-	server, failure := u13RequireServer(r, teamID)
-	if failure != nil {
-		return failure
-	}
-	if failure := u15RequireSecurity(r, server); failure != nil {
-		return failure
-	}
-	props, err := u15VulnerabilitiesView(r, server, query)
-	if err != nil {
-		return web.Fail(err)
-	}
-
-	return inertia.Render("Server/HostVulnerabilities", inertia.Props{
-		"server":        props.Server,
-		"rows":          props.Rows,
-		"total":         props.Total,
-		"active":        props.Active,
-		"otherKernels":  props.OtherKernels,
-		"page":          props.Page,
-		"lastPage":      props.LastPage,
-		"perPage":       props.PerPage,
-		"search":        props.Search,
-		"sort":          props.Sort,
-		"showOther":     props.ShowOther,
-		"runningKernel": props.RunningKernel,
-		"bootKernel":    props.BootKernel,
-		"scan":          props.Scan,
-		"scanAvailable": props.ScanAvailable,
-		"canManage":     props.CanManage,
-	})
-}
-
 // u15VulnerabilitiesView builds the page and the export rows.
 func u15VulnerabilitiesView(r *web.Request, server *models.Server, query U15VulnerabilitiesQuery) (U15VulnerabilitiesProps, error) {
 	settings, err := u15Settings(r.Context(), server)

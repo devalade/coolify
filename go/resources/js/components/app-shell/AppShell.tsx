@@ -13,6 +13,7 @@ import {
     Search,
     Settings,
     Server as ServerIcon,
+    ShieldAlert,
     Users,
     Variable,
 } from 'lucide-react';
@@ -206,6 +207,7 @@ function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string
             items: [
                 { label: 'Dashboard', href: '/', icon: LayoutDashboard },
                 { label: 'Projects', href: '/projects', icon: FolderKanban },
+                { label: 'Security', href: '/vulnerabilities', icon: ShieldAlert },
                 {
                     label: 'Shared Variables',
                     href: teamWide ? '/shared-variables' : '/shared-variables/projects',

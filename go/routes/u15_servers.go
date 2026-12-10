@@ -32,7 +32,6 @@ func U15Servers(route *routing.Router) {
 			route.Post("/server/{server_uuid}/security/patches/auto", servers.U15PatchesAuto)
 			route.Post("/server/{server_uuid}/security/patches/update", servers.U15PatchesUpdate)
 
-			route.Get("/server/{server_uuid}/security/vulnerabilities", servers.U15VulnerabilitiesPage).Name("server.security.vulnerabilities")
 			route.Get("/server/{server_uuid}/security/vulnerabilities/export", servers.U15VulnerabilitiesExport)
 			route.Post("/server/{server_uuid}/security/vulnerabilities/scan", servers.U15VulnerabilitiesScan)
 			route.Post("/server/{server_uuid}/security/vulnerabilities/update", servers.U15VulnerabilitiesUpdate)

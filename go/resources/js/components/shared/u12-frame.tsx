@@ -17,6 +17,7 @@ export type U12Section =
     | 'resource-limits'
     | 'resource-operations'
     | 'tags'
+    | 'vulnerabilities'
     | 'danger';
 
 function serviceTab(section: U12Section): U08Tab {
@@ -25,6 +26,7 @@ function serviceTab(section: U12Section): U08Tab {
         case 'webhooks':
         case 'resource-operations':
         case 'tags':
+        case 'vulnerabilities':
         case 'danger':
             return section;
         default:
@@ -39,6 +41,7 @@ function databaseSection(section: U12Section): DatabaseSection {
         case 'resource-limits':
         case 'resource-operations':
         case 'tags':
+        case 'vulnerabilities':
         case 'danger':
             return section;
         default:

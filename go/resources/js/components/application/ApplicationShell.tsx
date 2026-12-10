@@ -17,6 +17,7 @@ import {
     Server as ServerIcon,
     TerminalSquare,
     Settings2,
+    ShieldAlert,
     SlidersHorizontal,
     Tag,
     TriangleAlert,
@@ -52,6 +53,7 @@ export type ApplicationSection =
     | 'metrics'
     | 'analytics'
     | 'tags'
+    | 'vulnerabilities'
     | 'danger';
 type SectionKey = ApplicationSection;
 
@@ -115,6 +117,7 @@ export default function ApplicationShell({
         { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
         { key: 'metrics', label: 'Metrics', href: `${base}/metrics`, icon: Activity },
         { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
+        { key: 'vulnerabilities', label: 'Security', href: `${base}/vulnerabilities`, icon: ShieldAlert },
         { key: 'tags', label: 'Tags', href: `${base}/tags`, icon: Tag },
         { key: 'danger', label: 'Danger Zone', href: `${base}/danger`, icon: TriangleAlert },
     );

@@ -22,6 +22,7 @@ export default function TeamTabs({ active, nav }: { active: string; nav: TeamNav
     const tabs = [
         { key: 'general', label: 'General', href: '/team', show: true },
         { key: 'members', label: 'Members', href: '/team/members', show: true },
+        { key: 'image-scanning', label: 'Image scanning', href: '/team/image-scanning', show: true },
         { key: 'audit-log', label: 'Audit log', href: '/team/audit-log', show: nav.audit },
         { key: 'admin', label: 'Admin View', href: '/team/admin', show: nav.admin },
         { key: 'danger', label: 'Danger Zone', href: '/team/danger', show: nav.danger },

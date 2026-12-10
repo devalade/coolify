@@ -9,6 +9,7 @@ const TABS = [
     { key: 'oauth', label: 'Authentication', href: '/settings/oauth' },
     { key: 'email', label: 'Email', href: '/settings/email' },
     { key: 'backup', label: 'Backup', href: '/settings/backup' },
+    { key: 'image-scanning', label: 'Image scanning', href: '/settings/image-scanning' },
 ];
 
 /** The instance settings tabs of components/settings/layout.blade.php. */

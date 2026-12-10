@@ -6,6 +6,8 @@ import type { Shell } from '@/components/app-shell/types';
 import { SettingsSection } from '@/components/server/ServerShell';
 import type { ServerSummary } from '@/components/server/types';
 import U15ServerShell from '@/components/server/U15ServerShell';
+import U24ServerImageScanning from '@/components/imagescan/U24ServerImageScanning';
+import type { U24ServerImageScanning as U24Scanning } from '@/components/imagescan/u24-types';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -50,6 +52,7 @@ interface VulnerabilitiesProps {
     scan: ScanState;
     scanAvailable: boolean;
     canManage: boolean;
+    imageScanning: U24Scanning;
 }
 
 const severityClass: Record<string, string> = {
@@ -78,6 +81,7 @@ export default function ServerHostVulnerabilities({
     scan,
     scanAvailable,
     canManage,
+    imageScanning,
 }: VulnerabilitiesProps) {
     const [term, setTerm] = useState(search);
     const updateForm = useForm({ package: '' });
@@ -101,6 +105,7 @@ export default function ServerHostVulnerabilities({
 
     return (
         <U15ServerShell shell={shell} server={server} active="vulnerabilities">
+            <U24ServerImageScanning scanning={imageScanning} serverName={server.name} uuid={server.uuid} />
             <SettingsSection
                 title="Operating system packages"
                 description="Vulnerabilities in the packages of the running kernel, from the last host scan."
