@@ -61,7 +61,7 @@ func (s *U11Subject) terminalContainers(ctx context.Context) ([]U11Container, ma
 		case U11KindApplication:
 			listed, err := s.containersOn(ctx, server, index)
 			if err != nil {
-				errorsByServer[server.UUID] = err.Error()
+				errorsByServer[server.UUID] = u11cPublicError(ctx, server, err)
 
 				continue
 			}
@@ -160,7 +160,7 @@ func U11TerminalSession(load U11Loader) func(*web.Request) *web.Response {
 
 		remote, err := U11RemoteFor(r.Context(), server)
 		if err != nil {
-			return u11Error(http.StatusBadGateway, "Could not open the connection to the server.")
+			return u11Error(http.StatusBadGateway, u11cPublicError(r.Context(), server, err))
 		}
 		hasShell := u11HasShell(r.Context(), remote, server, name)
 		attachAvailable := u11KeepsStdinOpen(r.Context(), remote, server, name)
@@ -173,7 +173,9 @@ func U11TerminalSession(load U11Loader) func(*web.Request) *web.Response {
 		}
 		token, err := U11IssueTerminalSession(r, server, name, mode)
 		if err != nil {
-			return u11Error(http.StatusBadGateway, err.Error())
+			u11cLogError(r.Context(), "terminal session could not start", server, err)
+
+			return u11Error(http.StatusBadGateway, "Could not start the terminal session on "+server.Name+".")
 		}
 
 		return web.JSON(map[string]any{

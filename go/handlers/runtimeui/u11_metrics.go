@@ -90,7 +90,7 @@ func (s *U11Subject) readContainerMetrics(ctx context.Context, interval int) ([]
 	}
 	remote, err := U11RemoteFor(ctx, server)
 	if err != nil {
-		return nil, nil, errors.New("Could not open the connection to the server.")
+		return nil, nil, errors.New(u11cPublicError(ctx, server, err))
 	}
 	target := sentinel.Target{ID: server.ID, UUID: server.UUID}
 	if server.Settings != nil && server.Settings.SentinelToken != nil {
@@ -105,6 +105,8 @@ func (s *U11Subject) readContainerMetrics(ctx context.Context, interval int) ([]
 	transport := sentinel.MetricsTransport{Remote: remote, Target: target, Cache: sentinel.DefaultStore}
 	bodies, err := transport.FetchBatch(ctx, urls)
 	if err != nil || len(bodies) != len(urls) {
+		u11cLogError(ctx, "metrics could not be read", server, err)
+
 		return nil, nil, errors.New("Metrics are not available right now.")
 	}
 
