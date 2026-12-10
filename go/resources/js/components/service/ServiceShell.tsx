@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive } from 'lucide-react';
-import { KeyRound } from 'lucide-react';
+import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive, KeyRound, Wrench } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -9,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 import type { U08Environment, U08Project, U08Service } from './types';
 
-export type U08Tab = 'general' | 'domains' | 'compose' | 'storages' | 'backups';
+export type U08Tab = 'general' | 'domains' | 'compose' | 'storages' | 'backups' | 'maintenance';
 
 interface ServiceShellProps {
     shell: Shell;
@@ -49,6 +48,7 @@ export default function ServiceShell({
             href: `${base}/environment-variables`,
             icon: KeyRound,
         },
+        { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
     ] as const;
 
     return (

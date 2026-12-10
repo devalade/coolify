@@ -364,6 +364,8 @@ func u09Links(page *u09Page, pageHref string) []u09Link {
 
 		return append(links,
 			env,
+			u09Link{Label: "Persistent Storage", Href: base + "/persistent-storage"},
+			u09Link{Label: "Maintenance", Href: base + "/maintenance"},
 			u09Link{Label: "Deployment Logs", Href: base + "/deployment"},
 			u09Link{Label: "Preview Deployments", Href: base + "/preview-deployments"},
 			u09Link{Label: "Rollback", Href: base + "/rollback"},
@@ -376,6 +378,7 @@ func u09Links(page *u09Page, pageHref string) []u09Link {
 			{Label: "Persistent Storage", Href: base + "/storages"},
 			{Label: "Backups", Href: base + "/backups"},
 			env,
+			{Label: "Maintenance", Href: base + "/maintenance"},
 		}
 	default:
 		links := []u09Link{{Label: "General", Href: base}}
@@ -385,7 +388,7 @@ func u09Links(page *u09Page, pageHref string) []u09Link {
 			links = append(links, u09Link{Label: "Backups", Href: base + "/backups"})
 		}
 
-		return append(links, env)
+		return append(links, u09Link{Label: "Persistent Storage", Href: base + "/persistent-storage"}, env)
 	}
 }
 

@@ -4,12 +4,14 @@ import {
     ChevronDown,
     Eye,
     GitBranch,
+    HardDrive,
     KeyRound,
     RotateCcw,
     ScrollText,
     Server as ServerIcon,
     Settings2,
     SlidersHorizontal,
+    Wrench,
 } from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
 
@@ -24,6 +26,8 @@ export type ApplicationSection =
     | 'advanced'
     | 'source'
     | 'environment-variables'
+    | 'storage'
+    | 'maintenance'
     | 'deployment'
     | 'previews'
     | 'rollback';
@@ -63,6 +67,8 @@ export default function ApplicationShell({
             href: `${base}/environment-variables`,
             icon: KeyRound,
         },
+        { key: 'storage', label: 'Persistent Storage', href: `${base}/persistent-storage`, icon: HardDrive },
+        { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
         { key: 'deployment', label: 'Deployment Logs', href: `${base}/deployment`, icon: ScrollText },
         { key: 'previews', label: 'Preview Deployments', href: `${base}/preview-deployments`, icon: Eye },
         { key: 'rollback', label: 'Rollback', href: `${base}/rollback`, icon: RotateCcw },

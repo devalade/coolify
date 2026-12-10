@@ -191,7 +191,7 @@ export function DatabaseNav({
 }: {
     base: string;
     type: string;
-    active: 'general' | 'backups' | 'environment-variables';
+    active: 'general' | 'backups' | 'storage' | 'environment-variables';
 }) {
     const items: { key: typeof active; label: string; href: string }[] = [
         { key: 'general', label: 'General', href: base },
@@ -199,6 +199,7 @@ export function DatabaseNav({
     if (!u06NoBackups.includes(type)) {
         items.push({ key: 'backups', label: 'Backups', href: `${base}/backups` });
     }
+    items.push({ key: 'storage', label: 'Persistent Storage', href: `${base}/persistent-storage` });
     items.push({ key: 'environment-variables', label: 'Environment Variables', href: `${base}/environment-variables` });
 
     return (

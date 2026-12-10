@@ -34,6 +34,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U13Servers(route)
 	U06Databases(route)
 	U07Databases(route)
+	U10Shared(route)
 	U14Servers(route)
 	U15Servers(route)
 	U17Security(route)
