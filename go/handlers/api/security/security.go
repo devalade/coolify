@@ -211,7 +211,7 @@ func Update(r *web.Request) *web.Response {
 		values[field] = a01Text(value)
 		changed = append(changed, field)
 	}
-	if err := model.Update(r, key, values); err != nil {
+	if err := models.F14Update(r, key, values); err != nil {
 		return web.Fail(err)
 	}
 

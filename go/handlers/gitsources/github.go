@@ -396,7 +396,7 @@ func GithubUpdate(r *web.Request) *web.Response {
 	}
 
 	if len(values) > 0 {
-		if err := model.Update(r, &app, values); err != nil {
+		if err := models.F14Update(r, &app, values); err != nil {
 			return web.Fail(err)
 		}
 	}
