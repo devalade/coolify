@@ -39,6 +39,16 @@ export interface Shell {
     instanceAdmin: boolean;
     teamWide: boolean;
     version: string;
+    /** The Admin entry: the root user on Cloud or a development instance. */
+    adminLink: boolean;
+    /** The star button of a resource or server page. */
+    star: ShellStar | null;
+}
+
+export interface ShellStar {
+    kind: 'server' | 'application' | 'service' | 'database';
+    uuid: string;
+    starred: boolean;
 }
 
 export interface ChangelogEntry {
