@@ -207,7 +207,7 @@ func (s *S3Storage) Deleting(ctx context.Context) error {
 			return err
 		}
 		values := m10PrimaryS3StorageValues(backups[i].S3StorageID, backups[i].SaveS3, remaining)
-		if err := model.Update(ctx, &backups[i], values); err != nil {
+		if err := F14Update(ctx, &backups[i], values); err != nil {
 			return fmt.Errorf("move schedule %d off storage %d: %w", backups[i].ID, s.ID, err)
 		}
 	}

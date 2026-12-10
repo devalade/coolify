@@ -121,7 +121,10 @@ func (k *PrivateKey) prepare(ctx context.Context, values db.Values, creating boo
 		}
 	}
 	var excludeID *int64
-	if k.ID != 0 {
+	if !creating {
+		// A stored row can have id 0 (the key of the Coolify host), so the
+		// exclusion follows the save, not a non-zero key, or the row would
+		// report itself as a duplicate.
 		excludeID = &k.ID
 	}
 	duplicate, err := FingerprintExists(ctx, &fingerprint, excludeID, &teamID)

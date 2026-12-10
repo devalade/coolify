@@ -559,14 +559,14 @@ func (d *a13Destination) body() map[string]any {
 
 func (d *a13Destination) saveName(r *web.Request) error {
 	if d.standalone != nil {
-		if err := model.Update(r, d.standalone, db.Values{"name": d.name}); err != nil {
+		if err := models.F14Update(r, d.standalone, db.Values{"name": d.name}); err != nil {
 			return err
 		}
 		d.uuid, d.name = d.standalone.UUID, d.standalone.Name
 
 		return nil
 	}
-	if err := model.Update(r, d.swarm, db.Values{"name": d.name}); err != nil {
+	if err := models.F14Update(r, d.swarm, db.Values{"name": d.name}); err != nil {
 		return err
 	}
 	d.uuid, d.name = d.swarm.UUID, d.swarm.Name

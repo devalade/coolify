@@ -204,23 +204,23 @@ func a11UpdateRow(ctx context.Context, row a10Row, values db.Values) error {
 	var err error
 	switch database := row.Model.(type) {
 	case *models.StandalonePostgresql:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneRedis:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneMongodb:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneMysql:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneMariadb:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneKeydb:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneDragonfly:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneClickhouse:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	case *models.StandaloneSqlite:
-		err = model.Update(ctx, database, values)
+		err = models.F14Update(ctx, database, values)
 	default:
 		return fmt.Errorf("update database %s: unknown model %T", row.UUID, row.Model)
 	}

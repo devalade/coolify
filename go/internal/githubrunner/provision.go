@@ -238,7 +238,7 @@ func (s *Service) start(ctx context.Context, execution *models.GithubRunnerExecu
 		return nil
 	}
 	if result.CreatedGroup {
-		if err := model.Update(ctx, app, db.Values{"runner_group_id": result.RunnerGroupID}); err != nil {
+		if err := models.F14Update(ctx, app, db.Values{"runner_group_id": result.RunnerGroupID}); err != nil {
 			return fmt.Errorf("store the runner group of %s: %w", app.Name, err)
 		}
 	}
