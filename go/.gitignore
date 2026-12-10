@@ -8,3 +8,5 @@
 /storage/framework/air
 /storage/framework/air-queue
 !.gitignore
+
+/storage/app/ssh
