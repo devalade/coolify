@@ -25,6 +25,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U04Applications(route)
 	U05Applications(route)
 	U08Services(route)
+	U09EnvironmentVariables(route)
 	U001Auth(route)
 	U002TwoFactor(route)
 	U003Passkeys(route)
