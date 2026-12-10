@@ -1,0 +1,761 @@
+{
+    "app_key": "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "now": "2026-01-01T00:00:00+00:00",
+    "target_url": "https://coolify-b.test",
+    "target_token": "e20d-target-token",
+    "rows": {
+        "teams": [
+            {
+                "id": 1,
+                "name": "Acme",
+                "personal_team": false,
+                "custom_server_limit": 10
+            }
+        ],
+        "instance_settings": [
+            {
+                "id": 0,
+                "fqdn": "https://coolify-a.test",
+                "instance_name": "Coolify",
+                "is_api_enabled": true
+            }
+        ],
+        "private_keys": [
+            {
+                "id": 1,
+                "uuid": "e20dkey0000000000000001",
+                "name": "Acme key",
+                "private_key": "not-a-real-key",
+                "team_id": 1
+            }
+        ],
+        "servers": [
+            {
+                "id": 1,
+                "uuid": "e20dserver000000000001",
+                "name": "prod-1",
+                "ip": "203.0.113.10",
+                "port": 22,
+                "user": "root",
+                "team_id": 1,
+                "private_key_id": 1
+            },
+            {
+                "id": 2,
+                "uuid": "e20dserver000000000002",
+                "name": "prod-2",
+                "ip": "203.0.113.11",
+                "port": 22,
+                "user": "root",
+                "team_id": 1,
+                "private_key_id": 1
+            }
+        ],
+        "server_settings": [
+            {
+                "id": 1,
+                "server_id": 1,
+                "is_reachable": true,
+                "is_usable": true
+            },
+            {
+                "id": 2,
+                "server_id": 2,
+                "is_reachable": true,
+                "is_usable": true
+            }
+        ],
+        "standalone_dockers": [
+            {
+                "id": 1,
+                "uuid": "e20ddocker000000000001",
+                "name": "coolify",
+                "network": "coolify",
+                "server_id": 1
+            },
+            {
+                "id": 2,
+                "uuid": "e20ddocker000000000002",
+                "name": "coolify",
+                "network": "coolify",
+                "server_id": 2
+            }
+        ],
+        "projects": [
+            {
+                "id": 1,
+                "uuid": "e20dproject00000000001",
+                "name": "Shared Project",
+                "team_id": 1
+            },
+            {
+                "id": 2,
+                "uuid": "e20dproject00000000002",
+                "name": "Only Here",
+                "team_id": 1
+            }
+        ],
+        "environments": [
+            {
+                "id": 1,
+                "uuid": "e20denv0000000000000001",
+                "name": "production",
+                "project_id": 1
+            },
+            {
+                "id": 2,
+                "uuid": "e20denv0000000000000002",
+                "name": "production",
+                "project_id": 2
+            }
+        ],
+        "github_apps": [
+            {
+                "id": 1,
+                "uuid": "e20dgithubapp000000001",
+                "name": "Acme GitHub",
+                "api_url": "https://api.github.com",
+                "html_url": "https://github.com",
+                "is_system_wide": true,
+                "team_id": 1
+            }
+        ],
+        "applications": [
+            {
+                "id": 1,
+                "uuid": "e20dapp0000000000000001",
+                "name": "alpha",
+                "git_repository": "acme/alpha",
+                "git_branch": "main",
+                "build_pack": "dockerfile",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 1,
+                "source_type": "App\\Models\\GithubApp",
+                "source_id": 1
+            },
+            {
+                "id": 2,
+                "uuid": "e20dapp0000000000000002",
+                "name": "beta",
+                "git_repository": "acme/beta",
+                "git_branch": "main",
+                "build_pack": "dockerfile",
+                "environment_id": 1,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 2
+            },
+            {
+                "id": 3,
+                "uuid": "e20dapp0000000000000003",
+                "name": "gamma",
+                "git_repository": "acme/gamma",
+                "git_branch": "main",
+                "build_pack": "dockerfile",
+                "environment_id": 2,
+                "destination_type": "App\\Models\\StandaloneDocker",
+                "destination_id": 1
+            }
+        ]
+    },
+    "bundle": {
+        "schema_version": 1,
+        "export_id": "e20dexport00000000001",
+        "warnings": [
+            "The source warning."
+        ],
+        "post_transfer_checklist": [
+            "Point the DNS records at {target_url}.",
+            "Point the DNS records at {target_url}."
+        ],
+        "server": {
+            "uuid": "e20dserver000000000001"
+        }
+    },
+    "scenarios": [
+        {
+            "name": "start-success",
+            "error": null,
+            "result": null,
+            "dispatched": {
+                "class": "App\\Jobs\\MigrateServerToInstanceJob",
+                "queue": "high",
+                "server_id": 1,
+                "target_url": "https://coolify-b.test",
+                "target_token": "e20d-target-token"
+            },
+            "http": [
+                {
+                    "method": "GET",
+                    "url": "https://coolify-b.test/api/v1/servers/import/check?server_uuid=e20dserver000000000001&ip=203.0.113.10&port=22&schema_version=1&system_github_apps%5B0%5D=e20dgithubapp000000001",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": null,
+                    "status": 200,
+                    "response_body": "{\"message\":\"This instance can import the server.\",\"checks\":[{\"label\":\"the transfer bundle version is supported\",\"ok\":true,\"message\":null},{\"label\":\"this instance can reach the server at 203.0.113.10:22\",\"ok\":true,\"message\":null}],\"missing_system_sources\":{\"github\":[\"e20dgithubapp000000001\"],\"gitlab\":[]}}"
+                }
+            ],
+            "migration": {
+                "status": "running",
+                "target_url": "https://coolify-b.test",
+                "started_at": "2026-01-01T00:00:00+00:00",
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Running checks before the transfer to https://coolify-b.test."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the server is not the Coolify host."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: this instance manages the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no deployment is queued or running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no database backup is running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no volume backup is running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no scheduled task is running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: this instance can connect to the server over SSH."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the target instance at https://coolify-b.test can be reached."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the target instance supports server transfer."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the target instance accepts the API token."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the API token can create servers on the target instance."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: on the target: the transfer bundle version is supported."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: on the target: this instance can reach the server at 203.0.113.10:22."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "NOTE: project 'Shared Project' also has 1 resource on other servers. They stay on this instance; only the resources of this server are transferred."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "NOTE: the system-wide GitHub App 'Acme GitHub' of this instance is not transferred, and the target has no matching one. These applications need a new git source on the target: alpha. The finish list on the target shows them."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "All checks passed. The transfer is queued."
+                    }
+                ]
+            },
+            "transfer": null,
+            "claimer_calls": []
+        },
+        {
+            "name": "start-rejected-token",
+            "error": "1 of 11 checks failed: The target instance does not accept the API token. Create a new token on the target instance and paste it here.",
+            "result": null,
+            "dispatched": null,
+            "http": [
+                {
+                    "method": "GET",
+                    "url": "https://coolify-b.test/api/v1/servers/import/check?server_uuid=e20dserver000000000001&ip=203.0.113.10&port=22&schema_version=1&system_github_apps%5B0%5D=e20dgithubapp000000001",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": null,
+                    "status": 401,
+                    "response_body": "{\"message\":\"Unauthenticated.\"}"
+                }
+            ],
+            "migration": {
+                "status": "failed",
+                "phase": "checks",
+                "target_url": "https://coolify-b.test",
+                "started_at": "2026-01-01T00:00:00+00:00",
+                "finished_at": "2026-01-01T00:00:00+00:00",
+                "error": "1 of 11 checks failed: The target instance does not accept the API token. Create a new token on the target instance and paste it here.",
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Running checks before the transfer to https://coolify-b.test."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the server is not the Coolify host."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: this instance manages the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no deployment is queued or running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no database backup is running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no volume backup is running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: no scheduled task is running on the server."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: this instance can connect to the server over SSH."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the target instance at https://coolify-b.test can be reached."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "OK: the target instance supports server transfer."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "error",
+                        "message": "FAILED: the target instance accepts the API token. The target instance does not accept the API token. Create a new token on the target instance and paste it here."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "warning",
+                        "message": "NOT CHECKED: the checks on the target instance. They did not run, because \"the target instance accepts the API token\" failed."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "NOTE: project 'Shared Project' also has 1 resource on other servers. They stay on this instance; only the resources of this server are transferred."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "error",
+                        "message": "The transfer did not start, because 1 check(s) failed. Fix them, then transfer again."
+                    }
+                ]
+            },
+            "transfer": null,
+            "claimer_calls": []
+        },
+        {
+            "name": "migrate-succeeded",
+            "error": null,
+            "result": "handled",
+            "dispatched": null,
+            "http": [
+                {
+                    "method": "POST",
+                    "url": "https://coolify-b.test/api/v1/servers/import",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": {
+                        "bundle": {
+                            "schema_version": 1,
+                            "export_id": "e20dexport00000000001",
+                            "warnings": [
+                                "The source warning."
+                            ],
+                            "post_transfer_checklist": [
+                                "Point the DNS records at {target_url}.",
+                                "Point the DNS records at {target_url}."
+                            ],
+                            "server": {
+                                "uuid": "e20dserver000000000001"
+                            }
+                        },
+                        "dry_run": false,
+                        "preserve_uuids": true,
+                        "adopt_mode": true
+                    },
+                    "status": 201,
+                    "response_body": "{\"claimed\":true,\"warnings\":[\"The target warning.\",\"The source warning.\"],\"checklist\":[\"Target step for https:\\/\\/coolify-b.test.\"],\"server_url\":\"https:\\/\\/coolify-b.test\\/servers\\/e20dserver000000000001\",\"claim\":{\"claim_id\":\"e20dclaim00000000000001\",\"token\":\"secret-claim-token\",\"instance_url\":\"https:\\/\\/coolify-b.test\"}}"
+                }
+            ],
+            "migration": {
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Exporting the server configuration and its resources."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Export e20dexport00000000001 created. Sending it to https://coolify-b.test. The target imports the server and takes over management."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "The target imported the server and manages it now. Disabling management on this instance."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "Transfer finished. The target instance manages the server now."
+                    }
+                ],
+                "export_id": "e20dexport00000000001",
+                "warnings": [
+                    "The source warning.",
+                    "The target warning."
+                ],
+                "checklist": [
+                    "Target step for https://coolify-b.test."
+                ],
+                "target_server_url": "https://coolify-b.test/servers/e20dserver000000000001",
+                "status": "succeeded",
+                "finished_at": "2026-01-01T00:00:00+00:00"
+            },
+            "transfer": null,
+            "claimer_calls": [
+                {
+                    "server": "e20dserver000000000001",
+                    "export_id": "e20dexport00000000001",
+                    "target_instance_url": "https://coolify-b.test",
+                    "from_owner_marker": false
+                }
+            ]
+        },
+        {
+            "name": "migrate-status-recovers",
+            "error": null,
+            "result": "handled",
+            "dispatched": null,
+            "http": [
+                {
+                    "method": "POST",
+                    "url": "https://coolify-b.test/api/v1/servers/import",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": {
+                        "bundle": {
+                            "schema_version": 1,
+                            "export_id": "e20dexport00000000001",
+                            "warnings": [
+                                "The source warning."
+                            ],
+                            "post_transfer_checklist": [
+                                "Point the DNS records at {target_url}.",
+                                "Point the DNS records at {target_url}."
+                            ],
+                            "server": {
+                                "uuid": "e20dserver000000000001"
+                            }
+                        },
+                        "dry_run": false,
+                        "preserve_uuids": true,
+                        "adopt_mode": true
+                    },
+                    "status": 504,
+                    "response_body": "The gateway timed out."
+                },
+                {
+                    "method": "GET",
+                    "url": "https://coolify-b.test/api/v1/servers/e20dserver000000000001/transfer",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": null,
+                    "status": 200,
+                    "response_body": "{\"transfer\":{\"export_id\":\"e20dexport00000000001\",\"status\":\"claimed\"}}"
+                }
+            ],
+            "migration": {
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Exporting the server configuration and its resources."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Export e20dexport00000000001 created. Sending it to https://coolify-b.test. The target imports the server and takes over management."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "warning",
+                        "message": "The import request did not finish (the target answered with HTTP 504). The target can still finish the import, so this instance asks the target for the result."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Asking the target for the import result (attempt 1 of 20)."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "The target imported the server and manages it now. Disabling management on this instance."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "Transfer finished. The target instance manages the server now."
+                    }
+                ],
+                "export_id": "e20dexport00000000001",
+                "warnings": [
+                    "The source warning.",
+                    "The import request to the target timed out. The target status confirms the import."
+                ],
+                "checklist": [
+                    "Point the DNS records at https://coolify-b.test."
+                ],
+                "target_server_url": null,
+                "status": "succeeded",
+                "finished_at": "2026-01-01T00:00:00+00:00"
+            },
+            "transfer": null,
+            "claimer_calls": [
+                {
+                    "server": "e20dserver000000000001",
+                    "export_id": "e20dexport00000000001",
+                    "target_instance_url": "https://coolify-b.test",
+                    "from_owner_marker": false
+                }
+            ]
+        },
+        {
+            "name": "migrate-claim-fails",
+            "error": null,
+            "result": "handled",
+            "dispatched": null,
+            "http": [
+                {
+                    "method": "POST",
+                    "url": "https://coolify-b.test/api/v1/servers/import",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": {
+                        "bundle": {
+                            "schema_version": 1,
+                            "export_id": "e20dexport00000000001",
+                            "warnings": [
+                                "The source warning."
+                            ],
+                            "post_transfer_checklist": [
+                                "Point the DNS records at {target_url}.",
+                                "Point the DNS records at {target_url}."
+                            ],
+                            "server": {
+                                "uuid": "e20dserver000000000001"
+                            }
+                        },
+                        "dry_run": false,
+                        "preserve_uuids": true,
+                        "adopt_mode": true
+                    },
+                    "status": 201,
+                    "response_body": "{\"claimed\":true,\"warnings\":[],\"checklist\":[]}"
+                }
+            ],
+            "migration": {
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Exporting the server configuration and its resources."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "info",
+                        "message": "Export e20dexport00000000001 created. Sending it to https://coolify-b.test. The target imports the server and takes over management."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "The target imported the server and manages it now. Disabling management on this instance."
+                    },
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "error",
+                        "message": "Transfer failed: Server was imported on https://coolify-b.test, but this instance could not mark it as transferred: the claim was refused. Call POST /api/v1/servers/{uuid}/transfer/complete on this instance so automations stay disabled here. Do not re-import on the target."
+                    }
+                ],
+                "export_id": "e20dexport00000000001",
+                "error": "Server was imported on https://coolify-b.test, but this instance could not mark it as transferred: the claim was refused. Call POST /api/v1/servers/{uuid}/transfer/complete on this instance so automations stay disabled here. Do not re-import on the target.",
+                "status": "failed",
+                "finished_at": "2026-01-01T00:00:00+00:00"
+            },
+            "transfer": null,
+            "claimer_calls": [
+                {
+                    "server": "e20dserver000000000001",
+                    "export_id": "e20dexport00000000001",
+                    "target_instance_url": "https://coolify-b.test",
+                    "from_owner_marker": false
+                }
+            ]
+        },
+        {
+            "name": "stopped-claimed",
+            "error": null,
+            "result": null,
+            "dispatched": null,
+            "http": [
+                {
+                    "method": "GET",
+                    "url": "https://coolify-b.test/api/v1/servers/e20dserver000000000001/transfer",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": null,
+                    "status": 200,
+                    "response_body": "{\"transfer\":{\"export_id\":\"e20dexport00000000001\",\"status\":\"claimed\"}}"
+                }
+            ],
+            "migration": {
+                "status": "succeeded",
+                "export_id": "e20dexport00000000001",
+                "warnings": [
+                    "The transfer job stopped before it finished. The target status confirms that the target manages the server."
+                ],
+                "finished_at": "2026-01-01T00:00:00+00:00",
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "success",
+                        "message": "Transfer finished. The target instance manages the server now."
+                    }
+                ]
+            },
+            "transfer": null,
+            "claimer_calls": [
+                {
+                    "server": "e20dserver000000000001",
+                    "export_id": "e20dexport00000000001",
+                    "target_instance_url": "https://coolify-b.test",
+                    "from_owner_marker": false
+                }
+            ]
+        },
+        {
+            "name": "stopped-absent",
+            "error": null,
+            "result": null,
+            "dispatched": null,
+            "http": [
+                {
+                    "method": "GET",
+                    "url": "https://coolify-b.test/api/v1/servers/e20dserver000000000001/transfer",
+                    "headers": {
+                        "Authorization": "Bearer e20d-target-token",
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    "body": null,
+                    "status": 200,
+                    "response_body": "{\"transfer\":{\"export_id\":\"another-export\",\"status\":\"imported\"}}"
+                }
+            ],
+            "migration": {
+                "status": "failed",
+                "export_id": "e20dexport00000000001",
+                "error": "The job timed out.",
+                "finished_at": "2026-01-01T00:00:00+00:00",
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "error",
+                        "message": "Transfer failed: The job timed out."
+                    }
+                ]
+            },
+            "transfer": null,
+            "claimer_calls": []
+        },
+        {
+            "name": "stopped-unreachable",
+            "error": null,
+            "result": null,
+            "dispatched": null,
+            "http": [],
+            "migration": {
+                "status": "unknown",
+                "export_id": "e20dexport00000000001",
+                "error": "The job timed out. This instance could not ask https://coolify-b.test whether it imported the server. Check the server on the target. If the target manages it, call POST /api/v1/servers/e20dserver000000000001/transfer/complete on this instance. If not, transfer again.",
+                "finished_at": "2026-01-01T00:00:00+00:00",
+                "log": [
+                    {
+                        "at": "2026-01-01T00:00:00+00:00",
+                        "level": "warning",
+                        "message": "Transfer result unknown: The job timed out. This instance could not ask https://coolify-b.test whether it imported the server. Check the server on the target. If the target manages it, call POST /api/v1/servers/e20dserver000000000001/transfer/complete on this instance. If not, transfer again."
+                    }
+                ]
+            },
+            "transfer": null,
+            "claimer_calls": []
+        }
+    ]
+}
