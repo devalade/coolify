@@ -57,13 +57,15 @@ func (i *TeamInvitation) PlainLink() string {
 	return i.Link.Value
 }
 
-// HasExpired reports whether the invitation is older than expirationDays.
+// HasExpired is TeamInvitation::hasExpired(). Carbon 3 returns a fractional
+// diffInDays, so the invitation expires as soon as it is older than
+// expirationDays full days, not at the next whole day.
 func (i *TeamInvitation) HasExpired(now time.Time, expirationDays int) bool {
 	if i.CreatedAt == nil {
 		return false
 	}
 
-	return int(now.Sub(*i.CreatedAt).Hours()/24) > expirationDays
+	return now.Sub(*i.CreatedAt) > time.Duration(expirationDays)*24*time.Hour
 }
 
 // Membership returns the team_user columns an accepted invitation writes.
