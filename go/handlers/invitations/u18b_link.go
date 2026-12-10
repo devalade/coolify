@@ -19,6 +19,7 @@ import (
 	"go.laravel.com/str"
 	"go.laravel.com/web"
 
+	"app/internal/teamadmin"
 	"app/internal/teamscope"
 	"app/models"
 )
@@ -213,7 +214,7 @@ func u18bCredentials(ctx context.Context, token string, lock bool) (*models.User
 		}
 	}
 
-	if invitation == nil || u18bExpired(invitation, date.Now(ctx)) || !u18bLinkMatchesToken(invitation, token) {
+	if invitation == nil || invitation.HasExpired(date.Now(ctx), teamadmin.U18InvitationExpirationDays) || !u18bLinkMatchesToken(invitation, token) {
 		return nil, nil, nil
 	}
 	if user.Password == nil || !hash.Check(password, *user.Password) {

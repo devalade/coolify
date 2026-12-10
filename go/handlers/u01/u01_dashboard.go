@@ -3,12 +3,14 @@ package u01
 import (
 	"context"
 	"fmt"
+	"net/url"
 	"strings"
-	"time"
 
+	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
+	"go.laravel.com/urls"
 	"go.laravel.com/web"
 
 	"app/internal/teamscope"
@@ -141,7 +143,7 @@ func U01Dashboard(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	props.Invitations, err = u01PendingInvitations(ctx, user)
+	props.Invitations, err = u01PendingInvitations(r, user)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -296,18 +298,37 @@ func u01PendingInvitations(ctx context.Context, user *models.User) ([]U01Invitat
 		joined[id] = true
 	}
 
-	now := time.Now()
+	now := date.Now(ctx)
 	for _, invitation := range invitations {
 		if invitation.Team == nil || joined[invitation.TeamID] || invitation.HasExpired(now, u01InvitationExpirationDays) {
 			continue
+		}
+		href, err := u01InvitationHref(ctx, invitation.UUID)
+		if err != nil {
+			return nil, err
 		}
 		result = append(result, U01Invitation{
 			UUID:     invitation.UUID,
 			TeamName: invitation.Team.Name,
 			Role:     invitation.Role,
-			Href:     "/team/invitations/" + invitation.UUID,
+			Href:     href,
 		})
 	}
 
 	return result, nil
+}
+
+// u01InvitationHref is route('team.invitation.show', uuid) as a path: the
+// browser keeps the host it is on.
+func u01InvitationHref(ctx context.Context, uuid string) (string, error) {
+	link, err := urls.Route(ctx, "team.invitation.show", "uuid", uuid)
+	if err != nil {
+		return "", fmt.Errorf("build the link of invitation %s: %w", uuid, err)
+	}
+	parsed, err := url.Parse(link)
+	if err != nil {
+		return "", fmt.Errorf("parse the link of invitation %s: %w", uuid, err)
+	}
+
+	return parsed.RequestURI(), nil
 }

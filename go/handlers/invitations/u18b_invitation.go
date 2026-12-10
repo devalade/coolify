@@ -5,9 +5,9 @@ package invitations
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
-	"time"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
@@ -26,17 +26,6 @@ const (
 	u18bSetPasswordMessage   = "Set your password before you accept another invitation."
 	u18bInvitationExpiredMsg = "Invitation expired."
 )
-
-// u18bExpired is TeamInvitation::hasExpired(): Carbon 3 returns a fractional
-// diffInDays, so an invitation expires the moment it is older than three days,
-// not at the next whole day.
-func u18bExpired(invitation *models.TeamInvitation, now time.Time) bool {
-	if invitation.CreatedAt == nil {
-		return false
-	}
-
-	return now.Sub(*invitation.CreatedAt) > time.Duration(teamadmin.U18InvitationExpirationDays)*24*time.Hour
-}
 
 // u18bTitle is ucfirst() of the role the page shows.
 func u18bTitle(role string) string {
@@ -127,7 +116,7 @@ func u18bLoad(r *web.Request) (*u18bSubject, *web.Response) {
 		return nil, web.Abortf(400, "%s", u18bSetPasswordMessage)
 	}
 
-	if u18bExpired(&invitation, date.Now(r)) {
+	if invitation.HasExpired(date.Now(r), teamadmin.U18InvitationExpirationDays) {
 		if err := u18bDiscard(r, &invitation, invited); err != nil {
 			return nil, web.Fail(err)
 		}
@@ -168,45 +157,56 @@ func U18BShow(r *web.Request) *web.Response {
 	return u18bRender(subject, member, "/invitations/"+subject.invitation.UUID, "")
 }
 
+// errU18bInvitationGone means another request used the invitation while this
+// one waited for its lock.
+var errU18bInvitationGone = errors.New("the invitation was already used")
+
 // U18BAccept answers POST /invitations/{uuid}: the user joins the team with
 // the invited role and the invitation is deleted. A user who is already a
-// member only dismisses it.
+// member only dismisses it. The invitation is reloaded under a row lock, so
+// two requests at once cannot both add the user.
 func U18BAccept(r *web.Request) *web.Response {
 	subject, failure := u18bLoad(r)
 	if failure != nil {
 		return failure
 	}
 
-	member, err := u18bIsMember(r, subject.user.ID, subject.team.ID)
-	if err != nil {
-		return web.Fail(err)
-	}
-	if member {
-		if err := model.Delete(r, &subject.invitation); err != nil {
-			return web.Fail(fmt.Errorf("delete invitation %d: %w", subject.invitation.ID, err))
+	alreadyMember := false
+	err := db.Transaction(r, func(ctx context.Context) error {
+		locked, err := model.Query[models.TeamInvitation]().WhereEq("id", subject.invitation.ID).LockForUpdate().First(ctx)
+		if db.IsNotFound(err) {
+			return errU18bInvitationGone
 		}
-		u18bAudit(r, subject.user, &subject.invitation, true)
+		if err != nil {
+			return fmt.Errorf("lock invitation %d: %w", subject.invitation.ID, err)
+		}
 
-		return web.RedirectRoute("team.index")
-	}
-
-	err = db.Transaction(r, func(ctx context.Context) error {
-		if err := u18bAttach(ctx, subject.user.ID, &subject.invitation); err != nil {
+		alreadyMember, err = u18bIsMember(ctx, subject.user.ID, subject.team.ID)
+		if err != nil {
 			return err
 		}
-		if err := model.Delete(ctx, &subject.invitation); err != nil {
-			return fmt.Errorf("delete invitation %d: %w", subject.invitation.ID, err)
+		if !alreadyMember {
+			if err := u18bAttach(ctx, subject.user.ID, &locked); err != nil {
+				return err
+			}
+		}
+		if err := model.Delete(ctx, &locked); err != nil {
+			return fmt.Errorf("delete invitation %d: %w", locked.ID, err)
 		}
 
 		return nil
 	})
+	if errors.Is(err, errU18bInvitationGone) {
+		return web.Abort(404)
+	}
 	if err != nil {
 		return web.Fail(err)
 	}
-	u18bAudit(r, subject.user, &subject.invitation, false)
-
-	if err := teamscope.U006Remember(r, subject.user, subject.team); err != nil {
-		return web.Fail(err)
+	u18bAudit(r, subject.user, &subject.invitation, alreadyMember)
+	if !alreadyMember {
+		if err := teamscope.U006Remember(r, subject.user, subject.team); err != nil {
+			return web.Fail(err)
+		}
 	}
 
 	return web.RedirectRoute("team.index")
