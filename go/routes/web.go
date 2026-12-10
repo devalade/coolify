@@ -51,6 +51,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U23Storages(route)
 	U23SharedVariables(route)
 	U23Destinations(route)
+	U26Pages(route, cfg)
 	H05Webhooks(route)
 	H01Webhooks(route)
 	H02Webhooks(route)

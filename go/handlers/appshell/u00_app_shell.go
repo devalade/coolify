@@ -18,6 +18,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
+	"app/handlers/starui"
 	"app/internal/avatar"
 	"app/internal/teamscope"
 	"app/internal/versions"
@@ -78,6 +79,10 @@ type U00Shell struct {
 	InstanceAdmin        bool            `json:"instanceAdmin"`
 	TeamWide             bool            `json:"teamWide"`
 	Version              string          `json:"version"`
+	// AdminLink shows the Admin entry: the root user on Cloud or a dev instance.
+	AdminLink bool `json:"adminLink"`
+	// Star is the star button of a resource or server page, or null.
+	Star *starui.U26State `json:"star"`
 }
 
 // U00Share returns the shell prop of the request. A guest gets no shell, so
@@ -175,6 +180,10 @@ func u00Shell(r *web.Request, user *models.User) (U00Shell, error) {
 				break
 			}
 		}
+	}
+
+	if err := u26Extend(r, user, &shell, teamID, hasTeam); err != nil {
+		return U00Shell{}, err
 	}
 
 	shell.ChangelogUnread, err = u00ChangelogUnread(r, user, cfg)

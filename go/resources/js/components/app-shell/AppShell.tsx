@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     Bell,
     Cloud,
+    Flame,
     FileCode2,
     FolderKanban,
     GitBranch,
@@ -13,6 +14,7 @@ import {
     Search,
     Settings,
     Server as ServerIcon,
+    Tags,
     Users,
     Variable,
 } from 'lucide-react';
@@ -20,12 +22,14 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 import { Toaster } from '@/components/ui/sonner';
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { useRequestFailureToast } from '@/hooks/use-request-failure-toast';
 import { cn } from '@/lib/utils';
 
 import { AccountMenu } from './AccountMenu';
 import { DeploymentsIndicator } from './DeploymentsIndicator';
 import { GlobalSearch } from './GlobalSearch';
 import { LayoutPopups } from './LayoutPopups';
+import { StarToggle } from './StarToggle';
 import { TeamSwitcher } from './TeamSwitcher';
 import { UpgradeBanner } from './UpgradeBanner';
 import type { Shell } from './types';
@@ -50,6 +54,7 @@ interface NavItem {
 export default function AppShell({ shell, title, breadcrumb, children }: AppShellProps) {
     const url = usePage().url;
     const [searchOpen, setSearchOpen] = useState(false);
+    useRequestFailureToast();
 
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
@@ -122,6 +127,7 @@ export default function AppShell({ shell, title, breadcrumb, children }: AppShel
                     </div>
 
                     <div className="ml-auto flex items-center gap-1">
+                        {shell.star ? <StarToggle star={shell.star} /> : null}
                         <DeploymentsIndicator initial={shell.deployments} />
                         <UpgradeBanner upgrade={shell.upgrade} />
                         <TeamSwitcher team={shell.team} teams={shell.teams} />
@@ -140,7 +146,7 @@ export default function AppShell({ shell, title, breadcrumb, children }: AppShel
 }
 
 function Nav({ shell, url, onSearch }: { shell: Shell; url: string; onSearch: () => void }) {
-    const sections = navSections(shell.teamWide, shell.instanceAdmin);
+    const sections = navSections(shell.teamWide, shell.instanceAdmin, shell.adminLink);
 
     return (
         <div className="flex min-h-0 flex-1 flex-col px-2 py-2">
@@ -199,7 +205,11 @@ function Nav({ shell, url, onSearch }: { shell: Shell; url: string; onSearch: ()
     );
 }
 
-function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string; items: NavItem[] }[] {
+function navSections(
+    teamWide: boolean,
+    instanceAdmin: boolean,
+    adminLink: boolean,
+): { label: string; items: NavItem[] }[] {
     const sections: { label: string; items: NavItem[] }[] = [
         {
             label: 'Workspace',
@@ -233,6 +243,7 @@ function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string
                 { label: 'Cloud Tokens', href: '/security/cloud-tokens', icon: Cloud },
                 { label: 'Cloud-Init Scripts', href: '/security/cloud-init-scripts', icon: FileCode2 },
                 { label: 'Sources', href: '/sources', icon: GitBranch },
+                { label: 'Tags', href: '/tags', match: '/tags', icon: Tags },
             ],
         });
     }
@@ -242,6 +253,16 @@ function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string
             label: 'Instance',
             items: [{ label: 'Settings', href: '/settings', icon: Settings }],
         });
+    }
+
+    if (adminLink) {
+        const adminItem = { label: 'Admin', href: '/admin', icon: Flame };
+        const instance = sections.find((section) => section.label === 'Instance');
+        if (instance) {
+            instance.items.push(adminItem);
+        } else {
+            sections.push({ label: 'Instance', items: [adminItem] });
+        }
     }
 
     return sections;
