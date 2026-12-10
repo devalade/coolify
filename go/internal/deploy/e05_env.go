@@ -94,6 +94,9 @@ func (e *Engine) e05BuildtimeEnvironmentVariables() []keyValue {
 	for _, serviceName := range e.e05State().services {
 		put("SERVICE_NAME_"+e05ServiceVariableSuffix(serviceName), e03EscapeBashEnvValue(serviceName))
 	}
+	for _, pair := range e.e01dComposeServiceURLVariables() {
+		put(pair.key, e03EscapeBashEnvValue(pair.value))
+	}
 	for _, variable := range e.App.EnvironmentVariables {
 		if !variable.IsBuildtime || e03IsBuildpackControlVariable(variable.Key) {
 			continue
@@ -200,11 +203,14 @@ func (e *Engine) e05RuntimeEnvironmentVariables() []string {
 	for _, pair := range e.e05CoolifyEnvironmentVariables(false) {
 		lines = append(lines, pair.key+"="+e01EscapeComposeEnvFileValue(pair.value))
 	}
+	for _, pair := range e.e01dComposeServiceURLVariables() {
+		lines = append(lines, pair.key+"="+e01EscapeComposeEnvFileValue(pair.value))
+	}
 	for _, serviceName := range e.e05State().services {
 		lines = append(lines, "SERVICE_NAME_"+e05ServiceVariableSuffix(serviceName)+"="+serviceName)
 	}
 	for _, variable := range e.App.EnvironmentVariables {
-		if !variable.IsRuntime {
+		if !variable.IsRuntime || e.e05IsGeneratedServiceVariable(variable.Key) {
 			continue
 		}
 		lines = append(lines, variable.Key+"="+variable.Value)

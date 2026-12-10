@@ -246,6 +246,7 @@ func e01bBuildView(ctx context.Context, row *models.ApplicationDeploymentQueue) 
 	engine.AppKey = appKey
 	engine.SecretsHashKey = appKey
 	engine.Preview = preview
+	e01dWireHooks(ctx, engine, &application, row, server, teamID)
 	view.Engine = engine
 
 	return view, nil
@@ -332,6 +333,9 @@ func e01bPreviewOf(ctx context.Context, application *models.Application, row *mo
 	}
 	if preview.DomainPortOverrides != nil {
 		view.DomainPortOverrides = preview.DomainPortOverrides.V
+	}
+	if preview.DockerComposeDomains != nil {
+		view.DockerComposeDomains = *preview.DockerComposeDomains
 	}
 
 	return view, nil
@@ -524,6 +528,7 @@ func e01bApplication(application *models.Application, row *models.ApplicationDep
 		DockerComposeRaw:                e01bStringValue(application.DockerComposeRaw),
 		DockerComposeCustomStartCommand: e01bStringValue(application.DockerComposeCustomStartCommand),
 		DockerComposeCustomBuildCommand: e01bStringValue(application.DockerComposeCustomBuildCommand),
+		DockerComposeDomains:            e01bStringValue(application.DockerComposeDomains),
 		Environment: deploy.Environment{
 			Name:        e01bEnvironmentName(application),
 			ProjectName: e01bProjectName(application),

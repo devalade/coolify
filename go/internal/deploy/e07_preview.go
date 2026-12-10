@@ -23,6 +23,8 @@ type Preview struct {
 	FQDN                string
 	URLTemplate         string
 	DomainPortOverrides map[string]int
+	// DockerComposeDomains is the per-service domain JSON of the preview.
+	DockerComposeDomains string
 }
 
 // e07Preview returns the preview of this deployment, or nil for a deployment
@@ -323,7 +325,7 @@ func (e *Engine) e07Run(ctx context.Context) error {
 		return buildErr
 	}
 	if scan := e.Hooks.ImageScan; scan != nil && e.App.BuildPack == "dockerfile" {
-		_ = scan.RememberDockerfileBaseImage(e.e02Dockerfile)
+		_ = scan.RememberDockerfileBaseImage(ctx, e.e02Dockerfile)
 	}
 	if err := e.saveRuntimeEnvironmentVariables(ctx); err != nil {
 		return err

@@ -243,9 +243,7 @@ func (e *Engine) postDeployment(ctx context.Context) error {
 		return fmt.Errorf("mark the deployment finished: %w", err)
 	}
 	if scan := e.Hooks.ImageScan; scan != nil {
-		if err := scan.LinkReusedScans(); err != nil {
-			e.logWarning("Image scan link failed: " + err.Error())
-		}
+		scan.LinkReusedScans(ctx)
 	}
 	if e.Hooks.ContainersStatus != nil {
 		if err := e.Hooks.ContainersStatus(ctx); err != nil {
@@ -256,12 +254,10 @@ func (e *Engine) postDeployment(ctx context.Context) error {
 		e.logWarning("Post deployment command failed: " + err.Error())
 	}
 	if scan := e.Hooks.ImageScan; scan != nil {
-		if err := scan.DispatchScanAfterStart(); err != nil {
+		if err := scan.DispatchScanAfterStart(ctx); err != nil {
 			e.logWarning("Image scan dispatch failed: " + err.Error())
 		}
-		if err := scan.RefreshSecurity(); err != nil {
-			e.logWarning("Image scan refresh failed: " + err.Error())
-		}
+		scan.RefreshSecurity(ctx)
 	}
 	if e.Hooks.NextDeployment != nil {
 		if err := e.Hooks.NextDeployment(ctx); err != nil {

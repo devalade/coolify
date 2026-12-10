@@ -10,13 +10,13 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
+	deployengine "app/internal/deploy"
 	"app/jobs"
 	"app/models"
 )
 
 const (
 	a09DefaultDeploymentQueueLimit = 25
-	a09DefaultConcurrentBuilds     = 2
 )
 
 // a09GitRef is the shape validateGitRef() accepts: an alphanumeric first
@@ -270,36 +270,10 @@ func a09CancelSuperseded(ctx context.Context, current *models.ApplicationDeploym
 	return building, nil
 }
 
-// a09IsNextQueuable is next_queuable() for the server concurrency it can
-// observe without the build-server selection: a deployment of the same
-// application and pull request already runs, or the server has no build slot
-// left.
+// a09IsNextQueuable is next_queuable() for the deploy API. E-01d shares the
+// check with the GitHub webhook, so both admit deployments the same way.
 func a09IsNextQueuable(ctx context.Context, deployment *models.ApplicationDeploymentQueue, server *models.Server) bool {
-	running, err := model.Query[models.ApplicationDeploymentQueue]().
-		WhereEq("application_id", deployment.ApplicationID).
-		WhereEq("pull_request_id", deployment.PullRequestID).
-		WhereEq("status", string(models.DeploymentInProgress)).
-		Count(ctx)
-	if err != nil {
-		return false
-	}
-	if running > 0 {
-		return false
-	}
-
-	concurrent := a09DefaultConcurrentBuilds
-	if server.Settings != nil && server.Settings.ConcurrentBuilds > 0 {
-		concurrent = int(server.Settings.ConcurrentBuilds)
-	}
-	active, err := model.Query[models.ApplicationDeploymentQueue]().
-		WhereEq("server_id", server.ID).
-		WhereEq("status", string(models.DeploymentInProgress)).
-		Count(ctx)
-	if err != nil {
-		return false
-	}
-
-	return active < concurrent
+	return deployengine.E01DIsNextQueuable(ctx, deployment, server)
 }
 
 // a09ValidateGitRef is validateGitRef(): the reference must not read as a git
