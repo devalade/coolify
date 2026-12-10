@@ -4,13 +4,18 @@ import {
     Archive,
     ArrowLeft,
     BarChart3,
+    Clock,
     Compass,
+    CopyPlus,
     FileCode2,
     Globe,
     HardDrive,
     KeyRound,
     ScrollText,
     TerminalSquare,
+    Tag,
+    TriangleAlert,
+    Webhook,
     Wrench,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -30,7 +35,12 @@ export type U08Tab =
     | 'maintenance'
     | 'logs'
     | 'terminal'
-    | 'analytics';
+    | 'analytics'
+    | 'scheduled-tasks'
+    | 'webhooks'
+    | 'resource-operations'
+    | 'tags'
+    | 'danger';
 
 interface ServiceShellProps {
     shell: Shell;
@@ -70,10 +80,20 @@ export default function ServiceShell({
             href: `${base}/environment-variables`,
             icon: KeyRound,
         },
+        { key: 'scheduled-tasks', label: 'Scheduled Tasks', href: `${base}/scheduled-tasks`, icon: Clock },
+        { key: 'webhooks', label: 'Webhooks', href: `${base}/webhooks`, icon: Webhook },
+        {
+            key: 'resource-operations',
+            label: 'Resource Operations',
+            href: `${base}/resource-operations`,
+            icon: CopyPlus,
+        },
         { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
         { key: 'logs', label: 'Logs', href: `${base}/logs`, icon: ScrollText },
         { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
         { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
+        { key: 'tags', label: 'Tags', href: `${base}/tags`, icon: Tag },
+        { key: 'danger', label: 'Danger Zone', href: `${base}/danger`, icon: TriangleAlert },
     ] as const;
 
     return (

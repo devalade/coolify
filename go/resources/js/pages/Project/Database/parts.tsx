@@ -191,10 +191,16 @@ export type DatabaseSection =
     | 'environment-variables'
     | 'logs'
     | 'terminal'
-    | 'metrics';
+    | 'metrics'
+    | 'servers'
+    | 'webhooks'
+    | 'resource-limits'
+    | 'resource-operations'
+    | 'tags'
+    | 'danger';
 
 export function DatabaseNav({ base, type, active }: { base: string; type: string; active: DatabaseSection }) {
-    const items: { key: DatabaseSection; label: string; href: string }[] = [
+    const items: { key: typeof active; label: string; href: string }[] = [
         { key: 'general', label: 'General', href: base },
     ];
     if (!u06NoBackups.includes(type)) {
@@ -205,6 +211,14 @@ export function DatabaseNav({ base, type, active }: { base: string; type: string
     items.push({ key: 'logs', label: 'Logs', href: `${base}/logs` });
     items.push({ key: 'terminal', label: 'Terminal', href: `${base}/terminal` });
     items.push({ key: 'metrics', label: 'Metrics', href: `${base}/metrics` });
+    items.push(
+        { key: 'servers', label: 'Servers', href: `${base}/servers` },
+        { key: 'webhooks', label: 'Webhooks', href: `${base}/webhooks` },
+        { key: 'resource-limits', label: 'Resource Limits', href: `${base}/resource-limits` },
+        { key: 'resource-operations', label: 'Resource Operations', href: `${base}/resource-operations` },
+        { key: 'tags', label: 'Tags', href: `${base}/tags` },
+        { key: 'danger', label: 'Danger Zone', href: `${base}/danger` },
+    );
 
     return (
         <nav aria-label="Database settings" className="flex flex-col gap-0.5">
