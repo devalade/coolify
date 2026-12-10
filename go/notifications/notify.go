@@ -46,14 +46,14 @@ type Throttled interface {
 // Send delivers the notification now and waits for each channel.
 func Send(ctx context.Context, team *models.Team, n TeamNotification) error {
 	return n01Notify(ctx, team, n, func(recipient *Recipient) error {
-		return notification.Send(ctx, n, recipient)
+		return notification.Send(ctx, u21Deliverable{n}, recipient)
 	})
 }
 
 // Queue enqueues the notification, so the caller does not wait on a provider.
 func Queue(ctx context.Context, team *models.Team, n TeamNotification) error {
 	return n01Notify(ctx, team, n, func(recipient *Recipient) error {
-		return notification.Queue(ctx, n, recipient)
+		return notification.Queue(ctx, u21Deliverable{n}, recipient)
 	})
 }
 

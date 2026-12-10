@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    Bell,
     Cloud,
     FileCode2,
     FolderKanban,
@@ -36,6 +37,8 @@ interface AppShellProps {
 interface NavItem {
     label: string;
     href: string;
+    /** The path prefix that marks the item active, when it differs from href. */
+    match?: string;
     icon: typeof LayoutDashboard;
 }
 
@@ -164,7 +167,7 @@ function Nav({ shell, url, onSearch }: { shell: Shell; url: string; onSearch: ()
                             </p>
                         ) : null}
                         {section.items.map((item) => {
-                            const active = item.href === '/' ? url === '/' : url.startsWith(item.href);
+                            const active = item.href === '/' ? url === '/' : url.startsWith(item.match ?? item.href);
                             const Icon = item.icon;
 
                             return (
@@ -209,6 +212,7 @@ function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string
             label: 'Manage',
             items: [
                 { label: 'Team', href: '/team', icon: Users },
+                { label: 'Notifications', href: '/notifications/email', match: '/notifications', icon: Bell },
                 { label: 'API Tokens', href: '/security/api-tokens', icon: KeyRound },
                 { label: 'Cloud Tokens', href: '/security/cloud-tokens', icon: Cloud },
                 { label: 'Cloud-Init Scripts', href: '/security/cloud-init-scripts', icon: FileCode2 },
