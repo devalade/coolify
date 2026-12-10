@@ -74,4 +74,6 @@ export interface U03WizardForm {
     portsExposes: string;
     name: string;
     image: string;
+    description?: string;
+    dockerComposeRaw?: string;
 }

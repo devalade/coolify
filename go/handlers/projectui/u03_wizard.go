@@ -15,6 +15,7 @@ import (
 	"go.laravel.com/str"
 	"go.laravel.com/web"
 
+	"app/handlers/serviceui"
 	"app/internal/docker"
 	"app/models"
 	"app/policies"
@@ -90,12 +91,24 @@ func U03Create(r *web.Request) *web.Response {
 	if resourceType == "" {
 		props["applications"] = u03ApplicationTypes()
 		props["databases"] = u03DatabaseTypes()
+		services, err := u08ServiceTypeCards(r)
+		if err != nil {
+			return web.Fail(err)
+		}
+		props["services"] = services
 
 		return inertia.Render("Project/New", props)
 	}
 	card, found := u03TypeByID(resourceType)
 	if !found {
-		return web.Redirect(u03CreateResourceHref(project.UUID, environment.UUID))
+		serviceCard, serviceFound, err := u08ServiceTypeCard(r, resourceType)
+		if err != nil {
+			return web.Fail(err)
+		}
+		if !serviceFound {
+			return web.Redirect(u03CreateResourceHref(project.UUID, environment.UUID))
+		}
+		card = serviceCard
 	}
 	props["typeLabel"] = card.Name
 
@@ -168,7 +181,11 @@ func U03TypeStore(r *web.Request) *web.Response {
 	}
 	resourceType := strings.TrimSpace(form.Type)
 	if _, found := u03TypeByID(resourceType); !found {
-		return web.Redirect(u03CreateResourceHref(project.UUID, environment.UUID))
+		if _, serviceFound, err := u08ServiceTypeCard(r, resourceType); err != nil {
+			return web.Fail(err)
+		} else if !serviceFound {
+			return web.Redirect(u03CreateResourceHref(project.UUID, environment.UUID))
+		}
 	}
 
 	servers, buildServers, err := u03WizardServers(r, project.TeamID)
@@ -271,19 +288,21 @@ func U03DestinationStore(r *web.Request) *web.Response {
 
 // U03StoreRequest is the create form of every type.
 type U03StoreRequest struct {
-	Type          string `json:"type"`
-	ServerID      int64  `json:"server_id"`
-	Destination   string `json:"destination"`
-	ImageName     string `json:"image_name"`
-	ImageTag      string `json:"image_tag"`
-	ImageSHA256   string `json:"image_sha256"`
-	Dockerfile    string `json:"dockerfile"`
-	RepositoryURL string `json:"repository_url"`
-	GitBranch     string `json:"git_branch"`
-	BuildPack     string `json:"build_pack"`
-	PortsExposes  string `json:"ports_exposes"`
-	Name          string `json:"name"`
-	Image         string `json:"image"`
+	Type             string `json:"type"`
+	ServerID         int64  `json:"server_id"`
+	Destination      string `json:"destination"`
+	ImageName        string `json:"image_name"`
+	ImageTag         string `json:"image_tag"`
+	ImageSHA256      string `json:"image_sha256"`
+	Dockerfile       string `json:"dockerfile"`
+	RepositoryURL    string `json:"repository_url"`
+	GitBranch        string `json:"git_branch"`
+	BuildPack        string `json:"build_pack"`
+	PortsExposes     string `json:"ports_exposes"`
+	Name             string `json:"name"`
+	Image            string `json:"image"`
+	Description      string `json:"description"`
+	DockerComposeRaw string `json:"docker_compose_raw"`
 }
 
 // U03ResourceStore answers POST of the create form and redirects to the
@@ -304,7 +323,11 @@ func U03ResourceStore(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if _, found := u03TypeByID(strings.TrimSpace(form.Type)); !found {
-		return web.Redirect(u03CreateResourceHref(project.UUID, environment.UUID))
+		if _, serviceFound, err := u08ServiceTypeCard(r, strings.TrimSpace(form.Type)); err != nil {
+			return web.Fail(err)
+		} else if !serviceFound {
+			return web.Redirect(u03CreateResourceHref(project.UUID, environment.UUID))
+		}
 	}
 
 	server := u03FindServerByID(r, project.TeamID, form.ServerID)
@@ -326,7 +349,20 @@ func U03ResourceStore(r *web.Request) *web.Response {
 		if failure != nil {
 			return failure
 		}
+	case "docker-compose-empty":
+		failure := u08CreateService(r, project, environment, server, destination, &form)
+		if failure != nil {
+			return failure
+		}
 	default:
+		if serviceui.U08IsServiceType(form.Type) {
+			failure := u08CreateService(r, project, environment, server, destination, &form)
+			if failure != nil {
+				return failure
+			}
+
+			break
+		}
 		failure := u03CreateDatabase(r, environment, server, destination, &form)
 		if failure != nil {
 			return failure

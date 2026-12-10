@@ -22,6 +22,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U01Pages(route)
 	U02Boarding(route)
 	U03Projects(route)
+	U08Services(route)
 	U001Auth(route)
 	U002TwoFactor(route)
 	U003Passkeys(route)
