@@ -289,7 +289,8 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [ ] U-16 | Terminal server wiring (keep JS, change backend auth) | `Terminal/`, `app/Services/TerminalSessionService.php` | U-00, U-11 |
 | [x] U-17 | Security: API tokens, integration tokens, private keys | `Security/` | U-00 |
 | [x] U-17b | Security: Cloud Tokens, Cloud Provider Tokens and Cloud Init Scripts pages (not in U-17) | U-17 |
-| [ ] U-18 | Team, members, invitations | `Team/` | U-00 |
+| [x] U-18 | Team, members, invitations | `Team/` | U-00 |
+| [ ] U-18b | Invitation acceptance: `GET/POST /invitations/{uuid}` and `GET/POST /auth/link` (PHP `app/Http/Controllers/Controller.php` acceptInvitation / link). Without it, links from the U-18 team page only work on the PHP stack | `Http/Controllers/Controller.php` (invitation parts) | U-18 |
 | [ ] U-19 | Profile, avatars | `Profile/`, `ProfileAvatarController`, `TeamAvatarController` | U-00 |
 | [ ] U-20 | Instance settings, email, OAuth settings, backup settings | `Settings/`, `SettingsEmail`, `SettingsOauth`, `SettingsBackup` | U-00 |
 | [ ] U-21 | Notification settings | `Notifications/` | U-00, N-01 |
