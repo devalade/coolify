@@ -184,16 +184,17 @@ export function U06InitScripts({ scripts, canUpdate }: { scripts: U06InitScript[
 const u06NoBackups = ['standalone-redis', 'standalone-keydb', 'standalone-dragonfly'];
 
 /** The settings sidebar of every database screen. */
-export function DatabaseNav({
-    base,
-    type,
-    active,
-}: {
-    base: string;
-    type: string;
-    active: 'general' | 'backups' | 'storage' | 'environment-variables';
-}) {
-    const items: { key: typeof active; label: string; href: string }[] = [
+export type DatabaseSection =
+    | 'general'
+    | 'backups'
+    | 'storage'
+    | 'environment-variables'
+    | 'logs'
+    | 'terminal'
+    | 'metrics';
+
+export function DatabaseNav({ base, type, active }: { base: string; type: string; active: DatabaseSection }) {
+    const items: { key: DatabaseSection; label: string; href: string }[] = [
         { key: 'general', label: 'General', href: base },
     ];
     if (!u06NoBackups.includes(type)) {
@@ -201,6 +202,9 @@ export function DatabaseNav({
     }
     items.push({ key: 'storage', label: 'Persistent Storage', href: `${base}/persistent-storage` });
     items.push({ key: 'environment-variables', label: 'Environment Variables', href: `${base}/environment-variables` });
+    items.push({ key: 'logs', label: 'Logs', href: `${base}/logs` });
+    items.push({ key: 'terminal', label: 'Terminal', href: `${base}/terminal` });
+    items.push({ key: 'metrics', label: 'Metrics', href: `${base}/metrics` });
 
     return (
         <nav aria-label="Database settings" className="flex flex-col gap-0.5">

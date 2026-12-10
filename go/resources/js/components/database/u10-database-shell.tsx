@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { DatabaseNav } from '@/pages/Project/Database/parts';
+import { DatabaseNav, type DatabaseSection } from '@/pages/Project/Database/parts';
 import AppShell from '@/components/app-shell/AppShell';
 import type { Shell } from '@/components/app-shell/types';
 import type { U10Environment, U10Project, U10Resource } from '@/components/shared/u10-types';
@@ -24,7 +24,7 @@ export default function U10DatabaseShell({
     project: U10Project;
     environment: U10Environment;
     database: U10Resource;
-    active: 'general' | 'storage';
+    active: DatabaseSection;
     children: ReactNode;
 }) {
     const base = `/project/${project.uuid}/environment/${environment.uuid}/database/${database.uuid}`;
