@@ -49,18 +49,21 @@ type U03WizardDestination struct {
 	DestinationID string `json:"-"`
 }
 
-// U03WizardForm is the create form of the selected type.
+// U03WizardForm is the create form of the selected type. The private Git types
+// also receive the deploy keys and the Git sources of the team (U-04).
 type U03WizardForm struct {
-	ImageName     string `json:"imageName"`
-	ImageTag      string `json:"imageTag"`
-	ImageSHA256   string `json:"imageSha256"`
-	Dockerfile    string `json:"dockerfile"`
-	RepositoryURL string `json:"repositoryUrl"`
-	GitBranch     string `json:"gitBranch"`
-	BuildPack     string `json:"buildPack"`
-	PortsExposes  string `json:"portsExposes"`
-	Name          string `json:"name"`
-	Image         string `json:"image"`
+	ImageName     string                `json:"imageName"`
+	ImageTag      string                `json:"imageTag"`
+	ImageSHA256   string                `json:"imageSha256"`
+	Dockerfile    string                `json:"dockerfile"`
+	RepositoryURL string                `json:"repositoryUrl"`
+	GitBranch     string                `json:"gitBranch"`
+	BuildPack     string                `json:"buildPack"`
+	PortsExposes  string                `json:"portsExposes"`
+	Name          string                `json:"name"`
+	Image         string                `json:"image"`
+	PrivateKeys   []u04WizardPrivateKey `json:"privateKeys,omitzero"`
+	GitSources    []u04WizardSource     `json:"gitSources,omitzero"`
 }
 
 // U03Create answers GET /project/{project_uuid}/environment/{uuid}/new: the
@@ -143,7 +146,16 @@ func U03Create(r *web.Request) *web.Response {
 
 	props["step"] = "form"
 	props["destination"] = destination
-	props["form"] = u03WizardForm(resourceType)
+	form := u03WizardForm(resourceType)
+	if u04PrivateWizardType(resourceType) {
+		keys, sources, err := u04PrivateWizardAssets(r, project.TeamID)
+		if err != nil {
+			return web.Fail(err)
+		}
+		form.PrivateKeys = keys
+		form.GitSources = sources
+	}
+	props["form"] = form
 
 	return inertia.Render("Project/New", props)
 }
@@ -271,19 +283,23 @@ func U03DestinationStore(r *web.Request) *web.Response {
 
 // U03StoreRequest is the create form of every type.
 type U03StoreRequest struct {
-	Type          string `json:"type"`
-	ServerID      int64  `json:"server_id"`
-	Destination   string `json:"destination"`
-	ImageName     string `json:"image_name"`
-	ImageTag      string `json:"image_tag"`
-	ImageSHA256   string `json:"image_sha256"`
-	Dockerfile    string `json:"dockerfile"`
-	RepositoryURL string `json:"repository_url"`
-	GitBranch     string `json:"git_branch"`
-	BuildPack     string `json:"build_pack"`
-	PortsExposes  string `json:"ports_exposes"`
-	Name          string `json:"name"`
-	Image         string `json:"image"`
+	Type             string `json:"type"`
+	ServerID         int64  `json:"server_id"`
+	Destination      string `json:"destination"`
+	ImageName        string `json:"image_name"`
+	ImageTag         string `json:"image_tag"`
+	ImageSHA256      string `json:"image_sha256"`
+	Dockerfile       string `json:"dockerfile"`
+	RepositoryURL    string `json:"repository_url"`
+	GitBranch        string `json:"git_branch"`
+	BuildPack        string `json:"build_pack"`
+	PortsExposes     string `json:"ports_exposes"`
+	Name             string `json:"name"`
+	Image            string `json:"image"`
+	BaseDirectory    string `json:"base_directory"`
+	PublishDirectory string `json:"publish_directory"`
+	PrivateKeyID     *int64 `json:"private_key_id"`
+	GitSourceID      *int64 `json:"git_source_id"`
 }
 
 // U03ResourceStore answers POST of the create form and redirects to the
@@ -320,12 +336,15 @@ func U03ResourceStore(r *web.Request) *web.Response {
 		return web.Redirect(u03WizardURL(project.UUID, environment.UUID, form.Type, server.ID, ""))
 	}
 
-	switch form.Type {
-	case "public", "dockerfile", "docker-image":
-		failure := u03CreateApplication(r, project, environment, server, destination, &form)
+	switch {
+	case form.Type == "public" || form.Type == "dockerfile" || form.Type == "docker-image" || u04PrivateWizardType(form.Type):
+		application, failure := u03CreateApplication(r, project, environment, server, destination, &form)
 		if failure != nil {
 			return failure
 		}
+		u03FlashToast(r, "success", "The resource is created.")
+
+		return web.Redirect(u03ApplicationHref(project.UUID, environment.UUID, application.UUID))
 	default:
 		failure := u03CreateDatabase(r, environment, server, destination, &form)
 		if failure != nil {
@@ -340,14 +359,17 @@ func U03ResourceStore(r *web.Request) *web.Response {
 
 // u03CreateApplication writes an application of the wizard, its settings, and
 // its generated domain.
-func u03CreateApplication(r *web.Request, project *models.Project, environment *models.Environment, server *models.Server, destination *U03WizardDestination, form *U03StoreRequest) *web.Response {
+func u03CreateApplication(r *web.Request, project *models.Project, environment *models.Environment, server *models.Server, destination *U03WizardDestination, form *U03StoreRequest) (*models.Application, *web.Response) {
 	destinationType := models.StandaloneDockerMorphName
 	if destination.Swarm {
 		destinationType = models.SwarmDockerMorphName
 	}
 	destinationID, err := strconv.ParseInt(destination.DestinationID, 10, 64)
 	if err != nil {
-		return web.Fail(fmt.Errorf("read destination of server %d: %w", server.ID, err))
+		return nil, web.Fail(fmt.Errorf("read destination of server %d: %w", server.ID, err))
+	}
+	if u04PrivateWizardType(form.Type) {
+		return u04CreatePrivateApplication(r, project, environment, server, destination, form)
 	}
 
 	application := models.Application{
@@ -361,12 +383,12 @@ func u03CreateApplication(r *web.Request, project *models.Project, environment *
 	switch form.Type {
 	case "public":
 		if failure := u03FillPublicApplication(r, &application, form); failure != nil {
-			return failure
+			return nil, failure
 		}
 	case "dockerfile":
 		dockerfile := form.Dockerfile
 		if strings.TrimSpace(dockerfile) == "" {
-			return web.Invalid("dockerfile", "The dockerfile field is required.")
+			return nil, web.Invalid("dockerfile", "The dockerfile field is required.")
 		}
 		port := u03DockerfilePort(dockerfile)
 		if port == "" {
@@ -384,7 +406,7 @@ func u03CreateApplication(r *web.Request, project *models.Project, environment *
 		application.SourceID = &sourceID
 	case "docker-image":
 		if failure := u03FillDockerImageApplication(&application, form); failure != nil {
-			return failure
+			return nil, failure
 		}
 	}
 
@@ -398,15 +420,15 @@ func u03CreateApplication(r *web.Request, project *models.Project, environment *
 	application.FQDN = &domain
 
 	if err := model.Create(r, &application); err != nil {
-		return web.Fail(fmt.Errorf("create the application of project %s: %w", project.UUID, err))
+		return nil, web.Fail(fmt.Errorf("create the application of project %s: %w", project.UUID, err))
 	}
 
 	settings := models.ApplicationSetting{ApplicationID: application.ID}
 	if err := model.Create(r, &settings); err != nil {
-		return web.Fail(fmt.Errorf("create the settings of application %d: %w", application.ID, err))
+		return nil, web.Fail(fmt.Errorf("create the settings of application %d: %w", application.ID, err))
 	}
 
-	return nil
+	return &application, nil
 }
 
 func u03FillPublicApplication(r *web.Request, application *models.Application, form *U03StoreRequest) *web.Response {
@@ -908,7 +930,7 @@ func u03WizardURL(projectUUID, environmentUUID, resourceType string, serverID in
 
 func u03WizardForm(resourceType string) U03WizardForm {
 	switch resourceType {
-	case "public":
+	case "public", "private-deploy-key", "private-gh-app", "private-gitlab-app", "private-gitea-app":
 		return U03WizardForm{BuildPack: string(models.BuildPackRailpack), GitBranch: "main", PortsExposes: "3000"}
 	case "docker-image":
 		return U03WizardForm{ImageTag: "latest"}
@@ -936,6 +958,26 @@ func u03ApplicationTypes() []U03TypeCard {
 			ID: "docker-image", Name: "Docker Image", Section: "applications",
 			Description:   "Deploy an application using a prebuilt image from any Docker registry, without a Git repository.",
 			Documentation: "https://coolify.io/docs/applications",
+		},
+		{
+			ID: "private-deploy-key", Name: "Private Git Repository (with Deploy Key)", Section: "applications",
+			Description:   "Deploy a private repository over SSH with a repository-scoped deploy key.",
+			Documentation: "https://coolify.io/docs/applications/ci-cd/github/deploy-key",
+		},
+		{
+			ID: "private-gh-app", Name: "Git Repository (with GitHub App)", Section: "applications",
+			Description:   "Deploy public or private GitHub repositories through a GitHub App, with automatic webhooks.",
+			Documentation: "https://coolify.io/docs/applications/ci-cd/github/setup-app",
+		},
+		{
+			ID: "private-gitlab-app", Name: "Git Repository (with GitLab App)", Section: "applications",
+			Description:   "Deploy public or private GitLab projects through a GitLab App, with automatic webhooks.",
+			Documentation: "https://coolify.io/docs/applications/ci-cd/gitlab/setup-app",
+		},
+		{
+			ID: "private-gitea-app", Name: "Git Repository (with Gitea / Forgejo App)", Section: "applications",
+			Description:   "Deploy public or private Gitea, Forgejo, or Codeberg repositories through an App.",
+			Documentation: "https://coolify.io/docs/applications/ci-cd/gitea",
 		},
 	}
 }

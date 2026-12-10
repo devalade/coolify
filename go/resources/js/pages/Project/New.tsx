@@ -406,7 +406,95 @@ function FormStep({ project, environment, type, typeLabel, server, destination, 
                         </>
                     ) : null}
 
-                    {type !== 'docker-image' && type !== 'dockerfile' && type !== 'public' ? (
+                    {type === 'private-deploy-key' ? (
+                        <>
+                            <div className="flex flex-col gap-1.5">
+                                <Label htmlFor="private_key_id">Deploy key</Label>
+                                <select
+                                    id="private_key_id"
+                                    name="private_key_id"
+                                    required
+                                    defaultValue={form?.privateKeys?.[0]?.id ?? ''}
+                                    className="border-input bg-background h-8 w-full rounded-lg border px-3 text-[13px]"
+                                >
+                                    {(form?.privateKeys ?? []).length === 0 ? <option value="">No private key yet</option> : null}
+                                    {(form?.privateKeys ?? []).map((key) => (
+                                        <option key={key.id} value={key.id}>
+                                            {key.name}
+                                        </option>
+                                    ))}
+                                </select>
+                                <p className="text-muted-foreground text-[11px]">
+                                    The SSH key Coolify clones this private repository with.
+                                </p>
+                            </div>
+                            <U03Field
+                                name="repository_url"
+                                label="Repository"
+                                placeholder="https://github.com/owner/private-repository"
+                                defaultValue={form?.repositoryUrl}
+                                required
+                                autoFocus
+                            />
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <U03Field name="git_branch" label="Branch" defaultValue={form?.gitBranch || 'main'} required />
+                                <U03Field name="ports_exposes" label="Port" defaultValue={form?.portsExposes || '3000'} />
+                                <U03Field
+                                    name="build_pack"
+                                    label="Build pack"
+                                    defaultValue={form?.buildPack || 'railpack'}
+                                    hint="railpack, nixpacks, static, or dockerfile."
+                                />
+                                <U03Field name="base_directory" label="Base directory" defaultValue="/" />
+                            </div>
+                        </>
+                    ) : null}
+
+                    {type === 'private-gh-app' || type === 'private-gitlab-app' || type === 'private-gitea-app' ? (
+                        <>
+                            <div className="flex flex-col gap-1.5">
+                                <Label htmlFor="git_source_id">Git source</Label>
+                                <select
+                                    id="git_source_id"
+                                    name="git_source_id"
+                                    required
+                                    defaultValue={form?.gitSources?.[0]?.id ?? ''}
+                                    className="border-input bg-background h-8 w-full rounded-lg border px-3 text-[13px]"
+                                >
+                                    {(form?.gitSources ?? []).length === 0 ? <option value="">No Git App connected</option> : null}
+                                    {(form?.gitSources ?? []).map((source) => (
+                                        <option key={`${source.type}-${source.id}`} value={source.id}>
+                                            {source.name} ({source.subtitle})
+                                        </option>
+                                    ))}
+                                </select>
+                                <p className="text-muted-foreground text-[11px]">
+                                    Coolify clones the repository through this App and receives its webhooks.
+                                </p>
+                            </div>
+                            <U03Field
+                                name="repository_url"
+                                label="Repository"
+                                placeholder="owner/repository"
+                                defaultValue={form?.repositoryUrl}
+                                required
+                                autoFocus
+                            />
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <U03Field name="git_branch" label="Branch" defaultValue={form?.gitBranch || 'main'} required />
+                                <U03Field name="ports_exposes" label="Port" defaultValue={form?.portsExposes || '3000'} />
+                                <U03Field
+                                    name="build_pack"
+                                    label="Build pack"
+                                    defaultValue={form?.buildPack || 'railpack'}
+                                    hint="railpack, nixpacks, static, or dockerfile."
+                                />
+                                <U03Field name="base_directory" label="Base directory" defaultValue="/" />
+                            </div>
+                        </>
+                    ) : null}
+
+                    {type !== 'docker-image' && type !== 'dockerfile' && type !== 'public' && type !== 'private-deploy-key' && type !== 'private-gh-app' && type !== 'private-gitlab-app' && type !== 'private-gitea-app' ? (
                         <>
                             <U03Field
                                 name="name"
