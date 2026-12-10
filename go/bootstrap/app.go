@@ -18,6 +18,7 @@ import (
 	"app/database/seeders"
 	"app/handlers/appshell"
 	"app/internal/phpsession"
+	"app/internal/queuefail"
 	"app/jobs"
 	"app/listeners"
 	"app/middleware"
@@ -40,10 +41,17 @@ func Options() laravel.Options {
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
-		Configure: func(_ *config.Config, env *config.Env) {
+		Configure: func(cfg *config.Config, env *config.Env) {
 			split = routing.FromEnv(env)
 			middleware.Configure(env)
 			middleware.U007Configure(env)
+
+			// J-09: the framework's failed-job store writes job_id and error,
+			// which the PHP failed_jobs table does not have. The queuefail
+			// driver records a permanent failure in the PHP columns instead, so
+			// the framework store stays off and queue:retry does not try to
+			// delete a row it cannot name.
+			cfg.Queue.Failed.Discard = true
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			// U0-07: the PHP application trusts every proxy, so a request
@@ -102,6 +110,11 @@ func Options() laravel.Options {
 		// F-14: Coolify seeds its root user at id 0, so the password rehash of
 		// auth.Validate must write that row by key instead of model.Update.
 		Users: []laravel.UserProvider{laravel.Users[models.User](models.F14Users{})},
+		// J-09: a permanently failed job goes to the PHP failed_jobs table
+		// (uuid and exception), which the framework store does not match until
+		// the schema moves to Go. Register wraps the Redis queue connections so
+		// their failed jobs are recorded there.
+		Register: queuefail.Register,
 
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
