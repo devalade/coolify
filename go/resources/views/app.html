@@ -3,6 +3,15 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+            // Set the theme before the first paint (same keys as resources/js/lib/appearance.ts):
+            // dark unless this browser chose light, or chose system and the system is light.
+            (function () {
+                var theme = localStorage.getItem('theme');
+                var dark = theme === 'light' ? false : theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : true;
+                document.documentElement.classList.toggle('dark', dark);
+            })();
+        </script>
         <link rel="icon" href="/favicon.ico">
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">

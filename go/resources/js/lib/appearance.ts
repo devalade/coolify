@@ -11,7 +11,8 @@ export const uiScales: UiScale[] = ['80', '90', '100'];
 export function storedTheme(): ThemeChoice {
     const stored = window.localStorage.getItem('theme');
 
-    return stored === 'dark' || stored === 'system' ? stored : 'light';
+    // PHP Coolify defaults to dark when the browser has no stored choice.
+    return stored === 'light' || stored === 'system' ? stored : 'dark';
 }
 
 export function storedUiScale(): UiScale {
