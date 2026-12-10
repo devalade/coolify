@@ -21,6 +21,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestImageScanModelsRoundTripWithPHP is the gate for M-14. It inserts the rows
@@ -123,7 +124,7 @@ func prepareM14Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m14"
+	name := dbname.Name("coolify_m14")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

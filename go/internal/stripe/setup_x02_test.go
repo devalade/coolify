@@ -24,6 +24,7 @@ import (
 	"app/internal/stripe"
 	"app/models"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // x02Stripe replays the Stripe fixtures in testdata/x02 and records every
@@ -202,7 +203,7 @@ func x02PrepareDatabase(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_x02"
+	name := dbname.Name("coolify_x02")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

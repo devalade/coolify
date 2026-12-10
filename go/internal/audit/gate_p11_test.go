@@ -25,6 +25,7 @@ import (
 	"app/bootstrap"
 	"app/internal/audit"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestP11WritesTheSameRowsAsPHP is the gate for P-11. The real PHP auditLog
@@ -537,7 +538,7 @@ func p11PrepareDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_p11"
+	name := dbname.Name("coolify_p11")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

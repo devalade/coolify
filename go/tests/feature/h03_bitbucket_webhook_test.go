@@ -23,6 +23,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 const (
@@ -245,7 +246,7 @@ func h03PrepareDatabase(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_h03"
+	name := dbname.Name("coolify_h03")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

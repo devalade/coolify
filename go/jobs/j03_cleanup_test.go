@@ -26,6 +26,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 func TestJ03ParseHelperContainers(t *testing.T) {
@@ -653,7 +654,7 @@ func j03Database(t *testing.T) (*laraveltest.Client, context.Context) {
 func j03PrepareDatabase(t *testing.T, baseURL string) string {
 	t.Helper()
 
-	const name = "coolify_j03"
+	name := dbname.Name("coolify_j03")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

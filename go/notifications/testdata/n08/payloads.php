@@ -11,7 +11,7 @@
  * shared database is touched.
  *
  * Usage:
- *   php payloads.php /path/to/vendor/autoload.php postgres://postgres:pg@127.0.0.1:55432/postgres
+ *   php payloads.php /path/to/vendor/autoload.php postgres://postgres:pg@127.0.0.1:55432/postgres [database]
  */
 
 declare(strict_types=1);
@@ -30,7 +30,7 @@ if (! is_string($serverURL) || $serverURL === '') {
     exit(1);
 }
 
-const N08_DATABASE = 'coolify_n08';
+define('N08_DATABASE', $argv[3] ?? (getenv('N08_DATABASE') ?: 'coolify_n08'));
 
 $parts = parse_url($serverURL);
 if ($parts === false || ! isset($parts['host'])) {

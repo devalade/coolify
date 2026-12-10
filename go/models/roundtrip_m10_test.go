@@ -25,6 +25,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestBackupModelsRoundTripWithPHP is the gate for M-10. It inserts the rows
@@ -146,7 +147,7 @@ func m10PrepareDatabase(t *testing.T, baseURL string) string {
 	query.Set("timezone", "UTC")
 	base.RawQuery = query.Encode()
 
-	const name = "coolify_m10"
+	name := dbname.Name("coolify_m10")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

@@ -21,6 +21,7 @@ import (
 	"app/internal/phpserialize"
 	"app/internal/twofactor"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // These tests are the U0-02 gate: an account that enabled two-factor
@@ -126,7 +127,7 @@ func u002Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u002"
+	name := dbname.Name("coolify_u002")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

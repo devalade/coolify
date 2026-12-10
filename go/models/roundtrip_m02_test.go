@@ -19,6 +19,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestModelsRoundTripWithPHPM02 is the gate for M-02. It inserts the rows the
@@ -119,7 +120,7 @@ func prepareM02Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m02"
+	name := dbname.Name("coolify_m02")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

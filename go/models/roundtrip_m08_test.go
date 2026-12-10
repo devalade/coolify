@@ -18,6 +18,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestEdgeDatabaseModelsRoundTripWithPHP is the gate for M-08. It inserts the
@@ -129,7 +130,7 @@ func m08PrepareDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m08"
+	name := dbname.Name("coolify_m08")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

@@ -16,7 +16,7 @@ use Illuminate\Foundation\Application;
 
 const M17_DEFAULT_DATABASE_URL = 'postgres://postgres:pg@127.0.0.1:55432/coolify';
 const M17_DEFAULT_APP_KEY = 'base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=';
-const M17_DATABASE = 'coolify_m17';
+define('M17_DATABASE', getenv('M17_DATABASE') ?: 'coolify_m17');
 
 function m17Root(): string
 {

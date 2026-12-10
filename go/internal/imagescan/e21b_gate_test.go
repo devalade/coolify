@@ -23,6 +23,7 @@ import (
 	"app/bootstrap"
 	"app/internal/imagescan"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // e21bRunID is the run ID the PHP recording was normalized to.
@@ -262,6 +263,7 @@ func e21bPrepareDatabase(t *testing.T, baseURL string) string {
 
 func e21bPrepareNamedDatabase(t *testing.T, baseURL, name string) string {
 	t.Helper()
+	name = dbname.Name(name)
 	base, err := url.Parse(baseURL)
 	if err != nil {
 		t.Fatalf("DATABASE_URL: %v", err)

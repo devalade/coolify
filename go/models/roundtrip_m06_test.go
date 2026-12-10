@@ -23,6 +23,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestResourceModelsRoundTripWithPHPM06 is the gate for M-06. It inserts the
@@ -128,7 +129,7 @@ func prepareM06Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m06"
+	name := dbname.Name("coolify_m06")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

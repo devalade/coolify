@@ -18,6 +18,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestStandaloneDatabaseModelsRoundTripWithPHP is the gate for M-07. It
@@ -140,7 +141,7 @@ func m07PrepareDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m07"
+	name := dbname.Name("coolify_m07")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

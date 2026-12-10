@@ -26,6 +26,7 @@ import (
 	"app/bootstrap"
 	"app/jobs"
 	"app/models"
+	"app/tests/dbname"
 )
 
 const j08AppKey = "base64:" + "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
@@ -33,7 +34,7 @@ const j08AppKey = "base64:" + "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
 var (
 	j08Once   sync.Once
 	j08Err    error
-	j08DBName = "coolify_j08"
+	j08DBName = dbname.Name("coolify_j08")
 )
 
 func j08Client(t *testing.T, extra ...map[string]string) *laraveltest.Client {

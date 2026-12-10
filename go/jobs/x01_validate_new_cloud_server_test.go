@@ -22,6 +22,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 type x01FakeExecutor struct {
@@ -205,6 +206,7 @@ func x01JobsDatabase(t *testing.T) (context.Context, *queuetest.Fake) {
 
 func x01CreateDatabase(t *testing.T, baseURL, name string) string {
 	t.Helper()
+	name = dbname.Name(name)
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

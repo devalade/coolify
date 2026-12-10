@@ -22,6 +22,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // e25SyncRemote answers the state probe and records the calls of the volume
@@ -264,7 +265,7 @@ func e25SyncCreateDatabase(t *testing.T, baseURL string) string {
 	}
 	defer admin.Close()
 
-	const name = "coolify_e25_sync"
+	name := dbname.Name("coolify_e25_sync")
 	adminCtx := admin.Context(context.Background())
 	existing, err := db.Select[int](adminCtx, "select 1 from pg_database where datname = ?", name)
 	if err != nil {

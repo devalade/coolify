@@ -25,6 +25,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 func TestE17bDockerCleanupStoresTheExecution(t *testing.T) {
@@ -399,7 +400,7 @@ var e17bTables = []string{
 func e17bPrepareDatabase(t *testing.T, baseURL string) string {
 	t.Helper()
 
-	const name = "coolify_e17b"
+	name := dbname.Name("coolify_e17b")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

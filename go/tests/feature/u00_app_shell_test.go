@@ -16,6 +16,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // These tests are the U-00 gate for the Go side: the signed-in shell carries
@@ -233,7 +234,7 @@ func u00Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u00"
+	name := dbname.Name("coolify_u00")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

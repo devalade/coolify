@@ -21,6 +21,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 	"app/tests/golden"
 )
 
@@ -136,7 +137,7 @@ func e22Database(t *testing.T, baseURL string) context.Context {
 	if err != nil {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
-	const name = "coolify_e22"
+	name := dbname.Name("coolify_e22")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

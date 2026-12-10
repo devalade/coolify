@@ -26,6 +26,7 @@ import (
 	"app/bootstrap"
 	"app/models"
 	"app/routes"
+	"app/tests/dbname"
 )
 
 // TestSessionStoreKeepsASessionAcrossPHPAndGo is the gate for U0-00. PHP writes
@@ -200,7 +201,7 @@ func u000Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u000"
+	name := dbname.Name("coolify_u000")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

@@ -26,6 +26,7 @@ import (
 	"app/bootstrap"
 	"app/models"
 	"app/notifications"
+	"app/tests/dbname"
 )
 
 // n03Fixture is the PHP output the port is compared with: the exact request
@@ -446,7 +447,7 @@ func n03CreateDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_n03"
+	name := dbname.Name("coolify_n03")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

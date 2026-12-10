@@ -13,6 +13,7 @@ import (
 
 	"app/models"
 	"app/notifications"
+	"app/tests/dbname"
 )
 
 // n05Application is the application the PHP fixture builds: shop in the
@@ -111,7 +112,7 @@ func n05PrepareDatabase(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_n05"
+	name := dbname.Name("coolify_n05")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

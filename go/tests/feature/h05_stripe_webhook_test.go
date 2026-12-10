@@ -28,6 +28,7 @@ import (
 	"app/jobs"
 	"app/models"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // The tests of H-05 port tests/Feature/StripeWebhookSecurityTest.php and prove
@@ -238,7 +239,7 @@ func h05PrepareDatabase(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_h05"
+	name := dbname.Name("coolify_h05")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

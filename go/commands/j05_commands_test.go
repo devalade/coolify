@@ -19,6 +19,7 @@ import (
 	"app/bootstrap"
 	"app/internal/phpcrypt"
 	"app/models"
+	"app/tests/dbname"
 )
 
 const (
@@ -30,7 +31,7 @@ const (
 var (
 	j05Once   sync.Once
 	j05Err    error
-	j05DBName = "coolify_j05"
+	j05DBName = dbname.Name("coolify_j05")
 )
 
 // j05Client returns the test application on a fresh copy of the Coolify

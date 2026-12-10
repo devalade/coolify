@@ -21,6 +21,7 @@ import (
 	"app/bootstrap"
 	"app/internal/webauthn"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // These tests are the U0-03 gate: a passkey row the PHP code wrote logs in
@@ -123,7 +124,7 @@ func u003Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u003"
+	name := dbname.Name("coolify_u003")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

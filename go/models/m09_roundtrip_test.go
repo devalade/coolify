@@ -20,6 +20,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestServiceModelsRoundTripWithPHP is the gate for M-09. It inserts the rows
@@ -129,7 +130,7 @@ func prepareM09Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m09"
+	name := dbname.Name("coolify_m09")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

@@ -20,6 +20,7 @@ import (
 	"app/internal/phpserialize"
 	"app/internal/servertransfer"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // e20cFixture is the file that testdata/e20c/record.php writes: the target rows,
@@ -355,7 +356,7 @@ func e20cDatabase(t *testing.T) string {
 	if err != nil {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
-	const name = "coolify_e20c"
+	name := dbname.Name("coolify_e20c")
 	adminURL := *parsed
 	adminURL.Path = "/postgres"
 	admin, err := db.Open(db.Config{URL: adminURL.String()}, postgres.Driver)

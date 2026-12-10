@@ -29,6 +29,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 func TestJ04NewVersionAvailable(t *testing.T) {
@@ -737,7 +738,7 @@ func j04DatabaseURL(t *testing.T) string {
 	if baseURL == "" {
 		t.Skip("set DATABASE_URL to run the J-04 job tests")
 	}
-	const name = "coolify_j04"
+	name := dbname.Name("coolify_j04")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {
