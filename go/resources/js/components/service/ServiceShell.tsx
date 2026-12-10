@@ -1,5 +1,20 @@
 import { Link } from '@inertiajs/react';
-import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive, KeyRound, Wrench } from 'lucide-react';
+import {
+    Activity,
+    Archive,
+    ArrowLeft,
+    Clock,
+    Compass,
+    CopyPlus,
+    FileCode2,
+    Globe,
+    HardDrive,
+    KeyRound,
+    Tag,
+    TriangleAlert,
+    Webhook,
+    Wrench,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -8,7 +23,18 @@ import { cn } from '@/lib/utils';
 
 import type { U08Environment, U08Project, U08Service } from './types';
 
-export type U08Tab = 'general' | 'domains' | 'compose' | 'storages' | 'backups' | 'maintenance';
+export type U08Tab =
+    | 'general'
+    | 'domains'
+    | 'compose'
+    | 'storages'
+    | 'backups'
+    | 'maintenance'
+    | 'scheduled-tasks'
+    | 'webhooks'
+    | 'resource-operations'
+    | 'tags'
+    | 'danger';
 
 interface ServiceShellProps {
     shell: Shell;
@@ -48,7 +74,17 @@ export default function ServiceShell({
             href: `${base}/environment-variables`,
             icon: KeyRound,
         },
+        { key: 'scheduled-tasks', label: 'Scheduled Tasks', href: `${base}/scheduled-tasks`, icon: Clock },
+        { key: 'webhooks', label: 'Webhooks', href: `${base}/webhooks`, icon: Webhook },
+        {
+            key: 'resource-operations',
+            label: 'Resource Operations',
+            href: `${base}/resource-operations`,
+            icon: CopyPlus,
+        },
         { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
+        { key: 'tags', label: 'Tags', href: `${base}/tags`, icon: Tag },
+        { key: 'danger', label: 'Danger Zone', href: `${base}/danger`, icon: TriangleAlert },
     ] as const;
 
     return (

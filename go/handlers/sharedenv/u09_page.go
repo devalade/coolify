@@ -362,13 +362,28 @@ func u09Links(page *u09Page, pageHref string) []u09Link {
 			links = append(links, u09Link{Label: "Source", Href: base + "/source"})
 		}
 
-		return append(links,
+		links = append(links,
 			env,
 			u09Link{Label: "Persistent Storage", Href: base + "/persistent-storage"},
+			u09Link{Label: "Servers", Href: base + "/servers"},
+			u09Link{Label: "Scheduled Tasks", Href: base + "/scheduled-tasks"},
+			u09Link{Label: "Webhooks", Href: base + "/webhooks"},
+		)
+		if page.Resource.BuildPack != "dockercompose" {
+			links = append(links,
+				u09Link{Label: "Healthcheck", Href: base + "/healthcheck"},
+				u09Link{Label: "Resource Limits", Href: base + "/resource-limits"},
+			)
+		}
+
+		return append(links,
+			u09Link{Label: "Resource Operations", Href: base + "/resource-operations"},
 			u09Link{Label: "Maintenance", Href: base + "/maintenance"},
 			u09Link{Label: "Deployment Logs", Href: base + "/deployment"},
 			u09Link{Label: "Preview Deployments", Href: base + "/preview-deployments"},
 			u09Link{Label: "Rollback", Href: base + "/rollback"},
+			u09Link{Label: "Tags", Href: base + "/tags"},
+			u09Link{Label: "Danger Zone", Href: base + "/danger"},
 		)
 	case "service":
 		return []u09Link{
@@ -378,7 +393,12 @@ func u09Links(page *u09Page, pageHref string) []u09Link {
 			{Label: "Persistent Storage", Href: base + "/storages"},
 			{Label: "Backups", Href: base + "/backups"},
 			env,
+			{Label: "Scheduled Tasks", Href: base + "/scheduled-tasks"},
+			{Label: "Webhooks", Href: base + "/webhooks"},
+			{Label: "Resource Operations", Href: base + "/resource-operations"},
 			{Label: "Maintenance", Href: base + "/maintenance"},
+			{Label: "Tags", Href: base + "/tags"},
+			{Label: "Danger Zone", Href: base + "/danger"},
 		}
 	default:
 		links := []u09Link{{Label: "General", Href: base}}
@@ -388,7 +408,16 @@ func u09Links(page *u09Page, pageHref string) []u09Link {
 			links = append(links, u09Link{Label: "Backups", Href: base + "/backups"})
 		}
 
-		return append(links, u09Link{Label: "Persistent Storage", Href: base + "/persistent-storage"}, env)
+		return append(links,
+			u09Link{Label: "Persistent Storage", Href: base + "/persistent-storage"},
+			env,
+			u09Link{Label: "Servers", Href: base + "/servers"},
+			u09Link{Label: "Webhooks", Href: base + "/webhooks"},
+			u09Link{Label: "Resource Limits", Href: base + "/resource-limits"},
+			u09Link{Label: "Resource Operations", Href: base + "/resource-operations"},
+			u09Link{Label: "Tags", Href: base + "/tags"},
+			u09Link{Label: "Danger Zone", Href: base + "/danger"},
+		)
 	}
 }
 

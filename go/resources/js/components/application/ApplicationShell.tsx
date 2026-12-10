@@ -2,15 +2,22 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
     ChevronDown,
+    Clock,
+    CopyPlus,
     Eye,
+    Gauge,
     GitBranch,
     HardDrive,
+    HeartPulse,
     KeyRound,
     RotateCcw,
     ScrollText,
     Server as ServerIcon,
     Settings2,
     SlidersHorizontal,
+    Tag,
+    TriangleAlert,
+    Webhook,
     Wrench,
 } from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
@@ -27,10 +34,18 @@ export type ApplicationSection =
     | 'source'
     | 'environment-variables'
     | 'storage'
+    | 'servers'
+    | 'scheduled-tasks'
+    | 'webhooks'
+    | 'healthcheck'
+    | 'resource-limits'
+    | 'resource-operations'
     | 'maintenance'
     | 'deployment'
     | 'previews'
-    | 'rollback';
+    | 'rollback'
+    | 'tags'
+    | 'danger';
 type SectionKey = ApplicationSection;
 
 /**
@@ -68,10 +83,29 @@ export default function ApplicationShell({
             icon: KeyRound,
         },
         { key: 'storage', label: 'Persistent Storage', href: `${base}/persistent-storage`, icon: HardDrive },
+        { key: 'servers', label: 'Servers', href: `${base}/servers`, icon: ServerIcon },
+        { key: 'scheduled-tasks', label: 'Scheduled Tasks', href: `${base}/scheduled-tasks`, icon: Clock },
+        { key: 'webhooks', label: 'Webhooks', href: `${base}/webhooks`, icon: Webhook },
+    );
+    if (application.buildPack !== 'dockercompose') {
+        sections.push(
+            { key: 'healthcheck', label: 'Healthcheck', href: `${base}/healthcheck`, icon: HeartPulse },
+            { key: 'resource-limits', label: 'Resource Limits', href: `${base}/resource-limits`, icon: Gauge },
+        );
+    }
+    sections.push(
+        {
+            key: 'resource-operations',
+            label: 'Resource Operations',
+            href: `${base}/resource-operations`,
+            icon: CopyPlus,
+        },
         { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
         { key: 'deployment', label: 'Deployment Logs', href: `${base}/deployment`, icon: ScrollText },
         { key: 'previews', label: 'Preview Deployments', href: `${base}/preview-deployments`, icon: Eye },
         { key: 'rollback', label: 'Rollback', href: `${base}/rollback`, icon: RotateCcw },
+        { key: 'tags', label: 'Tags', href: `${base}/tags`, icon: Tag },
+        { key: 'danger', label: 'Danger Zone', href: `${base}/danger`, icon: TriangleAlert },
     );
 
     return (

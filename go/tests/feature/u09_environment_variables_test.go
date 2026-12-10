@@ -64,8 +64,8 @@ func TestU09ThePageListsTheVariablesOfAnApplication(t *testing.T) {
 		AssertProp("screen.canSensitive", true).
 		AssertProp("form.supportsPreview", true).
 		AssertProp("screen.links.3.label", "Environment Variables").
-		AssertProp("screen.links.6.label", "Deployment Logs").
-		AssertProp("screen.links.8.label", "Rollback")
+		AssertProp("screen.links.12.label", "Deployment Logs").
+		AssertProp("screen.links.14.label", "Rollback")
 	response.AssertProp("variables.0.key", "SERVICE_FQDN_APP").AssertProp("variables.0.isMagic", true)
 
 	client.ActingAs(user).

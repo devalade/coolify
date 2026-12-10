@@ -184,15 +184,19 @@ export function U06InitScripts({ scripts, canUpdate }: { scripts: U06InitScript[
 const u06NoBackups = ['standalone-redis', 'standalone-keydb', 'standalone-dragonfly'];
 
 /** The settings sidebar of every database screen. */
-export function DatabaseNav({
-    base,
-    type,
-    active,
-}: {
-    base: string;
-    type: string;
-    active: 'general' | 'backups' | 'storage' | 'environment-variables';
-}) {
+export type DatabaseSection =
+    | 'general'
+    | 'backups'
+    | 'storage'
+    | 'environment-variables'
+    | 'servers'
+    | 'webhooks'
+    | 'resource-limits'
+    | 'resource-operations'
+    | 'tags'
+    | 'danger';
+
+export function DatabaseNav({ base, type, active }: { base: string; type: string; active: DatabaseSection }) {
     const items: { key: typeof active; label: string; href: string }[] = [
         { key: 'general', label: 'General', href: base },
     ];
@@ -200,7 +204,15 @@ export function DatabaseNav({
         items.push({ key: 'backups', label: 'Backups', href: `${base}/backups` });
     }
     items.push({ key: 'storage', label: 'Persistent Storage', href: `${base}/persistent-storage` });
-    items.push({ key: 'environment-variables', label: 'Environment Variables', href: `${base}/environment-variables` });
+    items.push(
+        { key: 'environment-variables', label: 'Environment Variables', href: `${base}/environment-variables` },
+        { key: 'servers', label: 'Servers', href: `${base}/servers` },
+        { key: 'webhooks', label: 'Webhooks', href: `${base}/webhooks` },
+        { key: 'resource-limits', label: 'Resource Limits', href: `${base}/resource-limits` },
+        { key: 'resource-operations', label: 'Resource Operations', href: `${base}/resource-operations` },
+        { key: 'tags', label: 'Tags', href: `${base}/tags` },
+        { key: 'danger', label: 'Danger Zone', href: `${base}/danger` },
+    );
 
     return (
         <nav aria-label="Database settings" className="flex flex-col gap-0.5">
