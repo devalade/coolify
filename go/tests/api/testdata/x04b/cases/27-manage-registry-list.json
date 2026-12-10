@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 27,
+    "name": "manage-registry-list",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 103|x04b-sensitive-secret-000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_registry\",\"arguments\":{\"action\":\"list\",\"uuid\":\"x04bmissing\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Server not found."
+                    }
+                ],
+                "isError": true
+            }
+        },
+        "body_format": "json"
+    }
+}

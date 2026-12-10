@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 20,
+    "name": "manage-image-scanning-get-server",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 100|x04b-full-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_image_scanning\",\"arguments\":{\"action\":\"get_server\",\"uuid\":\"x04bserver000000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"is_image_scan_enabled\":false,\"image_scan_memory_mb\":1024,\"image_scan_syft_timeout\":600,\"image_scan_grype_timeout\":600,\"image_scan_cpus\":1,\"scanner_state\":null,\"scanner_failed_step\":null,\"scanner_built_at\":null,\"scanner_disk_used_bytes\":null}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -45,6 +45,7 @@ func X04Endpoint(r *web.Request) *web.Response {
 	}
 
 	ctx := mcp.WithActor(r.Context(), actor)
+	ctx = mcp.X04BWithRequest(ctx, r)
 	ctx = audit.WithToken(ctx, middleware.CurrentAPIToken(r.Context()))
 	ctx = audit.WithRequest(ctx, audit.FromRequest(r))
 

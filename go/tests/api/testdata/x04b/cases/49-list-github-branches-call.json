@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 49,
+    "name": "list-github-branches-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_github_branches\",\"arguments\":{\"github_app_uuid\":\"x04bgithub000000000010\",\"owner\":\"example\",\"repo\":\"mcp-app\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "This GitHub app is not public and is missing installation credentials. Configure the app, or use a public GitHub source."
+                    }
+                ],
+                "isError": true
+            }
+        },
+        "body_format": "json"
+    }
+}

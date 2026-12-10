@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 62,
+    "name": "get-logs-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 103|x04b-sensitive-secret-000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_logs\",\"arguments\":{\"resource\":\"application\",\"uuid\":\"x04bapplication0000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"ok\":false,\"reason\":\"not_running\",\"message\":\"Resource is not running; live container logs are unavailable.\",\"resource\":\"application\",\"uuid\":\"x04bapplication0000010\",\"status\":\"exited:unhealthy\",\"server\":{\"uuid\":\"x04bserver000000000010\",\"name\":\"server-mcp\",\"is_reachable\":true},\"next_tools\":[{\"tool\":\"list_unhealthy_resources\",\"args\":{},\"hint\":\"See all unhealthy resources\"},{\"tool\":\"list_deployments\",\"args\":{\"application_uuid\":\"x04bapplication0000010\"},\"hint\":\"Check deploy history\"},{\"tool\":\"get_application\",\"args\":{\"uuid\":\"x04bapplication0000010\"},\"hint\":\"Refresh application status\"},{\"tool\":\"get_deployment\",\"args\":{\"uuid\":\"{deployment_uuid}\",\"include_log_summary\":true},\"hint\":\"If a failed deploy exists, use its UUID\"}]}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

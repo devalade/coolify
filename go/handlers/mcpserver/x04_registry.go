@@ -22,6 +22,10 @@ passwords, and webhook URLs are never returned.`
 // hidden when the token lacks its ability, and a team-level tool is hidden from
 // a token limited to some projects, environments, or resources.
 func x04Tools() []mcp.Tool {
+	return append(x04BaseTools(), x04bTools()...)
+}
+
+func x04BaseTools() []mcp.Tool {
 	return []mcp.Tool{
 		{
 			Name:        "coolify_help",
@@ -228,8 +232,9 @@ func x04Tools() []mcp.Tool {
 			Description: "List shared environment variable key names (never values) for a project, environment, or server owned by the authenticated team.",
 			ReadOnly:    true,
 			Schema: x04Schema(map[string]any{
-				"scope": x04String("project | environment"),
-				"uuid":  x04String("Project or environment UUID."),
+				"scope":        x04String("project | environment"),
+				"uuid":         x04String("Project UUID, or environment UUID (or name with project_uuid)."),
+				"project_uuid": x04String("Optional project UUID when resolving environment by name."),
 			}, "scope", "uuid"),
 			Run: x04ListSharedEnvKeys,
 		},

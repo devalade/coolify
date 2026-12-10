@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 56,
+    "name": "list-service-templates-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_service_templates\",\"arguments\":{\"per_page\":5}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":[{\"type\":\"9router\",\"slogan\":\"Free AI coding gateway. Routes Claude Code, Codex, Cursor, Cline, Copilot requests to 40+ LLM providers with auto-fallback and token savings.\",\"category\":\"ai\",\"tags\":[\"ai\",\"gateway\",\"routing\",\"coding\",\"llm\",\"providers\"],\"documentation\":\"https://github.com/decolua/9router?utm_source=coolify.io\",\"port\":\"20128\"},{\"type\":\"activepieces\",\"slogan\":\"Open source no-code business automation.\",\"category\":\"automation\",\"tags\":[\"workflow\",\"automation\",\"no code\",\"open source\"],\"documentation\":\"https://www.activepieces.com/docs/getting-started/introduction?utm_source=coolify.io\",\"port\":\"80\"},{\"type\":\"actualbudget\",\"slogan\":\"A local-first personal finance app.\",\"category\":\"finance\",\"tags\":[\"budgeting\",\"actual\",\"finance\",\"budget\",\"money\",\"expenses\",\"income\"],\"documentation\":\"https://actualbudget.org/docs/install/docker?utm_source=coolify.io\",\"port\":\"5006\"},{\"type\":\"affine\",\"slogan\":\"Affine is an open-source, all-in-one workspace and OS for knowledge management, a Notion/Miro alternative.\",\"category\":\"productivity\",\"tags\":[\"knowledge-management\",\"notion\",\"miro\",\"workspace\"],\"documentation\":\"https://docs.affine.pro/docs/self-host-affine?utm_source=coolify.io\",\"port\":\"3010\"},{\"type\":\"alexandrie\",\"slogan\":\"A powerful Markdown workspace designed for speed, clarity, and creativity.\",\"category\":\"productivity\",\"tags\":[\"note-taking\",\"markdown\",\"knowledge-management\",\"personal-wiki\",\"productivity\"],\"documentation\":\"https://github.com/Smaug6739/Alexandrie/tree/main/docs?utm_source=coolify.io\",\"port\":\"8200\"}],\"_pagination\":{\"page\":1,\"per_page\":5,\"total\":359,\"total_pages\":72,\"next\":{\"tool\":\"list_service_templates\",\"args\":{\"page\":2,\"per_page\":5}}}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 40,
+    "name": "get-server-resources-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_server_resources\",\"arguments\":{\"uuid\":\"x04bserver000000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"server_uuid\":\"x04bserver000000000010\",\"resources\":[{\"uuid\":\"x04bapplication0000010\",\"name\":\"MCP App\",\"type\":\"application\",\"status\":\"exited:unhealthy\",\"created_at\":\"2026-12-10T05:08:37.000000Z\",\"updated_at\":\"2026-12-10T05:08:37.000000Z\"},{\"uuid\":\"x04bdatabase0000000010\",\"name\":\"mcp-postgres\",\"type\":\"standalone-postgresql\",\"status\":\"exited:unhealthy\",\"created_at\":\"2026-12-10T05:08:37.000000Z\",\"updated_at\":\"2026-12-10T05:08:37.000000Z\"},{\"uuid\":\"x04bservice00000000010\",\"name\":\"MCP Service\",\"type\":\"service\",\"status\":\"exited\",\"created_at\":\"2026-12-10T05:08:37.000000Z\",\"updated_at\":\"2026-12-10T05:08:37.000000Z\"}]}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

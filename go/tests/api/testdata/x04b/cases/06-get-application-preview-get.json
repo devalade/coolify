@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 6,
+    "name": "get-application-preview-get",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_application_preview\",\"arguments\":{\"action\":\"get\",\"uuid\":\"x04bapplication0000010\",\"pull_request_id\":12}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"uuid\":\"x04bpreview0000000010\",\"pull_request_id\":12,\"pull_request_html_url\":\"https://github.com/example/mcp-app/pull/12\",\"git_type\":null,\"status\":\"exited\",\"domains\":\"https://pr-12.example.com\",\"docker_compose_domains\":null,\"domain_port_overrides\":null,\"docker_registry_image_tag\":null,\"last_online_at\":\"2026-12-10 05:08:37\",\"created_at\":\"2026-12-10T05:08:37.000000Z\",\"updated_at\":\"2026-12-10T05:08:37.000000Z\"}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

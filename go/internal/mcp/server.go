@@ -173,7 +173,7 @@ func (s *Server) VisibleTools(actor Actor) []Tool {
 		if tool.TeamLevel && !actor.WholeTeam {
 			continue
 		}
-		if !actor.Can(tool.RequiredAbility()) {
+		if !tool.UsableBy(actor) {
 			continue
 		}
 		tools = append(tools, tool)
@@ -284,7 +284,7 @@ func (s *Server) callTool(ctx context.Context, params json.RawMessage) (any, *Er
 		return nil, &Error{Code: CodeInvalidParams, Message: "Unknown tool: " + call.Name}
 	}
 
-	if !actor.Can(tool.RequiredAbility()) {
+	if !tool.UsableBy(actor) {
 		s.auditTool(ctx, actor, tool.Name, "denied", map[string]any{
 			"reason":           "missing_ability",
 			"required_ability": tool.RequiredAbility(),

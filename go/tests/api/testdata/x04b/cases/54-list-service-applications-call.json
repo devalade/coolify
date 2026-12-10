@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 54,
+    "name": "list-service-applications-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_service_applications\",\"arguments\":{\"uuid\":\"x04bservice00000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"service_uuid\":\"x04bservice00000000010\",\"applications\":[{\"uuid\":\"x04bserviceapp00000010\",\"name\":\"web\",\"human_name\":null,\"status\":\"exited\",\"fqdn\":null,\"image\":null}]}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

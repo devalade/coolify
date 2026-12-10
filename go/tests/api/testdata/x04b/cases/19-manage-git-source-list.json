@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 19,
+    "name": "manage-git-source-list",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_git_source\",\"arguments\":{\"action\":\"list\",\"resource\":\"github\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":[{\"id\":10,\"uuid\":\"x04bgithub000000000010\",\"name\":\"github-mcp\",\"actions\":null,\"administration\":null,\"api_url\":\"https://api.github.com\",\"contents\":null,\"custom_port\":22,\"custom_user\":\"git\",\"deployments\":null,\"html_url\":\"https://github.com\",\"installation_account\":null,\"is_public\":false,\"is_system_wide\":false,\"metadata\":null,\"organization\":null,\"organization_self_hosted_runners\":null,\"pull_requests\":null,\"runner_group_id\":null,\"type\":\"github\",\"webhook_events\":null,\"created_at\":\"2026-12-10T05:08:38.000000Z\",\"updated_at\":\"2026-12-10T05:08:38.000000Z\"}]}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

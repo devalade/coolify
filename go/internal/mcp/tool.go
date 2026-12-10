@@ -26,6 +26,10 @@ type Tool struct {
 	// Ability is the token ability the tool requires: read, read:sensitive,
 	// deploy, write, or delete. Empty means read.
 	Ability string
+	// AnyAbility holds the abilities of a tool that groups several actions.
+	// The tool is visible when the token holds any one of them, and each
+	// action still checks its own ability when it runs.
+	AnyAbility []string
 	// TeamLevel marks a tool for team-level objects, which a token limited to
 	// some projects, environments, or resources may not use.
 	TeamLevel bool
@@ -40,6 +44,23 @@ func (t Tool) RequiredAbility() string {
 	}
 
 	return t.Ability
+}
+
+// UsableBy reports whether the token may see the tool. A tool with AnyAbility
+// is visible when the token holds any of its abilities; a plain tool needs its
+// one ability.
+func (t Tool) UsableBy(actor Actor) bool {
+	if len(t.AnyAbility) > 0 {
+		for _, ability := range t.AnyAbility {
+			if actor.Can(ability) {
+				return true
+			}
+		}
+
+		return false
+	}
+
+	return actor.Can(t.RequiredAbility())
 }
 
 // Annotation is what tools/list reports about a tool's side effects.

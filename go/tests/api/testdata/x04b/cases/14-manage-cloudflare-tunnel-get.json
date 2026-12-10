@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 14,
+    "name": "manage-cloudflare-tunnel-get",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 100|x04b-full-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_cloudflare_tunnel\",\"arguments\":{\"action\":\"get\",\"uuid\":\"x04bmissing\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Server not found."
+                    }
+                ],
+                "isError": true
+            }
+        },
+        "body_format": "json"
+    }
+}

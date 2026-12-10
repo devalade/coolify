@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 28,
+    "name": "manage-s3-storage-list",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_s3_storage\",\"arguments\":{\"action\":\"list\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":[{\"uuid\":\"x04bs3storage0000000010\",\"name\":\"backups\",\"bucket\":\"backups\",\"description\":null,\"endpoint\":\"https://s3.example.com\",\"is_usable\":false,\"region\":\"us-east-1\",\"sftp_host_key\":null,\"skip_tls_verification\":false,\"type\":\"s3\",\"unusable_email_sent\":false,\"use_path_style_endpoint\":true,\"created_at\":\"2026-12-10T05:08:38.000000Z\",\"updated_at\":\"2026-12-10T05:08:38.000000Z\"}]}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

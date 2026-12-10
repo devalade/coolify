@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 45,
+    "name": "list-backup-executions-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_backup_executions\",\"arguments\":{\"database_uuid\":\"x04bdatabase0000000010\",\"scheduled_backup_uuid\":\"x04bbackup000000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"database_uuid\":\"x04bdatabase0000000010\",\"scheduled_backup_uuid\":\"x04bbackup000000000010\",\"message_included\":false,\"executions\":[{\"uuid\":\"x04bbackupexec000000010\",\"status\":\"success\",\"message_included\":false,\"size\":null,\"filename\":null,\"created_at\":\"2026-12-01T00:00:00.000000Z\",\"updated_at\":\"2026-12-01T00:00:00.000000Z\"}]},\"_pagination\":{\"page\":1,\"per_page\":50,\"total\":1,\"total_pages\":1}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

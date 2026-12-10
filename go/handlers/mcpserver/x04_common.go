@@ -319,7 +319,20 @@ func (s x04Scrubber) Scrub(data map[string]any) map[string]any {
 // x04SensitiveQuery reads whether the request may read secrets. The returned
 // function exists so a caller can defer it; scrubbing holds no resources.
 func x04SensitiveQuery(ctx context.Context, _ mcp.Args) (x04Scrubber, func()) {
+	// /mcp does not run APISensitiveData, so a tool computes the flags itself:
+	// a root or read:sensitive token of an admin or owner of the token team.
 	flags, _ := middleware.SensitiveFlagsFrom(ctx)
+	if !flags.HasReadSensitiveAbility && !flags.CanReadSensitive {
+		actor, _ := mcp.ActorFrom(ctx)
+		user := models.CurrentUser(ctx)
+		if user != nil && (actor.Can("root") || actor.Can("read:sensitive")) {
+			admin, err := user.IsAdminOfTeam(ctx, actor.TeamID)
+			if err == nil {
+				flags.HasReadSensitiveAbility = true
+				flags.CanReadSensitive = admin
+			}
+		}
+	}
 
 	return x04Scrubber{sensitive: flags.CanReadSensitive}, func() {}
 }

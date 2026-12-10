@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 26,
+    "name": "manage-proxy-get",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 100|x04b-full-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_proxy\",\"arguments\":{\"action\":\"get\",\"uuid\":\"x04bserver000000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"proxy_type\":null,\"status\":null,\"redirect_enabled\":true,\"redirect_url\":null,\"proxy_error_page\":null,\"generate_exact_labels\":false,\"traefik_certificate_resolver\":\"letsencrypt\",\"configuration\":null}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}
