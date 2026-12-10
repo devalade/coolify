@@ -195,7 +195,7 @@ func (j RotatePrivateKey) rotateServer(ctx context.Context, server *models.Serve
 		return KeyRotationServer{Status: KeyRotationFailed, Message: "The new key could not log in. Check the AuthorizedKeysFile setting of sshd."}
 	}
 
-	if err := model.Update(ctx, server, db.Values{"private_key_id": newKey.ID}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"private_key_id": newKey.ID}); err != nil {
 		return KeyRotationServer{Status: KeyRotationFailed, Message: "The new key works, but the server settings could not be saved."}
 	}
 

@@ -10,7 +10,6 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/middleware"
@@ -176,7 +175,7 @@ func a04ApplySettings(ctx context.Context, settings *models.ServerSetting, value
 		return nil
 	}
 
-	return model.Update(ctx, settings, values)
+	return models.F14Update(ctx, settings, values)
 }
 
 // a04IsBase64Encoded is isBase64Encoded(): the value is base64 and re-encoding

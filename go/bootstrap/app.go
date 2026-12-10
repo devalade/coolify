@@ -99,6 +99,10 @@ func Options() laravel.Options {
 			"database": phpsession.New(),
 		},
 
+		// F-14: Coolify seeds its root user at id 0, so the password rehash of
+		// auth.Validate must write that row by key instead of model.Update.
+		Users: []laravel.UserProvider{laravel.Users[models.User](models.F14Users{})},
+
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
 		Schema:     schema.Dumps,

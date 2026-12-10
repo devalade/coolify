@@ -329,7 +329,7 @@ func (s *ServerSetting) ForgetSSHHostKey(ctx context.Context) error {
 		return nil
 	}
 
-	return model.Update(ctx, s, db.Values{
+	return F14Update(ctx, s, db.Values{
 		"ssh_host_key":            nil,
 		"ssh_host_key_source":     nil,
 		"ssh_host_key_trusted_at": nil,

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"go.laravel.com/cache"
+	"go.laravel.com/db"
 	"go.laravel.com/model"
 
 	"app/models"
@@ -125,8 +126,7 @@ func e21bSaveScanSetting(ctx context.Context, server *models.Server, enabled boo
 		settings = &loaded
 		server.Settings = settings
 	}
-	settings.IsImageScanEnabled = enabled
-	if err := model.Save(ctx, settings); err != nil {
+	if err := models.F14Update(ctx, settings, db.Values{"is_image_scan_enabled": enabled}); err != nil {
 		return fmt.Errorf("save the scan setting of server %d: %w", server.ID, err)
 	}
 

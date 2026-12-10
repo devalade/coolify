@@ -284,7 +284,7 @@ func U002Enable(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := model.Update(r, user, db.Values{
+	if err := models.F14Update(r, user, db.Values{
 		"two_factor_secret":         encryptedSecret,
 		"two_factor_recovery_codes": encryptedCodes,
 	}); err != nil {
@@ -308,7 +308,7 @@ func U002Disable(r *web.Request) *web.Response {
 		return u002TwoFactorResponse(r, "two-factor-authentication-disabled")
 	}
 
-	if err := model.Update(r, user, db.Values{
+	if err := models.F14Update(r, user, db.Values{
 		"two_factor_secret":         nil,
 		"two_factor_recovery_codes": nil,
 		"two_factor_confirmed_at":   nil,
@@ -354,7 +354,7 @@ func U002Confirm(r *web.Request) *web.Response {
 		return u002InvalidConfirmCode(r)
 	}
 
-	if err := model.Update(r, user, db.Values{"two_factor_confirmed_at": date.Now(r)}); err != nil {
+	if err := models.F14Update(r, user, db.Values{"two_factor_confirmed_at": date.Now(r)}); err != nil {
 		return web.Fail(fmt.Errorf("confirm two-factor authentication for user %d: %w", user.ID, err))
 	}
 
@@ -583,7 +583,7 @@ func u002SaveRecoveryCodes(r *web.Request, encrypter *phpcrypt.Encrypter, user *
 		return err
 	}
 
-	if err := model.Update(r, user, db.Values{"two_factor_recovery_codes": encrypted}); err != nil {
+	if err := models.F14Update(r, user, db.Values{"two_factor_recovery_codes": encrypted}); err != nil {
 		return fmt.Errorf("save the recovery codes of user %d: %w", user.ID, err)
 	}
 

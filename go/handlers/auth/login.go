@@ -103,7 +103,7 @@ func LoginStore(r *web.Request) *web.Response {
 
 	// The second factor of an account that confirmed one is a challenge page of
 	// its own; the password check alone must not open the session.
-	if err := model.Update(r, user, db.Values{"updated_at": date.Now(r)}); err != nil {
+	if err := models.F14Update(r, user, db.Values{"updated_at": date.Now(r)}); err != nil {
 		return web.Fail(fmt.Errorf("touch the login time of user %d: %w", user.ID, err))
 	}
 

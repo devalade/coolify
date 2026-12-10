@@ -912,5 +912,5 @@ func a18UpdateServerAddress(r *web.Request, server *models.Server, statusColumn 
 		values[statusColumn] = status
 	}
 
-	return model.Update(r, server, values)
+	return models.F14Update(r, server, values)
 }

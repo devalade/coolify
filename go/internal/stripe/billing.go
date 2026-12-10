@@ -214,7 +214,7 @@ func EndTeamSubscription(ctx context.Context, subscription *models.Subscription)
 		}); err != nil {
 			return fmt.Errorf("mark server %d unreachable: %w", server.ID, err)
 		}
-		if err := model.Update(ctx, &server, db.Values{"unreachable_count": 3}); err != nil && !db.IsNotFound(err) {
+		if err := models.F14Update(ctx, &server, db.Values{"unreachable_count": 3}); err != nil && !db.IsNotFound(err) {
 			return fmt.Errorf("set the unreachable count of server %d: %w", server.ID, err)
 		}
 		if err := models.RecordNotificationSent(ctx, ServerMorphClass, server.ID, UnreachableNotification); err != nil {

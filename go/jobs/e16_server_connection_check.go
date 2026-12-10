@@ -79,13 +79,13 @@ func e16ApplyConnection(ctx context.Context, server *models.Server, outcome serv
 		server.UnreachableCount++
 	}
 	if outcome.ResetCount {
-		if err := model.Update(ctx, server, db.Values{"unreachable_count": 0}); err != nil {
+		if err := models.F14Update(ctx, server, db.Values{"unreachable_count": 0}); err != nil {
 			return fmt.Errorf("reset the failed checks of server %d: %w", server.ID, err)
 		}
 		server.UnreachableCount = 0
 	}
 	if outcome.SetReachability {
-		if err := model.Update(ctx, settings, db.Values{
+		if err := models.F14Update(ctx, settings, db.Values{
 			"is_reachable": outcome.Reachable,
 			"is_usable":    outcome.Usable,
 		}); err != nil {
@@ -106,7 +106,7 @@ func e16ApplyConnection(ctx context.Context, server *models.Server, outcome serv
 			values["compose_version_checked_at"] = time.Now()
 			settings.ComposeVersion = outcome.ComposeVersion
 		}
-		if err := model.Update(ctx, settings, values); err != nil {
+		if err := models.F14Update(ctx, settings, values); err != nil {
 			return fmt.Errorf("store the Docker version of server %d: %w", server.ID, err)
 		}
 	}

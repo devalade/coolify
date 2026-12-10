@@ -6,7 +6,6 @@ import (
 
 	"go.laravel.com/crypt"
 	"go.laravel.com/db"
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/internal/audit"
@@ -228,7 +227,7 @@ func a05ReloadServerSettings(ctx context.Context, teamID int64, uuid string) (*m
 
 // a05SaveSettings writes the submitted settings row columns.
 func a05SaveSettings(ctx context.Context, settings *models.ServerSetting, values db.Values) error {
-	if err := model.Update(ctx, settings, values); err != nil {
+	if err := models.F14Update(ctx, settings, values); err != nil {
 		return fmt.Errorf("save the settings of server %d: %w", settings.ServerID, err)
 	}
 

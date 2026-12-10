@@ -130,7 +130,7 @@ func U002RequiredSwitchTeam(r *web.Request) *web.Response {
 
 	u001RememberTeam(r, &team)
 	if user.CurrentTeamID == nil || *user.CurrentTeamID != team.ID {
-		if err := model.Update(r, user, db.Values{"current_team_id": team.ID}); err != nil {
+		if err := models.F14Update(r, user, db.Values{"current_team_id": team.ID}); err != nil {
 			return web.Fail(fmt.Errorf("remember team %d for user %d: %w", team.ID, user.ID, err))
 		}
 	}

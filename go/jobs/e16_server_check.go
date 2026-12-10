@@ -137,7 +137,7 @@ func e16SaveProxyStatus(ctx context.Context, server *models.Server, status strin
 		return nil
 	}
 	proxy["status"] = status
-	if err := model.Update(ctx, server, db.Values{"proxy": db.NewJSON(proxy)}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"proxy": db.NewJSON(proxy)}); err != nil {
 		return fmt.Errorf("store the proxy status of server %d: %w", server.ID, err)
 	}
 	stored := db.NewJSON(proxy)
