@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 33,
+    "name": "manage-shared-env-create",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 100|x04b-full-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"manage_shared_env\",\"arguments\":{\"action\":\"create\",\"resource\":\"team\",\"data\":[]}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Invalid request."
+                    }
+                ],
+                "isError": true
+            }
+        },
+        "body_format": "json"
+    }
+}

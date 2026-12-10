@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 38,
+    "name": "get-environment-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_environment\",\"arguments\":{\"project_uuid\":\"x04bproject00000000000010\",\"environment_name_or_uuid\":\"production\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"uuid\":\"x04benvironment0000000010\",\"name\":\"production\",\"project\":{\"uuid\":\"x04bproject00000000000010\",\"name\":\"MCP Project\"},\"sample_per_type\":50,\"counts\":{\"applications\":1,\"services\":1,\"databases\":1},\"truncated\":{\"applications\":false,\"services\":false,\"databases\":false},\"applications\":[{\"uuid\":\"x04bapplication0000010\",\"name\":\"MCP App\",\"status\":\"exited:unhealthy\",\"fqdn\":\"https://app.example.com\"}],\"services\":[{\"uuid\":\"x04bservice00000000010\",\"name\":\"MCP Service\",\"status\":\"exited\"}],\"databases\":[{\"uuid\":\"x04bdatabase0000000010\",\"name\":\"mcp-postgres\",\"status\":\"exited:unhealthy\",\"type\":\"standalone-postgresql\"}],\"next_tools\":[]}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 41,
+    "name": "get-server-metrics-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_server_metrics\",\"arguments\":{\"server_uuid\":\"x04bserver000000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Metrics are not enabled for this server. Enable Sentinel metrics in the server settings first."
+                    }
+                ],
+                "isError": true
+            }
+        },
+        "body_format": "json"
+    }
+}

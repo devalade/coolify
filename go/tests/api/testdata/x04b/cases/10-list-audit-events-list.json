@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 10,
+    "name": "list-audit-events-list",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_audit_events\",\"arguments\":{\"action\":\"list\",\"data\":{\"source\":\"ui\"}}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"current_page\":1,\"data\":[],\"first_page_url\":\"http://localhost/api/v1/audit-events?page=1\",\"from\":null,\"last_page\":1,\"last_page_url\":\"http://localhost/api/v1/audit-events?page=1\",\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http://localhost/api/v1/audit-events?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"next_page_url\":null,\"path\":\"http://localhost/api/v1/audit-events\",\"per_page\":25,\"prev_page_url\":null,\"to\":null,\"total\":0}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

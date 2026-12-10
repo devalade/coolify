@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 50,
+    "name": "list-resource-tags-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_resource_tags\",\"arguments\":{\"resource\":\"application\",\"uuid\":\"x04bapplication0000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"resource\":\"application\",\"uuid\":\"x04bapplication0000010\",\"tags\":[{\"uuid\":\"x04btag000000000000010\",\"name\":\"prod\"}]}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}

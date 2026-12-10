@@ -641,12 +641,33 @@ func x04ListSharedEnvKeys(ctx context.Context, args mcp.Args) (*mcp.Result, erro
 			WhereEq("uuid", uuid).
 			First(ctx)
 		if db.IsNotFound(err) {
+			// The PHP tool also finds an environment by name under the
+			// project_uuid argument.
+			if projectUUID, hasProject, _ := args.String("project_uuid"); hasProject {
+				project, projectErr := model.Query[models.Project]().
+					WhereEq("team_id", teamID).
+					WhereEq("uuid", projectUUID).
+					First(ctx)
+				if projectErr == nil {
+					environment, err = model.Query[models.Environment]().
+						WhereEq("project_id", project.ID).
+						WhereGroup(func(builder *model.Builder[models.Environment]) *model.Builder[models.Environment] {
+							return builder.WhereEq("uuid", uuid).OrWhereEq("name", uuid)
+						}).
+						First(ctx)
+					if err == nil {
+						uuid = environment.UUID
+					}
+				}
+			}
+		}
+		if db.IsNotFound(err) {
 			return nil, fmt.Errorf("Environment [%s] not found.", uuid)
 		}
 		if err != nil {
 			return nil, fmt.Errorf("load environment %q: %w", uuid, err)
 		}
-		query = query.WhereEq("environment_id", environment.ID)
+		query = query.WhereEq("environment_id", environment.ID).WhereEq("type", "environment")
 	}
 
 	variables, err := query.OrderBy("key").Get(ctx)

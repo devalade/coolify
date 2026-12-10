@@ -1,0 +1,33 @@
+{
+    "area": "x04b",
+    "sequence": 39,
+    "name": "get-server-domains-call",
+    "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "query": "",
+        "headers": {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer 101|x04b-read-secret-0000000000000000000000"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_server_domains\",\"arguments\":{\"uuid\":\"x04bserver000000000010\"}}}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "{\"data\":{\"server_uuid\":\"x04bserver000000000010\",\"domains\":[{\"resource_type\":\"application\",\"resource_uuid\":\"x04bapplication0000010\",\"resource_name\":\"MCP App\",\"domains\":[\"app.example.com\"]}]}}"
+                    }
+                ],
+                "isError": false
+            }
+        },
+        "body_format": "json"
+    }
+}
