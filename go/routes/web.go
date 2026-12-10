@@ -33,6 +33,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U06Databases(route)
 	U14Servers(route)
 	U15Servers(route)
+	U15bServers(route)
 	U17Security(route)
 	U17BSecurity(route)
 	H05Webhooks(route)
