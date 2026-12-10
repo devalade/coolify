@@ -141,7 +141,7 @@ func Options() laravel.Options {
 		// name, and each model reports the class name as its MorphName.
 		Morphs: models.M16Morphs(),
 
-		NotificationChannels: notifications.DiscordSlackChannels(),
+		NotificationChannels: notifications.AllChannels(),
 
 		Services: laravel.BuildServices(services.New),
 	}

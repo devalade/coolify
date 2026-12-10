@@ -460,13 +460,14 @@ func n04LoadFixture(t *testing.T) n04Fixture {
 	return fixture
 }
 
-// n04App boots the test application with the three channels registered, and a
-// webhook resolver that never sends DNS queries.
+// n04App boots the test application with every channel registered, and a
+// webhook resolver that never sends DNS queries in place of the real one.
 func n04App(t *testing.T, with ...laraveltest.Option) (*laraveltest.Client, *httpclienttest.Fake) {
 	t.Helper()
 
 	options := bootstrap.Options()
-	options.NotificationChannels = append(options.NotificationChannels,
+	options.NotificationChannels = append(notifications.DiscordSlackChannels(),
+		notifications.EmailChannel,
 		notifications.TelegramChannel(),
 		notifications.PushoverChannel(),
 		notifications.WebhookChannelWithResolver(func(context.Context, string) ([]string, error) {

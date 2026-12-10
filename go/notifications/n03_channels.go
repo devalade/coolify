@@ -10,6 +10,18 @@ import (
 	"go.laravel.com/notification"
 )
 
+// AllChannels returns every channel a team can turn on: Discord, Slack,
+// email, Telegram, Pushover and webhook. bootstrap registers all of them,
+// because a message for an unregistered channel panics at send time.
+func AllChannels() []notification.Channel {
+	return append(DiscordSlackChannels(),
+		EmailChannel,
+		TelegramChannel(),
+		PushoverChannel(),
+		WebhookChannel(),
+	)
+}
+
 // DiscordSlackChannels returns the package channels that post to a team's
 // Discord and Slack incoming webhooks, in the shapes Coolify sends them.
 func DiscordSlackChannels() []notification.Channel {
