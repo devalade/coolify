@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/url"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -237,8 +238,10 @@ func TestU03TheWizardCreatesADockerImageApplication(t *testing.T) {
 	if response.Status != 302 {
 		t.Fatalf("status = %d, want a redirect: %s", response.Status, response.Body)
 	}
-	if location := response.Header.Get("Location"); location != "/project/u03-project-0001/environment/u03-environment-0001" {
-		t.Fatalf("Location = %q, want the environment page", location)
+	// U-04 changed the redirect: the wizard now opens the application page it
+	// created, as the PHP components redirect to the application configuration.
+	if location := response.Header.Get("Location"); !strings.HasPrefix(location, "/project/u03-project-0001/environment/u03-environment-0001/application/") {
+		t.Fatalf("Location = %q, want the new application page", location)
 	}
 
 	application, err := model.Query[models.Application]().
