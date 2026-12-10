@@ -1,0 +1,23 @@
+{
+    "area": "a06",
+    "sequence": 8,
+    "name": "migrate-without-sensitive",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a06-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://target.example.com\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Migrating a server requires a token with read:sensitive (or root) ability and the owner team role."
+        },
+        "body_format": "json"
+    }
+}

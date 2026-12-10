@@ -1,0 +1,24 @@
+{
+    "area": "a06",
+    "sequence": 13,
+    "name": "migrate-not-json",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a06-write-sensitive-secret-00000000",
+            "Content-Type": "text/plain"
+        },
+        "body": "target_url=https://target.example.com"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Invalid request.",
+            "error": "Content-Type must be application/json."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "area": "a06",
+    "sequence": 6,
+    "name": "get-transfer-status-without-metadata",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a06-server-plain/transfer",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a06-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "server_uuid": "a06-server-plain",
+            "transfer": [],
+            "migration": null
+        },
+        "body_format": "json"
+    }
+}

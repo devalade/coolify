@@ -1,0 +1,31 @@
+{
+    "area": "a06",
+    "sequence": 24,
+    "name": "check-import-missing-fields",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a06-write-deploy-secret-00000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "server_uuid": [
+                    "This field is required."
+                ],
+                "ip": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

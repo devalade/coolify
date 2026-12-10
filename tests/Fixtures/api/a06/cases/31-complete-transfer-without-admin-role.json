@@ -1,0 +1,23 @@
+{
+    "area": "a06",
+    "sequence": 31,
+    "name": "complete-transfer-without-admin-role",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-complete/transfer/complete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 8|a06-member-write-secret-0000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

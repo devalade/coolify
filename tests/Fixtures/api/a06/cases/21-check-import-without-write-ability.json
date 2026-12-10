@@ -1,0 +1,22 @@
+{
+    "area": "a06",
+    "sequence": 21,
+    "name": "check-import-without-write-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-import-server&ip=127.0.0.1&port=55432&schema_version=1",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a06-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

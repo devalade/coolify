@@ -1,0 +1,22 @@
+{
+    "area": "a06",
+    "sequence": 30,
+    "name": "complete-transfer-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-complete/transfer/complete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

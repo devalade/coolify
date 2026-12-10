@@ -1,0 +1,24 @@
+{
+    "area": "a06",
+    "sequence": 34,
+    "name": "complete-transfer",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-complete/transfer/complete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a06-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"export_id\":\"a06-export-complete\",\"target_instance_url\":\"https://93.184.216.34\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "server_uuid": "a06-server-complete",
+            "message": "Server marked as transferred. Automations disabled on this instance."
+        },
+        "body_format": "json"
+    }
+}

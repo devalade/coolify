@@ -1,0 +1,33 @@
+{
+    "area": "a06",
+    "sequence": 40,
+    "name": "import-invalid-bundle",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/import",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a06-write-deploy-secret-00000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"bundle\":{\"schema_version\":1}}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Missing coolify_version. Export the server again with Coolify 4.0.0-a00 or newer. (and 5 more errors)",
+            "errors": {
+                "bundle": [
+                    "Missing coolify_version. Export the server again with Coolify 4.0.0-a00 or newer.",
+                    "Missing export_id.",
+                    "Missing server payload.",
+                    "Missing private_key payload.",
+                    "Missing destinations array.",
+                    "Missing projects array."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

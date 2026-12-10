@@ -1,0 +1,23 @@
+{
+    "area": "a06",
+    "sequence": 32,
+    "name": "complete-transfer-of-another-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-other/transfer/complete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a06-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

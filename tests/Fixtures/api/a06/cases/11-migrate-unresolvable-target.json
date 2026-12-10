@@ -1,0 +1,23 @@
+{
+    "area": "a06",
+    "sequence": 11,
+    "name": "migrate-unresolvable-target",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a06-write-sensitive-secret-00000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://does-not-exist.example.com\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "The target url host could not be resolved."
+        },
+        "body_format": "json"
+    }
+}

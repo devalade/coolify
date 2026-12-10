@@ -1,0 +1,56 @@
+{
+    "area": "a06",
+    "sequence": 28,
+    "name": "check-import-system-sources",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-import-server&ip=127.0.0.1&port=55432&system_github_apps%5B0%5D=a06-system-gh&system_github_apps%5B1%5D=a06-missing-gh",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a06-write-deploy-secret-00000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "This instance can import the server.",
+            "checks": [
+                {
+                    "label": "the transfer bundle version is supported",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "the team can have one more server",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "no server with the same UUID exists",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "no server with the same IP and SSH port exists",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "the target can reach the SSH port of the server (127.0.0.1:55432)",
+                    "ok": true,
+                    "message": null
+                }
+            ],
+            "missing_system_sources": {
+                "github": [
+                    "a06-missing-gh"
+                ],
+                "gitlab": []
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a06",
+    "sequence": 5,
+    "name": "get-transfer-status-of-another-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a06-server-other/transfer",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a06-read-secret-0000000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}
