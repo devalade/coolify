@@ -43,9 +43,13 @@ export function AccountMenu({ user, changelogUnread, sponsor }: AccountMenuProps
             >
                 <span
                     aria-hidden="true"
-                    className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold"
+                    className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-[11px] font-semibold"
                 >
-                    {user.initial}
+                    {user.avatarUrl ? (
+                        <img src={user.avatarUrl} alt="" className="size-full object-cover" />
+                    ) : (
+                        user.initial
+                    )}
                 </span>
                 <span className="hidden max-w-32 truncate text-xs font-medium lg:block">{user.name}</span>
             </button>

@@ -104,22 +104,30 @@ func u18LeaveTeam(ctx context.Context, user *models.User, teamID int64) error {
 	}
 
 	if role.IsOwner() {
-		hasManager := false
-		var firstMember *u18Membership
+		// DeleteUserTeams: another owner keeps the team; otherwise the first
+		// admin becomes owner. Plain members are never promoted, and a team
+		// with no admin to take over blocks the deletion.
+		hasOtherOwner := false
+		var firstAdmin *u18Membership
 		for index := range others {
-			if others[index].Role.IsAdmin() {
-				hasManager = true
-			}
-			if others[index].Role.IsMember() && firstMember == nil {
-				firstMember = &others[index]
+			switch others[index].Role {
+			case models.RoleOwner:
+				hasOtherOwner = true
+			case models.RoleAdmin:
+				if firstAdmin == nil {
+					firstAdmin = &others[index]
+				}
 			}
 		}
-		if !hasManager && firstMember != nil {
+		if !hasOtherOwner {
+			if firstAdmin == nil {
+				return U18UserError("No suitable owner replacement found. Team has only regular members without admin privileges.")
+			}
 			if _, err := db.Table("team_user").
 				WhereEq("team_id", teamID).
-				WhereEq("user_id", firstMember.UserID).
+				WhereEq("user_id", firstAdmin.UserID).
 				Update(ctx, db.Values{"role": string(models.RoleOwner)}); err != nil {
-				return fmt.Errorf("make user %d the owner of team %d: %w", firstMember.UserID, teamID, err)
+				return fmt.Errorf("make user %d the owner of team %d: %w", firstAdmin.UserID, teamID, err)
 			}
 		}
 	}

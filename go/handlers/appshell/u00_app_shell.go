@@ -18,6 +18,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
+	"app/internal/avatar"
 	"app/internal/teamscope"
 	"app/internal/versions"
 	"app/models"
@@ -40,6 +41,8 @@ type U00User struct {
 	Name    string `json:"name"`
 	Email   string `json:"email"`
 	Initial string `json:"initial"`
+	// AvatarURL is the profile picture, or an empty string without one.
+	AvatarURL string `json:"avatarUrl"`
 }
 
 // U00Deployment is one running or queued deployment of the indicator.
@@ -107,9 +110,10 @@ func u00Shell(r *web.Request, user *models.User) (U00Shell, error) {
 	cfg := config.From(r)
 	shell := U00Shell{
 		User: U00User{
-			Name:    user.Name,
-			Email:   user.Email,
-			Initial: u00Initial(user.Name, user.Email),
+			Name:      user.Name,
+			Email:     user.Email,
+			Initial:   u00Initial(user.Name, user.Email),
+			AvatarURL: avatar.UserURL(r, user, user.ID),
 		},
 		Version: os.Getenv("COOLIFY_VERSION"),
 		Dev:     cfg.App.Env == "local",
