@@ -1,0 +1,22 @@
+{
+    "area": "a12b",
+    "sequence": 36,
+    "name": "delete-unknown-service",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/services/a12b-missing",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a12b-delete-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}

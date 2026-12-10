@@ -1,0 +1,33 @@
+{
+    "area": "a12b",
+    "sequence": 25,
+    "name": "update-service-with-conflicting-url",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"urls\":[{\"name\":\"app\",\"url\":\"https://web.example.com\"}]}"
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "message": "Domain conflicts detected. Use force_domain_override=true to proceed.",
+            "conflicts": [
+                {
+                    "domain": "https://web.example.com",
+                    "resource_name": "Stack A",
+                    "resource_uuid": "a12b-app-web",
+                    "resource_type": "service",
+                    "message": "Domain https://web.example.com is already in use by service 'Stack A'"
+                }
+            ],
+            "warning": "Using the same domain for multiple resources can cause routing conflicts and unpredictable behavior."
+        },
+        "body_format": "json"
+    }
+}

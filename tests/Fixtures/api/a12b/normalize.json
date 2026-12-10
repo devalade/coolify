@@ -1,0 +1,8 @@
+{
+    "keys": [],
+    "patterns": [
+        { "pattern": "^http://([a-z0-9][a-z0-9-]*?)-[a-z0-9]{24}\\.", "replacement": "http://$1-<public-id>." },
+        { "pattern": "^[0-9a-z]{24}$", "replacement": "<public-id>" },
+        { "pattern": "^Invalid YAML format: .*$", "replacement": "<invalid-yaml>" }
+    ]
+}

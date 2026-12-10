@@ -1,0 +1,26 @@
+{
+    "area": "a12b",
+    "sequence": 17,
+    "name": "create-service-from-template",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"type\":\"memos\",\"name\":\"Memos Stack\",\"project_uuid\":\"a12b-project\",\"environment_name\":\"production\",\"server_uuid\":\"a12b-server\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "yvnqdgl73yjan2jbtdhj0vu0",
+            "domains": [
+                "http://memos-yvnqdgl73yjan2jbtdhj0vu0.10.10.10.10.sslip.io"
+            ]
+        },
+        "body_format": "json"
+    }
+}

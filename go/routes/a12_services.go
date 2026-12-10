@@ -17,6 +17,7 @@ func a12Services(v1 *routing.Router) {
 	deploy := middleware.APIAbility{Abilities: []string{"deploy"}}
 
 	v1.Get("/services", services.Index).Middleware(read)
+	v1.Post("/services", services.Create).Middleware(write)
 	v1.Get("/services/{uuid}", services.Show).Middleware(read)
 	v1.Patch("/services/{uuid}", services.Update).Middleware(write)
 	v1.Delete("/services/{uuid}", services.Destroy).Middleware(remove)

@@ -1,0 +1,28 @@
+{
+    "area": "a12b",
+    "sequence": 28,
+    "name": "update-service-with-invalid-url",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"urls\":[{\"name\":\"app\",\"url\":\"not a url\"}]}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "urls.0.url": [
+                    "Invalid URL: not a url"
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

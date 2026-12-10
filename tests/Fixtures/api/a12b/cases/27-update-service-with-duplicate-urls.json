@@ -1,0 +1,26 @@
+{
+    "area": "a12b",
+    "sequence": 27,
+    "name": "update-service-with-duplicate-urls",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"urls\":[{\"name\":\"app\",\"url\":\"https://dup.example.com\"},{\"name\":\"worker\",\"url\":\"https://dup.example.com\"}]}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": [
+                "The current request contains conflicting URLs across containers: https://dup.example.com. Use force_domain_override=true to proceed."
+            ]
+        },
+        "body_format": "json"
+    }
+}

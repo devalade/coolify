@@ -14,7 +14,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"time"
 
 	"go.laravel.com/db"
 	"go.laravel.com/model"
@@ -22,7 +21,6 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/internal/apiresponse"
 	"app/internal/audit"
 	"app/middleware"
 	"app/models"
@@ -82,215 +80,33 @@ func Show(r *web.Request) *web.Response {
 	return web.JSON(body)
 }
 
-// Update answers PATCH /api/v1/services/{uuid}. A compose file in the body is
-// stored after the same injection check, but the reparse of its containers and
-// the applied URLs are the service engine's work (E-13); this endpoint stores
-// the scalar settings and answers with the domains of the containers.
+// Update answers PATCH /api/v1/services/{uuid}. A-12b took the body over: the
+// compose file of the request is parsed again, so the containers of the stack
+// follow the file the user saved.
 func Update(r *web.Request) *web.Response {
-	teamID, failure := a12TeamID(r)
-	if failure != nil {
-		return failure
-	}
-
-	service, failure := a12FindService(r, teamID, r.PathValue("uuid"))
-	if failure != nil {
-		return failure
-	}
-	if !a12CanWrite(r, teamID) {
-		return a12Unauthorized()
-	}
-
-	input, invalid := apiresponse.A16Validate[a12ServiceUpdate](r, a12ServiceUpdateFields)
-	if invalid != nil {
-		return invalid
-	}
-
-	if instant, present := input.InstantDeploy.Get(); present && instant && !a12TokenHasAbility(r, "deploy") {
-		return web.JSON(map[string]any{"message": "Missing required permissions: deploy"}).WithStatus(http.StatusForbidden)
-	}
-
-	values := db.Values{}
-	if name, present := input.Name.Get(); present {
-		values["name"] = name
-	}
-	if description, present := input.Description.Get(); present {
-		values["description"] = description
-	}
-	if connect, present := input.ConnectToDockerNetwork.Get(); present {
-		values["connect_to_docker_network"] = connect
-	}
-	if escape, present := input.IsContainerLabelEscapeEnabled.Get(); present {
-		values["is_container_label_escape_enabled"] = escape
-	}
-	if redact, present := input.RedactAllEnvValuesInLogs.Get(); present {
-		values["redact_all_env_values_in_logs"] = redact
-	}
-	if defaults, present := input.IncludeCoolifyDefaultVariables.Get(); present {
-		values["include_coolify_default_variables"] = defaults
-	}
-	if raw, present := input.DockerComposeRaw.Get(); present {
-		compose, ok := a12DecodeBase64Compose(raw)
-		if !ok {
-			return a12ValidationFailed("docker_compose_raw", "The docker_compose_raw should be base64 encoded.")
-		}
-		if compose != nil {
-			values["docker_compose_raw"] = *compose
-		}
-	}
-
-	if len(values) > 0 {
-		if err := model.Update(r.Context(), service, values); err != nil {
-			return web.Fail(fmt.Errorf("update service %s: %w", service.UUID, err))
-		}
-	}
-
-	a12Audit(r, "api.service.updated", map[string]any{
-		"team_id":        teamID,
-		"service_uuid":   service.UUID,
-		"service_name":   service.Name,
-		"changed_fields": a12Keys(values),
-	})
-
-	domains, err := a12ServiceDomains(r.Context(), service.ID)
-	if err != nil {
-		return web.Fail(err)
-	}
-
-	return web.JSON(map[string]any{"uuid": service.UUID, "domains": domains})
+	return A12bUpdate(r)
 }
 
 // Destroy answers DELETE /api/v1/services/{uuid}. It soft-deletes the service
 // and answers the queued message of the PHP controller; the remote cleanup is
 // the delete job's work (E-13, J-01).
 func Destroy(r *web.Request) *web.Response {
-	teamID, failure := a12TeamID(r)
-	if failure != nil {
-		return failure
-	}
-
-	service, failure := a12FindService(r, teamID, r.PathValue("uuid"))
-	if failure != nil {
-		return failure
-	}
-	if !a12CanWrite(r, teamID) {
-		return a12Unauthorized()
-	}
-
-	if a12QueryBoolean(r, "delete_from_coolify_only") {
-		return web.JSON(map[string]any{
-			"message": "The delete_from_coolify_only parameter is no longer supported. Nothing was deleted. Send the request without it: Coolify removes the service also when the server is not reachable.",
-		}).WithStatus(http.StatusUnprocessableEntity)
-	}
-
-	if err := model.Update(r.Context(), service, db.Values{"deleted_at": time.Now().UTC()}); err != nil {
-		return web.Fail(fmt.Errorf("soft-delete service %s: %w", service.UUID, err))
-	}
-
-	a12Audit(r, "api.service.deleted", map[string]any{
-		"team_id":      teamID,
-		"service_uuid": service.UUID,
-		"service_name": service.Name,
-	})
-
-	return web.JSON(map[string]any{"message": "Service deletion request queued."})
+	return A12bDestroy(r)
 }
 
 // Deploy answers POST /api/v1/services/{uuid}/start.
 func Deploy(r *web.Request) *web.Response {
-	teamID, failure := a12TeamID(r)
-	if failure != nil {
-		return failure
-	}
-
-	service, failure := a12FindService(r, teamID, r.PathValue("uuid"))
-	if failure != nil {
-		return failure
-	}
-	if !a12CanWrite(r, teamID) {
-		return a12Unauthorized()
-	}
-
-	applications, databases, err := a12LoadServiceParts(r, service)
-	if err != nil {
-		return web.Fail(err)
-	}
-	status, err := a12ServiceStatus(r.Context(), service, applications, databases)
-	if err != nil {
-		return web.Fail(err)
-	}
-	if strings.Contains(status, "running") {
-		return web.JSON(map[string]any{"message": "Service is already running."}).WithStatus(http.StatusBadRequest)
-	}
-
-	a12Audit(r, "api.service.deployed", map[string]any{
-		"team_id":      teamID,
-		"service_uuid": service.UUID,
-		"service_name": service.Name,
-	})
-
-	return web.JSON(map[string]any{"message": "Service starting request queued."})
+	return A12bDeploy(r)
 }
 
 // Stop answers POST /api/v1/services/{uuid}/stop.
 func Stop(r *web.Request) *web.Response {
-	teamID, failure := a12TeamID(r)
-	if failure != nil {
-		return failure
-	}
-
-	service, failure := a12FindService(r, teamID, r.PathValue("uuid"))
-	if failure != nil {
-		return failure
-	}
-	if !a12CanWrite(r, teamID) {
-		return a12Unauthorized()
-	}
-
-	applications, databases, err := a12LoadServiceParts(r, service)
-	if err != nil {
-		return web.Fail(err)
-	}
-	status, err := a12ServiceStatus(r.Context(), service, applications, databases)
-	if err != nil {
-		return web.Fail(err)
-	}
-	if strings.Contains(status, "stopped") || strings.Contains(status, "exited") {
-		return web.JSON(map[string]any{"message": "Service is already stopped."}).WithStatus(http.StatusBadRequest)
-	}
-
-	a12Audit(r, "api.service.stopped", map[string]any{
-		"team_id":        teamID,
-		"service_uuid":   service.UUID,
-		"service_name":   service.Name,
-		"docker_cleanup": a12QueryBooleanDefault(r, "docker_cleanup", true),
-	})
-
-	return web.JSON(map[string]any{"message": "Service stopping request queued."})
+	return A12bStop(r)
 }
 
 // Restart answers POST /api/v1/services/{uuid}/restart.
 func Restart(r *web.Request) *web.Response {
-	teamID, failure := a12TeamID(r)
-	if failure != nil {
-		return failure
-	}
-
-	service, failure := a12FindService(r, teamID, r.PathValue("uuid"))
-	if failure != nil {
-		return failure
-	}
-	if !a12CanWrite(r, teamID) {
-		return a12Unauthorized()
-	}
-
-	a12Audit(r, "api.service.restarted", map[string]any{
-		"team_id":      teamID,
-		"service_uuid": service.UUID,
-		"service_name": service.Name,
-		"pull_latest":  a12QueryBoolean(r, "latest"),
-	})
-
-	return web.JSON(map[string]any{"message": "Service restarting request queued."})
+	return A12bRestart(r)
 }
 
 // a12ServiceUpdate is the body of PATCH /services/{uuid}. Every field is

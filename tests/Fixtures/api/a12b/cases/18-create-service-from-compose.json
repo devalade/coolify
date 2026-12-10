@@ -1,0 +1,26 @@
+{
+    "area": "a12b",
+    "sequence": 18,
+    "name": "create-service-from-compose",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Stack Created\",\"description\":\"Created through the API.\",\"docker_compose_raw\":\"c2VydmljZXM6CiAgd2ViOgogICAgaW1hZ2U6IG5naW54OjEuMjctYWxwaW5lCiAgICBlbnZpcm9ubWVudDoKICAgICAgLSBTRVJWSUNFX0ZRRE5fV0VCXzgwCiAgICBwb3J0czoKICAgICAgLSAiODAiCiAgZGI6CiAgICBpbWFnZTogcG9zdGdyZXM6MTYtYWxwaW5lCiAgICBlbnZpcm9ubWVudDoKICAgICAgUE9TVEdSRVNfUEFTU1dPUkQ6IGV4YW1wbGUK\",\"project_uuid\":\"a12b-project\",\"environment_name\":\"production\",\"server_uuid\":\"a12b-server\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "oryixecrnmub9jnju7uccieu",
+            "domains": [
+                "http://web-oryixecrnmub9jnju7uccieu.10.10.10.10.sslip.io"
+            ]
+        },
+        "body_format": "json"
+    }
+}

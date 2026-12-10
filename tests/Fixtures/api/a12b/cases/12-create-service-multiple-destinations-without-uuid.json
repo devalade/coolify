@@ -1,0 +1,23 @@
+{
+    "area": "a12b",
+    "sequence": 12,
+    "name": "create-service-multiple-destinations-without-uuid",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"type\":\"memos\",\"project_uuid\":\"a12b-project\",\"environment_name\":\"production\",\"server_uuid\":\"a12b-two-server\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server has multiple destinations and you do not set destination_uuid."
+        },
+        "body_format": "json"
+    }
+}

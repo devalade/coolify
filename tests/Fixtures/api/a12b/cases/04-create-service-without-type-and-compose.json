@@ -1,0 +1,31 @@
+{
+    "area": "a12b",
+    "sequence": 4,
+    "name": "create-service-without-type-and-compose",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"project_uuid\":\"a12b-project\",\"environment_name\":\"production\",\"server_uuid\":\"a12b-server\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "type": [
+                    "The type field is required when docker compose raw is not present."
+                ],
+                "docker_compose_raw": [
+                    "The docker compose raw field is required when type is not present."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

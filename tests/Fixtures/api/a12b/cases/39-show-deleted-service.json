@@ -1,0 +1,22 @@
+{
+    "area": "a12b",
+    "sequence": 39,
+    "name": "show-deleted-service",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a12b-delete-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a12b-read-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}
