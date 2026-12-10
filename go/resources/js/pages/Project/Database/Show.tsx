@@ -6,8 +6,16 @@ import type { Shell } from '@/components/app-shell/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import { U06Card, U06FieldInput, U06InitScripts, U06Select } from './parts';
-import type { U06Access, U06Container, U06Database, U06Environment, U06Field, U06InitScript, U06Project } from './types';
+import { DatabaseNav, U06Card, U06FieldInput, U06InitScripts, U06Select } from './parts';
+import type {
+    U06Access,
+    U06Container,
+    U06Database,
+    U06Environment,
+    U06Field,
+    U06InitScript,
+    U06Project,
+} from './types';
 
 interface DatabaseShowProps {
     shell: Shell;
@@ -66,9 +74,14 @@ export default function DatabaseShow({
                             {environment.name}
                         </Link>
                         <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
-                            <h1 className="truncate text-2xl leading-7 font-semibold tracking-tight">{database.name}</h1>
+                            <h1 className="truncate text-2xl leading-7 font-semibold tracking-tight">
+                                {database.name}
+                            </h1>
                             <span className="text-muted-foreground inline-flex items-center gap-1.5 text-[12px]">
-                                <span aria-hidden="true" className={cn('size-1.5 rounded-full', statusDot(database.statusType))} />
+                                <span
+                                    aria-hidden="true"
+                                    className={cn('size-1.5 rounded-full', statusDot(database.statusType))}
+                                />
                                 {database.status}
                             </span>
                             <span className="text-muted-foreground text-[11px]">
@@ -114,24 +127,22 @@ export default function DatabaseShow({
                 </div>
 
                 <div className="grid min-w-0 gap-6 xl:grid-cols-[190px_minmax(0,1fr)]">
-                    <nav aria-label="Database settings" className="flex flex-col gap-0.5">
-                        <Link
-                            href={base}
-                            aria-current="page"
-                            className="flex h-8 items-center rounded-lg bg-accent px-2 text-[13px] font-medium"
-                        >
-                            General
-                        </Link>
-                    </nav>
+                    <DatabaseNav base={base} type={database.type} active="general" />
 
                     <div className="flex min-w-0 flex-col gap-5">
                         <Form action={base} method="post" className="flex flex-col gap-5">
                             {({ errors, processing }) => (
                                 <>
-                                    <U06Card title="Database details" description={`Manage the identity, container image, and credentials of this ${database.typeLabel} database.`}>
+                                    <U06Card
+                                        title="Database details"
+                                        description={`Manage the identity, container image, and credentials of this ${database.typeLabel} database.`}
+                                    >
                                         <div className="grid gap-4 lg:grid-cols-2">
                                             {details.map((field) => (
-                                                <div key={field.name} className={field.name === 'image' ? 'lg:col-span-2' : undefined}>
+                                                <div
+                                                    key={field.name}
+                                                    className={field.name === 'image' ? 'lg:col-span-2' : undefined}
+                                                >
                                                     <U06FieldInput field={field} error={errors[field.name]} />
                                                 </div>
                                             ))}
@@ -140,11 +151,16 @@ export default function DatabaseShow({
                                             <div className="border-t pt-4">
                                                 <h3 className="text-[12px] font-semibold">Credentials</h3>
                                                 <p className="text-muted-foreground mt-0.5 text-[11px]">
-                                                    Keep these values aligned with the credentials configured inside {database.typeLabel}.
+                                                    Keep these values aligned with the credentials configured inside{' '}
+                                                    {database.typeLabel}.
                                                 </p>
                                                 <div className="mt-3 grid gap-4 lg:grid-cols-2">
                                                     {credentials.map((field) => (
-                                                        <U06FieldInput key={field.name} field={field} error={errors[field.name]} />
+                                                        <U06FieldInput
+                                                            key={field.name}
+                                                            field={field}
+                                                            error={errors[field.name]}
+                                                        />
                                                     ))}
                                                 </div>
                                             </div>
@@ -157,7 +173,11 @@ export default function DatabaseShow({
                                                 </p>
                                                 <div className="mt-3 grid gap-4 lg:grid-cols-2">
                                                     {initialization.map((field) => (
-                                                        <U06FieldInput key={field.name} field={field} error={errors[field.name]} />
+                                                        <U06FieldInput
+                                                            key={field.name}
+                                                            field={field}
+                                                            error={errors[field.name]}
+                                                        />
                                                     ))}
                                                 </div>
                                             </div>
@@ -165,12 +185,17 @@ export default function DatabaseShow({
                                     </U06Card>
 
                                     {access.hasAccess ? (
-                                        <U06Card title="Access" description="How applications and clients connect to this database, and whether it is reachable from the internet.">
+                                        <U06Card
+                                            title="Access"
+                                            description="How applications and clients connect to this database, and whether it is reachable from the internet."
+                                        >
                                             <div className="flex flex-col gap-3">
                                                 <h3 className="text-[12px] font-semibold">Connection</h3>
                                                 {access.internalUrl ? (
                                                     <div className="flex flex-col gap-1">
-                                                        <span className="text-muted-foreground text-[11px] font-medium">Internal URL</span>
+                                                        <span className="text-muted-foreground text-[11px] font-medium">
+                                                            Internal URL
+                                                        </span>
                                                         <code className="bg-muted overflow-x-auto rounded-lg border px-2.5 py-1.5 font-mono text-[11px]">
                                                             {access.internalUrl}
                                                         </code>
@@ -178,7 +203,9 @@ export default function DatabaseShow({
                                                 ) : null}
                                                 {access.publicUrl ? (
                                                     <div className="flex flex-col gap-1">
-                                                        <span className="text-muted-foreground text-[11px] font-medium">Public URL</span>
+                                                        <span className="text-muted-foreground text-[11px] font-medium">
+                                                            Public URL
+                                                        </span>
                                                         <code className="bg-muted overflow-x-auto rounded-lg border px-2.5 py-1.5 font-mono text-[11px]">
                                                             {access.publicUrl}
                                                         </code>
@@ -239,7 +266,10 @@ export default function DatabaseShow({
                                         </U06Card>
                                     ) : null}
 
-                                    <U06Card title="Container" description="Docker options, configuration, and log forwarding for the database container.">
+                                    <U06Card
+                                        title="Container"
+                                        description="Docker options, configuration, and log forwarding for the database container."
+                                    >
                                         <U06FieldInput
                                             field={{
                                                 name: 'custom_docker_run_options',
@@ -257,7 +287,10 @@ export default function DatabaseShow({
                                             <div className="border-t pt-4">
                                                 <h3 className="text-[12px] font-semibold">Configuration</h3>
                                                 <div className="mt-3">
-                                                    <U06FieldInput field={configuration} error={errors[configuration.name]} />
+                                                    <U06FieldInput
+                                                        field={configuration}
+                                                        error={errors[configuration.name]}
+                                                    />
                                                 </div>
                                             </div>
                                         ) : null}
@@ -277,7 +310,10 @@ export default function DatabaseShow({
                                     </U06Card>
 
                                     {hasInitScripts ? (
-                                        <U06Card title="Initialization scripts" description="Run SQL files in order when PostgreSQL initializes for the first time.">
+                                        <U06Card
+                                            title="Initialization scripts"
+                                            description="Run SQL files in order when PostgreSQL initializes for the first time."
+                                        >
                                             <U06InitScripts scripts={initScripts} canUpdate={canUpdate} />
                                         </U06Card>
                                     ) : null}

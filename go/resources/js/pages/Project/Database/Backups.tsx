@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
-import { U06Card } from './parts';
+import { DatabaseNav, U06Card } from './parts';
 import type { U06Database, U06Environment, U06Project } from './types';
 
 interface U07Schedule {
@@ -143,9 +143,14 @@ export default function DatabaseBackups({
                             {environment.name}
                         </Link>
                         <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
-                            <h1 className="truncate text-2xl leading-7 font-semibold tracking-tight">{database.name}</h1>
+                            <h1 className="truncate text-2xl leading-7 font-semibold tracking-tight">
+                                {database.name}
+                            </h1>
                             <span className="text-muted-foreground inline-flex items-center gap-1.5 text-[12px]">
-                                <span aria-hidden="true" className={cn('size-1.5 rounded-full', statusDot(database.statusType))} />
+                                <span
+                                    aria-hidden="true"
+                                    className={cn('size-1.5 rounded-full', statusDot(database.statusType))}
+                                />
                                 {database.status}
                             </span>
                             <span className="text-muted-foreground text-[11px]">
@@ -157,17 +162,13 @@ export default function DatabaseBackups({
                 </div>
 
                 <div className="grid min-w-0 gap-6 xl:grid-cols-[190px_minmax(0,1fr)]">
-                    <nav aria-label="Database settings" className="flex flex-col gap-0.5">
-                        <Link href={base} className="text-muted-foreground hover:bg-accent flex h-8 items-center rounded-lg px-2 text-[13px]">
-                            General
-                        </Link>
-                        <Link href={backups} aria-current="page" className="flex h-8 items-center rounded-lg bg-accent px-2 text-[13px] font-medium">
-                            Backups
-                        </Link>
-                    </nav>
+                    <DatabaseNav base={base} type={database.type} active="backups" />
 
                     <div className="flex min-w-0 flex-col gap-5">
-                        <U06Card title="Database backups" description="Automate database backups and track the latest execution for each schedule.">
+                        <U06Card
+                            title="Database backups"
+                            description="Automate database backups and track the latest execution for each schedule."
+                        >
                             <div className="grid gap-4 sm:grid-cols-3">
                                 <Stat label="Schedules" value={stats.schedules} />
                                 <Stat label="Enabled" value={stats.enabled} />
@@ -176,14 +177,28 @@ export default function DatabaseBackups({
                         </U06Card>
 
                         {canManage ? (
-                            <U06Card title="New schedule" description="Create a backup schedule. You can change its retention and S3 destinations after it exists.">
-                                <Form action={backups} method="post" className="flex flex-col gap-3 sm:flex-row sm:items-end">
+                            <U06Card
+                                title="New schedule"
+                                description="Create a backup schedule. You can change its retention and S3 destinations after it exists."
+                            >
+                                <Form
+                                    action={backups}
+                                    method="post"
+                                    className="flex flex-col gap-3 sm:flex-row sm:items-end"
+                                >
                                     {({ processing, errors }) => (
                                         <>
                                             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                                                 <Label htmlFor="frequency">Frequency</Label>
-                                                <Input id="frequency" name="frequency" placeholder="0 0 * * * or daily" required />
-                                                {errors.frequency ? <p className="text-destructive text-[11px]">{errors.frequency}</p> : null}
+                                                <Input
+                                                    id="frequency"
+                                                    name="frequency"
+                                                    placeholder="0 0 * * * or daily"
+                                                    required
+                                                />
+                                                {errors.frequency ? (
+                                                    <p className="text-destructive text-[11px]">{errors.frequency}</p>
+                                                ) : null}
                                             </div>
                                             <Button type="submit" disabled={processing}>
                                                 Add schedule
@@ -196,7 +211,9 @@ export default function DatabaseBackups({
 
                         <U06Card title="Schedules" description="Backup schedules of this database.">
                             {schedules.length === 0 ? (
-                                <p className="text-muted-foreground text-[12px]">No scheduled backups. Create a schedule to start protecting this database.</p>
+                                <p className="text-muted-foreground text-[12px]">
+                                    No scheduled backups. Create a schedule to start protecting this database.
+                                </p>
                             ) : (
                                 <div className="overflow-x-auto">
                                     <table className="w-full min-w-[52rem] border-collapse text-left">
@@ -214,25 +231,53 @@ export default function DatabaseBackups({
                                             {schedules.map((schedule) => (
                                                 <tr key={schedule.uuid} className="border-b last:border-b-0">
                                                     <td className="px-3 py-2.5">
-                                                        <Link href={`${backups}?schedule=${schedule.uuid}`} className="text-[13px] font-medium hover:underline">
+                                                        <Link
+                                                            href={`${backups}?schedule=${schedule.uuid}`}
+                                                            className="text-[13px] font-medium hover:underline"
+                                                        >
                                                             {schedule.frequency}
                                                         </Link>
                                                     </td>
-                                                    <td className="px-3 py-2.5 text-[12px]">{scheduleStatus(schedule)}</td>
-                                                    <td className="text-muted-foreground px-3 py-2.5 text-[12px]">{schedule.s3Names.join(', ') || '-'}</td>
-                                                    <td className="text-muted-foreground px-3 py-2.5 text-[12px]">
-                                                        {schedule.latestRun || (schedule.latestStatus === 'running' ? 'Running now' : 'Never')}
+                                                    <td className="px-3 py-2.5 text-[12px]">
+                                                        {scheduleStatus(schedule)}
                                                     </td>
-                                                    <td className="text-muted-foreground px-3 py-2.5 text-[12px]">{schedule.executions}</td>
+                                                    <td className="text-muted-foreground px-3 py-2.5 text-[12px]">
+                                                        {schedule.s3Names.join(', ') || '-'}
+                                                    </td>
+                                                    <td className="text-muted-foreground px-3 py-2.5 text-[12px]">
+                                                        {schedule.latestRun ||
+                                                            (schedule.latestStatus === 'running'
+                                                                ? 'Running now'
+                                                                : 'Never')}
+                                                    </td>
+                                                    <td className="text-muted-foreground px-3 py-2.5 text-[12px]">
+                                                        {schedule.executions}
+                                                    </td>
                                                     <td className="px-3 py-2.5">
                                                         <div className="flex items-center justify-end gap-1">
                                                             {canManage ? (
-                                                                <Form action={`${backups}/run`} method="post" className="inline-flex">
+                                                                <Form
+                                                                    action={`${backups}/run`}
+                                                                    method="post"
+                                                                    className="inline-flex"
+                                                                >
                                                                     {({ processing }) => (
                                                                         <>
-                                                                            <input type="hidden" name="backup" value={schedule.uuid} />
-                                                                            <Button type="submit" variant="ghost" size="sm" disabled={processing || !running}>
-                                                                                <Play aria-hidden="true" className="size-3.5" />
+                                                                            <input
+                                                                                type="hidden"
+                                                                                name="backup"
+                                                                                value={schedule.uuid}
+                                                                            />
+                                                                            <Button
+                                                                                type="submit"
+                                                                                variant="ghost"
+                                                                                size="sm"
+                                                                                disabled={processing || !running}
+                                                                            >
+                                                                                <Play
+                                                                                    aria-hidden="true"
+                                                                                    className="size-3.5"
+                                                                                />
                                                                                 Back up now
                                                                             </Button>
                                                                         </>
@@ -240,18 +285,38 @@ export default function DatabaseBackups({
                                                                 </Form>
                                                             ) : null}
                                                             {canManage ? (
-                                                                <Form action={`${backups}/toggle`} method="post" className="inline-flex">
+                                                                <Form
+                                                                    action={`${backups}/toggle`}
+                                                                    method="post"
+                                                                    className="inline-flex"
+                                                                >
                                                                     {({ processing }) => (
                                                                         <>
-                                                                            <input type="hidden" name="backup" value={schedule.uuid} />
-                                                                            <Button type="submit" variant="ghost" size="sm" disabled={processing}>
-                                                                                {schedule.enabled ? 'Disable' : 'Enable'}
+                                                                            <input
+                                                                                type="hidden"
+                                                                                name="backup"
+                                                                                value={schedule.uuid}
+                                                                            />
+                                                                            <Button
+                                                                                type="submit"
+                                                                                variant="ghost"
+                                                                                size="sm"
+                                                                                disabled={processing}
+                                                                            >
+                                                                                {schedule.enabled
+                                                                                    ? 'Disable'
+                                                                                    : 'Enable'}
                                                                             </Button>
                                                                         </>
                                                                     )}
                                                                 </Form>
                                                             ) : null}
-                                                            <Link href={`${backups}?schedule=${schedule.uuid}`} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
+                                                            <Link
+                                                                href={`${backups}?schedule=${schedule.uuid}`}
+                                                                className={cn(
+                                                                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                                                                )}
+                                                            >
                                                                 Edit
                                                             </Link>
                                                         </div>
@@ -265,28 +330,54 @@ export default function DatabaseBackups({
                         </U06Card>
 
                         {selected && canManage ? (
-                            <ScheduleEditor base={backups} schedule={selected} storages={storages} canDelete={canDelete} />
+                            <ScheduleEditor
+                                base={backups}
+                                schedule={selected}
+                                storages={storages}
+                                canDelete={canDelete}
+                            />
                         ) : null}
 
-                        <U06Card title="Executions" description="Review backup runs across every schedule of this database.">
+                        <U06Card
+                            title="Executions"
+                            description="Review backup runs across every schedule of this database."
+                        >
                             <div className="flex flex-wrap items-center justify-end gap-2 px-3 py-2">
                                 {canDelete && executions.items.length > 0 ? (
                                     <>
-                                        <Form action={`${backups}/executions/cleanup`} method="post" className="inline-flex">
+                                        <Form
+                                            action={`${backups}/executions/cleanup`}
+                                            method="post"
+                                            className="inline-flex"
+                                        >
                                             {({ processing }) => (
                                                 <>
                                                     <input type="hidden" name="mode" value="failed" />
-                                                    <Button type="submit" variant="outline" size="sm" disabled={processing}>
+                                                    <Button
+                                                        type="submit"
+                                                        variant="outline"
+                                                        size="sm"
+                                                        disabled={processing}
+                                                    >
                                                         Clean failed backups
                                                     </Button>
                                                 </>
                                             )}
                                         </Form>
-                                        <Form action={`${backups}/executions/cleanup`} method="post" className="inline-flex">
+                                        <Form
+                                            action={`${backups}/executions/cleanup`}
+                                            method="post"
+                                            className="inline-flex"
+                                        >
                                             {({ processing }) => (
                                                 <>
                                                     <input type="hidden" name="mode" value="deleted" />
-                                                    <Button type="submit" variant="outline" size="sm" disabled={processing}>
+                                                    <Button
+                                                        type="submit"
+                                                        variant="outline"
+                                                        size="sm"
+                                                        disabled={processing}
+                                                    >
                                                         Clean deleted entries
                                                     </Button>
                                                 </>
@@ -296,17 +387,34 @@ export default function DatabaseBackups({
                                 ) : null}
                             </div>
                             {executions.items.length === 0 ? (
-                                <p className="text-muted-foreground px-3 py-3 text-[12px]">No backup executions. History appears here after a schedule runs.</p>
+                                <p className="text-muted-foreground px-3 py-3 text-[12px]">
+                                    No backup executions. History appears here after a schedule runs.
+                                </p>
                             ) : (
                                 <div className="overflow-x-auto">
                                     <table className="w-full min-w-[56rem] border-collapse text-left">
                                         <thead>
                                             <tr className="text-muted-foreground border-b text-[11px] font-medium">
-                                                <SortHeader base={backups} sort={executions.sort} column="schedule" label="Schedule" />
-                                                <SortHeader base={backups} sort={executions.sort} column="status" label="Status" />
+                                                <SortHeader
+                                                    base={backups}
+                                                    sort={executions.sort}
+                                                    column="schedule"
+                                                    label="Schedule"
+                                                />
+                                                <SortHeader
+                                                    base={backups}
+                                                    sort={executions.sort}
+                                                    column="status"
+                                                    label="Status"
+                                                />
                                                 <th className="px-3 py-2 font-medium">S3</th>
                                                 <th className="px-3 py-2 font-medium">Started</th>
-                                                <SortHeader base={backups} sort={executions.sort} column="size" label="Size" />
+                                                <SortHeader
+                                                    base={backups}
+                                                    sort={executions.sort}
+                                                    column="size"
+                                                    label="Size"
+                                                />
                                                 <th className="px-3 py-2 text-right font-medium">Actions</th>
                                             </tr>
                                         </thead>
@@ -327,7 +435,12 @@ export default function DatabaseBackups({
                             )}
                         </U06Card>
 
-                        <ImportCard base={backups} view={importView} canUpdate={canUpdate} databaseLabel={database.typeLabel} />
+                        <ImportCard
+                            base={backups}
+                            view={importView}
+                            canUpdate={canUpdate}
+                            databaseLabel={database.typeLabel}
+                        />
                     </div>
                 </div>
             </div>
@@ -362,8 +475,22 @@ function ScheduleEditor({
                     <>
                         <input type="hidden" name="backup" value={schedule.uuid} />
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            <Field id="backup_frequency" name="frequency" label="Frequency" value={schedule.frequency} required error={errors.frequency} />
-                            <Field name="timeout" label="Timeout (seconds)" value={String(schedule.timeout)} type="number" required error={errors.timeout} />
+                            <Field
+                                id="backup_frequency"
+                                name="frequency"
+                                label="Frequency"
+                                value={schedule.frequency}
+                                required
+                                error={errors.frequency}
+                            />
+                            <Field
+                                name="timeout"
+                                label="Timeout (seconds)"
+                                value={String(schedule.timeout)}
+                                type="number"
+                                required
+                                error={errors.timeout}
+                            />
                             <Field
                                 name="missing_backup_notification_days"
                                 label="Missing backup alert after (days)"
@@ -399,7 +526,9 @@ function ScheduleEditor({
 
                         <div className="border-t pt-4">
                             <h3 className="text-[12px] font-semibold">S3 storage</h3>
-                            <p className="text-muted-foreground mt-0.5 text-[11px]">Each backup is uploaded to every selected storage.</p>
+                            <p className="text-muted-foreground mt-0.5 text-[11px]">
+                                Each backup is uploaded to every selected storage.
+                            </p>
                             <div className="mt-3 grid gap-4 sm:grid-cols-2">
                                 <StoragePicker storages={storages} selected={schedule.s3StorageIds} />
                                 <Select
@@ -425,14 +554,46 @@ function ScheduleEditor({
 
                         <div className="border-t pt-4">
                             <h3 className="text-[12px] font-semibold">Retention</h3>
-                            <p className="text-muted-foreground mt-0.5 text-[11px]">The first reached limit removes the oldest backup. Use 0 for unlimited retention.</p>
+                            <p className="text-muted-foreground mt-0.5 text-[11px]">
+                                The first reached limit removes the oldest backup. Use 0 for unlimited retention.
+                            </p>
                             <div className="mt-3 grid gap-4 sm:grid-cols-3">
-                                <Field name="database_backup_retention_amount_locally" label="Local backups to keep" value={String(schedule.amountLocal)} type="number" />
-                                <Field name="database_backup_retention_days_locally" label="Local days to keep" value={String(schedule.daysLocal)} type="number" />
-                                <Field name="database_backup_retention_max_storage_locally" label="Local maximum storage (GB)" value={String(schedule.maxLocal)} type="number" />
-                                <Field name="database_backup_retention_amount_s3" label="S3 backups to keep" value={String(schedule.amountS3)} type="number" />
-                                <Field name="database_backup_retention_days_s3" label="S3 days to keep" value={String(schedule.daysS3)} type="number" />
-                                <Field name="database_backup_retention_max_storage_s3" label="S3 maximum storage (GB)" value={String(schedule.maxS3)} type="number" />
+                                <Field
+                                    name="database_backup_retention_amount_locally"
+                                    label="Local backups to keep"
+                                    value={String(schedule.amountLocal)}
+                                    type="number"
+                                />
+                                <Field
+                                    name="database_backup_retention_days_locally"
+                                    label="Local days to keep"
+                                    value={String(schedule.daysLocal)}
+                                    type="number"
+                                />
+                                <Field
+                                    name="database_backup_retention_max_storage_locally"
+                                    label="Local maximum storage (GB)"
+                                    value={String(schedule.maxLocal)}
+                                    type="number"
+                                />
+                                <Field
+                                    name="database_backup_retention_amount_s3"
+                                    label="S3 backups to keep"
+                                    value={String(schedule.amountS3)}
+                                    type="number"
+                                />
+                                <Field
+                                    name="database_backup_retention_days_s3"
+                                    label="S3 days to keep"
+                                    value={String(schedule.daysS3)}
+                                    type="number"
+                                />
+                                <Field
+                                    name="database_backup_retention_max_storage_s3"
+                                    label="S3 maximum storage (GB)"
+                                    value={String(schedule.maxS3)}
+                                    type="number"
+                                />
                             </div>
                         </div>
 
@@ -449,7 +610,9 @@ function ScheduleEditor({
                 <div className="border-destructive/30 mt-2 flex flex-col gap-3 rounded-lg border p-3">
                     <div>
                         <h3 className="text-[12px] font-semibold">Delete backup schedule</h3>
-                        <p className="text-muted-foreground mt-0.5 text-[11px]">This action cannot be undone. Choose which backup archives to remove.</p>
+                        <p className="text-muted-foreground mt-0.5 text-[11px]">
+                            This action cannot be undone. Choose which backup archives to remove.
+                        </p>
                     </div>
                     <Form action={`${base}/delete`} method="post" className="flex flex-col gap-3">
                         {({ processing, errors }) => (
@@ -467,8 +630,15 @@ function ScheduleEditor({
                                 </div>
                                 <div className="flex flex-col gap-1.5 sm:max-w-sm">
                                     <Label htmlFor="delete-password">Current password</Label>
-                                    <Input id="delete-password" name="password" type="password" autoComplete="current-password" />
-                                    {errors.password ? <p className="text-destructive text-[11px]">{errors.password}</p> : null}
+                                    <Input
+                                        id="delete-password"
+                                        name="password"
+                                        type="password"
+                                        autoComplete="current-password"
+                                    />
+                                    {errors.password ? (
+                                        <p className="text-destructive text-[11px]">{errors.password}</p>
+                                    ) : null}
                                 </div>
                                 <Button type="submit" variant="destructive" disabled={processing}>
                                     <Trash2 aria-hidden="true" className="size-3.5" />
@@ -490,7 +660,10 @@ function StoragePicker({ storages, selected }: { storages: U07Storage[]; selecte
         <div className="flex flex-col gap-1.5">
             <Label htmlFor="s3_storage_ids">S3 storages</Label>
             <input type="hidden" name="s3_storage_ids_csv" value={ids.join(',')} readOnly />
-            <div id="s3_storage_ids" className="border-input bg-control flex min-h-24 flex-col gap-1 rounded-lg border px-2.5 py-2 text-[13px]">
+            <div
+                id="s3_storage_ids"
+                className="border-input bg-control flex min-h-24 flex-col gap-1 rounded-lg border px-2.5 py-2 text-[13px]"
+            >
                 {storages.length === 0 ? <span className="text-muted-foreground">No validated S3 storage</span> : null}
                 {storages.map((storage) => (
                     <label key={storage.id} className="flex items-center gap-2">
@@ -534,7 +707,9 @@ function ExecutionRow({
                 {execution.message ? (
                     <details className="mt-1">
                         <summary className="text-muted-foreground cursor-pointer text-[11px]">Output</summary>
-                        <pre className="bg-muted mt-1 max-h-48 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">{execution.message}</pre>
+                        <pre className="bg-muted mt-1 max-h-48 overflow-auto rounded-md p-2 font-mono text-[11px] whitespace-pre-wrap">
+                            {execution.message}
+                        </pre>
                     </details>
                 ) : null}
             </td>
@@ -545,11 +720,16 @@ function ExecutionRow({
                 {execution.startedAt || '-'}
                 {execution.finishedAt ? <span className="block text-[11px]">Ended {execution.finishedAt}</span> : null}
             </td>
-            <td className="text-muted-foreground px-3 py-2.5 text-[12px]">{execution.size > 0 ? formatBytes(execution.size) : '-'}</td>
+            <td className="text-muted-foreground px-3 py-2.5 text-[12px]">
+                {execution.size > 0 ? formatBytes(execution.size) : '-'}
+            </td>
             <td className="px-3 py-2.5">
                 <div className="flex items-center justify-end gap-1">
                     {canManage && execution.downloadable ? (
-                        <a href={`/download/backup/${execution.id}`} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
+                        <a
+                            href={`/download/backup/${execution.id}`}
+                            className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                        >
                             Download
                         </a>
                     ) : null}
@@ -559,21 +739,37 @@ function ExecutionRow({
                                 <Trash2 aria-hidden="true" className="size-3.5" />
                                 Delete
                             </summary>
-                            <Form action={`${base}/executions/delete`} method="post" className="mt-2 flex w-64 flex-col gap-2 rounded-lg border p-3">
+                            <Form
+                                action={`${base}/executions/delete`}
+                                method="post"
+                                className="mt-2 flex w-64 flex-col gap-2 rounded-lg border p-3"
+                            >
                                 {({ processing, errors }) => (
                                     <>
                                         <input type="hidden" name="execution" value={execution.uuid} />
                                         {execution.hasLiveS3 ? (
                                             <label className="flex items-start gap-2 text-[11px]">
-                                                <input type="checkbox" name="delete_backup_s3" value="1" className="mt-0.5" />
+                                                <input
+                                                    type="checkbox"
+                                                    name="delete_backup_s3"
+                                                    value="1"
+                                                    className="mt-0.5"
+                                                />
                                                 Delete the backup from every S3 storage
                                             </label>
                                         ) : null}
                                         <Label htmlFor={`password-${execution.uuid}`} className="text-[11px]">
                                             Current password
                                         </Label>
-                                        <Input id={`password-${execution.uuid}`} name="password" type="password" autoComplete="current-password" />
-                                        {errors.password ? <p className="text-destructive text-[11px]">{errors.password}</p> : null}
+                                        <Input
+                                            id={`password-${execution.uuid}`}
+                                            name="password"
+                                            type="password"
+                                            autoComplete="current-password"
+                                        />
+                                        {errors.password ? (
+                                            <p className="text-destructive text-[11px]">{errors.password}</p>
+                                        ) : null}
                                         <Button type="submit" variant="destructive" size="sm" disabled={processing}>
                                             Delete backup
                                         </Button>
@@ -588,17 +784,36 @@ function ExecutionRow({
     );
 }
 
-function ImportCard({ base, view, canUpdate, databaseLabel }: { base: string; view: U07Import; canUpdate: boolean; databaseLabel: string }) {
+function ImportCard({
+    base,
+    view,
+    canUpdate,
+    databaseLabel,
+}: {
+    base: string;
+    view: U07Import;
+    canUpdate: boolean;
+    databaseLabel: string;
+}) {
     return (
         <U06Card title="Import backup" description={`Restore a ${databaseLabel} backup into this database.`}>
             {!view.supported ? (
                 <p className="text-muted-foreground text-[12px]">Restore is not supported for this database type.</p>
             ) : !view.running ? (
-                <p className="text-muted-foreground text-[12px]">The database must be running before Coolify can restore a backup.</p>
+                <p className="text-muted-foreground text-[12px]">
+                    The database must be running before Coolify can restore a backup.
+                </p>
             ) : !canUpdate ? (
-                <p className="text-muted-foreground text-[12px]">You need write access on this database to restore a backup.</p>
+                <p className="text-muted-foreground text-[12px]">
+                    You need write access on this database to restore a backup.
+                </p>
             ) : (
-                <Form action={`${base}/import`} method="post" encType="multipart/form-data" className="flex flex-col gap-4">
+                <Form
+                    action={`${base}/import`}
+                    method="post"
+                    encType="multipart/form-data"
+                    className="flex flex-col gap-4"
+                >
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-4 sm:grid-cols-2">
@@ -611,7 +826,12 @@ function ImportCard({ base, view, canUpdate, databaseLabel }: { base: string; vi
                                         { value: 'upload', label: 'Upload a file' },
                                     ]}
                                 />
-                                <Field name="path" label="File path on the server" value="" placeholder="/data/coolify/backups/databases/..." />
+                                <Field
+                                    name="path"
+                                    label="File path on the server"
+                                    value=""
+                                    placeholder="/data/coolify/backups/databases/..."
+                                />
                                 <div className="flex flex-col gap-1.5">
                                     <Label htmlFor="backup">Upload a backup file</Label>
                                     <Input id="backup" name="backup" type="file" />
@@ -655,8 +875,15 @@ function ImportCard({ base, view, canUpdate, databaseLabel }: { base: string; vi
 
                             <div className="flex flex-col gap-1.5 sm:max-w-sm">
                                 <Label htmlFor="import-password">Current password</Label>
-                                <Input id="import-password" name="password" type="password" autoComplete="current-password" />
-                                {errors.password ? <p className="text-destructive text-[11px]">{errors.password}</p> : null}
+                                <Input
+                                    id="import-password"
+                                    name="password"
+                                    type="password"
+                                    autoComplete="current-password"
+                                />
+                                {errors.password ? (
+                                    <p className="text-destructive text-[11px]">{errors.password}</p>
+                                ) : null}
                             </div>
                             {errors.import ? <p className="text-destructive text-[11px]">{errors.import}</p> : null}
                             {errors.path ? <p className="text-destructive text-[11px]">{errors.path}</p> : null}
@@ -699,13 +926,30 @@ function Field({
     return (
         <div className="flex flex-col gap-1.5">
             <Label htmlFor={fieldId}>{label}</Label>
-            <Input id={fieldId} name={name} type={type} defaultValue={value} placeholder={placeholder} required={required} />
+            <Input
+                id={fieldId}
+                name={name}
+                type={type}
+                defaultValue={value}
+                placeholder={placeholder}
+                required={required}
+            />
             {error ? <p className="text-destructive text-[11px]">{error}</p> : null}
         </div>
     );
 }
 
-function Select({ name, label, value, options }: { name: string; label: string; value: string; options: { value: string; label: string }[] }) {
+function Select({
+    name,
+    label,
+    value,
+    options,
+}: {
+    name: string;
+    label: string;
+    value: string;
+    options: { value: string; label: string }[];
+}) {
     return (
         <div className="flex flex-col gap-1.5">
             <Label htmlFor={name}>{label}</Label>

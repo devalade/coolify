@@ -62,7 +62,10 @@ func TestU09ThePageListsTheVariablesOfAnApplication(t *testing.T) {
 		AssertProp("screen.resource.name", "Shop").
 		AssertProp("screen.canManage", true).
 		AssertProp("screen.canSensitive", true).
-		AssertProp("form.supportsPreview", true)
+		AssertProp("form.supportsPreview", true).
+		AssertProp("screen.links.3.label", "Environment Variables").
+		AssertProp("screen.links.4.label", "Deployment Logs").
+		AssertProp("screen.links.6.label", "Rollback")
 	response.AssertProp("variables.0.key", "SERVICE_FQDN_APP").AssertProp("variables.0.isMagic", true)
 
 	client.ActingAs(user).
@@ -305,7 +308,9 @@ func TestU09TheDatabasePageUsesTheSharedScreen(t *testing.T) {
 		AssertInertia("Project/Shared/EnvironmentVariables").
 		AssertProp("screen.type", "standalone-postgresql").
 		AssertProp("screen.resource.name", "Orders").
-		AssertProp("form.showsHardcoded", false)
+		AssertProp("form.showsHardcoded", false).
+		AssertProp("screen.links.1.label", "Backups").
+		AssertProp("screen.links.2.label", "Environment Variables")
 }
 
 func TestU09TheSettingsSaveTheApplicationAndServiceColumns(t *testing.T) {

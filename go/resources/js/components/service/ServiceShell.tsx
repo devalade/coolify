@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive } from 'lucide-react';
+import { KeyRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -42,6 +43,12 @@ export default function ServiceShell({
         { key: 'compose', label: 'Docker Compose', href: `${base}/compose`, icon: FileCode2 },
         { key: 'storages', label: 'Persistent Storage', href: `${base}/storages`, icon: HardDrive },
         { key: 'backups', label: 'Backups', href: `${base}/backups`, icon: Archive },
+        {
+            key: 'environment-variables',
+            label: 'Environment Variables',
+            href: `${base}/environment-variables`,
+            icon: KeyRound,
+        },
     ] as const;
 
     return (

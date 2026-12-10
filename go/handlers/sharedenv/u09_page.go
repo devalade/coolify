@@ -348,27 +348,45 @@ func u09Kind(resourceType string) string {
 	return "database"
 }
 
+// u09Links is the settings sidebar of the resource, in the order of
+// ApplicationShell, ServiceShell and DatabaseNav, so the page keeps the frame
+// of the resource it belongs to.
 func u09Links(page *u09Page, pageHref string) []u09Link {
 	base := u09BaseHref(page)
-	links := []u09Link{{Label: "Configuration", Href: base}}
+	env := u09Link{Label: "Environment Variables", Href: pageHref, Active: true}
 
 	switch page.Resource.Type {
 	case "application":
-		links[0].Label = "General"
-		links = append(links,
-			u09Link{Label: "Environment variables", Href: pageHref, Active: true},
-			u09Link{Label: "Advanced", Href: base + "/advanced"},
-		)
+		links := []u09Link{{Label: "General", Href: base}, {Label: "Advanced", Href: base + "/advanced"}}
 		if page.Resource.BuildPack != "dockerimage" {
 			links = append(links, u09Link{Label: "Source", Href: base + "/source"})
 		}
-	case "service":
-		links = append(links, u09Link{Label: "Environment variables", Href: pageHref, Active: true})
-	default:
-		links = append(links, u09Link{Label: "Environment variables", Href: pageHref, Active: true})
-	}
 
-	return links
+		return append(links,
+			env,
+			u09Link{Label: "Deployment Logs", Href: base + "/deployment"},
+			u09Link{Label: "Preview Deployments", Href: base + "/preview-deployments"},
+			u09Link{Label: "Rollback", Href: base + "/rollback"},
+		)
+	case "service":
+		return []u09Link{
+			{Label: "General", Href: base},
+			{Label: "Domains", Href: base + "/domains"},
+			{Label: "Docker Compose", Href: base + "/compose"},
+			{Label: "Persistent Storage", Href: base + "/storages"},
+			{Label: "Backups", Href: base + "/backups"},
+			env,
+		}
+	default:
+		links := []u09Link{{Label: "General", Href: base}}
+		switch page.Resource.Morph {
+		case models.StandaloneRedisMorphName, models.StandaloneKeydbMorphName, models.StandaloneDragonflyMorphName:
+		default:
+			links = append(links, u09Link{Label: "Backups", Href: base + "/backups"})
+		}
+
+		return append(links, env)
+	}
 }
 
 // u09Rows reads the stored variables and the hardcoded Compose assignments of

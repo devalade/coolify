@@ -270,11 +270,12 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [ ] U-02b | Onboarding "Start validation": dispatch E-15 `ValidateAndInstallServer` and show the ActivityMonitor panel (U-02 runs the inline checks and does not install Docker); add the cloud-provider cards from U-13b | U-02, U-11, U-13b |
 | [x] U-03 | Projects: list, environments, new resource wizard | `Project/` root, `Project/New/`, `Project/Resource/` | U-00, A-02 |
 | [x] U-04 | Application: general, build, source, advanced. Also add the private Git sources (GitHub App, GitLab, Gitea, deploy key) to the U-03 new-resource wizard, and send the wizard to the application page after create | `Project/Application/` (half) | U-00, U-03, E-01 |
-| [ ] U-05 | Application: deployments, previews, logs, rollback | `Project/Application/` (rest) | U-00, U-04 |
+| [x] U-05 | Application: deployments, previews, logs, rollback | `Project/Application/` (rest) | U-00, U-04 |
 | [x] U-06 | Database screens: general, per-engine config | `Project/Database/` (engine files) | U-00, U-03, E-08 |
-| [ ] U-07 | Database backups and import | `Project/Database/` (backup/import files) | U-00, U-06, E-18 |
+| [x] U-07 | Database backups and import | `Project/Database/` (backup/import files) | U-00, U-06, E-18 |
+| [ ] U-07b | Database backup follow-ups from U-07: import from an S3 source (now refused), stream SFTP/FTPS/WebDAV copies on download and remove them when a schedule is deleted, and populate the SQLite import file list | `Project/Database/` (backups) | U-07 |
 | [x] U-08 | Service screens. Also add one-click services and Docker Compose to the U-03 new-resource wizard | `Project/Service/` | U-00, U-03, E-13 |
-| [ ] U-09 | Shared: environment variables, secret manager links | `Project/Shared/EnvironmentVariable/`, `SecretManagerLinks` | U-00, U-04 |
+| [x] U-09 | Shared: environment variables, secret manager links | `Project/Shared/EnvironmentVariable/`, `SecretManagerLinks` | U-00, U-04 |
 | [ ] U-10 | Shared: storages, file browser, maintenance | `Project/Shared/Storages/`, `FileBrowser`, `Maintenance` | U-00, U-04, E-25 |
 | [ ] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-00, U-04, E-24 |
 | [ ] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-00, U-04 |

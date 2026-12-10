@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 import { Input } from '@/components/ui/input';
@@ -23,7 +24,9 @@ export function U06Card({
             <div className="flex flex-wrap items-start justify-between gap-3 px-2 py-1">
                 <div>
                     <h2 className="text-[13px] leading-5 font-semibold">{title}</h2>
-                    {description ? <p className="text-muted-foreground mt-0.5 text-[11px] leading-4">{description}</p> : null}
+                    {description ? (
+                        <p className="text-muted-foreground mt-0.5 text-[11px] leading-4">{description}</p>
+                    ) : null}
                 </div>
                 {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
             </div>
@@ -114,17 +117,13 @@ export function U06Select({
 }
 
 /** The editor of the PostgreSQL initialization scripts. It posts one JSON field. */
-export function U06InitScripts({
-    scripts,
-    canUpdate,
-}: {
-    scripts: U06InitScript[];
-    canUpdate: boolean;
-}) {
+export function U06InitScripts({ scripts, canUpdate }: { scripts: U06InitScript[]; canUpdate: boolean }) {
     const [entries, setEntries] = useState<U06InitScript[]>(scripts);
 
     const update = (index: number, key: keyof U06InitScript, value: string) => {
-        setEntries((current) => current.map((entry, position) => (position === index ? { ...entry, [key]: value } : entry)));
+        setEntries((current) =>
+            current.map((entry, position) => (position === index ? { ...entry, [key]: value } : entry)),
+        );
     };
 
     return (
@@ -150,7 +149,9 @@ export function U06InitScripts({
                         {canUpdate ? (
                             <button
                                 type="button"
-                                onClick={() => setEntries((current) => current.filter((_, position) => position !== index))}
+                                onClick={() =>
+                                    setEntries((current) => current.filter((_, position) => position !== index))
+                                }
                                 className="text-destructive h-8 rounded-lg px-2.5 text-[12px] font-medium transition-colors hover:bg-accent"
                             >
                                 Remove
@@ -177,5 +178,44 @@ export function U06InitScripts({
                 </button>
             ) : null}
         </div>
+    );
+}
+
+const u06NoBackups = ['standalone-redis', 'standalone-keydb', 'standalone-dragonfly'];
+
+/** The settings sidebar of every database screen. */
+export function DatabaseNav({
+    base,
+    type,
+    active,
+}: {
+    base: string;
+    type: string;
+    active: 'general' | 'backups' | 'environment-variables';
+}) {
+    const items: { key: typeof active; label: string; href: string }[] = [
+        { key: 'general', label: 'General', href: base },
+    ];
+    if (!u06NoBackups.includes(type)) {
+        items.push({ key: 'backups', label: 'Backups', href: `${base}/backups` });
+    }
+    items.push({ key: 'environment-variables', label: 'Environment Variables', href: `${base}/environment-variables` });
+
+    return (
+        <nav aria-label="Database settings" className="flex flex-col gap-0.5">
+            {items.map((item) => (
+                <Link
+                    key={item.key}
+                    href={item.href}
+                    aria-current={item.key === active ? 'page' : undefined}
+                    className={cn(
+                        'flex h-8 items-center rounded-lg px-2 text-[13px] transition-colors hover:bg-accent',
+                        item.key === active ? 'bg-accent font-medium' : 'text-muted-foreground',
+                    )}
+                >
+                    {item.label}
+                </Link>
+            ))}
+        </nav>
     );
 }

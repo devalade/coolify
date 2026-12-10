@@ -1,5 +1,16 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowLeft, ChevronDown, GitBranch, Server as ServerIcon, Settings2, SlidersHorizontal } from 'lucide-react';
+import {
+    ArrowLeft,
+    ChevronDown,
+    Eye,
+    GitBranch,
+    KeyRound,
+    RotateCcw,
+    ScrollText,
+    Server as ServerIcon,
+    Settings2,
+    SlidersHorizontal,
+} from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -8,7 +19,15 @@ import { cn } from '@/lib/utils';
 
 import type { ApplicationScreen } from './types';
 
-type SectionKey = 'general' | 'advanced' | 'source';
+export type ApplicationSection =
+    | 'general'
+    | 'advanced'
+    | 'source'
+    | 'environment-variables'
+    | 'deployment'
+    | 'previews'
+    | 'rollback';
+type SectionKey = ApplicationSection;
 
 /**
  * The frame of an application screen: the name, its status, the server, and the
@@ -37,6 +56,17 @@ export default function ApplicationShell({
     if (application.buildPack !== 'dockerimage') {
         sections.push({ key: 'source', label: 'Source', href: `${base}/source`, icon: GitBranch });
     }
+    sections.push(
+        {
+            key: 'environment-variables',
+            label: 'Environment Variables',
+            href: `${base}/environment-variables`,
+            icon: KeyRound,
+        },
+        { key: 'deployment', label: 'Deployment Logs', href: `${base}/deployment`, icon: ScrollText },
+        { key: 'previews', label: 'Preview Deployments', href: `${base}/preview-deployments`, icon: Eye },
+        { key: 'rollback', label: 'Rollback', href: `${base}/rollback`, icon: RotateCcw },
+    );
 
     return (
         <AppShell
