@@ -1,5 +1,5 @@
 import { Form, Link } from '@inertiajs/react';
-import { ArrowLeft, Play, RotateCw, Square } from 'lucide-react';
+import { ArrowLeft, HardDrive, Play, RotateCw, Square } from 'lucide-react';
 
 import AppShell from '@/components/app-shell/AppShell';
 import type { Shell } from '@/components/app-shell/types';
@@ -118,9 +118,16 @@ export default function DatabaseShow({
                         <Link
                             href={base}
                             aria-current="page"
-                            className="flex h-8 items-center rounded-lg bg-accent px-2 text-[13px] font-medium"
+                            className="bg-accent flex h-8 items-center rounded-lg px-2 text-[13px] font-medium"
                         >
                             General
+                        </Link>
+                        <Link
+                            href={`${base}/persistent-storage`}
+                            className="hover:bg-accent flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13px] transition-colors"
+                        >
+                            <HardDrive aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
+                            <span className="truncate">Persistent storage</span>
                         </Link>
                     </nav>
 

@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive } from 'lucide-react';
+import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive, Wrench } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 import type { U08Environment, U08Project, U08Service } from './types';
 
-export type U08Tab = 'general' | 'domains' | 'compose' | 'storages' | 'backups';
+export type U08Tab = 'general' | 'domains' | 'compose' | 'storages' | 'backups' | 'maintenance';
 
 interface ServiceShellProps {
     shell: Shell;
@@ -42,6 +42,7 @@ export default function ServiceShell({
         { key: 'compose', label: 'Docker Compose', href: `${base}/compose`, icon: FileCode2 },
         { key: 'storages', label: 'Persistent Storage', href: `${base}/storages`, icon: HardDrive },
         { key: 'backups', label: 'Backups', href: `${base}/backups`, icon: Archive },
+        { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
     ] as const;
 
     return (

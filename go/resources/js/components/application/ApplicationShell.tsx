@@ -1,5 +1,14 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowLeft, ChevronDown, GitBranch, Server as ServerIcon, Settings2, SlidersHorizontal } from 'lucide-react';
+import {
+    ArrowLeft,
+    ChevronDown,
+    GitBranch,
+    HardDrive,
+    Server as ServerIcon,
+    Settings2,
+    SlidersHorizontal,
+    Wrench,
+} from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -8,7 +17,7 @@ import { cn } from '@/lib/utils';
 
 import type { ApplicationScreen } from './types';
 
-type SectionKey = 'general' | 'advanced' | 'source';
+type SectionKey = 'general' | 'advanced' | 'source' | 'storage' | 'maintenance';
 
 /**
  * The frame of an application screen: the name, its status, the server, and the
@@ -37,6 +46,10 @@ export default function ApplicationShell({
     if (application.buildPack !== 'dockerimage') {
         sections.push({ key: 'source', label: 'Source', href: `${base}/source`, icon: GitBranch });
     }
+    sections.push(
+        { key: 'storage', label: 'Persistent Storage', href: `${base}/persistent-storage`, icon: HardDrive },
+        { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
+    );
 
     return (
         <AppShell
