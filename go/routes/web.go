@@ -19,6 +19,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	}
 
 	U00AppShell(route)
+	U03Projects(route)
 	U001Auth(route)
 	U002TwoFactor(route)
 	U003Passkeys(route)
