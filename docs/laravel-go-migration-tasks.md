@@ -50,7 +50,7 @@ Inside a wave, tasks run in parallel unless the "Needs" column says otherwise.
 | [x] F-11 | Find the intermittent 30 s hang of `GET /api/v1/applications` (a07 replay) seen once in a full `go test -p 2 ./...` run | `go/tests/api` | `go/handlers/` | Ten full runs without a 503 | F-10 |
 | [x] F-13 | Give every test database a per-checkout name, as F-11 did for the API harness (`coolify_e21b_update`, `coolify_a18_handler`, the shared `coolify` used by `internal/dns` and `commands`) | `go/**/*_test.go` | test helpers | Two checkouts run `go test ./...` at once without failures | F-11 |
 | [x] F-14 | Rows with ID 0 (root user, root team, localhost server and its settings, instance settings): Laravel Go `model.Update/Save/Delete/Attach` refuse a zero ID. Find every model write that can reach an ID-0 row and route it through one helper that writes by key with the query builder. Seen live: root login crashed on the password rehash (`auth.Validate` → `UpdatePassword`) | `go/models/`, all Go write call sites | Feature tests that log in as user 0, update team 0, server 0 and instance settings 0 through the real handlers | F-11 |
-| [ ] F-14b | The other seeded ID-0 rows that F-14 left: `private_keys` 0 (`handlers/api/security/security.go`), `github_apps` 0 (`handlers/gitsources/github.go`), `gitlab_apps` 0 (`handlers/gitsources/gitlab.go`), `standalone_dockers` 0 (`handlers/destinations/destinations.go`), `standalone_postgresqls` 0 (`handlers/databases/a11_update.go`). Route their writes through `models.F14Update`; search for any other `model.Update`/`Save`/`Delete` that can reach an ID-0 row | all Go write call sites | Tests that write each ID-0 row through the real handler | F-14 |
+| [x] F-14b | The other seeded ID-0 rows that F-14 left: `private_keys` 0 (`handlers/api/security/security.go`), `github_apps` 0 (`handlers/gitsources/github.go`), `gitlab_apps` 0 (`handlers/gitsources/gitlab.go`), `standalone_dockers` 0 (`handlers/destinations/destinations.go`), `standalone_postgresqls` 0 (`handlers/databases/a11_update.go`). Route their writes through `models.F14Update`; search for any other `model.Update`/`Save`/`Delete` that can reach an ID-0 row | all Go write call sites | Tests that write each ID-0 row through the real handler | F-14 |
 | [x] F-11 | Model generator: read the live Postgres schema, emit Go structs with `db` tags | `database/migrations/` (for reference only) | `go/tools/modelgen/` | Generated structs compile for all tables | F-01 |
 | [x] F-12 | Broadcasting: Go Reverb server compatible with the current Echo client and channel auth | `routes/channels.php`, `app/Events/` (shape only) | `go/routes/channels.go`, `go/events/` | Existing frontend receives one event from Go | F-05 |
 
@@ -110,6 +110,8 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
 | [x] E-01 | Deployment pipeline core (queue, helper container, clone, env, logs, status, cancel) | `app/Jobs/ApplicationDeploymentJob.php` (core), `app/Services/DeploymentConfiguration/`, `CancelSupersededDeploymentJob` | `golden/applications/dockerimage.yaml` | P-01, P-03, P-07, P-09 |
+| [ ] E-01b | Queue-wire the deploy engine: a Go `ApplicationDeploymentJob` that takes a queued `application_deployment_queues` row and runs `internal/deploy`; dispatch it from every admission path (A-09 `A09QueueApplication`, H-01 `deploy.H01QueueDeployment`, H-02..H-04 `h02QueueDeployment`; merge those two admission helpers into one); write `horizon_job_worker`; call `Hooks.PreviewStatus` (E-07); `CleanupCancelledDeployment` on cancel; `SyncGithubDeploymentJob` | `ApplicationDeploymentJob`, `QueueApplicationDeployment`, `CleanupCancelledDeployment` | A deploy queued through `POST /api/v1/deploy` reaches `finished` on the e2e SSH target | E-01, A-09, H-01 |
+| [ ] E-01c | Audit events for applications resolve `team_id` through the environment and project (`applications.team_id` does not exist; A-09 saw "Audit event persistence failed") | `internal/audit` | Audit test: an application event stores its team | F-14 |
 | [x] E-02 | Build pack: Dockerfile | deployment job, Dockerfile branch | `dockerfile.yaml` | E-01 |
 | [x] E-03 | Build pack: Railpack / Nixpacks | deployment job, build branch | `railpack.yaml` | E-01 |
 | [x] E-04 | Build pack: static | deployment job, static branch | `static.yaml` | E-01 |
@@ -135,7 +137,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] E-20b | Server transfer exporter (dependencies, warnings, post-transfer checklist, icons, env/storage/backup/tag payloads) | `app/Services/ServerTransfer/` exporter classes | Exported bundles match PHP for seeded servers | E-20 |
 | [x] E-20c | Server transfer importer (uuid keep vs adopt, archive replace, destinations, icons, env vars, storages, backups, SSL/DNS/scan records) | `app/Services/ServerTransfer/` importer classes | Imported rows match PHP for recorded bundles | E-20b |
 | [x] E-20d | Server transfer migrator and `MigrateServerToInstanceJob` (target handshake, progress in `server_metadata.transfer`, stopped-job reconcile) | migrator, `MigrateServerToInstanceJob` | Golden transcripts from PHP | E-20c |
-| [ ] E-20e | Server transfer claimer and finish checklist (owner marker, Sentinel token, DNS reclaim/park) + `CheckTransferFinishStepsJob`, `FinalizeResourceMigrationJob` | claimer, checklist, two jobs | Golden transcripts from PHP | E-20d |
+| [x] E-20e | Server transfer claimer and finish checklist (owner marker, Sentinel token, DNS reclaim/park) + `CheckTransferFinishStepsJob`, `FinalizeResourceMigrationJob` | claimer, checklist, two jobs | Golden transcripts from PHP | E-20d |
 | [ ] E-20f | Live `scripts/transfer-test/` pass on Go (needs a Linux host with KVM; the user approved their `levi` SSH host for this. It also runs other apps, so leave its existing containers, ports and firewall rules alone and keep the test inside its own checkout, instances and VMs) | `scripts/transfer-test/` | `scripts/transfer-test/` passes on Go | E-20e |
 | [x] E-21 | Image scanning primitives (parsers, scanner commands, rules, SBOM). Split: rest in E-21b..d | `app/Actions/ImageScan/`, `app/Services/ImageScan/`, `ImageScan*Job`, `ScanResourceImagesJob`, `PrepareImageScannerJob`, `RefreshImageScanSummariesJob` | New golden fixtures | P-03, M-14 |
 | [x] E-21b | Image scan actions: `ScanImage`, `ScanHostPackages`, `RefreshCandidates`, `UpdateResourceImage`, `SetServerImageScanning` (DB, SSH, locks, progress) | `app/Actions/ImageScan/` | New golden fixtures | E-21 |
@@ -184,15 +186,15 @@ Gate for every A task (decided 2026-12-08): **record PHP, replay on Go.** No run
 | [x] A-03 | `ServersController` | A-00, M-03, E-15 |
 | [x] A-04 | `ServerProxyController`, `ServerDockerCleanupController`, `ServerDockerRegistriesController`, `ServerLogDrainsController` | A-00, A-03, E-14 |
 | [x] A-05 | `ServerSentinelController`, `SentinelController`, `ServerCloudflareTunnelController`, `ServerImageScanningController` | A-00, A-03, E-24 |
-| [ ] A-06 | `ServerTransferController` | A-00, E-20 |
+| [x] A-06 | `ServerTransferController` | A-00, E-20 |
 | [x] A-07 | `ApplicationsController` create and read | A-00, M-05, M-06 |
 | [x] A-08 | `ApplicationsController` update, env vars, start/stop/restart | A-00, A-07, E-01 |
-| [ ] A-09 | `DeployController`, `ApplicationPreviewsController` | A-00, E-01, E-07 |
+| [x] A-09 | `DeployController`, `ApplicationPreviewsController` | A-00, E-01, E-07 |
 | [x] A-10 | `DatabasesController` create and read | A-00, M-07, M-08 |
 | [x] A-11 | `DatabasesController` update, actions, backups | A-00, A-10, E-12, E-18 |
 | [x] A-11b | Databases API remainder: `DELETE /databases/{uuid}`, move/migrate/clone, logs, env CRUD, storages, tags; real lifecycle jobs for start/stop/restart; `backup_configs` in `GET /databases` | A-11, E-12, E-26 |
 | [x] A-12 | `ServicesController`, `ServiceApplicationsController`, `ServiceDatabasesController`: list/show/update/delete and lifecycle refusals. Split: rest in A-12b | A-00, M-09, E-13 |
-| [ ] A-12b | Services API remainder: `POST /services` (template + compose parse), compose reparse on update, lifecycle actions queue real jobs, delete runs `DeleteResourceJob` | A-12, E-13, P-08 |
+| [x] A-12b | Services API remainder: `POST /services` (template + compose parse), compose reparse on update, lifecycle actions queue real jobs, delete runs `DeleteResourceJob` | A-12, E-13, P-08 |
 | [x] A-13 | `ResourcesController`, `DestinationsController`, `TagsController` | A-00, M-16 |
 | [x] A-14 | `ScheduledTasksController`, `VolumeBackupsController` | A-00, J-02, E-19 |
 | [x] A-15 | `SharedEnvironmentVariablesController`, `SecretManagerController` | A-00, M-06, X-03 |
@@ -212,10 +214,10 @@ Gate: realistic payload and signature headers produce the same queued deployment
 
 | ID | Task | Needs |
 | --- | --- | --- |
-| [ ] H-01 | GitHub (`Webhook/Github.php`, `ProcessGithubPullRequestWebhook`, `GithubAppPermissionJob`, `SyncGithubDeploymentJob`) | E-01, E-07, P-13 |
+| [x] H-01 | GitHub (`Webhook/Github.php`, `ProcessGithubPullRequestWebhook`, `GithubAppPermissionJob`, `SyncGithubDeploymentJob`) | E-01, E-07, P-13 |
 | [x] H-02 | GitLab | E-01, P-13 |
 | [x] H-03 | Bitbucket | E-01 |
-| [ ] H-04 | Gitea | E-01, P-13 |
+| [x] H-04 | Gitea | E-01, P-13 |
 | [x] H-05 | Stripe (`Webhook/Stripe.php`, `StripeProcessJob`) | X-02 |
 
 ---
@@ -297,7 +299,8 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [x] X-01 | Cloud providers: Hetzner, DigitalOcean, Vultr, Hostinger (clients done; `ValidateNewCloudServerJob` waits for E-15) | `app/Services/{Hetzner,DigitalOcean,Vultr,Hostinger}Service.php`, `ServerCloudProviderStatusCheckJob`, `ValidateNewCloudServerJob` | Recorded HTTP fixtures | M-04 |
 | [x] X-02 | Stripe billing | `app/Actions/Stripe/`, `bootstrap/helpers/subscriptions.php`, `Subscription*Job`, `VerifyStripeSubscriptionStatusJob`, `UpdateStripeCustomerEmailJob` | Stripe test-mode fixtures | M-15 |
 | [x] X-03 | Secret managers: Doppler, Infisical, Vault | `app/Services/SecretManagers/`, `DopplerService.php`, `InfisicalService.php`, `VaultService.php` | Recorded HTTP fixtures | M-06 |
-| [ ] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
+| [x] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
+| [ ] X-04b | The other 61 MCP tools (actions, writes, env vars, logs, backups...); see X-04's notes for the known gaps: `list_shared_env_keys` fallback, config blobs for `read:sensitive`, cumulative abilities | `app/Mcp/` | Each tool called through `/mcp` matches the PHP tool on recorded cases | X-04 |
 | [x] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
 | [x] X-06 | Development tooling (`scripts/dev` works with the Go container) | `app/Actions/Development/`, `scripts/dev` | `./scripts/dev start` serves Go | F-01 |
 
