@@ -2,12 +2,18 @@ import { Link } from '@inertiajs/react';
 import {
     Activity,
     ArrowLeft,
+    ArrowRightLeft,
     BarChart3,
+    Boxes,
     Cloud,
     Container,
     FileLock2,
+    Gauge,
+    Github,
     KeyRound,
+    ListChecks,
     Network,
+    Send,
     Settings2,
     Shield,
     ShieldAlert,
@@ -31,9 +37,12 @@ export type ServerSection =
     | 'private-key'
     | 'ca-certificate'
     | 'cloud-provider-token'
+    | 'validate'
     | 'proxy'
     | 'sentinel'
     | 'analytics'
+    | 'cloudflare-tunnel'
+    | 'resources'
     | 'security'
     | 'patches'
     | 'vulnerabilities'
@@ -41,6 +50,10 @@ export type ServerSection =
     | 'registries'
     | 'docker-cleanup'
     | 'images'
+    | 'github-runners'
+    | 'log-drains'
+    | 'metrics'
+    | 'transfer'
     | 'danger';
 
 interface ServerNavItem {
@@ -79,10 +92,35 @@ function serverNav(uuid: string): { label: string; items: ServerNavItem[] }[] {
                     href: `${base}/cloud-provider-token`,
                     icon: Cloud,
                 },
+                { key: 'validate', label: 'Validation', href: `${base}/validate`, icon: ListChecks },
             ],
         },
         {
-            label: 'Proxy',
+            label: 'Security',
+            items: [
+                { key: 'security', label: 'Overview', href: `${base}/security`, icon: Shield },
+                { key: 'patches', label: 'Patching', href: `${base}/security/patches`, icon: ShieldAlert },
+                {
+                    key: 'vulnerabilities',
+                    label: 'Vulnerabilities',
+                    href: `${base}/security/vulnerabilities`,
+                    icon: TriangleAlert,
+                },
+            ],
+        },
+        {
+            label: 'Networking',
+            items: [
+                {
+                    key: 'cloudflare-tunnel',
+                    label: 'Cloudflare Tunnel',
+                    href: `${base}/cloudflare-tunnel`,
+                    icon: Cloud,
+                },
+            ],
+        },
+        {
+            label: 'Platform',
             items: [
                 {
                     key: 'proxy',
@@ -107,28 +145,20 @@ function serverNav(uuid: string): { label: string; items: ServerNavItem[] }[] {
                     ],
                 },
                 { key: 'analytics', label: 'Analytics', href: `${base}/analytics`, icon: BarChart3 },
+                { key: 'resources', label: 'Resources', href: `${base}/resources`, icon: Boxes },
             ],
         },
         {
-            label: 'Security',
-            items: [
-                { key: 'security', label: 'Overview', href: `${base}/security`, icon: Shield },
-                { key: 'patches', label: 'Patching', href: `${base}/security/patches`, icon: ShieldAlert },
-                {
-                    key: 'vulnerabilities',
-                    label: 'Vulnerabilities',
-                    href: `${base}/security/vulnerabilities`,
-                    icon: TriangleAlert,
-                },
-            ],
-        },
-        {
-            label: 'Docker',
+            label: 'Operations',
             items: [
                 { key: 'destinations', label: 'Destinations', href: `${base}/destinations`, icon: Network },
                 { key: 'registries', label: 'Registries', href: `${base}/registries`, icon: Container },
                 { key: 'docker-cleanup', label: 'Docker Cleanup', href: `${base}/docker-cleanup`, icon: Activity },
                 { key: 'images', label: 'Docker Images', href: `${base}/images`, icon: Container },
+                { key: 'github-runners', label: 'GitHub Runners', href: `${base}/github-runners`, icon: Github },
+                { key: 'log-drains', label: 'Log Drains', href: `${base}/log-drains`, icon: Send },
+                { key: 'metrics', label: 'Metrics', href: `${base}/metrics`, icon: Gauge },
+                { key: 'transfer', label: 'Transfer', href: `${base}/transfer`, icon: ArrowRightLeft },
             ],
         },
         {
