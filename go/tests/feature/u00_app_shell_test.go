@@ -353,6 +353,7 @@ func u00Seed(t *testing.T, ctx context.Context) {
 
 	if err := db.Table("servers").Insert(ctx, db.Values{
 		"id": 0, "uuid": "u00-server-0001", "name": "localhost", "ip": "127.0.0.1", "team_id": 0, "private_key_id": 0,
+		"sentinel_updated_at": now,
 	}); err != nil {
 		t.Fatalf("seed the localhost server: %v", err)
 	}
