@@ -594,3 +594,20 @@ func u04PrivateKeyPEM(t *testing.T) string {
 
 	return string(pem.EncodeToMemory(block))
 }
+
+// An install can lack the seeded public GitHub source; PHP then treats the
+// repository as private instead of failing the page.
+func TestU04TheConfigurationPageOpensWhenTheSourceRowIsMissing(t *testing.T) {
+	client, user := u04Client(t)
+	if _, err := db.Table("applications").WhereEq("id", 1).Update(client.Context(), db.Values{
+		"source_id": 999, "source_type": models.GithubAppMorphName,
+	}); err != nil {
+		t.Fatalf("point the application at a missing source: %v", err)
+	}
+
+	client.ActingAs(user).
+		Get("/project/u04-project-0001/environment/u04-environment-0001/application/u04-application-0001").
+		AssertOK().
+		AssertInertia("Project/Application/General").
+		AssertProp("options.supportsWatchPaths", true)
+}

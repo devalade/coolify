@@ -544,6 +544,7 @@ func (a *Application) IsGithubAppSource() bool {
 // IsPublicRepository loads the application's source and reports whether the
 // repository is public. A deploy-key application has no source, so it is not
 // public.
+// A missing source row counts as private, as PHP's data_get('source.is_public') does.
 func (a *Application) IsPublicRepository(ctx context.Context) (bool, error) {
 	if a.SourceID == nil || a.SourceType == nil {
 		return false, nil
@@ -552,6 +553,9 @@ func (a *Application) IsPublicRepository(ctx context.Context) (bool, error) {
 	switch *a.SourceType {
 	case GithubAppMorphName:
 		source, err := model.Find[GithubApp](ctx, *a.SourceID)
+		if db.IsNotFound(err) {
+			return false, nil
+		}
 		if err != nil {
 			return false, fmt.Errorf("load the GitHub source %d: %w", *a.SourceID, err)
 		}
@@ -559,6 +563,9 @@ func (a *Application) IsPublicRepository(ctx context.Context) (bool, error) {
 		return source.IsPublic, nil
 	case m05GitlabAppMorph:
 		source, err := model.Find[GitlabApp](ctx, *a.SourceID)
+		if db.IsNotFound(err) {
+			return false, nil
+		}
 		if err != nil {
 			return false, fmt.Errorf("load the GitLab source %d: %w", *a.SourceID, err)
 		}
@@ -566,6 +573,9 @@ func (a *Application) IsPublicRepository(ctx context.Context) (bool, error) {
 		return source.IsPublic, nil
 	case m05GiteaAppMorph:
 		source, err := model.Find[GiteaApp](ctx, *a.SourceID)
+		if db.IsNotFound(err) {
+			return false, nil
+		}
 		if err != nil {
 			return false, fmt.Errorf("load the Gitea source %d: %w", *a.SourceID, err)
 		}
