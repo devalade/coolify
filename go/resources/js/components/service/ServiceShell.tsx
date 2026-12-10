@@ -1,5 +1,18 @@
 import { Link } from '@inertiajs/react';
-import { Activity, Archive, ArrowLeft, Compass, FileCode2, Globe, HardDrive, KeyRound, Wrench } from 'lucide-react';
+import {
+    Activity,
+    Archive,
+    ArrowLeft,
+    BarChart3,
+    Compass,
+    FileCode2,
+    Globe,
+    HardDrive,
+    KeyRound,
+    ScrollText,
+    TerminalSquare,
+    Wrench,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -8,7 +21,16 @@ import { cn } from '@/lib/utils';
 
 import type { U08Environment, U08Project, U08Service } from './types';
 
-export type U08Tab = 'general' | 'domains' | 'compose' | 'storages' | 'backups' | 'maintenance';
+export type U08Tab =
+    | 'general'
+    | 'domains'
+    | 'compose'
+    | 'storages'
+    | 'backups'
+    | 'maintenance'
+    | 'logs'
+    | 'terminal'
+    | 'analytics';
 
 interface ServiceShellProps {
     shell: Shell;
@@ -49,6 +71,9 @@ export default function ServiceShell({
             icon: KeyRound,
         },
         { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
+        { key: 'logs', label: 'Logs', href: `${base}/logs`, icon: ScrollText },
+        { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
+        { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
     ] as const;
 
     return (

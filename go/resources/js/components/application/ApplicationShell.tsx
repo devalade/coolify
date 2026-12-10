@@ -1,6 +1,8 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    Activity,
     ArrowLeft,
+    BarChart3,
     ChevronDown,
     Eye,
     GitBranch,
@@ -9,6 +11,7 @@ import {
     RotateCcw,
     ScrollText,
     Server as ServerIcon,
+    TerminalSquare,
     Settings2,
     SlidersHorizontal,
     Wrench,
@@ -30,7 +33,11 @@ export type ApplicationSection =
     | 'maintenance'
     | 'deployment'
     | 'previews'
-    | 'rollback';
+    | 'rollback'
+    | 'logs'
+    | 'terminal'
+    | 'metrics'
+    | 'analytics';
 type SectionKey = ApplicationSection;
 
 /**
@@ -72,6 +79,10 @@ export default function ApplicationShell({
         { key: 'deployment', label: 'Deployment Logs', href: `${base}/deployment`, icon: ScrollText },
         { key: 'previews', label: 'Preview Deployments', href: `${base}/preview-deployments`, icon: Eye },
         { key: 'rollback', label: 'Rollback', href: `${base}/rollback`, icon: RotateCcw },
+        { key: 'logs', label: 'Logs', href: `${base}/logs`, icon: ScrollText },
+        { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
+        { key: 'metrics', label: 'Metrics', href: `${base}/metrics`, icon: Activity },
+        { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
     );
 
     return (
