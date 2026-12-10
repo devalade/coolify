@@ -83,6 +83,7 @@ func U03Index(r *web.Request) *web.Response {
 			UUID:             project.UUID,
 			Name:             project.Name,
 			Description:      u03String(project.Description),
+			IconURL:          u27IconURL(r, &project),
 			EnvironmentCount: len(project.Environments),
 			CreatedAt:        u03Date(project.CreatedAt),
 		}
@@ -279,7 +280,7 @@ func U03Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	iconURL := (*string)(nil)
+	iconURL := u27IconURL(r, project)
 	canDelete, err := auth.Allows(r.Context(), u03User(r), policies.DeleteProject(project))
 	if err != nil {
 		return web.Fail(err)

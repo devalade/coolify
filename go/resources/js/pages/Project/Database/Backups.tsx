@@ -8,6 +8,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { BackupUpload } from '@/components/database/u27-backup-upload';
 
 import { DatabaseNav, U06Card } from './parts';
 import type { U06Database, U06Environment, U06Project } from './types';
@@ -437,6 +438,7 @@ export default function DatabaseBackups({
 
                         <ImportCard
                             base={backups}
+                            databaseUuid={database.uuid}
                             view={importView}
                             canUpdate={canUpdate}
                             databaseLabel={database.typeLabel}
@@ -786,15 +788,20 @@ function ExecutionRow({
 
 function ImportCard({
     base,
+    databaseUuid,
     view,
     canUpdate,
     databaseLabel,
 }: {
     base: string;
+    databaseUuid: string;
     view: U07Import;
     canUpdate: boolean;
     databaseLabel: string;
 }) {
+    const [source, setSource] = useState('server');
+    const [uploaded, setUploaded] = useState(false);
+
     return (
         <U06Card title="Import backup" description={`Restore a ${databaseLabel} backup into this database.`}>
             {!view.supported ? (
@@ -811,7 +818,10 @@ function ImportCard({
                 <Form
                     action={`${base}/import`}
                     method="post"
-                    encType="multipart/form-data"
+                    onSuccess={() => {
+                        setUploaded(false);
+                        setSource('server');
+                    }}
                     className="flex flex-col gap-4"
                 >
                     {({ processing, errors }) => (
@@ -820,10 +830,11 @@ function ImportCard({
                                 <Select
                                     name="source"
                                     label="Backup source"
-                                    value="server"
+                                    value={source}
+                                    onChange={setSource}
                                     options={[
                                         { value: 'server', label: 'File on the server' },
-                                        { value: 'upload', label: 'Upload a file' },
+                                        { value: 'upload', label: 'Upload a file', disabled: !uploaded },
                                     ]}
                                 />
                                 <Field
@@ -832,10 +843,17 @@ function ImportCard({
                                     value=""
                                     placeholder="/data/coolify/backups/databases/..."
                                 />
-                                <div className="flex flex-col gap-1.5">
-                                    <Label htmlFor="backup">Upload a backup file</Label>
-                                    <Input id="backup" name="backup" type="file" />
-                                </div>
+                                <BackupUpload
+                                    url={`/upload/backup/${databaseUuid}`}
+                                    onReset={() => {
+                                        setUploaded(false);
+                                        setSource('server');
+                                    }}
+                                    onUploaded={() => {
+                                        setUploaded(true);
+                                        setSource('upload');
+                                    }}
+                                />
                                 <Select
                                     name="dump_all"
                                     label="Backup contents"
@@ -944,11 +962,14 @@ function Select({
     label,
     value,
     options,
+    onChange,
 }: {
     name: string;
     label: string;
     value: string;
-    options: { value: string; label: string }[];
+    options: { value: string; label: string; disabled?: boolean }[];
+    /** Makes the select controlled by the caller. */
+    onChange?: (value: string) => void;
 }) {
     return (
         <div className="flex flex-col gap-1.5">
@@ -956,11 +977,11 @@ function Select({
             <select
                 id={name}
                 name={name}
-                defaultValue={value}
+                {...(onChange ? { value, onChange: (event) => onChange(event.target.value) } : { defaultValue: value })}
                 className="border-input bg-control h-8 rounded-lg border px-2.5 text-[13px] outline-none focus-visible:ring-2"
             >
                 {options.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <option key={option.value} value={option.value} disabled={option.disabled}>
                         {option.label}
                     </option>
                 ))}

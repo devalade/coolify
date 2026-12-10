@@ -64,6 +64,9 @@ func DatabaseImportServerPath(operationID string) string {
 type ImportError struct {
 	Message string
 	Status  int
+	// DiscardUpload marks a refusal that makes the staged upload useless: the
+	// caller deletes the file instead of keeping it for a retry.
+	DiscardUpload bool
 }
 
 func (e ImportError) Error() string {
@@ -234,7 +237,10 @@ func ImportDatabase(ctx context.Context, transport ImportTransport, resource Imp
 			return ImportResult{}, NewImportError("The completed upload was not found.", 422)
 		}
 		if DatabaseImportType(resource) == "postgresql" && backup.FileContainsPostgresProgramExecution(options.UploadPath) {
-			return ImportResult{}, NewImportError("The uploaded backup contains disallowed PostgreSQL restore directives.", 422)
+			refusal := NewImportError("The uploaded backup contains disallowed PostgreSQL restore directives.", 422)
+			refusal.DiscardUpload = true
+
+			return ImportResult{}, refusal
 		}
 		serverPath := DatabaseImportServerPath(operationID)
 		magic, err := e12FileMagic(options.UploadPath)
