@@ -12,6 +12,7 @@ import {
     HardDrive,
     KeyRound,
     ScrollText,
+    ShieldAlert,
     TerminalSquare,
     Tag,
     TriangleAlert,
@@ -40,6 +41,7 @@ export type U08Tab =
     | 'webhooks'
     | 'resource-operations'
     | 'tags'
+    | 'vulnerabilities'
     | 'danger';
 
 interface ServiceShellProps {
@@ -92,6 +94,7 @@ export default function ServiceShell({
         { key: 'logs', label: 'Logs', href: `${base}/logs`, icon: ScrollText },
         { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
         { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
+        { key: 'vulnerabilities', label: 'Security', href: `${base}/vulnerabilities`, icon: ShieldAlert },
         { key: 'tags', label: 'Tags', href: `${base}/tags`, icon: Tag },
         { key: 'danger', label: 'Danger Zone', href: `${base}/danger`, icon: TriangleAlert },
     ] as const;

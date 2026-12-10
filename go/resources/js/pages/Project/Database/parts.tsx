@@ -197,6 +197,7 @@ export type DatabaseSection =
     | 'resource-limits'
     | 'resource-operations'
     | 'tags'
+    | 'vulnerabilities'
     | 'danger';
 
 export function DatabaseNav({ base, type, active }: { base: string; type: string; active: DatabaseSection }) {
@@ -216,6 +217,7 @@ export function DatabaseNav({ base, type, active }: { base: string; type: string
         { key: 'webhooks', label: 'Webhooks', href: `${base}/webhooks` },
         { key: 'resource-limits', label: 'Resource Limits', href: `${base}/resource-limits` },
         { key: 'resource-operations', label: 'Resource Operations', href: `${base}/resource-operations` },
+        { key: 'vulnerabilities', label: 'Security', href: `${base}/vulnerabilities` },
         { key: 'tags', label: 'Tags', href: `${base}/tags` },
         { key: 'danger', label: 'Danger Zone', href: `${base}/danger` },
     );
