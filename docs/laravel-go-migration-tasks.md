@@ -278,7 +278,7 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [x] U-09 | Shared: environment variables, secret manager links | `Project/Shared/EnvironmentVariable/`, `SecretManagerLinks` | U-00, U-04 |
 | [x] U-10 | Shared: storages, file browser, maintenance | `Project/Shared/Storages/`, `FileBrowser`, `Maintenance` | U-00, U-04, E-25 |
 | [ ] U-10b | U-10 follow-ups: port the FileBrowser (needs a running container and the SSH target for its e2e), and sync the maintenance page to the proxy (`HasMaintenancePage::syncMaintenancePage()`: HTML + Traefik/Caddy dynamic config) | `Project/Shared/` (storage) | U-10, U-14b |
-| [ ] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-00, U-04, E-24 |
+| [x] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-00, U-04, E-24 | (live terminal session waits on U-16)
 | [ ] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-00, U-04 |
 | [x] U-13 | Servers: list, new server, private keys, CA certificate | `Server/` root, `Server/New/`, `Server/PrivateKey/`, `Server/CaCertificate/` | U-00, A-03 |
 | [ ] U-13b | Server cloud provisioning pages: `Server/New/` ByHetzner, ByDigitalOcean, ByVultr, ByHostinger (API side is in A-18) | U-13, A-18 |
