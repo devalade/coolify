@@ -24,6 +24,7 @@ import (
 	"app/bootstrap"
 	"app/internal/dns"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestE23ReplaysThePHPCloudflareExchanges is the gate for E-23. The PHP
@@ -137,7 +138,7 @@ func e23PrepareDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_e23"
+	name := dbname.Name("coolify_e23")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

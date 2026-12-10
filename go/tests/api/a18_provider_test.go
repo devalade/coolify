@@ -68,7 +68,7 @@ func a18ProviderFixture() http.Handler {
 // they answer with. The API replay cases stop before the provider call, so this
 // test covers that half.
 func TestA18ProviderFlowsReplayOnFixtures(t *testing.T) {
-	t.Setenv("API_FIXTURE_DATABASE", "coolify_a18_handler")
+	t.Setenv("API_FIXTURE_DATABASE", api.A00DatabaseName("a18")+"_handler")
 	databaseURL := api.A00Seed(t, "a18")
 
 	server := httptest.NewServer(a18ProviderFixture())

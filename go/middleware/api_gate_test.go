@@ -19,6 +19,7 @@ import (
 	"app/bootstrap"
 	"app/middleware"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestTheV1GateRejectsARequestWithoutAToken is the first 401 case of
@@ -467,7 +468,7 @@ func prepareDatabase(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_f05"
+	name := dbname.Name("coolify_f05")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

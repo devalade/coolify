@@ -19,6 +19,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestM04ModelsRoundTripWithPHP is the gate for M-04. It inserts the rows the
@@ -124,7 +125,7 @@ func m04PrepareDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m04"
+	name := dbname.Name("coolify_m04")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

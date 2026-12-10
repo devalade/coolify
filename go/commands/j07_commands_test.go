@@ -27,9 +27,10 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
-const j07DBName = "coolify_j07"
+var j07DBName = dbname.Name("coolify_j07")
 
 var (
 	j07Once sync.Once

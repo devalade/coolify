@@ -21,6 +21,7 @@ import (
 	"app/bootstrap"
 	"app/middleware"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // These tests are the U0-07 gate: the web middleware that the PHP kernel adds
@@ -453,7 +454,7 @@ func u007Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u007"
+	name := dbname.Name("coolify_u007")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

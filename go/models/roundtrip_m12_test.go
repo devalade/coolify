@@ -20,6 +20,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestGithubSourcesRoundTripWithPHP is the gate for M-12. It inserts the rows
@@ -114,7 +115,7 @@ func prepareM12Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m12"
+	name := dbname.Name("coolify_m12")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

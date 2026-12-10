@@ -18,6 +18,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestM16MorphNamesMatchPHP is the naming gate for M-16. The PHP app registers
@@ -282,7 +283,7 @@ func m16PrepareDatabase(t *testing.T, baseURL string) (string, m16Database) {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m16"
+	name := dbname.Name("coolify_m16")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

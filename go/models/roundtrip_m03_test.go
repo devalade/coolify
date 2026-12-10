@@ -25,6 +25,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestServerModelsRoundTripWithPHP is the gate for M-03. It inserts the rows
@@ -131,7 +132,7 @@ func prepareM03Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m03"
+	name := dbname.Name("coolify_m03")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

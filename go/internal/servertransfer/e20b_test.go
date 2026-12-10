@@ -20,6 +20,7 @@ import (
 
 	"app/bootstrap"
 	"app/internal/servertransfer"
+	"app/tests/dbname"
 )
 
 // e20bFixture is the file that testdata/e20b/record.php writes: the seed rows
@@ -139,7 +140,7 @@ func e20bDatabase(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_e20b"
+	name := dbname.Name("coolify_e20b")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

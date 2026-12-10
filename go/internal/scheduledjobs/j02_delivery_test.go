@@ -20,6 +20,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // TestJ02RecordAndPublishDeliversOneOccurrence is the delivery gate: one
@@ -221,7 +222,7 @@ var j02DeliveryTables = []string{"scheduled_job_states", "scheduled_job_deliveri
 func j02PrepareDeliveryDatabase(t *testing.T, baseURL string) string {
 	t.Helper()
 
-	const name = "coolify_j02_delivery"
+	name := dbname.Name("coolify_j02_delivery")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

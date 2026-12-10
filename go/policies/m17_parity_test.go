@@ -20,6 +20,7 @@ import (
 	"app/bootstrap"
 	"app/models"
 	"app/policies"
+	"app/tests/dbname"
 )
 
 // m17Case is one recorded PHP policy decision.
@@ -553,7 +554,10 @@ func m17Seed(t *testing.T, directory string) (string, map[string]any) {
 	}
 
 	command := exec.Command(php, filepath.Join(directory, "seed.php"))
-	command.Env = append(os.Environ(), "COOLIFY_PHP_AUTOLOAD="+autoload)
+	command.Env = append(os.Environ(),
+		"COOLIFY_PHP_AUTOLOAD="+autoload,
+		"M17_DATABASE="+dbname.Name("coolify_m17"),
+	)
 
 	var stderr bytes.Buffer
 	command.Stderr = &stderr
@@ -575,7 +579,7 @@ func m17Seed(t *testing.T, directory string) (string, map[string]any) {
 	if err != nil {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
-	parsed.Path = "/coolify_m17"
+	parsed.Path = "/" + dbname.Name("coolify_m17")
 
 	return parsed.String(), ids
 }

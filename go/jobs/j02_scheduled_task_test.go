@@ -22,6 +22,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // TestJ02ScheduledTaskStoresTheExecution is the database gate of J-02: the job
@@ -240,7 +241,7 @@ var j02Tables = []string{
 func j02PrepareDatabase(t *testing.T, baseURL string) string {
 	t.Helper()
 
-	const name = "coolify_j02"
+	name := dbname.Name("coolify_j02")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

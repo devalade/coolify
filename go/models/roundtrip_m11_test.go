@@ -24,6 +24,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestScheduledTaskModelsRoundTripWithPHP is the gate for M-11. It inserts the
@@ -136,7 +137,7 @@ func prepareM11Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m11"
+	name := dbname.Name("coolify_m11")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

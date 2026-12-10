@@ -18,6 +18,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // These tests are the U0-04 gate: an account signs in through each ported
@@ -102,7 +103,7 @@ func u004Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u004"
+	name := dbname.Name("coolify_u004")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

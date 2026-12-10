@@ -20,6 +20,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // The E-07 gate for the two jobs: the preview status comment is written and
@@ -201,7 +202,7 @@ var e07Tables = []string{
 func e07PrepareDatabase(t *testing.T, baseURL string) string {
 	t.Helper()
 
-	const name = "coolify_e07"
+	name := dbname.Name("coolify_e07")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

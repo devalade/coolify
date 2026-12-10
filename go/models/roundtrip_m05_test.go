@@ -22,6 +22,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestApplicationModelsRoundTripWithPHP is the gate for M-05. It inserts the
@@ -143,7 +144,7 @@ func prepareM05Database(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m05"
+	name := dbname.Name("coolify_m05")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

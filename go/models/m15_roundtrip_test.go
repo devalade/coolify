@@ -21,6 +21,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // TestM15ModelsRoundTripWithPHP is the gate for M-15. It inserts the rows the
@@ -117,7 +118,7 @@ func m15PrepareDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m15"
+	name := dbname.Name("coolify_m15")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

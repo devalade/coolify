@@ -24,6 +24,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // e25FakeRemote records the remote calls of the jobs.
@@ -180,6 +181,7 @@ func e25JobsDatabase(t *testing.T, name string, extra map[string]string) (contex
 
 func e25CreateDatabase(t *testing.T, baseURL, name string) string {
 	t.Helper()
+	name = dbname.Name(name)
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

@@ -24,6 +24,7 @@ import (
 	"app/jobs"
 	"app/models"
 	"app/notifications"
+	"app/tests/dbname"
 )
 
 // These tests are the Go side of the U0-01 gate: the e2e login journey of
@@ -91,7 +92,7 @@ func u001Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u001"
+	name := dbname.Name("coolify_u001")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

@@ -22,6 +22,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 const (
@@ -201,7 +202,7 @@ func prepareNotificationDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_m13"
+	name := dbname.Name("coolify_m13")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

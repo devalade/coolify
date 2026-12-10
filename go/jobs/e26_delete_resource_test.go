@@ -21,6 +21,7 @@ import (
 	"app/notifications"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 func TestE26DeleteApplicationRemovesItsRows(t *testing.T) {
@@ -319,7 +320,7 @@ func e26Database(t *testing.T) context.Context {
 func e26PrepareDatabase(t *testing.T, baseURL string) string {
 	t.Helper()
 
-	const name = "coolify_e26"
+	name := dbname.Name("coolify_e26")
 
 	base, err := url.Parse(baseURL)
 	if err != nil {

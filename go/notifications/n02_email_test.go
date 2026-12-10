@@ -22,6 +22,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // TestEmailChannelDeliversByTeamSettings is the N-02 gate for the channel: the
@@ -447,7 +448,7 @@ func n02CreateDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_n02"
+	name := dbname.Name("coolify_n02")
 
 	baseURL = strings.TrimSpace(baseURL)
 

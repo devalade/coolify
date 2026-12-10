@@ -26,6 +26,7 @@ import (
 	"app/middleware"
 	"app/models"
 	"app/routes"
+	"app/tests/dbname"
 )
 
 // These tests are the U0-06 gate for the Go side: a team switch writes the
@@ -148,7 +149,7 @@ func u006Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_u006"
+	name := dbname.Name("coolify_u006")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

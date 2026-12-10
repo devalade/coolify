@@ -21,6 +21,7 @@ import (
 	"app/bootstrap"
 	"app/models"
 	"app/notifications"
+	"app/tests/dbname"
 )
 
 // n04Fixture is the PHP output that the Go port is compared with: the HTTP
@@ -521,7 +522,7 @@ func n04CreateDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_n04"
+	name := dbname.Name("coolify_n04")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

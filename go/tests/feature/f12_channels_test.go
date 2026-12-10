@@ -19,6 +19,7 @@ import (
 
 	"app/bootstrap"
 	"app/models"
+	"app/tests/dbname"
 )
 
 // The channel authorization cases of routes/channels.php: a team's channel for
@@ -200,7 +201,7 @@ func f12Database(t *testing.T) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_f12"
+	name := dbname.Name("coolify_f12")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

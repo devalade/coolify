@@ -27,6 +27,7 @@ import (
 	"app/bootstrap"
 	"app/commands"
 	"app/models"
+	"app/tests/dbname"
 )
 
 const j06AppKey = "base64:" + "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
@@ -36,7 +37,7 @@ const j06UnreachableNotification = `App\Notifications\Server\Unreachable`
 var (
 	j06Once   sync.Once
 	j06Err    error
-	j06DBName = "coolify_j06"
+	j06DBName = dbname.Name("coolify_j06")
 )
 
 func j06Client(t *testing.T, extra ...map[string]string) *laraveltest.Client {

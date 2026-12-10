@@ -21,6 +21,7 @@ import (
 	"app/bootstrap"
 	"app/models"
 	"app/notifications"
+	"app/tests/dbname"
 )
 
 // TestNotificationSendHonorsTeamSettingsAndThrottle is the N-01 gate for the
@@ -235,7 +236,7 @@ func n01CreateDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_n01"
+	name := dbname.Name("coolify_n01")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"

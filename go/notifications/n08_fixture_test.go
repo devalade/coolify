@@ -13,6 +13,7 @@ import (
 
 	"app/models"
 	"app/notifications"
+	"app/tests/dbname"
 )
 
 // n08Case is one notification case of the PHP fixture: its input and the
@@ -404,7 +405,7 @@ func n08LoadFixture(t *testing.T) n08Fixture {
 		t.Skip("set DATABASE_URL to the Postgres server the PHP fixture creates its database on")
 	}
 
-	output, err := exec.Command("php", "testdata/n08/payloads.php", autoload, databaseURL).Output()
+	output, err := exec.Command("php", "testdata/n08/payloads.php", autoload, databaseURL, dbname.Name("coolify_n08")).Output()
 	if err != nil {
 		if exit, ok := err.(*exec.ExitError); ok {
 			t.Fatalf("generate the PHP payloads: %v: %s", err, exit.Stderr)

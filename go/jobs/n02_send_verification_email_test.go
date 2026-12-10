@@ -24,6 +24,7 @@ import (
 
 	"app/resources"
 	"app/services"
+	"app/tests/dbname"
 )
 
 // TestSendVerificationEmailSendsASignedLink is the N-02 gate for the job: a
@@ -305,7 +306,7 @@ func n02JobsCreateDatabase(t *testing.T, baseURL string) string {
 		t.Fatalf("DATABASE_URL: %v", err)
 	}
 
-	const name = "coolify_n02_jobs"
+	name := dbname.Name("coolify_n02_jobs")
 
 	adminURL := *base
 	adminURL.Path = "/postgres"
