@@ -31,6 +31,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U006Teams(route)
 	U13Servers(route)
 	U06Databases(route)
+	U14Servers(route)
 	U17Security(route)
 	H05Webhooks(route)
 	H01Webhooks(route)
