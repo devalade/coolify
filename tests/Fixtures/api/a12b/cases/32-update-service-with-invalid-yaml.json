@@ -1,0 +1,28 @@
+{
+    "area": "a12b",
+    "sequence": 32,
+    "name": "update-service-with-invalid-yaml",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"docker_compose_raw\":\"c2VydmljZXM6CiAgd2ViOiBbdW5jbG9zZWQK\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "docker_compose_raw": [
+                    "Invalid YAML format: Malformed inline YAML string at line 3."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

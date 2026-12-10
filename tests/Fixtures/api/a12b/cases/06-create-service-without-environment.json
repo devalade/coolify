@@ -1,0 +1,23 @@
+{
+    "area": "a12b",
+    "sequence": 6,
+    "name": "create-service-without-environment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"type\":\"memos\",\"project_uuid\":\"a12b-project\",\"server_uuid\":\"a12b-server\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "You need to provide at least one of environment_name or environment_uuid."
+        },
+        "body_format": "json"
+    }
+}

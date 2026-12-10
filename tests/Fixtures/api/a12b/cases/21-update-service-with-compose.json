@@ -1,0 +1,24 @@
+{
+    "area": "a12b",
+    "sequence": 21,
+    "name": "update-service-with-compose",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Stack Reparsed\",\"docker_compose_raw\":\"c2VydmljZXM6CiAgYXBwOgogICAgaW1hZ2U6IG5naW54OjEuMjctYWxwaW5lCiAgd29ya2VyOgogICAgaW1hZ2U6IGFscGluZTozLjIwCiAgICBjb21tYW5kOiBzbGVlcCBpbmZpbml0eQo=\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a12b-reparse-service",
+            "domains": []
+        },
+        "body_format": "json"
+    }
+}

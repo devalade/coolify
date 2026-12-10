@@ -1,0 +1,26 @@
+{
+    "area": "a12b",
+    "sequence": 19,
+    "name": "create-service-from-compose-on-two-destinations",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"Stack Two Networks\",\"docker_compose_raw\":\"c2VydmljZXM6CiAgd2ViOgogICAgaW1hZ2U6IG5naW54OjEuMjctYWxwaW5lCiAgICBlbnZpcm9ubWVudDoKICAgICAgLSBTRVJWSUNFX0ZRRE5fV0VCXzgwCiAgICBwb3J0czoKICAgICAgLSAiODAiCiAgZGI6CiAgICBpbWFnZTogcG9zdGdyZXM6MTYtYWxwaW5lCiAgICBlbnZpcm9ubWVudDoKICAgICAgUE9TVEdSRVNfUEFTU1dPUkQ6IGV4YW1wbGUK\",\"project_uuid\":\"a12b-project\",\"environment_name\":\"production\",\"server_uuid\":\"a12b-two-server\",\"destination_uuid\":\"a12b-two-destination-two\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "uuid": "mwtlprlvyc45azes0vooqigb",
+            "domains": [
+                "http://web-mwtlprlvyc45azes0vooqigb.10.10.10.13.sslip.io"
+            ]
+        },
+        "body_format": "json"
+    }
+}

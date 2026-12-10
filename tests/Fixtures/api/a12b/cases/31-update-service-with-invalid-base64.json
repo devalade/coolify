@@ -1,0 +1,28 @@
+{
+    "area": "a12b",
+    "sequence": 31,
+    "name": "update-service-with-invalid-base64",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"docker_compose_raw\":\"not-base64!\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "docker_compose_raw": [
+                    "The docker_compose_raw should be base64 encoded."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

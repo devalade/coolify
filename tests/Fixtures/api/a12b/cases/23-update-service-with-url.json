@@ -1,0 +1,26 @@
+{
+    "area": "a12b",
+    "sequence": 23,
+    "name": "update-service-with-url",
+    "request": {
+        "method": "PATCH",
+        "path": "/api/v1/services/a12b-reparse-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"urls\":[{\"name\":\"app\",\"url\":\"https://reparsed.example.com\"}]}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "a12b-reparse-service",
+            "domains": [
+                "https://reparsed.example.com"
+            ]
+        },
+        "body_format": "json"
+    }
+}

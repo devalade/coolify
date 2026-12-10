@@ -1,0 +1,28 @@
+{
+    "area": "a12b",
+    "sequence": 15,
+    "name": "create-service-invalid-base64",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a12b-write-secret-0000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"docker_compose_raw\":\"not-base64!\",\"project_uuid\":\"a12b-project\",\"environment_name\":\"production\",\"server_uuid\":\"a12b-server\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "docker_compose_raw": [
+                    "The docker_compose_raw should be base64 encoded."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

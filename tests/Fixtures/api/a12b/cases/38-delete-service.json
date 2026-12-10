@@ -1,0 +1,22 @@
+{
+    "area": "a12b",
+    "sequence": 38,
+    "name": "delete-service",
+    "request": {
+        "method": "DELETE",
+        "path": "/api/v1/services/a12b-delete-service",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a12b-delete-secret-000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Service deletion request queued."
+        },
+        "body_format": "json"
+    }
+}
