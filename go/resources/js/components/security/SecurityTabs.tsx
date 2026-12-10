@@ -4,7 +4,9 @@ import { cn } from '@/lib/utils';
 const TABS = [
     { key: 'private-key', label: 'Private Keys', href: '/security/private-key' },
     { key: 'api-tokens', label: 'API Tokens', href: '/security/api-tokens' },
+    { key: 'cloud-tokens', label: 'Cloud Tokens', href: '/security/cloud-tokens' },
     { key: 'integration-tokens', label: 'Integration Tokens', href: '/security/integration-tokens' },
+    { key: 'cloud-init-scripts', label: 'Cloud-Init Scripts', href: '/security/cloud-init-scripts' },
 ];
 
 /** The Keys & Tokens tabs of components/security/settings-layout.blade.php. */

@@ -1,5 +1,15 @@
 import { Link, usePage } from '@inertiajs/react';
-import { FolderKanban, KeyRound, LayoutDashboard, Menu, Search, Server as ServerIcon, Users } from 'lucide-react';
+import {
+    Cloud,
+    FileCode2,
+    FolderKanban,
+    KeyRound,
+    LayoutDashboard,
+    Menu,
+    Search,
+    Server as ServerIcon,
+    Users,
+} from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 
 import { Toaster } from '@/components/ui/sonner';
@@ -199,6 +209,8 @@ function navSections(teamWide: boolean): { label: string; items: NavItem[] }[] {
             items: [
                 { label: 'Team', href: '/team', icon: Users },
                 { label: 'API Tokens', href: '/security/api-tokens', icon: KeyRound },
+                { label: 'Cloud Tokens', href: '/security/cloud-tokens', icon: Cloud },
+                { label: 'Cloud-Init Scripts', href: '/security/cloud-init-scripts', icon: FileCode2 },
             ],
         });
     }
