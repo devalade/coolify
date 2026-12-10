@@ -28,6 +28,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	H01Webhooks(route)
 	H02Webhooks(route)
 	H03Webhooks(route)
+	H04Webhooks(route)
 
 	A20Canvas(route)
 
