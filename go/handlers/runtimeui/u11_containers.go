@@ -86,7 +86,7 @@ func (s *U11Subject) LoadContainers(ctx context.Context) U11ServerContainers {
 	for index, server := range s.functionalServers() {
 		containers, err := s.containersOn(ctx, server, index)
 		if err != nil {
-			result.Errors[server.UUID] = err.Error()
+			result.Errors[server.UUID] = u11cPublicError(ctx, server, err)
 
 			continue
 		}

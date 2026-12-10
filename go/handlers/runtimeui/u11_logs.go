@@ -3,6 +3,7 @@ package runtimeui
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"regexp"
 	"sort"
@@ -417,13 +418,15 @@ func u11LogCommand(server *models.Server, container, options string) string {
 func u11FetchLogs(ctx context.Context, server *models.Server, command string, maxBytes int) (string, bool, error) {
 	remote, err := U11RemoteFor(ctx, server)
 	if err != nil {
-		return "", false, fmt.Errorf("Could not open the connection to server %s.", server.Name)
+		return "", false, errors.New(u11cPublicError(ctx, server, err))
 	}
 	callCtx, cancel := context.WithTimeout(ctx, u11LogsLocalTimeout)
 	defer cancel()
 	bounded := "(" + command + ") 2>&1 | head -c " + strconv.Itoa(maxBytes+1)
 	output, err := remote.Execute(callCtx, []string{bounded}, serverops.ExecOptions{})
 	if err != nil && output == "" {
+		u11cLogError(ctx, "logs could not be read", server, err)
+
 		return "", false, fmt.Errorf("Could not read the logs on server %s.", server.Name)
 	}
 	truncated := len(output) > maxBytes

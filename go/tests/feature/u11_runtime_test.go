@@ -2,6 +2,7 @@ package feature_test
 
 import (
 	"context"
+	"errors"
 	"net/url"
 	"os"
 	"strings"
@@ -473,4 +474,38 @@ func u11Seed(t *testing.T, ctx context.Context) {
 			t.Fatalf("reset the id sequence of %s: %v", table, err)
 		}
 	}
+}
+
+// u11cLeakyError is what a failed SSH call looks like: it names the key file.
+const u11cLeakyError = "ssh: /var/www/html/storage/app/ssh/keys/ssh_key@u11: Permission denied (publickey)"
+
+const u11cPublicMessage = "Could not connect to u11-server. Check that the server is reachable and its SSH key is valid."
+
+// u11cFailingRemote fails every command with the raw SSH error.
+type u11cFailingRemote struct{}
+
+func (u11cFailingRemote) Execute(context.Context, []string, serverops.ExecOptions) (string, error) {
+	return "", errors.New(u11cLeakyError)
+}
+
+func TestU11CTheRuntimeScreensNeverShowTheRawSSHError(t *testing.T) {
+	client, user := u11Client(t)
+	previous := runtimeui.U11RemoteFor
+	t.Cleanup(func() { runtimeui.U11RemoteFor = previous })
+	app := u11Base("application", u11Application)
+
+	runtimeui.U11RemoteFor = func(context.Context, *models.Server) (runtimeui.U11Remote, error) {
+		return u11cFailingRemote{}, nil
+	}
+	client.ActingAs(user).GetJSON(app+"/logs/containers").AssertOK().
+		AssertJSONPath("serverErrors.u11-server-0001", u11cPublicMessage)
+	client.ActingAs(user).GetJSON(app+"/terminal/containers").AssertOK().
+		AssertJSONPath("errors.u11-server-0001", u11cPublicMessage)
+
+	runtimeui.U11RemoteFor = func(context.Context, *models.Server) (runtimeui.U11Remote, error) {
+		return nil, errors.New(u11cLeakyError)
+	}
+	client.ActingAs(user).GetJSON(app+"/metrics/data?interval=5").AssertOK().
+		AssertJSONPath("state", "unavailable").
+		AssertJSONPath("error", u11cPublicMessage)
 }
