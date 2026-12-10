@@ -168,6 +168,7 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | [x] J-07 | Commands: init and instance | `Init`, `UpdateChannel`, `UpdateServiceVersions`, `Migration`, `CheckApplicationDeploymentQueue`, `CheckTraefikVersionCommand`, `ClearGlobalSearchCache` | Fresh install boots with Go `init` | J-01 |
 | [x] J-08 | Commands: diagnostics and dev | `ScheduledJobDiagnostics`, `ViewScheduledLogs`, `RunScheduledJobsManually`, `Dev`, `Seeder`, `Generate/`, `ManageDevelopmentQemuVmCommand`, `SeedDevelopment*` | CLI tests | J-01 |
 | [x] J-09 | Queue monitoring to replace Horizon (logs, OpenTelemetry, failed job list) | `HorizonManage`, `docs/cloud-horizon-workers.md` | Failed jobs visible and retryable | J-01 |
+| [ ] J-10 | Run the Go queue workers and the Go scheduler in production. Today the Go image runs only `./app` (serve), and `go/deploy/docker-compose.go.yml` starts nothing else, so jobs on `go-high`, `go-default`, `go-maintenance` and `go-webhooks` are never consumed and the J-01 schedule (and `uploads:clear`) never runs. No harm while `GO_ROUTE_PREFIXES` is empty; any Go route that queues work drops it once enabled. Add worker and scheduler processes (or services) with the PHP queue split, timeouts and retries, a single scheduler leader, a volume for `storage/`, health checks, and a staging check that a dispatched job runs. Found by the U-27 review (2026-12-10). Must land before Z-01 | `go/Dockerfile`, `go/deploy/docker-compose.go.yml`, `docs/cloud-horizon-workers.md` | J-01, J-09 |
 
 ---
 
