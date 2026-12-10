@@ -7,6 +7,7 @@ import {
     LayoutDashboard,
     Menu,
     Search,
+    Settings,
     Server as ServerIcon,
     Users,
 } from 'lucide-react';
@@ -132,7 +133,7 @@ export default function AppShell({ shell, title, breadcrumb, children }: AppShel
 }
 
 function Nav({ shell, url, onSearch }: { shell: Shell; url: string; onSearch: () => void }) {
-    const sections = navSections(shell.teamWide);
+    const sections = navSections(shell.teamWide, shell.instanceAdmin);
 
     return (
         <div className="flex min-h-0 flex-1 flex-col px-2 py-2">
@@ -191,7 +192,7 @@ function Nav({ shell, url, onSearch }: { shell: Shell; url: string; onSearch: ()
     );
 }
 
-function navSections(teamWide: boolean): { label: string; items: NavItem[] }[] {
+function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string; items: NavItem[] }[] {
     const sections: { label: string; items: NavItem[] }[] = [
         {
             label: 'Workspace',
@@ -212,6 +213,13 @@ function navSections(teamWide: boolean): { label: string; items: NavItem[] }[] {
                 { label: 'Cloud Tokens', href: '/security/cloud-tokens', icon: Cloud },
                 { label: 'Cloud-Init Scripts', href: '/security/cloud-init-scripts', icon: FileCode2 },
             ],
+        });
+    }
+
+    if (instanceAdmin) {
+        sections.push({
+            label: 'Instance',
+            items: [{ label: 'Settings', href: '/settings', icon: Settings }],
         });
     }
 

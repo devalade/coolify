@@ -35,6 +35,11 @@ func Options() laravel.Options {
 	u007InstallGates()
 
 	return laravel.Options{
+		// Inertia pages keep form values in the browser, so nothing reads
+		// old input. Flashing it would copy every failed form into the
+		// sessions table in clear text, secrets included (SMTP passwords,
+		// OAuth client secrets, private keys). Validation errors still flash.
+		Errors: web.Errors{DontFlash: []string{"*"}},
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
