@@ -1,0 +1,28 @@
+{
+    "area": "a06",
+    "sequence": 16,
+    "name": "migrate-extra-field",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a06-write-sensitive-secret-00000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://target.example.com\",\"target_token\":\"token\",\"force\":true}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "force": [
+                    "This field is not allowed."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a06",
+    "sequence": 9,
+    "name": "migrate-without-owner-role",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a06-member-sensitive-secret-000000"
+        },
+        "body": "{\"target_url\":\"https://target.example.com\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

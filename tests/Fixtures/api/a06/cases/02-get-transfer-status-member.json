@@ -1,0 +1,32 @@
+{
+    "area": "a06",
+    "sequence": 2,
+    "name": "get-transfer-status-member",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a06-server-status/transfer",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 11|a06-member-read-secret-00000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "server_uuid": "a06-server-status",
+            "transfer": {
+                "status": "imported",
+                "export_id": "a06-export-status",
+                "imported_at": "2026-12-01T10:00:00+00:00"
+            },
+            "migration": {
+                "status": "running",
+                "target_url": "https://target.example.com",
+                "started_at": "2026-12-01T11:00:00+00:00"
+            }
+        },
+        "body_format": "json"
+    }
+}

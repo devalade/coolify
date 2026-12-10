@@ -1,0 +1,28 @@
+{
+    "area": "a06",
+    "sequence": 25,
+    "name": "check-import-invalid-ip",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-import-server&ip=bad%20ip%21",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a06-write-deploy-secret-00000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "ip": [
+                    "The ip must be a valid IPv4 address, IPv6 address, or hostname."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

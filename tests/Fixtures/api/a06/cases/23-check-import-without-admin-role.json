@@ -1,0 +1,22 @@
+{
+    "area": "a06",
+    "sequence": 23,
+    "name": "check-import-without-admin-role",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-import-server&ip=127.0.0.1&port=55432&schema_version=1",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 7|a06-member-write-deploy-secret-000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "This API token has more access than you have in this team. Revoke it and create a new token."
+        },
+        "body_format": "json"
+    }
+}

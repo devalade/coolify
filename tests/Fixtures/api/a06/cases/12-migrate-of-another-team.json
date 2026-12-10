@@ -1,0 +1,23 @@
+{
+    "area": "a06",
+    "sequence": 12,
+    "name": "migrate-of-another-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-other/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a06-write-sensitive-secret-00000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://target.example.com\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Server not found."
+        },
+        "body_format": "json"
+    }
+}

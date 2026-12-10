@@ -1,0 +1,54 @@
+{
+    "area": "a06",
+    "sequence": 26,
+    "name": "check-import-unsupported-version",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-import-server&ip=127.0.0.1&port=55432&schema_version=99",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a06-write-deploy-secret-00000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "This instance reads transfer bundle version 1, but the source sends version 99. Upgrade both instances to the same Coolify version.",
+            "checks": [
+                {
+                    "label": "the transfer bundle version is supported",
+                    "ok": false,
+                    "message": "This instance reads transfer bundle version 1, but the source sends version 99. Upgrade both instances to the same Coolify version."
+                },
+                {
+                    "label": "the team can have one more server",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "no server with the same UUID exists",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "no server with the same IP and SSH port exists",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "the target can reach the SSH port of the server (127.0.0.1:55432)",
+                    "ok": true,
+                    "message": null
+                }
+            ],
+            "missing_system_sources": {
+                "github": [],
+                "gitlab": []
+            }
+        },
+        "body_format": "json"
+    }
+}

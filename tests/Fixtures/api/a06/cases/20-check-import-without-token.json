@@ -1,0 +1,21 @@
+{
+    "area": "a06",
+    "sequence": 20,
+    "name": "check-import-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-import-server&ip=127.0.0.1&port=55432&schema_version=1",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

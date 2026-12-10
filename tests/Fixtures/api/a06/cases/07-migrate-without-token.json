@@ -1,0 +1,22 @@
+{
+    "area": "a06",
+    "sequence": 7,
+    "name": "migrate-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://target.example.com\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

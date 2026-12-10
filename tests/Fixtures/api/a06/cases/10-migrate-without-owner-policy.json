@@ -1,0 +1,24 @@
+{
+    "area": "a06",
+    "sequence": 10,
+    "name": "migrate-without-owner-policy",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 12|a06-admin-write-sensitive-secret-0000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://93.184.216.34\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "You are not authorized to perform this action.",
+            "error": "Unauthorized"
+        },
+        "body_format": "json"
+    }
+}

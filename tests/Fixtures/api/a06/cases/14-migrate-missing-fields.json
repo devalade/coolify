@@ -1,0 +1,28 @@
+{
+    "area": "a06",
+    "sequence": 14,
+    "name": "migrate-missing-fields",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a06-write-sensitive-secret-00000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"https://93.184.216.34\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "target_token": [
+                    "This field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

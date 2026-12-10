@@ -1,0 +1,54 @@
+{
+    "area": "a06",
+    "sequence": 27,
+    "name": "check-import-existing-uuid",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/import/check",
+        "query": "server_uuid=a06-server-status&ip=127.0.0.1&port=55432",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 5|a06-write-deploy-secret-00000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "A server with UUID a06-server-status already exists on this instance. Delete/transfer it first, or import with preserve_uuids=false.",
+            "checks": [
+                {
+                    "label": "the transfer bundle version is supported",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "the team can have one more server",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "no server with the same UUID exists",
+                    "ok": false,
+                    "message": "A server with UUID a06-server-status already exists on this instance. Delete/transfer it first, or import with preserve_uuids=false."
+                },
+                {
+                    "label": "no server with the same IP and SSH port exists",
+                    "ok": true,
+                    "message": null
+                },
+                {
+                    "label": "the target can reach the SSH port of the server (127.0.0.1:55432)",
+                    "ok": true,
+                    "message": null
+                }
+            ],
+            "missing_system_sources": {
+                "github": [],
+                "gitlab": []
+            }
+        },
+        "body_format": "json"
+    }
+}

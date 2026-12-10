@@ -1,0 +1,21 @@
+{
+    "area": "a06",
+    "sequence": 3,
+    "name": "get-transfer-status-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a06-server-status/transfer",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

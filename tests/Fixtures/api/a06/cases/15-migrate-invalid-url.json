@@ -1,0 +1,28 @@
+{
+    "area": "a06",
+    "sequence": 15,
+    "name": "migrate-invalid-url",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-migrate/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a06-write-sensitive-secret-00000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_url\":\"not-a-url\",\"target_token\":\"token\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "target_url": [
+                    "The target url field must be a valid URL."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "area": "a06",
+    "sequence": 33,
+    "name": "complete-transfer-invalid-url",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/servers/a06-server-complete/transfer/complete",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a06-write-secret-000000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"target_instance_url\":\"not-a-url\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "target_instance_url": [
+                    "A valid target instance URL is required (e.g. https://coolify.example.com)."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}
