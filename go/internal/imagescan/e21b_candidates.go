@@ -1334,7 +1334,10 @@ func e21bReserveDailyScan(ctx context.Context, server *models.Server) (bool, err
 		return false, nil
 	}
 	settings.ImageCandidateScansToday++
-	if err := model.Save(ctx, &settings); err != nil {
+	if err := models.F14Update(ctx, &settings, db.Values{
+		"image_candidate_scans_today": settings.ImageCandidateScansToday,
+		"image_candidate_scans_date":  settings.ImageCandidateScansDate,
+	}); err != nil {
 		return false, fmt.Errorf("count a registry scan of server %d: %w", server.ID, err)
 	}
 

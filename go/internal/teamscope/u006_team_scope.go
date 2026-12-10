@@ -56,7 +56,7 @@ func U006Remember(r *web.Request, user *models.User, team *models.Team) error {
 	if user.CurrentTeamID != nil && *user.CurrentTeamID == team.ID {
 		return nil
 	}
-	if err := model.Update(r, user, db.Values{"current_team_id": team.ID}); err != nil {
+	if err := models.F14Update(r, user, db.Values{"current_team_id": team.ID}); err != nil {
 		return fmt.Errorf("store the active team %d of user %d: %w", team.ID, user.ID, err)
 	}
 
@@ -70,7 +70,7 @@ func U006Forget(r *web.Request, user *models.User) error {
 	if user == nil || r.Session().Has("impersonating") || user.CurrentTeamID == nil {
 		return nil
 	}
-	if err := model.Update(r, user, db.Values{"current_team_id": nil}); err != nil {
+	if err := models.F14Update(r, user, db.Values{"current_team_id": nil}); err != nil {
 		return fmt.Errorf("clear the active team of user %d: %w", user.ID, err)
 	}
 

@@ -249,7 +249,7 @@ func Store(r *web.Request) *web.Response {
 			"status":           "exited",
 			"redirect_enabled": true,
 		}}
-		if err := model.Update(ctx, &server, db.Values{"proxy": server.Proxy}); err != nil {
+		if err := models.F14Update(ctx, &server, db.Values{"proxy": server.Proxy}); err != nil {
 			return err
 		}
 		if err := a03CreateServerSettings(ctx, &server, *role); err != nil {
@@ -421,7 +421,7 @@ func Update(r *web.Request) *web.Response {
 	}
 
 	if len(updates) > 0 {
-		if err := model.Update(r.Context(), server, updates); err != nil {
+		if err := models.F14Update(r.Context(), server, updates); err != nil {
 			return web.Fail(fmt.Errorf("update server %d: %w", server.ID, err))
 		}
 	}
@@ -433,7 +433,7 @@ func Update(r *web.Request) *web.Response {
 	if role != nil {
 		settings.ServerRole = role
 		settings.IsBuildServer = *role == models.ServerRoleBuild
-		if err := model.Update(r.Context(), settings, db.Values{
+		if err := models.F14Update(r.Context(), settings, db.Values{
 			"server_role":     *role,
 			"is_build_server": settings.IsBuildServer,
 		}); err != nil {
@@ -441,7 +441,7 @@ func Update(r *web.Request) *web.Response {
 		}
 	}
 	if enabled, ok, present := a03Boolean(input, "is_terminal_enabled"); present && ok {
-		if err := model.Update(r.Context(), settings, db.Values{"is_terminal_enabled": enabled}); err != nil {
+		if err := models.F14Update(r.Context(), settings, db.Values{"is_terminal_enabled": enabled}); err != nil {
 			return web.Fail(err)
 		}
 	}
@@ -453,7 +453,7 @@ func Update(r *web.Request) *web.Response {
 		if value, ok := input["wildcard_domain"].(string); ok && value != "" {
 			wildcard = &value
 		}
-		if err := model.Update(r.Context(), settings, db.Values{"wildcard_domain": wildcard}); err != nil {
+		if err := models.F14Update(r.Context(), settings, db.Values{"wildcard_domain": wildcard}); err != nil {
 			return web.Fail(err)
 		}
 	}
@@ -469,7 +469,7 @@ func Update(r *web.Request) *web.Response {
 			}
 		}
 		if len(publicUpdates) > 0 {
-			if err := model.Update(r.Context(), settings, publicUpdates); err != nil {
+			if err := models.F14Update(r.Context(), settings, publicUpdates); err != nil {
 				return web.Fail(err)
 			}
 		}
@@ -492,7 +492,7 @@ func Update(r *web.Request) *web.Response {
 		proxy["last_applied_settings"] = nil
 		proxy["certificates_restart_required"] = false
 		server.Proxy = &db.JSON[map[string]any]{V: proxy}
-		if err := model.Update(r.Context(), server, db.Values{
+		if err := models.F14Update(r.Context(), server, db.Values{
 			"proxy":                    server.Proxy,
 			"detected_traefik_version": nil,
 			"traefik_outdated_info":    nil,
@@ -748,7 +748,7 @@ func ResetHostKey(r *web.Request) *web.Response {
 		values["ssh_host_key_source"] = "manual"
 		values["ssh_host_key_trusted_at"] = date.Now(r.Context())
 	}
-	if err := model.Update(r.Context(), settings, values); err != nil {
+	if err := models.F14Update(r.Context(), settings, values); err != nil {
 		return web.Fail(fmt.Errorf("reset the host key of server %d: %w", server.ID, err))
 	}
 	// The mux file is removed and the connection is checked by
@@ -940,7 +940,7 @@ func a03ApplySSHHostKey(ctx context.Context, server *models.Server, raw any) err
 	if err != nil {
 		return err
 	}
-	if err := model.Update(ctx, settings, db.Values{
+	if err := models.F14Update(ctx, settings, db.Values{
 		"ssh_host_key":            key,
 		"ssh_host_key_source":     "manual",
 		"ssh_host_key_trusted_at": date.Now(ctx),
@@ -977,7 +977,7 @@ func a03UpdateAdvancedSettings(ctx context.Context, settings *models.ServerSetti
 	if len(values) == 0 {
 		return nil
 	}
-	if err := model.Update(ctx, settings, values); err != nil {
+	if err := models.F14Update(ctx, settings, values); err != nil {
 		return fmt.Errorf("update the settings of server %d: %w", settings.ServerID, err)
 	}
 

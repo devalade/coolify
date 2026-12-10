@@ -64,7 +64,7 @@ func (j ServerLimitCheck) Handle(ctx context.Context) error {
 		if server == nil || server.Settings == nil {
 			continue
 		}
-		if err := model.Update(ctx, server.Settings, db.Values{"force_disabled": true}); err != nil {
+		if err := models.F14Update(ctx, server.Settings, db.Values{"force_disabled": true}); err != nil {
 			return fmt.Errorf("disable server %d: %w", id, err)
 		}
 		server.Settings.ForceDisabled = true
@@ -75,7 +75,7 @@ func (j ServerLimitCheck) Handle(ctx context.Context) error {
 		if server == nil || server.Settings == nil || server.IsTransferredAway() {
 			continue
 		}
-		if err := model.Update(ctx, server.Settings, db.Values{"force_disabled": false}); err != nil {
+		if err := models.F14Update(ctx, server.Settings, db.Values{"force_disabled": false}); err != nil {
 			return fmt.Errorf("enable server %d: %w", id, err)
 		}
 		server.Settings.ForceDisabled = false

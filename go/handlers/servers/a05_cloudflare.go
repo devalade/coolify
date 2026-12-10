@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"go.laravel.com/db"
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/internal/audit"
@@ -50,7 +49,7 @@ func a05SetCloudflareTunnel(ctx context.Context, server *models.Server, settings
 	}
 	// Server::Updating keeps the replaced address in ip_previous, so the row
 	// remembers both ends of the switch.
-	if err := model.Update(ctx, server, db.Values{"ip": *server.IPPrevious}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"ip": *server.IPPrevious}); err != nil {
 		return fmt.Errorf("restore the previous IP of server %d: %w", server.ID, err)
 	}
 

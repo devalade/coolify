@@ -129,7 +129,7 @@ func UpdateCurrent(r *web.Request) *web.Response {
 			values[field] = value
 		}
 	}
-	if err := model.Update(r, team, values); err != nil {
+	if err := models.F14Update(r, team, values); err != nil {
 		return web.Fail(err)
 	}
 

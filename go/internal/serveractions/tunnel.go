@@ -240,7 +240,7 @@ func SetUpTunnel(ctx context.Context, dnsAPI TunnelDNS, client *TunnelClient, ex
 			"cloudflare_tunnel_account_id":           accountID,
 			"cloudflare_tunnel_integration_token_id": token.ID,
 		}
-		if err := model.Update(ctx, server.Settings, values); err != nil {
+		if err := models.F14Update(ctx, server.Settings, values); err != nil {
 			return err
 		}
 	}
@@ -286,7 +286,7 @@ func TearDownTunnel(ctx context.Context, dnsAPI TunnelDNS, client *TunnelClient,
 		warnings = append(warnings, *warning)
 	}
 
-	if err := model.Update(ctx, settings, db.Values{
+	if err := models.F14Update(ctx, settings, db.Values{
 		"cloudflare_tunnel_id":                   nil,
 		"cloudflare_tunnel_account_id":           nil,
 		"cloudflare_tunnel_integration_token_id": nil,

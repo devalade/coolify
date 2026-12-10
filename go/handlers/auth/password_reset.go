@@ -13,7 +13,6 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/hash"
 	"go.laravel.com/inertia"
-	"go.laravel.com/model"
 	"go.laravel.com/rate"
 	"go.laravel.com/urls"
 	"go.laravel.com/validation"
@@ -254,7 +253,7 @@ func u001ResetPassword(r *web.Request, email, token, password string) error {
 	if _, err := db.Table("password_reset_tokens").WhereEq("email", email).Delete(r); err != nil {
 		return fmt.Errorf("consume the reset token of %q: %w", email, err)
 	}
-	if err := model.Update(r, user, db.Values{
+	if err := models.F14Update(r, user, db.Values{
 		"password":              hashed,
 		"force_password_reset":  false,
 		"created_by_invitation": false,

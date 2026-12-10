@@ -135,7 +135,7 @@ func e16SavePatchResult(ctx context.Context, server *models.Server, result serve
 		values["patch_check_result"] = db.NewJSON(partial)
 		values["patch_check_error"] = *result.Error
 	}
-	if err := model.Update(ctx, server.Settings, values); err != nil {
+	if err := models.F14Update(ctx, server.Settings, values); err != nil {
 		return fmt.Errorf("store the patch check of server %d: %w", server.ID, err)
 	}
 
@@ -147,7 +147,7 @@ func e16SavePatchResult(ctx context.Context, server *models.Server, result serve
 
 // e16SavePatchError stores a check that could not run.
 func e16SavePatchError(ctx context.Context, server *models.Server, message string) error {
-	if err := model.Update(ctx, server.Settings, db.Values{
+	if err := models.F14Update(ctx, server.Settings, db.Values{
 		"patch_check_result": db.NewJSON(map[string]any{}),
 		"patch_check_error":  message,
 		"patch_checked_at":   time.Now(),

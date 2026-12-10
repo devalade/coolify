@@ -106,8 +106,7 @@ func j06ForceDisableServer(ctx context.Context, server *models.Server) error {
 		server.Settings = &loaded
 	}
 
-	server.Settings.ForceDisabled = true
-	if err := model.Save(ctx, server.Settings); err != nil {
+	if err := models.F14Update(ctx, server.Settings, db.Values{"force_disabled": true}); err != nil {
 		return fmt.Errorf("disable server %d: %w", server.ID, err)
 	}
 

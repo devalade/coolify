@@ -350,7 +350,7 @@ func j05RegenerateSentinelTokens(
 			if err := setting.GenerateSentinelToken(ctx); err != nil {
 				return 0, fmt.Errorf("regenerate the Sentinel token of server setting %d: %w", token.ID, err)
 			}
-			if err := model.Save(ctx, &setting); err != nil {
+			if err := models.F14Update(ctx, &setting, db.Values{"sentinel_token": setting.SentinelToken}); err != nil {
 				return 0, fmt.Errorf("save the Sentinel token of server setting %d: %w", token.ID, err)
 			}
 		}

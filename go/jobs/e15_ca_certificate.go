@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"go.laravel.com/db"
-	"go.laravel.com/model"
 
 	"app/internal/serverops"
 	"app/models"
@@ -114,7 +113,7 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 		}
 	}
 
-	if err := model.Update(ctx, server, db.Values{"server_metadata": server.ServerMetadata}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"server_metadata": server.ServerMetadata}); err != nil {
 		return fmt.Errorf("store the metadata of server %d: %w", server.ID, err)
 	}
 

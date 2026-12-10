@@ -78,7 +78,7 @@ func (j ValidateNewCloudServer) Handle(ctx context.Context) error {
 	}
 
 	if attempt >= x01MaxAttempts {
-		if err := model.Update(ctx, server, db.Values{"validation_logs": x01StartTimeoutMessage}); err != nil {
+		if err := models.F14Update(ctx, server, db.Values{"validation_logs": x01StartTimeoutMessage}); err != nil {
 			return fmt.Errorf("store the start timeout of server %d: %w", server.ID, err)
 		}
 

@@ -117,7 +117,7 @@ func A05PushSentinel(r *web.Request) *web.Response {
 	wasLive := !server.SentinelUpdatedAt.IsZero() &&
 		server.SentinelUpdatedAt.After(time.Now().Add(-a05WaitBeforeSSHCheck(&server)))
 
-	if err := model.Update(r.Context(), &server, db.Values{
+	if err := models.F14Update(r.Context(), &server, db.Values{
 		"sentinel_waiting_since": nil,
 		"sentinel_updated_at":    time.Now(),
 	}); err != nil {

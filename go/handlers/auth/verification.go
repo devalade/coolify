@@ -13,7 +13,6 @@ import (
 	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
-	"go.laravel.com/model"
 	"go.laravel.com/queue"
 	"go.laravel.com/rate"
 	"go.laravel.com/urls"
@@ -83,7 +82,7 @@ func VerifyEmail(r *web.Request) *web.Response {
 	}
 
 	if user.EmailVerifiedAt == nil {
-		if err := model.Update(r, user, db.Values{"email_verified_at": date.Now(r)}); err != nil {
+		if err := models.F14Update(r, user, db.Values{"email_verified_at": date.Now(r)}); err != nil {
 			return web.Fail(fmt.Errorf("mark the email of user %d verified: %w", user.ID, err))
 		}
 	}

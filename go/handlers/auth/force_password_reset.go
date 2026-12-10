@@ -6,7 +6,6 @@ import (
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
-	"go.laravel.com/model"
 	"go.laravel.com/rate"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
@@ -66,7 +65,7 @@ func ForcePasswordResetStore(r *web.Request) *web.Response {
 	if err := auth.UpdatePassword(r, form.Password); err != nil {
 		return web.Fail(fmt.Errorf("set the new password of user %d: %w", user.ID, err))
 	}
-	if err := model.Update(r, user, db.Values{"force_password_reset": false}); err != nil {
+	if err := models.F14Update(r, user, db.Values{"force_password_reset": false}); err != nil {
 		return web.Fail(fmt.Errorf("clear the forced reset of user %d: %w", user.ID, err))
 	}
 

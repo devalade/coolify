@@ -50,7 +50,7 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 		return j.e15Fail(ctx, server, serverops.TransferredServerMessage)
 	}
 
-	if err := model.Update(ctx, server, db.Values{"is_validating": true}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"is_validating": true}); err != nil {
 		return fmt.Errorf("mark server %d as validating: %w", server.ID, err)
 	}
 
@@ -107,7 +107,7 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 
 // e15Fail stores the message the user sees and clears the validating flag.
 func (j ValidateAndInstallServer) e15Fail(ctx context.Context, server *models.Server, message string) error {
-	if err := model.Update(ctx, server, db.Values{"validation_logs": message, "is_validating": false}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"validation_logs": message, "is_validating": false}); err != nil {
 		return fmt.Errorf("store the validation log of server %d: %w", server.ID, err)
 	}
 
@@ -120,21 +120,21 @@ func e15ApplyProgress(ctx context.Context, server *models.Server, outcome server
 		return nil
 	}
 	if !outcome.Connected && server.Settings.IsReachable {
-		if err := model.Update(ctx, server.Settings, db.Values{"is_reachable": false}); err != nil {
+		if err := models.F14Update(ctx, server.Settings, db.Values{"is_reachable": false}); err != nil {
 			return fmt.Errorf("mark server %d as unreachable: %w", server.ID, err)
 		}
 		server.Settings.IsReachable = false
 		e15DispatchEvent(ctx, events.ServerReachabilityChanged{Server: server})
 	}
 	if outcome.Connected && !server.Settings.IsReachable {
-		if err := model.Update(ctx, server.Settings, db.Values{"is_reachable": true}); err != nil {
+		if err := models.F14Update(ctx, server.Settings, db.Values{"is_reachable": true}); err != nil {
 			return fmt.Errorf("mark server %d as reachable: %w", server.ID, err)
 		}
 		server.Settings.IsReachable = true
 		e15DispatchEvent(ctx, events.ServerReachabilityChanged{Server: server})
 	}
 	if outcome.DockerUsable != nil && server.Settings != nil && server.Settings.IsUsable != *outcome.DockerUsable {
-		if err := model.Update(ctx, server.Settings, db.Values{"is_usable": *outcome.DockerUsable}); err != nil {
+		if err := models.F14Update(ctx, server.Settings, db.Values{"is_usable": *outcome.DockerUsable}); err != nil {
 			return fmt.Errorf("set is_usable of server %d: %w", server.ID, err)
 		}
 	}
@@ -147,7 +147,7 @@ func e15ApplyProgress(ctx context.Context, server *models.Server, outcome server
 		if outcome.ComposeVersion != nil {
 			composeVersion = *outcome.ComposeVersion
 		}
-		if err := model.Update(ctx, server.Settings, db.Values{
+		if err := models.F14Update(ctx, server.Settings, db.Values{
 			"docker_version":             dockerVersion,
 			"docker_version_checked_at":  time.Now(),
 			"compose_version":            composeVersion,
@@ -163,7 +163,7 @@ func e15ApplyProgress(ctx context.Context, server *models.Server, outcome server
 // e15ServerValidated finishes a successful validation: it collects the server
 // details and tells the UI. The proxy start belongs to E-14.
 func e15ServerValidated(ctx context.Context, server *models.Server, exec serverops.Executor) error {
-	if err := model.Update(ctx, server, db.Values{"is_validating": false}); err != nil {
+	if err := models.F14Update(ctx, server, db.Values{"is_validating": false}); err != nil {
 		return fmt.Errorf("clear the validating flag of server %d: %w", server.ID, err)
 	}
 	if err := e15GatherServerMetadata(ctx, server, exec); err != nil {

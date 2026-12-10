@@ -221,7 +221,7 @@ func createIdentity(ctx context.Context, setting *models.OauthSetting, profile *
 	}
 
 	if user.CreatedBeforeOauthIdentities {
-		if err := model.Update(ctx, user, db.Values{"created_before_oauth_identities": false}); err != nil {
+		if err := models.F14Update(ctx, user, db.Values{"created_before_oauth_identities": false}); err != nil {
 			return nil, fmt.Errorf("mark user %d as upgraded: %w", user.ID, err)
 		}
 	}
@@ -256,7 +256,7 @@ func claimInvitationAccount(ctx context.Context, user *models.User) error {
 	}
 
 	now := date.Now(ctx)
-	if err := model.Update(ctx, user, db.Values{
+	if err := models.F14Update(ctx, user, db.Values{
 		"password":              nil,
 		"remember_token":        str.Random(60),
 		"force_password_reset":  false,

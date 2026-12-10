@@ -519,7 +519,7 @@ func A20ServersUpdatePositions(r *web.Request) *web.Response {
 	for _, server := range servers {
 		position := a20Position(input, server.UUID)
 		saved[server.UUID] = position
-		if err := model.Update(r.Context(), &server, db.Values{"canvas_position": position}); err != nil {
+		if err := models.F14Update(r.Context(), &server, db.Values{"canvas_position": position}); err != nil {
 			return web.Fail(fmt.Errorf("save the place of server %q: %w", server.UUID, err))
 		}
 	}

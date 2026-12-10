@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"go.laravel.com/db"
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/internal/audit"
@@ -193,7 +192,7 @@ func UpdateProxy(r *web.Request) *web.Response {
 		if a04Has(input, "proxy_error_page") {
 			serverValues["proxy_error_page"] = errorPage
 		}
-		if err := model.Update(r.Context(), server, serverValues); err != nil {
+		if err := models.F14Update(r.Context(), server, serverValues); err != nil {
 			return web.Fail(err)
 		}
 	}
@@ -216,7 +215,7 @@ func UpdateProxy(r *web.Request) *web.Response {
 		proxy["last_saved_settings"] = nil
 		proxy["last_applied_settings"] = nil
 		proxy["certificates_restart_required"] = false
-		if err := model.Update(r.Context(), server, db.Values{
+		if err := models.F14Update(r.Context(), server, db.Values{
 			"proxy":                    &db.JSON[map[string]any]{V: proxy},
 			"detected_traefik_version": nil,
 			"traefik_outdated_info":    nil,

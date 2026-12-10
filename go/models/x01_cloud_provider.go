@@ -266,7 +266,7 @@ func (s *Server) x01PersistProviderState(ctx context.Context, values db.Values) 
 		return nil
 	}
 
-	if err := model.Update(ctx, s, values); err != nil {
+	if err := F14Update(ctx, s, values); err != nil {
 		return fmt.Errorf("store cloud provider state of server %d: %w", s.ID, err)
 	}
 
