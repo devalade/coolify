@@ -16,13 +16,7 @@ import { Label } from '@/components/ui/label';
 const textareaClass =
     'border-input dark:bg-input/30 flex min-h-32 w-full rounded-md border bg-transparent px-3 py-2 font-mono text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]';
 
-export function AddPrivateKeyDialog({
-    open,
-    onOpenChange,
-}: {
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
-}) {
+export function AddPrivateKeyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
     const [errors, setErrors] = useState<Record<string, string>>({});
 
     return (

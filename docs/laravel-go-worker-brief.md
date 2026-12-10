@@ -14,6 +14,7 @@ You are a worker on the port of Coolify from Laravel PHP to Laravel Go. You do *
 - Laravel Go v0.x beta, Go 1.27 or later. If the installed Go is older, set `go 1.27` in `go.mod` and let `GOTOOLCHAIN=auto` fetch it. Do not install or upgrade anything outside the repo (no `curl | sh`, no `brew`, no global npm). If a tool is missing or too old, stop and report `BLOCKED`.
 - CLI: `laravel` (`laravel new <name> --go`, `laravel dev`, `laravel make:*`, `laravel route:list`). Docs: https://laravel.com/go/docs/installation
 - Frontend: Inertia + React + TypeScript + Tailwind + shadcn/ui.
+- Every page renders inside `AppShell` (sidebar and top bar). Resource screens reuse their frame: `components/server/ServerShell` for server pages (add your section to its one nav list; never make a new server shell), `ApplicationShell`, `ServiceShell`, and the database `Show` frame.
 - Database: the existing Coolify Postgres schema. Never run `laravel migrate` against it. Never add Go migrations (until task Z-02).
 
 ## Shared inputs

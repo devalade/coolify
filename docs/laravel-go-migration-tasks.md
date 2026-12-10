@@ -282,10 +282,11 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [ ] U-13b | Server cloud provisioning pages: `Server/New/` ByHetzner, ByDigitalOcean, ByVultr, ByHostinger (API side is in A-18) | U-13, A-18 |
 | [x] U-14 | Server: proxy, Sentinel, analytics | `Server/Proxy/`, `Server/Sentinel/`, `Server/Analytics/` | U-00, U-13, E-14 |
 | [ ] U-14b | U-14 follow-ups: run `e2e/ui/server-proxy.spec.ts` against Go with the SSH target; create the `coolify-proxy-error-pages` container and catch-all service for the custom error page; rerun dynamic proxy config after a certificate resolver change; regenerate Caddy labels on a traffic-analytics toggle; port the Sentinel custom-image override | `Server/Proxy/`, `Server/Sentinel/` | U-14 |
-| [ ] U-15 | Server: security, docker registries, cloud provider tokens, remaining server pages | `Server/Security/`, `Server/DockerRegistries/`, `Server/CloudProviderToken/`, other root files | U-00, U-13 |
+| [x] U-15 | Server: security, docker registries, cloud provider tokens, remaining server pages | `Server/Security/`, `Server/DockerRegistries/`, `Server/CloudProviderToken/`, other root files | U-00, U-13 |
+| [ ] U-15b | Server pages U-15 left: LogDrains, Resources (managed/unmanaged containers), Charts (/metrics), GithubRunners + executions + SysboxStatus, Transfer and TransferFinish, CloudflareTunnel, ValidateAndInstall, and the legacy redirects (`/security/terminal-access`, `/security/host-key`, `/security/image-scanning`). Add each to the one `ServerShell` nav | `Server/` (rest) | U-15 |
 | [ ] U-16 | Terminal server wiring (keep JS, change backend auth) | `Terminal/`, `app/Services/TerminalSessionService.php` | U-00, U-11 |
 | [x] U-17 | Security: API tokens, integration tokens, private keys | `Security/` | U-00 |
-| [ ] U-17b | Security: Cloud Tokens, Cloud Provider Tokens and Cloud Init Scripts pages (not in U-17) | U-17 |
+| [x] U-17b | Security: Cloud Tokens, Cloud Provider Tokens and Cloud Init Scripts pages (not in U-17) | U-17 |
 | [ ] U-18 | Team, members, invitations | `Team/` | U-00 |
 | [ ] U-19 | Profile, avatars | `Profile/`, `ProfileAvatarController`, `TeamAvatarController` | U-00 |
 | [ ] U-20 | Instance settings, email, OAuth settings, backup settings | `Settings/`, `SettingsEmail`, `SettingsOauth`, `SettingsBackup` | U-00 |
@@ -308,7 +309,7 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [x] X-03 | Secret managers: Doppler, Infisical, Vault | `app/Services/SecretManagers/`, `DopplerService.php`, `InfisicalService.php`, `VaultService.php` | Recorded HTTP fixtures | M-06 |
 | [x] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
 | [x] X-04b | The other 61 MCP tools (actions, writes, env vars, logs, backups...); see X-04's notes for the known gaps: `list_shared_env_keys` fallback, config blobs for `read:sensitive`, cumulative abilities | `app/Mcp/` | Each tool called through `/mcp` matches the PHP tool on recorded cases | X-04 |
-| [ ] X-04c | MCP actions that answer "not available over this port yet" because the REST route is missing: application delete/clone/move/add_server/remove_server; service clone/move; database and service-database imports; preview logs/update/delete; service env create/update/bulk/delete; app/service storage create/update/delete; app/service tag attach/detach; rollback. Port the REST routes; the MCP action table then works unchanged | X-04b, A-08, A-11, A-12 |
+| [x] X-04c | MCP actions that answer "not available over this port yet" because the REST route is missing: application delete/clone/move/add_server/remove_server; service clone/move; database and service-database imports; preview logs/update/delete; service env create/update/bulk/delete; app/service storage create/update/delete; app/service tag attach/detach; rollback. Port the REST routes; the MCP action table then works unchanged | X-04b, A-08, A-11, A-12 |
 | [x] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
 | [x] X-06 | Development tooling (`scripts/dev` works with the Go container) | `app/Actions/Development/`, `scripts/dev` | `./scripts/dev start` serves Go | F-01 |
 

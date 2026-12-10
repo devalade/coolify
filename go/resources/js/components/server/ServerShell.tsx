@@ -1,5 +1,21 @@
 import { Link } from '@inertiajs/react';
-import { ArrowLeft, FileLock2, KeyRound, Settings2 } from 'lucide-react';
+import {
+    Activity,
+    ArrowLeft,
+    BarChart3,
+    Cloud,
+    Container,
+    FileLock2,
+    KeyRound,
+    Network,
+    Settings2,
+    Shield,
+    ShieldAlert,
+    ShieldCheck,
+    SlidersHorizontal,
+    Trash2,
+    TriangleAlert,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
@@ -8,30 +24,127 @@ import { cn } from '@/lib/utils';
 
 import type { ServerSummary } from './types';
 
+export type ServerSection =
+    | 'general'
+    | 'advanced'
+    | 'swarm'
+    | 'private-key'
+    | 'ca-certificate'
+    | 'cloud-provider-token'
+    | 'proxy'
+    | 'sentinel'
+    | 'analytics'
+    | 'security'
+    | 'patches'
+    | 'vulnerabilities'
+    | 'destinations'
+    | 'registries'
+    | 'docker-cleanup'
+    | 'images'
+    | 'danger';
+
+interface ServerNavItem {
+    key: ServerSection;
+    label: string;
+    href: string;
+    icon: typeof Settings2;
+    children?: { key: string; label: string; href: string }[];
+}
+
 interface ServerShellProps {
     shell: Shell;
     server: ServerSummary;
-    active: 'general' | 'private-key' | 'ca-certificate';
+    active: ServerSection;
+    /** The selected child of a section with children (proxy, sentinel). */
+    activeSub?: string;
     actions?: ReactNode;
     children: ReactNode;
 }
 
-/**
- * The frame of a server screen: the name, its status, the link back to the
- * list, and the settings sidebar. It is the part of App\Livewire\Server\Navbar
- * and x-server.sidebar that the U-13 screens need.
- */
-export default function ServerShell({ shell, server, active, actions, children }: ServerShellProps) {
-    const sections = [
-        { key: 'general', label: 'General', href: `/server/${server.uuid}`, icon: Settings2 },
-        { key: 'private-key', label: 'Private Key', href: `/server/${server.uuid}/private-key`, icon: KeyRound },
+function serverNav(uuid: string): { label: string; items: ServerNavItem[] }[] {
+    const base = `/server/${uuid}`;
+
+    return [
         {
-            key: 'ca-certificate',
-            label: 'CA Certificate',
-            href: `/server/${server.uuid}/ca-certificate`,
-            icon: FileLock2,
+            label: 'Settings',
+            items: [
+                { key: 'general', label: 'General', href: base, icon: Settings2 },
+                { key: 'advanced', label: 'Advanced', href: `${base}/advanced`, icon: SlidersHorizontal },
+                { key: 'swarm', label: 'Swarm', href: `${base}/swarm`, icon: Network },
+                { key: 'private-key', label: 'Private Key', href: `${base}/private-key`, icon: KeyRound },
+                { key: 'ca-certificate', label: 'CA Certificate', href: `${base}/ca-certificate`, icon: FileLock2 },
+                {
+                    key: 'cloud-provider-token',
+                    label: 'Cloud Provider Token',
+                    href: `${base}/cloud-provider-token`,
+                    icon: Cloud,
+                },
+            ],
         },
-    ] as const;
+        {
+            label: 'Proxy',
+            items: [
+                {
+                    key: 'proxy',
+                    label: 'Proxy',
+                    href: `${base}/proxy`,
+                    icon: Network,
+                    children: [
+                        { key: 'configuration', label: 'Configuration', href: `${base}/proxy` },
+                        { key: 'dynamic-confs', label: 'Dynamic Configurations', href: `${base}/proxy/dynamic` },
+                        { key: 'certificates', label: 'TLS Certificates', href: `${base}/proxy/certificates` },
+                        { key: 'logs', label: 'Logs', href: `${base}/proxy/logs` },
+                    ],
+                },
+                {
+                    key: 'sentinel',
+                    label: 'Sentinel',
+                    href: `${base}/sentinel`,
+                    icon: ShieldCheck,
+                    children: [
+                        { key: 'configuration', label: 'Configuration', href: `${base}/sentinel` },
+                        { key: 'logs', label: 'Logs', href: `${base}/sentinel/logs` },
+                    ],
+                },
+                { key: 'analytics', label: 'Analytics', href: `${base}/analytics`, icon: BarChart3 },
+            ],
+        },
+        {
+            label: 'Security',
+            items: [
+                { key: 'security', label: 'Overview', href: `${base}/security`, icon: Shield },
+                { key: 'patches', label: 'Patching', href: `${base}/security/patches`, icon: ShieldAlert },
+                {
+                    key: 'vulnerabilities',
+                    label: 'Vulnerabilities',
+                    href: `${base}/security/vulnerabilities`,
+                    icon: TriangleAlert,
+                },
+            ],
+        },
+        {
+            label: 'Docker',
+            items: [
+                { key: 'destinations', label: 'Destinations', href: `${base}/destinations`, icon: Network },
+                { key: 'registries', label: 'Registries', href: `${base}/registries`, icon: Container },
+                { key: 'docker-cleanup', label: 'Docker Cleanup', href: `${base}/docker-cleanup`, icon: Activity },
+                { key: 'images', label: 'Docker Images', href: `${base}/images`, icon: Container },
+            ],
+        },
+        {
+            label: 'Danger',
+            items: [{ key: 'danger', label: 'Delete Server', href: `${base}/danger`, icon: Trash2 }],
+        },
+    ];
+}
+
+/**
+ * The frame of every server screen: the name, its status, the link back to the
+ * list, and the one settings sidebar (App\Livewire\Server\Navbar and
+ * x-server.sidebar). New server screens add their entry here.
+ */
+export default function ServerShell({ shell, server, active, activeSub, actions, children }: ServerShellProps) {
+    const groups = serverNav(server.uuid);
 
     return (
         <AppShell shell={shell} title={server.name}>
@@ -46,7 +159,9 @@ export default function ServerShell({ shell, server, active, actions, children }
                             Servers
                         </Link>
                         <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
-                            <h1 className="truncate text-[24px] leading-7 font-semibold tracking-tight">{server.name}</h1>
+                            <h1 className="truncate text-[24px] leading-7 font-semibold tracking-tight">
+                                {server.name}
+                            </h1>
                             <StatusBadge status={server.status} type={server.statusType} />
                             {server.isTransferred ? (
                                 <span className="text-muted-foreground text-[11px]">
@@ -62,26 +177,51 @@ export default function ServerShell({ shell, server, active, actions, children }
                 </div>
 
                 <div className="grid min-w-0 gap-6 xl:grid-cols-[210px_minmax(0,1fr)]">
-                    <nav aria-label="Server configuration sections" className="flex flex-col gap-0.5">
-                        {sections.map((section) => {
-                            const Icon = section.icon;
-                            const isActive = section.key === active;
+                    <nav aria-label="Server configuration sections" className="flex flex-col gap-3">
+                        {groups.map((group) => (
+                            <div key={group.label} className="flex flex-col gap-0.5">
+                                <p className="text-muted-foreground px-2 text-[10px] font-semibold tracking-wide uppercase">
+                                    {group.label}
+                                </p>
+                                {group.items.map((item) => {
+                                    const Icon = item.icon;
+                                    const isActive = item.key === active;
 
-                            return (
-                                <Link
-                                    key={section.key}
-                                    href={section.href}
-                                    aria-current={isActive ? 'page' : undefined}
-                                    className={cn(
-                                        'flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13px] transition-colors hover:bg-accent',
-                                        isActive && 'bg-accent font-medium',
-                                    )}
-                                >
-                                    <Icon aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
-                                    <span className="truncate">{section.label}</span>
-                                </Link>
-                            );
-                        })}
+                                    return (
+                                        <div key={item.key} className="flex flex-col gap-0.5">
+                                            <Link
+                                                href={item.href}
+                                                aria-current={isActive && !item.children ? 'page' : undefined}
+                                                className={cn(
+                                                    'flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13px] transition-colors hover:bg-accent',
+                                                    isActive && 'bg-accent font-medium',
+                                                )}
+                                            >
+                                                <Icon aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
+                                                <span className="truncate">{item.label}</span>
+                                            </Link>
+                                            {isActive && item.children ? (
+                                                <div className="border-border ml-5 flex flex-col gap-0.5 border-l pl-2">
+                                                    {item.children.map((child) => (
+                                                        <Link
+                                                            key={child.key}
+                                                            href={child.href}
+                                                            aria-current={child.key === activeSub ? 'page' : undefined}
+                                                            className={cn(
+                                                                'flex h-7 items-center rounded-md px-2 text-[12px] transition-colors hover:bg-accent',
+                                                                child.key === activeSub && 'bg-accent font-medium',
+                                                            )}
+                                                        >
+                                                            {child.label}
+                                                        </Link>
+                                                    ))}
+                                                </div>
+                                            ) : null}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        ))}
                     </nav>
                     <div className="flex min-w-0 flex-col gap-6">{children}</div>
                 </div>
