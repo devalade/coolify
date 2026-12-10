@@ -3,6 +3,7 @@ package deploy
 import (
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strconv"
 	"time"
@@ -13,6 +14,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/internal/audit"
+	"app/jobs"
 	"app/models"
 	"app/policies"
 )
@@ -197,6 +199,23 @@ func Cancel(r *web.Request) *web.Response {
 
 	if err := a09AppendDeploymentLog(r, &deployment, "Deployment cancelled by user via API.", "stderr"); err != nil {
 		return web.Fail(err)
+	}
+
+	// The query update above fires no model event, so queue the GitHub sync
+	// here, as the PHP controller does. A cleanup failure must not undo the
+	// cancel.
+	if err := jobs.H01DispatchGithubDeploymentSync(r.Context(), &deployment); err != nil {
+		slog.WarnContext(r.Context(), "could not queue the GitHub deployment sync of a cancelled deployment", "deployment_uuid", deployment.DeploymentUUID, "error", err)
+	}
+	if err := jobs.E01BCleanupCancelledDeployment(r.Context(), &deployment, teamID); err != nil {
+		slog.WarnContext(r.Context(), "could not clean up the cancelled deployment", "deployment_uuid", deployment.DeploymentUUID, "error", err)
+	}
+	finishedServerID := int64(0)
+	if deployment.ServerID != nil {
+		finishedServerID = int64(*deployment.ServerID)
+	}
+	if err := jobs.E01BStartQueuedDeployments(r.Context(), application.ID, finishedServerID); err != nil {
+		slog.WarnContext(r.Context(), "could not start the next queued deployment after a cancel", "application_id", application.ID, "error", err)
 	}
 
 	audit.LogRequest(r, "api.deployment.cancelled", map[string]any{

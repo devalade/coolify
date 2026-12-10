@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
+	"go.laravel.com/queuetest"
 	"go.laravel.com/str"
 	"go.laravel.com/webtest"
 
@@ -53,7 +54,7 @@ func TestH02GitlabSystemHookPushQueuesDeployment(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read the deployments: %v", err)
 	}
-	if len(deployments) != 1 || deployments[0].Commit != h02SystemSha || deployments[0].Status != models.DeploymentQueued || !deployments[0].IsWebhook {
+	if len(deployments) != 1 || deployments[0].Commit != h02SystemSha || deployments[0].Status != models.DeploymentInProgress || !deployments[0].IsWebhook {
 		t.Fatalf("deployments = %+v", deployments)
 	}
 }
@@ -238,6 +239,10 @@ func h02App(t *testing.T) (*laraveltest.Client, context.Context) {
 		"SMS_SENDER":        "log",
 		"WORKFLOW_STORE":    "memory",
 	}))
+
+	// The admission dispatches the deployment job; E-01b runs it on the queue
+	// instead of inside the webhook request.
+	queuetest.New(client)
 
 	return client, client.Context()
 }

@@ -4,6 +4,7 @@ package jobs
 // N-02, which that merge left out of this list; the auth routes queue
 // SendVerificationEmail.
 var All = append([]any{
+	ApplicationDeployment{},
 	VerifyStripeSubscriptionStatus{},
 	UpdateStripeCustomerEmail{},
 	SubscriptionCheckoutReminder{},

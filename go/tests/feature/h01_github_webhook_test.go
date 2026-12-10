@@ -62,10 +62,12 @@ func TestH01GithubAppPushQueuesDeployment(t *testing.T) {
 	}
 
 	deployments := h01Deployments(t, ctx, fixture.Application.ID)
-	if len(deployments) != 1 || deployments[0].Commit != h01PushSHA || deployments[0].Status != models.DeploymentQueued || !deployments[0].IsWebhook {
+	if len(deployments) != 1 || deployments[0].Commit != h01PushSHA || deployments[0].Status != models.DeploymentInProgress || !deployments[0].IsWebhook {
 		t.Fatalf("deployments = %+v", deployments)
 	}
-	queued.AssertNothingPushed()
+	queued.AssertPushed(func(job queuetest.Job[jobs.ApplicationDeployment]) bool {
+		return job.Job.DeploymentQueueID == deployments[0].ID
+	})
 }
 
 func TestH01GithubAppWrongSignatureIsRejected(t *testing.T) {
@@ -184,7 +186,7 @@ func TestH01GithubPullRequestQueuesPreviewDeployment(t *testing.T) {
 	}
 
 	deployments := h01Deployments(t, ctx, fixture.Application.ID)
-	if len(deployments) != 1 || deployments[0].PullRequestID != 1 || deployments[0].Status != models.DeploymentQueued {
+	if len(deployments) != 1 || deployments[0].PullRequestID != 1 || deployments[0].Status != models.DeploymentInProgress {
 		t.Fatalf("deployments = %+v", deployments)
 	}
 	if deployments[0].GitType == nil || *deployments[0].GitType != "github" {

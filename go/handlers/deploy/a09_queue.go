@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
+	"app/jobs"
 	"app/models"
 )
 
@@ -89,6 +90,8 @@ func A09QueueApplication(ctx context.Context, application *models.Application, o
 
 	applicationID := fmt.Sprint(application.ID)
 	result := A09QueueResult{}
+	started := false
+	startedQueueID := int64(0)
 
 	err = db.Transaction(ctx, func(ctx context.Context) error {
 		if _, err := model.Query[models.Application]().WhereEq("id", application.ID).LockForUpdate().First(ctx); err != nil && !db.IsNotFound(err) {
@@ -179,7 +182,7 @@ func A09QueueApplication(ctx context.Context, application *models.Application, o
 			return err
 		}
 
-		started := cancelledBuilding == 0 && a09IsNextQueuable(ctx, &row, server)
+		started = cancelledBuilding == 0 && a09IsNextQueuable(ctx, &row, server)
 		if started {
 			if _, err := model.Query[models.ApplicationDeploymentQueue]().
 				WhereEq("id", row.ID).
@@ -188,6 +191,7 @@ func A09QueueApplication(ctx context.Context, application *models.Application, o
 				return fmt.Errorf("start deployment %s: %w", row.DeploymentUUID, err)
 			}
 			row.Status = models.DeploymentInProgress
+			startedQueueID = row.ID
 		}
 
 		result = A09QueueResult{
@@ -200,6 +204,12 @@ func A09QueueApplication(ctx context.Context, application *models.Application, o
 	})
 	if err != nil {
 		return A09QueueResult{}, err
+	}
+
+	if started {
+		if err := jobs.E01BQueueDeploymentJob(ctx, startedQueueID); err != nil {
+			return A09QueueResult{}, err
+		}
 	}
 
 	return result, nil
