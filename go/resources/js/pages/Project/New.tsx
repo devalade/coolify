@@ -29,6 +29,7 @@ interface NewResourceProps {
     typeLabel?: string;
     applications?: U03TypeCard[];
     databases?: U03TypeCard[];
+    services?: U03TypeCard[];
     servers?: U03WizardServer[];
     buildServers?: U03WizardServer[];
     onlyBuildServerAvailable?: boolean;
@@ -77,7 +78,14 @@ export default function NewResource(props: NewResourceProps) {
     );
 }
 
-function TypeStep({ applications = [], databases = [], canCreate, project, environment }: NewResourceProps) {
+function TypeStep({
+    applications = [],
+    databases = [],
+    services = [],
+    canCreate,
+    project,
+    environment,
+}: NewResourceProps) {
     const [search, setSearch] = useState('');
     const createHref = `/project/${project.uuid}/environment/${environment.uuid}/new`;
     const query = search.trim().toLowerCase();
@@ -85,7 +93,8 @@ function TypeStep({ applications = [], databases = [], canCreate, project, envir
         query === '' || card.name.toLowerCase().includes(query) || card.description.toLowerCase().includes(query);
     const shownApplications = applications.filter(matches);
     const shownDatabases = databases.filter(matches);
-    const empty = shownApplications.length === 0 && shownDatabases.length === 0;
+    const shownServices = services.filter(matches);
+    const empty = shownApplications.length === 0 && shownDatabases.length === 0 && shownServices.length === 0;
 
     return (
         <div className="flex flex-col gap-6">
@@ -141,6 +150,22 @@ function TypeStep({ applications = [], databases = [], canCreate, project, envir
                                 card={card}
                                 createHref={createHref}
                                 icon={<Database aria-hidden="true" className="size-4" />}
+                                disabled={!canCreate}
+                            />
+                        ))}
+                    </div>
+                </U03Card>
+            ) : null}
+
+            {shownServices.length > 0 ? (
+                <U03Card title="One-click services and Compose" flush>
+                    <div className="divide-y">
+                        {shownServices.map((card) => (
+                            <TypeRow
+                                key={card.id}
+                                card={card}
+                                createHref={createHref}
+                                icon={<Layers aria-hidden="true" className="size-4" />}
                                 disabled={!canCreate}
                             />
                         ))}
@@ -298,6 +323,18 @@ function DestinationStep({ project, environment, type, server, destinations = []
 
 function FormStep({ project, environment, type, typeLabel, server, destination, form }: NewResourceProps) {
     const action = `/project/${project.uuid}/environment/${environment.uuid}/new/store`;
+    const isService = type === 'docker-compose-empty' || type.startsWith('one-click-service-');
+    const isCompose = type === 'docker-compose-empty';
+    const isDatabase =
+        type === 'postgresql' ||
+        type === 'mysql' ||
+        type === 'mariadb' ||
+        type === 'redis' ||
+        type === 'keydb' ||
+        type === 'dragonfly' ||
+        type === 'mongodb' ||
+        type === 'clickhouse' ||
+        type === 'sqlite';
 
     return (
         <Form action={action} method="post" className="flex w-full max-w-3xl flex-col gap-4">
@@ -311,17 +348,7 @@ function FormStep({ project, environment, type, typeLabel, server, destination, 
                 }
                 actions={
                     <Button type="submit">
-                        {type === 'postgresql' ||
-                        type === 'mysql' ||
-                        type === 'mariadb' ||
-                        type === 'redis' ||
-                        type === 'keydb' ||
-                        type === 'dragonfly' ||
-                        type === 'mongodb' ||
-                        type === 'clickhouse' ||
-                        type === 'sqlite'
-                            ? 'Create database'
-                            : 'Create application'}
+                        {isService ? 'Create service' : isDatabase ? 'Create database' : 'Create application'}
                     </Button>
                 }
             >
@@ -494,7 +521,43 @@ function FormStep({ project, environment, type, typeLabel, server, destination, 
                         </>
                     ) : null}
 
-                    {type !== 'docker-image' && type !== 'dockerfile' && type !== 'public' && type !== 'private-deploy-key' && type !== 'private-gh-app' && type !== 'private-gitlab-app' && type !== 'private-gitea-app' ? (
+                    {isService ? (
+                        <>
+                            <U03Field
+                                name="name"
+                                label="Name"
+                                placeholder="Optional, generated from the service type"
+                                defaultValue={form?.name}
+                            />
+                            <U03Field
+                                name="description"
+                                label="Description"
+                                placeholder="Optional"
+                                defaultValue={form?.description}
+                            />
+                            {isCompose ? (
+                                <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="docker_compose_raw">Docker Compose file</Label>
+                                    <textarea
+                                        id="docker_compose_raw"
+                                        name="docker_compose_raw"
+                                        required
+                                        defaultValue={form?.dockerComposeRaw}
+                                        rows={14}
+                                        spellCheck={false}
+                                        className={cn(
+                                            'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex min-h-56 w-full rounded-md border bg-transparent px-3 py-2 font-mono text-[12px] shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]',
+                                        )}
+                                        placeholder={
+                                            'services:\n  web:\n    image: nginx:alpine\n    environment:\n      - SERVICE_FQDN_WEB_80\n'
+                                        }
+                                    />
+                                </div>
+                            ) : null}
+                        </>
+                    ) : null}
+
+                    {!isService && type !== 'docker-image' && type !== 'dockerfile' && type !== 'public' && type !== 'private-deploy-key' && type !== 'private-gh-app' && type !== 'private-gitlab-app' && type !== 'private-gitea-app' ? (
                         <>
                             <U03Field
                                 name="name"

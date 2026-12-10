@@ -77,4 +77,6 @@ export interface U03WizardForm {
     /** The deploy keys and Git sources of the private source types (U-04). */
     privateKeys?: { id: number; name: string }[];
     gitSources?: { id: number; name: string; type: string; subtitle: string }[];
+    description?: string;
+    dockerComposeRaw?: string;
 }
