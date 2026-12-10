@@ -3,6 +3,7 @@ import {
     Cloud,
     FileCode2,
     FolderKanban,
+    GitBranch,
     KeyRound,
     LayoutDashboard,
     Menu,
@@ -212,6 +213,7 @@ function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string
                 { label: 'API Tokens', href: '/security/api-tokens', icon: KeyRound },
                 { label: 'Cloud Tokens', href: '/security/cloud-tokens', icon: Cloud },
                 { label: 'Cloud-Init Scripts', href: '/security/cloud-init-scripts', icon: FileCode2 },
+                { label: 'Sources', href: '/sources', icon: GitBranch },
             ],
         });
     }
