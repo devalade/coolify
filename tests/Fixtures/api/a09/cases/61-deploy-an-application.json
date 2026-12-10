@@ -1,0 +1,29 @@
+{
+    "area": "a09",
+    "sequence": 61,
+    "name": "deploy-an-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-app\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "deployments": [
+                {
+                    "message": "Application Storefront deployment queued.",
+                    "resource_uuid": "a09-app",
+                    "deployment_uuid": "pnfbogjgeutyp4ngxx4op2ik"
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 62,
+    "name": "deploy-an-unknown-tag",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"tag\":\"missing\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No resources found with this tag."
+        },
+        "body_format": "json"
+    }
+}

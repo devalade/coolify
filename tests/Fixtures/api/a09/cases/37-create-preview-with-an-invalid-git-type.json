@@ -1,0 +1,28 @@
+{
+    "area": "a09",
+    "sequence": 37,
+    "name": "create-preview-with-an-invalid-git-type",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a09-app/previews",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"pull_request_id\":12,\"git_type\":\"svn\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "git_type": [
+                    "The selected git type is invalid."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

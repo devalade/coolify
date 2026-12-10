@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 53,
+    "name": "deploy-with-a-docker-tag-without-a-pull-request",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-image\",\"docker_tag\":\"v1\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "docker_tag requires pull_request_id."
+        },
+        "body_format": "json"
+    }
+}

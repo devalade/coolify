@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 43,
+    "name": "create-preview-of-a-dockerfile-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a09-dockerfile/previews",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"pull_request_id\":1}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Preview deployments need a Git based or Docker Image application."
+        },
+        "body_format": "json"
+    }
+}

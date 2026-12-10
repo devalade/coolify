@@ -1,0 +1,38 @@
+{
+    "area": "a09",
+    "sequence": 31,
+    "name": "create-preview",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a09-app/previews",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a09-deploy-write-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"pull_request_id\":8,\"pull_request_html_url\":\"https://gitlab.com/coolify/demo/-/merge_requests/8\",\"git_type\":\"gitlab\",\"instant_deploy\":false}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "message": "Preview created.",
+            "deployment_uuid": null,
+            "preview": {
+                "uuid": "jgwb3ocr9jsfiifxtulbzhtt",
+                "pull_request_id": 8,
+                "pull_request_html_url": "https://gitlab.com/coolify/demo/-/merge_requests/8",
+                "git_type": "gitlab",
+                "status": "exited",
+                "domains": "https://8.storefront.example.com",
+                "docker_compose_domains": null,
+                "domain_port_overrides": null,
+                "docker_registry_image_tag": null,
+                "last_online_at": "2026-12-07 17:47:36",
+                "created_at": "2026-12-10T02:23:47.000000Z",
+                "updated_at": "2026-12-10T02:23:47.000000Z"
+            }
+        },
+        "body_format": "json"
+    }
+}

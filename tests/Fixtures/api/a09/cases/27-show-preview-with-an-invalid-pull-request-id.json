@@ -1,0 +1,22 @@
+{
+    "area": "a09",
+    "sequence": 27,
+    "name": "show-preview-with-an-invalid-pull-request-id",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a09-app/previews/not-a-number",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Invalid pull_request_id."
+        },
+        "body_format": "json"
+    }
+}

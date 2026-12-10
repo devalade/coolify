@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 47,
+    "name": "deploy-without-deploy-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a09-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-app\"}"
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

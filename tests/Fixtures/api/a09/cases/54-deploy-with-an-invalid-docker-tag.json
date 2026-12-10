@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 54,
+    "name": "deploy-with-an-invalid-docker-tag",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-image\",\"pull_request_id\":9,\"docker_tag\":\"-nope\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "docker_tag must be a valid Docker tag: letters, digits, underscores, periods, and dashes, at most 128 characters."
+        },
+        "body_format": "json"
+    }
+}

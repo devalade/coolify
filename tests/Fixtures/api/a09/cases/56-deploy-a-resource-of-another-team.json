@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 56,
+    "name": "deploy-a-resource-of-another-team",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 7|a09-other-deploy-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-app\"}"
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "No resources found."
+        },
+        "body_format": "json"
+    }
+}

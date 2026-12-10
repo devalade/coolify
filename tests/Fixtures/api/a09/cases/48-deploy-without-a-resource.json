@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 48,
+    "name": "deploy-without-a-resource",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "You must provide uuid or tag."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a09",
+    "sequence": 28,
+    "name": "show-unknown-preview",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a09-app/previews/999",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Preview not found."
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "area": "a09",
+    "sequence": 32,
+    "name": "show-created-preview",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a09-app/previews/8",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "jgwb3ocr9jsfiifxtulbzhtt",
+            "pull_request_id": 8,
+            "pull_request_html_url": "https://gitlab.com/coolify/demo/-/merge_requests/8",
+            "git_type": "gitlab",
+            "status": "exited",
+            "domains": "https://8.storefront.example.com",
+            "docker_compose_domains": null,
+            "domain_port_overrides": null,
+            "docker_registry_image_tag": null,
+            "last_online_at": "2026-12-07 17:47:36",
+            "created_at": "2026-12-10T02:23:47.000000Z",
+            "updated_at": "2026-12-10T02:23:47.000000Z"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a09",
+    "sequence": 24,
+    "name": "list-previews-of-another-team",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a09-other-app/previews",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

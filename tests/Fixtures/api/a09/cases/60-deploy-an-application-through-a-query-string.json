@@ -1,0 +1,29 @@
+{
+    "area": "a09",
+    "sequence": 60,
+    "name": "deploy-an-application-through-a-query-string",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "uuid=a09-batch&force=true",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "deployments": [
+                {
+                    "message": "Application Storefront Batch deployment queued.",
+                    "resource_uuid": "a09-batch",
+                    "deployment_uuid": "gj83xbvgnjvmdusym1ycfmjq"
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

@@ -98,6 +98,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	a19Routes(v1)
 	a13Routes(v1)
 	a14Routes(v1)
+	a09Deployments(v1)
 
 	// Task A-10: the databases create and read endpoints.
 	apiA10Databases(v1)
