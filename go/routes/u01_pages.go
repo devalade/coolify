@@ -28,7 +28,6 @@ func U01Pages(route *routing.Router) {
 		teamWide.Get("/metrics/data", u01.U01MetricsData).Name("metrics.data")
 		teamWide.Get("/analytics", u01.U01Analytics).Name("analytics")
 		teamWide.Get("/analytics/data", u01.U01AnalyticsData).Name("analytics.data")
-		teamWide.Get("/server/{server_uuid}/analytics", u01.U01Analytics).Name("server.analytics")
 		teamWide.Get("/canvas", u01.U01DeployCanvas).Name("deploy-canvas")
 	})
 }
