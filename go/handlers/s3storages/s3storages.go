@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
 
 	"go.laravel.com/crypt"
 	"go.laravel.com/db"
@@ -19,7 +18,6 @@ import (
 	"app/internal/apiresponse"
 	"app/internal/audit"
 	"app/internal/filedownload"
-	"app/internal/remotefs"
 	"app/middleware"
 	"app/models"
 )
@@ -620,100 +618,10 @@ func a16Contains(values []string, value string) bool {
 }
 
 // a16TestConnection proves that the storage answers with its saved settings.
+// An admin runs it, so an SFTP storage without a host key saves the key that
+// the server presents.
 func a16TestConnection(ctx context.Context, storage *models.S3Storage) error {
-	ctx, cancel := context.WithTimeout(ctx, 45*time.Second)
-	defer cancel()
-
-	basePath, err := storage.BasePath()
-	if err != nil {
-		return err
-	}
-	host, port := a16EndpointHost(storage)
-
-	switch storage.StorageType() {
-	case models.BackupStorageSftp:
-		privateKey := ""
-		key, err := storage.SftpPrivateKey(ctx)
-		if err != nil {
-			return err
-		}
-		if key != nil && key.PrivateKey != nil {
-			privateKey = key.PrivateKey.Value
-		}
-		filesystem := remotefs.NewSFTP(remotefs.SFTPOptions{
-			Host:           host,
-			Port:           port,
-			Username:       storage.Key.Value,
-			Password:       storage.Secret.Value,
-			PrivateKey:     privateKey,
-			PinnedHostKey:  strings.TrimSpace(a16StringValue(storage.SftpHostKey)),
-			Root:           basePath,
-			ConnectTimeout: 15 * time.Second,
-			StallTimeout:   15 * time.Second,
-		})
-		defer func() { _ = filesystem.Close() }()
-		_, err = filesystem.List(ctx, "", false)
-		if err != nil {
-			return err
-		}
-		if strings.TrimSpace(a16StringValue(storage.SftpHostKey)) == "" {
-			if presented := filesystem.PresentedHostKey(); presented != "" {
-				storage.SftpHostKey = &presented
-				if err := model.Update(ctx, storage, db.Values{"sftp_host_key": presented}); err != nil {
-					return err
-				}
-			}
-		}
-
-		return nil
-	case models.BackupStorageFtps:
-		filesystem, err := remotefs.NewFTPS(remotefs.FTPSOptions{
-			Host:           host,
-			Port:           port,
-			Username:       storage.Key.Value,
-			Password:       storage.Secret.Value,
-			Root:           basePath,
-			ConnectTimeout: 15 * time.Second,
-			RequestTimeout: 15 * time.Second,
-			StallTimeout:   15 * time.Second,
-		})
-		if err != nil {
-			return err
-		}
-		_, err = filesystem.List(ctx, "", false)
-
-		return err
-	case models.BackupStorageWebdav:
-		baseURL := a16StringValue(storage.Endpoint)
-		if storage.Key.Value != "" {
-			if parsed, err := url.Parse(baseURL); err == nil {
-				parsed.User = url.UserPassword(storage.Key.Value, storage.Secret.Value)
-				baseURL = parsed.String()
-			}
-		}
-		filesystem, err := remotefs.NewWebDAV(remotefs.WebDAVOptions{BaseURL: baseURL})
-		if err != nil {
-			return err
-		}
-		_, err = filesystem.List(ctx, "", false)
-
-		return err
-	default:
-		return filedownload.A16ListBucket(ctx, filedownload.HTTPClient(storage), storage)
-	}
-}
-
-func a16EndpointHost(storage *models.S3Storage) (string, int) {
-	host := ""
-	if parsed, err := url.Parse(strings.TrimSpace(a16StringValue(storage.Endpoint))); err == nil {
-		host = strings.Trim(parsed.Hostname(), "[]")
-	}
-	port := storage.EndpointPort()
-	if port == 0 {
-		port = 22
-	}
-
-	return host, port
+	return filedownload.U23TestConnection(ctx, storage, true)
 }
 
 func a16StringValue(value *string) string {

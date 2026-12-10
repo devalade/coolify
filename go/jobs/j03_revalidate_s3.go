@@ -18,7 +18,6 @@ import (
 	"go.laravel.com/queue"
 
 	"app/internal/filedownload"
-	"app/internal/remotefs"
 	"app/models"
 )
 
@@ -128,87 +127,12 @@ func j03SaveStorageTest(ctx context.Context, storage *models.S3Storage, test fun
 	return err
 }
 
-// j03ProbeStorage lists the root of the storage with its saved settings.
+// j03ProbeStorage tests a saved storage with its saved settings. A background
+// test never saves an SFTP host key: a storage without one stays unusable
+// until an admin validates it, as testConnection(acceptNewHostKey: false)
+// does in PHP.
 func j03ProbeStorage(ctx context.Context, storage *models.S3Storage) error {
-	ctx, cancel := context.WithTimeout(ctx, 45*time.Second)
-	defer cancel()
-
-	basePath, err := storage.BasePath()
-	if err != nil {
-		return err
-	}
-	host, port := j03StorageEndpointHost(storage)
-
-	switch storage.StorageType() {
-	case models.BackupStorageSftp:
-		privateKey := ""
-		key, err := storage.SftpPrivateKey(ctx)
-		if err != nil {
-			return err
-		}
-		if key != nil && key.PrivateKey != nil {
-			privateKey = key.PrivateKey.Value
-		}
-		filesystem := remotefs.NewSFTP(remotefs.SFTPOptions{
-			Host:           host,
-			Port:           port,
-			Username:       storage.Key.Value,
-			Password:       storage.Secret.Value,
-			PrivateKey:     privateKey,
-			PinnedHostKey:  strings.TrimSpace(j03StringValue(storage.SftpHostKey)),
-			Root:           basePath,
-			ConnectTimeout: 15 * time.Second,
-			StallTimeout:   15 * time.Second,
-		})
-		defer func() { _ = filesystem.Close() }()
-		if _, err := filesystem.List(ctx, "", false); err != nil {
-			return err
-		}
-		if strings.TrimSpace(j03StringValue(storage.SftpHostKey)) == "" {
-			if presented := filesystem.PresentedHostKey(); presented != "" {
-				storage.SftpHostKey = &presented
-				if err := model.Update(ctx, storage, db.Values{"sftp_host_key": presented}); err != nil {
-					return err
-				}
-			}
-		}
-
-		return nil
-	case models.BackupStorageFtps:
-		filesystem, err := remotefs.NewFTPS(remotefs.FTPSOptions{
-			Host:           host,
-			Port:           port,
-			Username:       storage.Key.Value,
-			Password:       storage.Secret.Value,
-			Root:           basePath,
-			ConnectTimeout: 15 * time.Second,
-			RequestTimeout: 15 * time.Second,
-			StallTimeout:   15 * time.Second,
-		})
-		if err != nil {
-			return err
-		}
-		_, err = filesystem.List(ctx, "", false)
-
-		return err
-	case models.BackupStorageWebdav:
-		baseURL := j03StringValue(storage.Endpoint)
-		if storage.Key.Value != "" {
-			if parsed, parseErr := url.Parse(baseURL); parseErr == nil {
-				parsed.User = url.UserPassword(storage.Key.Value, storage.Secret.Value)
-				baseURL = parsed.String()
-			}
-		}
-		filesystem, err := remotefs.NewWebDAV(remotefs.WebDAVOptions{BaseURL: baseURL})
-		if err != nil {
-			return err
-		}
-		_, err = filesystem.List(ctx, "", false)
-
-		return err
-	default:
-		return filedownload.A16ListBucket(ctx, filedownload.HTTPClient(storage), storage)
-	}
+	return filedownload.U23TestConnection(ctx, storage, false)
 }
 
 func j03StorageEndpointHost(storage *models.S3Storage) (string, int) {

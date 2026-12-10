@@ -3,13 +3,16 @@ import {
     Cloud,
     FileCode2,
     FolderKanban,
+    HardDrive,
     KeyRound,
     LayoutDashboard,
     Menu,
+    Network,
     Search,
     Settings,
     Server as ServerIcon,
     Users,
+    Variable,
 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 
@@ -199,9 +202,21 @@ function navSections(teamWide: boolean, instanceAdmin: boolean): { label: string
             items: [
                 { label: 'Dashboard', href: '/', icon: LayoutDashboard },
                 { label: 'Projects', href: '/projects', icon: FolderKanban },
+                {
+                    label: 'Shared Variables',
+                    href: teamWide ? '/shared-variables' : '/shared-variables/projects',
+                    icon: Variable,
+                },
             ],
         },
-        { label: 'Infrastructure', items: [{ label: 'Servers', href: '/servers', icon: ServerIcon }] },
+        {
+            label: 'Infrastructure',
+            items: [
+                { label: 'Servers', href: '/servers', icon: ServerIcon },
+                { label: 'Destinations', href: '/destinations', icon: Network },
+                ...(teamWide ? [{ label: 'Storage', href: '/storages', icon: HardDrive }] : []),
+            ],
+        },
     ];
 
     if (teamWide) {
