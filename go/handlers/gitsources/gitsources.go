@@ -5,9 +5,8 @@ package gitsources
 
 import (
 	"encoding/json"
-	"net"
+	"errors"
 	"net/http"
-	"net/netip"
 	"net/url"
 	"os"
 	"strconv"
@@ -16,6 +15,7 @@ import (
 	"go.laravel.com/crypt"
 	"go.laravel.com/web"
 
+	"app/internal/netpolicy"
 	"app/middleware"
 	"app/models"
 )
@@ -378,114 +378,15 @@ func a17CheckGitURL(r *web.Request, raw string) error {
 		return a17URLInvalid
 	}
 
-	policy := a17URLPolicy{allowPrivate: !a17InstanceIsCloud(r)}
-	if settings, err := models.InstanceSettingsFor(r.Context()); err == nil {
-		policy.allowLocalhost = settings.WebhookAllowLocalhost
-		if settings.WebhookAllowedInternalHosts != nil {
-			for _, entry := range settings.WebhookAllowedInternalHosts.V {
-				entry = strings.TrimSuffix(strings.ToLower(strings.TrimSpace(entry)), ".")
-				if entry != "" {
-					policy.allowlist = append(policy.allowlist, entry)
-				}
-			}
-		}
-	}
-
-	if a17BlockedHostname(host, policy.allowPrivate) && !policy.allowedHostname(host) {
-		return a17URLPrivate
-	}
-
-	if addr, err := netip.ParseAddr(host); err == nil {
-		return policy.check(addr, host)
-	}
-
-	addresses, err := net.DefaultResolver.LookupNetIP(r.Context(), "ip", host)
-	if err != nil || len(addresses) == 0 {
-		return a17URLUnresolved
-	}
-	for _, addr := range addresses {
-		if err := policy.check(addr, host); err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
-
-type a17URLPolicy struct {
-	allowlist      []string
-	allowLocalhost bool
-	allowPrivate   bool
-}
-
-func (p a17URLPolicy) allowedHostname(host string) bool {
-	for _, entry := range p.allowlist {
-		if !strings.Contains(entry, "/") && entry == host {
-			return true
-		}
-	}
-
-	return false
-}
-
-func (p a17URLPolicy) allowedAddr(addr netip.Addr) bool {
-	for _, entry := range p.allowlist {
-		if strings.Contains(entry, "/") {
-			if prefix, err := netip.ParsePrefix(entry); err == nil && prefix.Contains(addr) {
-				return true
-			}
-			continue
-		}
-		if allowed, err := netip.ParseAddr(entry); err == nil && allowed.Unmap() == addr {
-			return true
-		}
-	}
-
-	return false
-}
-
-func (p a17URLPolicy) check(addr netip.Addr, host string) error {
-	addr = addr.Unmap()
-	allowed := p.allowedAddr(addr) || p.allowedHostname(host)
-
-	if addr.Is4() && a17LinkLocalV4.Contains(addr) || addr.Is6() && a17LinkLocalV6.Contains(addr) {
+	_, err = netpolicy.Load(r.Context()).Resolve(r.Context(), host, nil)
+	switch {
+	case err == nil:
+		return nil
+	case errors.Is(err, netpolicy.ErrLinkLocal):
 		return a17URLLinkLocal
-	}
-	if addr.IsLoopback() {
-		if p.allowLocalhost && allowed {
-			return nil
-		}
-
+	case errors.Is(err, netpolicy.ErrUnresolved):
+		return a17URLUnresolved
+	default:
 		return a17URLPrivate
 	}
-	if addr.IsPrivate() {
-		if p.allowPrivate || allowed {
-			return nil
-		}
-
-		return a17URLPrivate
-	}
-
-	return nil
-}
-
-var (
-	a17LinkLocalV4 = netip.MustParsePrefix("169.254.0.0/16")
-	a17LinkLocalV6 = netip.MustParsePrefix("fe80::/10")
-)
-
-// a17BlockedHostname reports a name a source may not use. A self-hosted
-// instance allows the internal name suffixes, because a git source often runs
-// on its private network; the resolved addresses are still checked.
-func a17BlockedHostname(host string, allowPrivate bool) bool {
-	if host == "localhost" {
-		return true
-	}
-	if allowPrivate {
-		return false
-	}
-
-	return strings.HasSuffix(host, ".local") ||
-		strings.HasSuffix(host, ".internal") ||
-		strings.HasSuffix(host, ".cluster.local")
 }

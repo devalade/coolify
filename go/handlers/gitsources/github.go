@@ -458,7 +458,7 @@ func GithubDestroy(r *web.Request) *web.Response {
 	}
 
 	uuid, name := app.UUID, app.Name
-	if err := model.Delete(r, &app); err != nil {
+	if err := models.F14Delete(r, &app); err != nil {
 		return web.Fail(err)
 	}
 

@@ -11,7 +11,10 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"strings"
 	"time"
+
+	"app/internal/netpolicy"
 )
 
 // Response is one provider answer, read whole so a retry can resend the body.
@@ -80,14 +83,28 @@ type Client struct {
 	Now func() time.Time
 }
 
-// NewClient builds a client with the PHP timeouts and retry waits.
+// maxRedirects is the number of redirects a request follows, like PHP.
+const maxRedirects = 5
+
+// NewClient builds a client with the PHP timeouts and retry waits. As
+// Http::GitSource does, it checks the address of every connection against the
+// instance policy (netpolicy) and dials only a checked address, and it follows
+// redirects only inside the origin of the request: the check covers one host.
 func NewClient() *Client {
+	return newClient(nil)
+}
+
+func newClient(lookup netpolicy.Lookup) *Client {
 	transport := &http.Transport{
-		DialContext: (&net.Dialer{Timeout: 10 * time.Second}).DialContext,
+		DialContext: netpolicy.DialContext(&net.Dialer{Timeout: 10 * time.Second}, lookup),
 	}
 
 	return &Client{
-		HTTP:  &http.Client{Timeout: 30 * time.Second, Transport: transport},
+		HTTP: &http.Client{
+			Timeout:       30 * time.Second,
+			Transport:     transport,
+			CheckRedirect: sameOriginRedirect,
+		},
 		Tries: 3,
 		Delay: func(attempt int, linear bool) time.Duration {
 			if linear {
@@ -98,6 +115,36 @@ func NewClient() *Client {
 		},
 		Now: time.Now,
 	}
+}
+
+// sameOriginRedirect refuses a redirect to another scheme, host, or port, and
+// stops after five redirects. A token or client secret in the request must
+// never follow a redirect to a host the policy did not check.
+func sameOriginRedirect(request *http.Request, via []*http.Request) error {
+	if len(via) > maxRedirects {
+		return fmt.Errorf("stopped after %d redirects", maxRedirects)
+	}
+	first := via[0].URL
+	if origin(first.Scheme, first.Host) != origin(request.URL.Scheme, request.URL.Host) {
+		return fmt.Errorf("refused a redirect to another host (%s://%s)", request.URL.Scheme, request.URL.Host)
+	}
+
+	return nil
+}
+
+func origin(scheme, host string) string {
+	scheme = strings.ToLower(scheme)
+	host = strings.ToLower(host)
+	if !strings.Contains(host[strings.LastIndex(host, "]")+1:], ":") {
+		switch scheme {
+		case "https":
+			host += ":443"
+		case "http":
+			host += ":80"
+		}
+	}
+
+	return scheme + "://" + host
 }
 
 func (c *Client) now() time.Time {
