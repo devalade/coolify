@@ -1,7 +1,9 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowLeft, ChevronDown, GitBranch, Server as ServerIcon, Settings2, SlidersHorizontal } from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
 
+import AppShell from '@/components/app-shell/AppShell';
+import type { Shell } from '@/components/app-shell/types';
 import { cn } from '@/lib/utils';
 
 import type { ApplicationScreen } from './types';
@@ -25,6 +27,7 @@ export default function ApplicationShell({
     actions?: ReactNode;
     children: ReactNode;
 }) {
+    const { shell } = usePage<{ shell: Shell }>().props;
     const { project, environment, application } = screen;
     const base = `/project/${project.uuid}/environment/${environment.uuid}/application/${application.uuid}`;
     const sections: { key: SectionKey; label: string; href: string; icon: typeof Settings2 }[] = [
@@ -36,58 +39,72 @@ export default function ApplicationShell({
     }
 
     return (
-        <div className="flex min-w-0 flex-col gap-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                    <Link
-                        href={`/project/${project.uuid}/environment/${environment.uuid}`}
-                        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-[12px]"
-                    >
-                        <ArrowLeft aria-hidden="true" className="size-3.5" />
-                        {environment.name}
-                    </Link>
-                    <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
-                        <h1 className="truncate text-[24px] leading-7 font-semibold tracking-tight">{application.name}</h1>
-                        <StatusBadge status={application.status} type={application.statusType} />
-                        {application.server ? (
-                            <span className="text-muted-foreground inline-flex items-center gap-1 text-[11px]">
-                                <ServerIcon aria-hidden="true" className="size-3" />
-                                {application.server}
-                            </span>
+        <AppShell
+            shell={shell}
+            title={application.name}
+            breadcrumb={[
+                { label: project.name, href: `/project/${project.uuid}` },
+                { label: environment.name, href: `/project/${project.uuid}/environment/${environment.uuid}` },
+                { label: application.name, href: base },
+            ]}
+        >
+            <div className="flex min-w-0 flex-col gap-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                        <Link
+                            href={`/project/${project.uuid}/environment/${environment.uuid}`}
+                            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-[12px]"
+                        >
+                            <ArrowLeft aria-hidden="true" className="size-3.5" />
+                            {environment.name}
+                        </Link>
+                        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
+                            <h1 className="truncate text-[24px] leading-7 font-semibold tracking-tight">
+                                {application.name}
+                            </h1>
+                            <StatusBadge status={application.status} type={application.statusType} />
+                            {application.server ? (
+                                <span className="text-muted-foreground inline-flex items-center gap-1 text-[11px]">
+                                    <ServerIcon aria-hidden="true" className="size-3" />
+                                    {application.server}
+                                </span>
+                            ) : null}
+                        </div>
+                        {application.domains.length > 0 ? (
+                            <p className="text-muted-foreground mt-1 truncate text-[12px]">
+                                {application.domains.join(', ')}
+                            </p>
                         ) : null}
                     </div>
-                    {application.domains.length > 0 ? (
-                        <p className="text-muted-foreground mt-1 truncate text-[12px]">{application.domains.join(', ')}</p>
-                    ) : null}
+                    {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
                 </div>
-                {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
-            </div>
 
-            <div className="grid min-w-0 gap-6 xl:grid-cols-[210px_minmax(0,1fr)]">
-                <nav aria-label="Application sections" className="flex flex-col gap-0.5">
-                    {sections.map((section) => {
-                        const Icon = section.icon;
-                        const isActive = section.key === active;
+                <div className="grid min-w-0 gap-6 xl:grid-cols-[210px_minmax(0,1fr)]">
+                    <nav aria-label="Application sections" className="flex flex-col gap-0.5">
+                        {sections.map((section) => {
+                            const Icon = section.icon;
+                            const isActive = section.key === active;
 
-                        return (
-                            <Link
-                                key={section.key}
-                                href={section.href}
-                                aria-current={isActive ? 'page' : undefined}
-                                className={cn(
-                                    'hover:bg-accent flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13px] transition-colors',
-                                    isActive && 'bg-accent font-medium',
-                                )}
-                            >
-                                <Icon aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
-                                <span className="truncate">{section.label}</span>
-                            </Link>
-                        );
-                    })}
-                </nav>
-                <div className="flex min-w-0 flex-col gap-6">{children}</div>
+                            return (
+                                <Link
+                                    key={section.key}
+                                    href={section.href}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className={cn(
+                                        'hover:bg-accent flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13px] transition-colors',
+                                        isActive && 'bg-accent font-medium',
+                                    )}
+                                >
+                                    <Icon aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
+                                    <span className="truncate">{section.label}</span>
+                                </Link>
+                            );
+                        })}
+                    </nav>
+                    <div className="flex min-w-0 flex-col gap-6">{children}</div>
+                </div>
             </div>
-        </div>
+        </AppShell>
     );
 }
 
@@ -125,7 +142,9 @@ export function U04Section({
             <div className="flex flex-wrap items-start justify-between gap-3 px-2 py-1">
                 <div className="min-w-0">
                     <h2 className="text-[13px] leading-5 font-semibold">{title}</h2>
-                    {description ? <p className="text-muted-foreground mt-0.5 text-[11px] leading-4">{description}</p> : null}
+                    {description ? (
+                        <p className="text-muted-foreground mt-0.5 text-[11px] leading-4">{description}</p>
+                    ) : null}
                 </div>
                 {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
             </div>
