@@ -178,6 +178,7 @@ type e20cSQLiteLink struct {
 // transaction, so a storage error cannot roll back rows.
 type e20cProjectIcon struct {
 	ProjectID   int64
+	ProjectUUID string
 	ProjectName string
 	Icon        map[string]any
 }
@@ -661,7 +662,7 @@ func (im *e20cImporter) storeProjectIcons(ctx context.Context) ([]int64, []strin
 		case im.opts.StoreProjectIcon == nil:
 			problem = "the icon storage of this instance is not available"
 		default:
-			path, storageType, storeErr := im.opts.StoreProjectIcon(ctx, pending.ProjectName, contents)
+			path, storageType, storeErr := im.opts.StoreProjectIcon(ctx, pending.ProjectUUID, contents)
 			if storeErr != nil {
 				problem = "the icon storage of this instance is not available"
 			} else {

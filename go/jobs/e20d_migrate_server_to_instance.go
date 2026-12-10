@@ -11,7 +11,9 @@ import (
 	"go.laravel.com/queue"
 	"go.laravel.com/str"
 
+	"app/internal/serverops"
 	"app/internal/servertransfer"
+	"app/internal/ssh"
 	"app/models"
 )
 
@@ -36,7 +38,7 @@ func (MigrateServerToInstance) JobOptions() queue.Options {
 func (j MigrateServerToInstance) Handle(ctx context.Context) error {
 	migrator := j.Migrator
 	if migrator == nil {
-		migrator = e20dDefaultMigrator(ctx)
+		migrator = e20dDefaultMigrator(ctx, &j.Server)
 	}
 	result, err := migrator.Migrate(ctx, &j.Server, j.TargetURL, j.TargetToken)
 	if err != nil {
@@ -57,7 +59,7 @@ func (j MigrateServerToInstance) Handle(ctx context.Context) error {
 func (j MigrateServerToInstance) Failed(ctx context.Context, err error) error {
 	migrator := j.Migrator
 	if migrator == nil {
-		migrator = e20dDefaultMigrator(ctx)
+		migrator = e20dDefaultMigrator(ctx, &j.Server)
 	}
 	reason := "The transfer job stopped before it finished."
 	if err != nil {
@@ -71,7 +73,7 @@ func (j MigrateServerToInstance) Failed(ctx context.Context, err error) error {
 // precheck returns its error and writes the failed state.
 func StartMigrateServerToInstance(ctx context.Context, server *models.Server, targetURL, targetToken string, migrator *servertransfer.Migrator) error {
 	if migrator == nil {
-		migrator = e20dDefaultMigrator(ctx)
+		migrator = e20dDefaultMigrator(ctx, server)
 	}
 	result, err := migrator.Start(ctx, server, targetURL, targetToken)
 	if err != nil {
@@ -89,29 +91,62 @@ func StartMigrateServerToInstance(ctx context.Context, server *models.Server, ta
 }
 
 // e20dDefaultMigrator builds the migrator of a worker from the instance
-// settings and the environment.
-func e20dDefaultMigrator(ctx context.Context) *servertransfer.Migrator {
+// settings and the environment, with the SSH transport of the server so its
+// prechecks prove the connection instead of reporting an unknown error.
+func e20dDefaultMigrator(ctx context.Context, server *models.Server) *servertransfer.Migrator {
+	return servertransfer.NewMigrator(e20gMigratorOptions(ctx, server))
+}
+
+// e20gMigratorOptions are the collaborators of a worker's migrator.
+func e20gMigratorOptions(ctx context.Context, server *models.Server) servertransfer.MigratorOptions {
 	appURL := os.Getenv("APP_URL")
-	instanceFQDN := ""
-	if settings, err := models.InstanceSettingsFor(ctx); err == nil && settings != nil && settings.FQDN != nil {
-		instanceFQDN = *settings.FQDN
-	}
 	exporter := servertransfer.NewExporter(servertransfer.ExporterOptions{
 		CoolifyVersion:   e20dEnv("COOLIFY_VERSION", ""),
 		AppName:          e20dEnv("APP_NAME", "Coolify"),
 		AppURL:           appURL,
-		InstanceFQDN:     instanceFQDN,
+		InstanceFQDN:     e20gInstanceFQDN(ctx),
 		InstanceID:       e20dEnv("APP_ID", ""),
 		ExportedAt:       time.Now(),
 		ExportID:         strings.ToLower(str.Random(24)),
 		IncludeSensitive: true,
 	})
 
-	return servertransfer.NewMigrator(servertransfer.MigratorOptions{
+	options := servertransfer.MigratorOptions{
 		Exporter:       exporter,
 		Marker:         servertransfer.DefaultTransferMarker,
 		CoolifyVersion: e20dEnv("COOLIFY_VERSION", ""),
-	})
+	}
+	if exec, err := e20gExecutorFor(server); err == nil {
+		options.Exec = exec
+	}
+
+	return options
+}
+
+// e20gEnsureKeyFile writes the key file of a server. A test replaces it, so
+// the migrator test does not need the storage path of the container.
+var e20gEnsureKeyFile = e15EnsureKeyFile
+
+// e20gInstanceFQDN is the FQDN of the instance in its exporter. A test
+// replaces it, so the migrator test does not need a database.
+var e20gInstanceFQDN = func(ctx context.Context) string {
+	settings, err := models.InstanceSettingsFor(ctx)
+	if err != nil || settings == nil || settings.FQDN == nil {
+		return ""
+	}
+
+	return *settings.FQDN
+}
+
+// e20gExecutorFor is the SSH transport of the server that a transfer checks,
+// as e17ExecutorFor is for the server actions.
+func e20gExecutorFor(server *models.Server) (serverops.Executor, error) {
+	keyPath, err := e20gEnsureKeyFile(server)
+	if err != nil {
+		return nil, err
+	}
+
+	return e15SSHExecutor{runner: ssh.NewRunner(ssh.DefaultOptions()), target: e15SSHTarget(server, keyPath)}, nil
 }
 
 func e20dEnv(name, fallback string) string {

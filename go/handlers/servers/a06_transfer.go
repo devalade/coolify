@@ -293,14 +293,13 @@ func A06Import(r *web.Request) *web.Response {
 		return errors.response()
 	}
 
-	options := servertransfer.ImportOptions{
-		TeamID:          teamID,
-		DryRun:          a04TruthyInput(input, "dry_run"),
-		PreserveUUIDs:   a06BooleanValue(input, "preserve_uuids", true),
-		AdoptMode:       a06BooleanValue(input, "adopt_mode", true),
-		InstanceURL:     a06InstanceURL(r),
-		InstanceVersion: a06CoolifyVersion(),
-	}
+	options := e20gImportOptions(
+		r.Context(),
+		teamID,
+		input,
+		a06InstanceURL(r),
+		a06CoolifyVersion(),
+	)
 
 	result, err := servertransfer.A06Import(r.Context(), bundle, options)
 	if err != nil {
