@@ -17,6 +17,8 @@ import type { Shell } from './types';
 interface AppShellProps {
     shell: Shell;
     title: string;
+    /** The trail of records above the page, as links. */
+    breadcrumb?: { label: string; href: string }[];
     children: ReactNode;
 }
 
@@ -27,7 +29,7 @@ interface NavItem {
 }
 
 /** The signed-in frame of the application, ported from layouts/app.blade.php. */
-export default function AppShell({ shell, title, children }: AppShellProps) {
+export default function AppShell({ shell, title, breadcrumb, children }: AppShellProps) {
     const url = usePage().url;
     const [searchOpen, setSearchOpen] = useState(false);
 
@@ -76,7 +78,30 @@ export default function AppShell({ shell, title, children }: AppShellProps) {
                         </SheetContent>
                     </Sheet>
 
-                    <p className="min-w-0 truncate text-[13px] font-medium">{title}</p>
+                    <div className="min-w-0 truncate text-[13px] font-medium">
+                        {breadcrumb && breadcrumb.length > 0 ? (
+                            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5">
+                                {breadcrumb.map((item, index) => (
+                                    <span key={`${item.href}-${index}`} className="flex min-w-0 items-center gap-1.5">
+                                        {index > 0 ? (
+                                            <span aria-hidden="true" className="text-muted-foreground">
+                                                /
+                                            </span>
+                                        ) : null}
+                                        <Link href={item.href} className="truncate hover:underline">
+                                            {item.label}
+                                        </Link>
+                                    </span>
+                                ))}
+                                <span aria-hidden="true" className="text-muted-foreground">
+                                    /
+                                </span>
+                                <span className="text-muted-foreground truncate">{title}</span>
+                            </nav>
+                        ) : (
+                            title
+                        )}
+                    </div>
 
                     <div className="ml-auto flex items-center gap-1">
                         <DeploymentsIndicator initial={shell.deployments} />
