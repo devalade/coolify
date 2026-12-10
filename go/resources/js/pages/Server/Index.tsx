@@ -22,9 +22,7 @@ export default function ServerIndex({ shell, servers, canCreate }: IndexProps) {
     const query = search.trim().toLowerCase();
     const filtered = query
         ? servers.filter((server) =>
-              [server.name, server.description, server.status].some((value) =>
-                  value.toLowerCase().includes(query),
-              ),
+              [server.name, server.description, server.status].some((value) => value.toLowerCase().includes(query)),
           )
         : servers;
 
@@ -67,16 +65,16 @@ export default function ServerIndex({ shell, servers, canCreate }: IndexProps) {
                         </div>
 
                         <div className="bg-card overflow-x-auto rounded-xl border shadow-sm">
-                            <div className="text-muted-foreground grid min-w-[480px] grid-cols-[minmax(0,1fr)_5rem_9.5rem] border-b px-4 py-2.5 text-[11px] font-medium">
+                            <div className="text-muted-foreground grid grid-cols-[minmax(0,1fr)_auto] gap-3 sm:grid-cols-[minmax(0,1fr)_5rem_9.5rem] border-b px-4 py-2.5 text-[11px] font-medium">
                                 <div>Server</div>
-                                <div>Resources</div>
+                                <div className="hidden sm:block">Resources</div>
                                 <div>Status</div>
                             </div>
                             {filtered.map((server) => (
                                 <Link
                                     key={server.uuid}
                                     href={server.href}
-                                    className="hover:bg-accent/40 grid min-h-14 min-w-[480px] grid-cols-[minmax(0,1fr)_5rem_9.5rem] items-center border-b px-4 py-2.5 text-[12px] transition-colors last:border-b-0"
+                                    className="hover:bg-accent/40 grid min-h-14 grid-cols-[minmax(0,1fr)_auto] gap-3 sm:grid-cols-[minmax(0,1fr)_5rem_9.5rem] items-center border-b px-4 py-2.5 text-[12px] transition-colors last:border-b-0"
                                 >
                                     <div className="flex min-w-0 items-center gap-3">
                                         <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-lg border">
@@ -91,7 +89,7 @@ export default function ServerIndex({ shell, servers, canCreate }: IndexProps) {
                                             ) : null}
                                         </div>
                                     </div>
-                                    <div className="text-muted-foreground text-[12px] font-medium">
+                                    <div className="text-muted-foreground hidden text-[12px] font-medium sm:block">
                                         {server.resourceCount}
                                     </div>
                                     <div className="flex items-center gap-1.5 text-[13px]">

@@ -110,8 +110,9 @@ Each task: struct, relationships, typed fields for every cast, `phpcrypt` for en
 | ID | Task | PHP sources | Gate | Needs |
 | --- | --- | --- | --- | --- |
 | [x] E-01 | Deployment pipeline core (queue, helper container, clone, env, logs, status, cancel) | `app/Jobs/ApplicationDeploymentJob.php` (core), `app/Services/DeploymentConfiguration/`, `CancelSupersededDeploymentJob` | `golden/applications/dockerimage.yaml` | P-01, P-03, P-07, P-09 |
-| [ ] E-01b | Queue-wire the deploy engine: a Go `ApplicationDeploymentJob` that takes a queued `application_deployment_queues` row and runs `internal/deploy`; dispatch it from every admission path (A-09 `A09QueueApplication`, H-01 `deploy.H01QueueDeployment`, H-02..H-04 `h02QueueDeployment`; merge those two admission helpers into one); write `horizon_job_worker`; call `Hooks.PreviewStatus` (E-07); `CleanupCancelledDeployment` on cancel; `SyncGithubDeploymentJob` | `ApplicationDeploymentJob`, `QueueApplicationDeployment`, `CleanupCancelledDeployment` | A deploy queued through `POST /api/v1/deploy` reaches `finished` on the e2e SSH target | E-01, A-09, H-01 |
-| [ ] E-01c | Audit events for applications resolve `team_id` through the environment and project (`applications.team_id` does not exist; A-09 saw "Audit event persistence failed") | `internal/audit` | Audit test: an application event stores its team | F-14 |
+| [x] E-01b | Queue-wire the deploy engine: a Go `ApplicationDeploymentJob` that takes a queued `application_deployment_queues` row and runs `internal/deploy`; dispatch it from every admission path (A-09 `A09QueueApplication`, H-01 `deploy.H01QueueDeployment`, H-02..H-04 `h02QueueDeployment`; merge those two admission helpers into one); write `horizon_job_worker`; call `Hooks.PreviewStatus` (E-07); `CleanupCancelledDeployment` on cancel; `SyncGithubDeploymentJob` | `ApplicationDeploymentJob`, `QueueApplicationDeployment`, `CleanupCancelledDeployment` | A deploy queued through `POST /api/v1/deploy` reaches `finished` on the e2e SSH target | E-01, A-09, H-01 |
+| [ ] E-01d | Deploy job gaps left by E-01b: wire `Hooks.ImageScan` (E-21c gate) and `Hooks.ContainersStatus`; generate magic env variables; deploy to additional servers; deployment success/failure notifications; configuration snapshots; make the job safe if redelivered while `in_progress`; share the next-queued check between `internal/deploy` (`h01IsNextQueuable`) and `handlers/deploy` (`a09IsNextQueuable`) | E-01b |
+| [x] E-01c | Audit events for applications resolve `team_id` through the environment and project (`applications.team_id` does not exist; A-09 saw "Audit event persistence failed") | `internal/audit` | Audit test: an application event stores its team | F-14 |
 | [x] E-02 | Build pack: Dockerfile | deployment job, Dockerfile branch | `dockerfile.yaml` | E-01 |
 | [x] E-03 | Build pack: Railpack / Nixpacks | deployment job, build branch | `railpack.yaml` | E-01 |
 | [x] E-04 | Build pack: static | deployment job, static branch | `static.yaml` | E-01 |
@@ -262,23 +263,27 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | --- | --- | --- | --- |
 | [x] U-KIT | Bring in UI SDK from shadcn's starter kit (https://github.com/shadcn/laravel-starter-kits/tree/main/go-react): the 25 components in `resources/js/components/ui`, `lib/utils.ts`, `hooks/`, `components.json`, the theme in `resources/css/app.css`, and its npm deps pinned to exact versions. Map theme tokens to `DESIGN.md` (colors, fonts, radius) | `DESIGN.md`, `resources/css/app.css` (PHP, for the current tokens) | — |
 | [x] U-00 | App shell: layout, navbar, settings dropdown, team switch, global search, deployments indicator, layout popups, help, upgrade banner | root files in `app/Livewire/` | U0-06, F-12 |
-| [ ] U-01 | Dashboard, Fleet, ActivityMonitor, Analytics, DeployCanvas | `Dashboard/`, `Fleet/`, root | U-00 |
-| [ ] U-02 | Onboarding (Boarding) | `Boarding/` | U-00, E-15 |
-| [ ] U-03 | Projects: list, environments, new resource wizard | `Project/` root, `Project/New/`, `Project/Resource/` | U-00, A-02 |
-| [ ] U-04 | Application: general, build, source, advanced | `Project/Application/` (half) | U-00, U-03, E-01 |
+| [x] U-01 | Dashboard, Fleet, ActivityMonitor, Analytics, DeployCanvas | `Dashboard/`, `Fleet/`, root | U-00 |
+| [ ] U-01b | DeployCanvas: port the canvas engine (`resources/js/canvas`, Svelte today) and the canvas application-creation endpoints; U-01 ships only the launcher page | U-01, U-03 |
+| [x] U-02 | Onboarding (Boarding) | `Boarding/` | U-00, E-15 |
+| [ ] U-02b | Onboarding "Start validation": dispatch E-15 `ValidateAndInstallServer` and show the ActivityMonitor panel (U-02 runs the inline checks and does not install Docker); add the cloud-provider cards from U-13b | U-02, U-11, U-13b |
+| [x] U-03 | Projects: list, environments, new resource wizard | `Project/` root, `Project/New/`, `Project/Resource/` | U-00, A-02 |
+| [ ] U-04 | Application: general, build, source, advanced. Also add the private Git sources (GitHub App, GitLab, Gitea, deploy key) to the U-03 new-resource wizard, and send the wizard to the application page after create | `Project/Application/` (half) | U-00, U-03, E-01 |
 | [ ] U-05 | Application: deployments, previews, logs, rollback | `Project/Application/` (rest) | U-00, U-04 |
 | [ ] U-06 | Database screens: general, per-engine config | `Project/Database/` (engine files) | U-00, U-03, E-08 |
 | [ ] U-07 | Database backups and import | `Project/Database/` (backup/import files) | U-00, U-06, E-18 |
-| [ ] U-08 | Service screens | `Project/Service/` | U-00, U-03, E-13 |
+| [ ] U-08 | Service screens. Also add one-click services and Docker Compose to the U-03 new-resource wizard | `Project/Service/` | U-00, U-03, E-13 |
 | [ ] U-09 | Shared: environment variables, secret manager links | `Project/Shared/EnvironmentVariable/`, `SecretManagerLinks` | U-00, U-04 |
 | [ ] U-10 | Shared: storages, file browser, maintenance | `Project/Shared/Storages/`, `FileBrowser`, `Maintenance` | U-00, U-04, E-25 |
 | [ ] U-11 | Shared: logs, terminal, execute command, metrics, traffic | `Logs`, `GetLogs`, `Terminal`, `ExecuteContainerCommand`, `Metrics`, `ResourceTrafficAnalytics` | U-00, U-04, E-24 |
 | [ ] U-12 | Shared: scheduled tasks, health checks, limits, webhooks, tags, danger, destination, operations | rest of `Project/Shared/` | U-00, U-04 |
-| [ ] U-13 | Servers: list, new server, private keys, CA certificate | `Server/` root, `Server/New/`, `Server/PrivateKey/`, `Server/CaCertificate/` | U-00, A-03 |
+| [x] U-13 | Servers: list, new server, private keys, CA certificate | `Server/` root, `Server/New/`, `Server/PrivateKey/`, `Server/CaCertificate/` | U-00, A-03 |
+| [ ] U-13b | Server cloud provisioning pages: `Server/New/` ByHetzner, ByDigitalOcean, ByVultr, ByHostinger (API side is in A-18) | U-13, A-18 |
 | [ ] U-14 | Server: proxy, Sentinel, analytics | `Server/Proxy/`, `Server/Sentinel/`, `Server/Analytics/` | U-00, U-13, E-14 |
 | [ ] U-15 | Server: security, docker registries, cloud provider tokens, remaining server pages | `Server/Security/`, `Server/DockerRegistries/`, `Server/CloudProviderToken/`, other root files | U-00, U-13 |
 | [ ] U-16 | Terminal server wiring (keep JS, change backend auth) | `Terminal/`, `app/Services/TerminalSessionService.php` | U-00, U-11 |
-| [ ] U-17 | Security: API tokens, integration tokens, private keys | `Security/` | U-00 |
+| [x] U-17 | Security: API tokens, integration tokens, private keys | `Security/` | U-00 |
+| [ ] U-17b | Security: Cloud Tokens, Cloud Provider Tokens and Cloud Init Scripts pages (not in U-17) | U-17 |
 | [ ] U-18 | Team, members, invitations | `Team/` | U-00 |
 | [ ] U-19 | Profile, avatars | `Profile/`, `ProfileAvatarController`, `TeamAvatarController` | U-00 |
 | [ ] U-20 | Instance settings, email, OAuth settings, backup settings | `Settings/`, `SettingsEmail`, `SettingsOauth`, `SettingsBackup` | U-00 |
@@ -300,7 +305,8 @@ Stack: Inertia React pages in `go/resources/js/pages/`, TypeScript, Tailwind, sh
 | [x] X-02 | Stripe billing | `app/Actions/Stripe/`, `bootstrap/helpers/subscriptions.php`, `Subscription*Job`, `VerifyStripeSubscriptionStatusJob`, `UpdateStripeCustomerEmailJob` | Stripe test-mode fixtures | M-15 |
 | [x] X-03 | Secret managers: Doppler, Infisical, Vault | `app/Services/SecretManagers/`, `DopplerService.php`, `InfisicalService.php`, `VaultService.php` | Recorded HTTP fixtures | M-06 |
 | [x] X-04 | MCP server | `app/Mcp/`, `routes/ai.php`, `EnsureMcpEnabled`, `EnsureTeamMcpEnabled` | MCP client lists tools and calls one | A-13 |
-| [ ] X-04b | The other 61 MCP tools (actions, writes, env vars, logs, backups...); see X-04's notes for the known gaps: `list_shared_env_keys` fallback, config blobs for `read:sensitive`, cumulative abilities | `app/Mcp/` | Each tool called through `/mcp` matches the PHP tool on recorded cases | X-04 |
+| [x] X-04b | The other 61 MCP tools (actions, writes, env vars, logs, backups...); see X-04's notes for the known gaps: `list_shared_env_keys` fallback, config blobs for `read:sensitive`, cumulative abilities | `app/Mcp/` | Each tool called through `/mcp` matches the PHP tool on recorded cases | X-04 |
+| [ ] X-04c | MCP actions that answer "not available over this port yet" because the REST route is missing: application delete/clone/move/add_server/remove_server; service clone/move; database and service-database imports; preview logs/update/delete; service env create/update/bulk/delete; app/service storage create/update/delete; app/service tag attach/detach; rollback. Port the REST routes; the MCP action table then works unchanged | X-04b, A-08, A-11, A-12 |
 | [x] X-05 | Domain Connect and favicons | `app/Support/DomainConnect/`, `DomainFavicon.php` | Fixture tests | P-04 |
 | [x] X-06 | Development tooling (`scripts/dev` works with the Go container) | `app/Actions/Development/`, `scripts/dev` | `./scripts/dev start` serves Go | F-01 |
 

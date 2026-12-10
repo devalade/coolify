@@ -234,7 +234,7 @@ function SelectServerType({ createdServer, serverReachable }: OnboardingProps) {
                                                         id="onboarding-port"
                                                         name="remoteServerPort"
                                                         type="number"
-                                                        defaultValue={createdServer.port}
+                                                        defaultValue={String(createdServer.port)}
                                                         placeholder="Default is 22"
                                                     />
                                                 </div>
@@ -579,7 +579,7 @@ function CreateServer({ remoteServer, selectedPrivateKey }: OnboardingProps) {
                                                 id="onboarding-server-port"
                                                 name="remoteServerPort"
                                                 type="number"
-                                                defaultValue={remoteServer.port}
+                                                defaultValue={String(remoteServer.port)}
                                                 placeholder="Default: 22"
                                                 aria-invalid={errors.remoteServerPort ? true : undefined}
                                             />

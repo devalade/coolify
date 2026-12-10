@@ -263,7 +263,7 @@ func U17UpdateIntegrationToken(r *web.Request) *web.Response {
 
 	changedConnection := u17ChangedConnectionFields(token.Provider, stored, merged)
 	if len(changedConnection) > 0 && newSecret == nil {
-		return web.Invalid("newToken", u17ReenterSecretMessage(token.Provider))
+		return web.Invalid("token", u17ReenterSecretMessage(token.Provider))
 	}
 
 	capabilitiesChanged := !slices.Equal(sortedStrings(capabilities), sortedStrings(u17CapabilitiesOf(token)))

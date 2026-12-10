@@ -483,9 +483,6 @@ function IntegrationFields({
                         {form.errors.token ? (
                             <p className="text-destructive-foreground text-[11px]">{form.errors.token}</p>
                         ) : null}
-                        {form.errors.newToken ? (
-                            <p className="text-destructive-foreground text-[11px]">{form.errors.newToken}</p>
-                        ) : null}
                     </div>
                 </div>
             )}

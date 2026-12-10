@@ -328,7 +328,7 @@ export default function ServerCreate({
                                                     <Input
                                                         id="server-port"
                                                         type="number"
-                                                        value={form.data.port}
+                                                        value={String(form.data.port)}
                                                         onChange={(event) =>
                                                             form.setData('port', Number(event.target.value))
                                                         }

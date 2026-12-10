@@ -141,10 +141,14 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
     };
 
     const cleanup = () => {
-        router.post('/security/private-key/cleanup', {}, {
-            preserveScroll: true,
-            onSuccess: () => setCleaning(false),
-        });
+        router.post(
+            '/security/private-key/cleanup',
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => setCleaning(false),
+            },
+        );
     };
 
     const remove = () => {
@@ -185,7 +189,7 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
                             </p>
                         </div>
                         {canCreate ? (
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <Button variant="destructive" size="sm" onClick={() => setCleaning(true)}>
                                     <Trash2 aria-hidden="true" className="size-3.5" />
                                     Delete unused keys
@@ -226,14 +230,16 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
                             {keys.map((key) => (
                                 <li
                                     key={key.uuid}
-                                    className="grid min-h-14 grid-cols-[minmax(0,1fr)_7rem_4.5rem] items-center gap-3 px-4 py-2.5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_7rem_4.5rem]"
+                                    className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 px-4 py-2.5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_7rem_4.5rem]"
                                 >
                                     <div className="flex min-w-0 items-center gap-3">
                                         <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted text-muted-foreground">
                                             <KeyRound aria-hidden="true" className="size-4" />
                                         </span>
-                                        <div className="flex min-w-0 items-center gap-2">
-                                            <h3 className="truncate text-[13px] font-semibold">{key.name}</h3>
+                                        <div className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
+                                            <h3 className="max-w-full truncate text-[13px] font-semibold">
+                                                {key.name}
+                                            </h3>
                                             {key.isWeak ? <Badge variant="outline">Weak key</Badge> : null}
                                         </div>
                                     </div>
@@ -344,7 +350,9 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
                                         onChange={(event) => updateForm.setData('name', event.target.value)}
                                     />
                                     {updateForm.errors.name ? (
-                                        <p className="text-destructive-foreground text-[11px]">{updateForm.errors.name}</p>
+                                        <p className="text-destructive-foreground text-[11px]">
+                                            {updateForm.errors.name}
+                                        </p>
                                     ) : null}
                                 </div>
                                 <div className="grid gap-1.5">
@@ -358,14 +366,24 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
                                 </div>
                                 <div className="grid gap-1.5 sm:col-span-2">
                                     <Label htmlFor="u17-public-key">Public key</Label>
-                                    <Input id="u17-public-key" readOnly value={selected.publicKey} className="font-mono text-[11px]" />
+                                    <Input
+                                        id="u17-public-key"
+                                        readOnly
+                                        value={selected.publicKey}
+                                        className="font-mono text-[11px]"
+                                    />
                                     <p className="text-muted-foreground text-[11px]">
                                         Copy this value to ~/.ssh/authorized_keys on the target server.
                                     </p>
                                 </div>
                                 <div className="grid gap-1.5 sm:col-span-2">
                                     <Label htmlFor="u17-fingerprint">Fingerprint</Label>
-                                    <Input id="u17-fingerprint" readOnly value={selected.fingerprint ?? ''} className="font-mono text-[11px]" />
+                                    <Input
+                                        id="u17-fingerprint"
+                                        readOnly
+                                        value={selected.fingerprint ?? ''}
+                                        className="font-mono text-[11px]"
+                                    />
                                 </div>
                             </div>
 
@@ -383,7 +401,10 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
                                     {Object.keys(selected.usageCounts).length > 0 ? (
                                         <span className="text-muted-foreground text-[11px]">
                                             {Object.entries(selected.usageCounts)
-                                                .map(([type, count]) => `${count} ${type.toLowerCase()}${count === 1 ? '' : 's'}`)
+                                                .map(
+                                                    ([type, count]) =>
+                                                        `${count} ${type.toLowerCase()}${count === 1 ? '' : 's'}`,
+                                                )
                                                 .join(' · ')}
                                         </span>
                                     ) : null}
@@ -536,7 +557,9 @@ export default function PrivateKeys({ shell, keys, canCreate, keyTypes }: Props)
                                     Nothing uses this key now. You can delete it.
                                 </p>
                             ) : null}
-                            {!rotating.rotation.running && !rotating.rotation.newKeyName && rotating.rotation.hasServers ? (
+                            {!rotating.rotation.running &&
+                            !rotating.rotation.newKeyName &&
+                            rotating.rotation.hasServers ? (
                                 <div className="grid gap-1.5">
                                     <Label htmlFor="u17-key-type">New key type</Label>
                                     <select
@@ -676,7 +699,9 @@ function SecretField({
                 </div>
             ) : null}
             {state === 'revealed' ? (
-                <pre className="bg-muted overflow-x-auto rounded-md p-2 font-mono text-xs whitespace-pre">{revealed}</pre>
+                <pre className="bg-muted overflow-x-auto rounded-md p-2 font-mono text-xs whitespace-pre">
+                    {revealed}
+                </pre>
             ) : null}
             {state === 'replacing' ? (
                 <textarea
