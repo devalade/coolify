@@ -176,6 +176,42 @@
             }
         },
         {
+            "name": "outsider updates the team",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "team.update",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider deletes the team",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "team.delete",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider manages the members",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "team.manageMembers",
+            "args": {},
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
             "name": "owner manages the members",
             "user": 20,
             "team": 10,
@@ -2428,6 +2464,20 @@
             }
         },
         {
+            "name": "outsider updates a server key",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "privateKey.update",
+            "args": {
+                "private_key": "private_keys.a"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
             "name": "root owner opens the system key",
             "user": 27,
             "team": 0,
@@ -2541,6 +2591,34 @@
             "team": 10,
             "token": null,
             "ability": "s3Storage.update",
+            "args": {
+                "s3_storage": "s3_storage"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider updates the S3 storage",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "s3Storage.update",
+            "args": {
+                "s3_storage": "s3_storage"
+            },
+            "expected": {
+                "allow": false,
+                "message": null
+            }
+        },
+        {
+            "name": "outsider deletes the S3 storage",
+            "user": 26,
+            "team": 10,
+            "token": null,
+            "ability": "s3Storage.delete",
             "args": {
                 "s3_storage": "s3_storage"
             },

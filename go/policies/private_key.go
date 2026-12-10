@@ -58,8 +58,11 @@ func UpdatePrivateKey(key *models.PrivateKey) auth.Ability[models.User] {
 		}
 
 		member, err := memberOfTeam(ctx, user, key.TeamID)
-		if err != nil || !member {
+		if err != nil {
 			return err
+		}
+		if !member {
+			return auth.Allow(false)
 		}
 
 		allowed, err := user.IsAdminOfTeam(ctx, key.TeamID)

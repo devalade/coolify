@@ -54,8 +54,11 @@ func CreateTeam() auth.Ability[models.User] {
 func UpdateTeam(team *models.Team) auth.Ability[models.User] {
 	return func(ctx context.Context, user *models.User) error {
 		member, err := memberOfTeam(ctx, user, team.ID)
-		if err != nil || !member {
+		if err != nil {
 			return err
+		}
+		if !member {
+			return auth.Allow(false)
 		}
 
 		admin, err := teamAdminOrOwner(ctx, user, team.ID)
@@ -72,8 +75,11 @@ func UpdateTeam(team *models.Team) auth.Ability[models.User] {
 func DeleteTeam(team *models.Team) auth.Ability[models.User] {
 	return func(ctx context.Context, user *models.User) error {
 		member, err := memberOfTeam(ctx, user, team.ID)
-		if err != nil || !member {
+		if err != nil {
 			return err
+		}
+		if !member {
+			return auth.Allow(false)
 		}
 
 		owner, err := teamOwner(ctx, user, team.ID)
@@ -105,8 +111,11 @@ func ManageTeamInvitations(team *models.Team) auth.Ability[models.User] {
 func teamAdministration(team *models.Team) auth.Ability[models.User] {
 	return func(ctx context.Context, user *models.User) error {
 		member, err := memberOfTeam(ctx, user, team.ID)
-		if err != nil || !member {
+		if err != nil {
 			return err
+		}
+		if !member {
+			return auth.Allow(false)
 		}
 
 		admin, err := teamAdminOrOwner(ctx, user, team.ID)

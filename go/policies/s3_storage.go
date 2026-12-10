@@ -64,8 +64,11 @@ func ValidateS3StorageConnection(storage *models.S3Storage) auth.Ability[models.
 func s3StorageAdministration(storage *models.S3Storage) auth.Ability[models.User] {
 	return func(ctx context.Context, user *models.User) error {
 		member, err := memberOfTeam(ctx, user, storage.TeamID)
-		if err != nil || !member {
+		if err != nil {
 			return err
+		}
+		if !member {
+			return auth.Allow(false)
 		}
 
 		allowed, err := user.IsAdminOfTeam(ctx, storage.TeamID)

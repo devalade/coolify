@@ -33,6 +33,9 @@ return [
     m17Case('member updates the team', $flat, 'team.update'),
     m17Case('owner deletes the team', $owner, 'team.delete'),
     m17Case('admin deletes the team', $admin, 'team.delete'),
+    m17Case('outsider updates the team', $outsider, 'team.update'),
+    m17Case('outsider deletes the team', $outsider, 'team.delete'),
+    m17Case('outsider manages the members', $outsider, 'team.manageMembers'),
     m17Case('owner manages the members', $owner, 'team.manageMembers'),
     m17Case('member views the admin panel', $flat, 'team.viewAdmin'),
     m17Case('member without grants reads the team variables', $flat, 'team.viewSharedVariables'),
@@ -222,6 +225,7 @@ return [
     m17Case('outsider opens a server key', $outsider, 'privateKey.view', ['private_key' => 'private_keys.a']),
     m17Case('owner updates a server key', $owner, 'privateKey.update', ['private_key' => 'private_keys.a']),
     m17Case('flat member updates a server key', $flat, 'privateKey.update', ['private_key' => 'private_keys.a']),
+    m17Case('outsider updates a server key', $outsider, 'privateKey.update', ['private_key' => 'private_keys.a']),
     m17Case('root owner opens the system key', $rootOwner, 'privateKey.view', ['private_key' => 'private_keys.root'], team: 0),
     m17Case('team owner opens the system key', $owner, 'privateKey.view', ['private_key' => 'private_keys.root']),
     m17Case('root owner updates the system key', $rootOwner, 'privateKey.update', ['private_key' => 'private_keys.root'], team: 0),
@@ -233,6 +237,8 @@ return [
     m17Case('outsider opens the S3 storage', $outsider, 's3Storage.view', ['s3_storage' => 's3_storage']),
     m17Case('owner updates the S3 storage', $owner, 's3Storage.update', ['s3_storage' => 's3_storage']),
     m17Case('flat member updates the S3 storage', $flat, 's3Storage.update', ['s3_storage' => 's3_storage']),
+    m17Case('outsider updates the S3 storage', $outsider, 's3Storage.update', ['s3_storage' => 's3_storage']),
+    m17Case('outsider deletes the S3 storage', $outsider, 's3Storage.delete', ['s3_storage' => 's3_storage']),
 
     // Integration tokens
     m17Case('owner opens the integration token', $owner, 'integrationToken.view', ['integration_token' => 'integration_token']),
