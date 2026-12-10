@@ -39,7 +39,9 @@ export default function DashboardCanvas({ shell, teamId }: DashboardCanvasProps)
 
     useEffect(() => {
         let cancelled = false;
-        void fetch('/canvas/api/dashboard/canvas', { headers: { Accept: 'application/json' } })
+        void fetch('/canvas/api/dashboard/canvas', {
+            headers: { Accept: 'application/json', 'X-Canvas-Team': String(teamId) },
+        })
             .then(async (response) => {
                 if (!response.ok) {
                     throw new Error(`canvas: ${response.status}`);

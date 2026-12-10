@@ -54,20 +54,22 @@ function csrf() {
 
 /** The connect canvas of a scope: its variables, and the resources that use them. */
 export default function SharedVariablesCanvas({ shell, scope, canUpdate }: Props) {
+    // The canvas API runs as the session user for the team the canvas shows.
+    const team = { 'X-Canvas-Team': String(shell.team.id) };
     const [payload, setPayload] = useState<Payload | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [source, setSource] = useState<string>('');
     const [busy, setBusy] = useState(false);
 
     const load = useCallback(async () => {
-        const result = await getJSON<Payload>(scope.apiPath);
+        const result = await getJSON<Payload>(scope.apiPath, undefined, team);
         if (result.ok && result.data) {
             setPayload(result.data);
             setError(null);
         } else {
             setError(result.status === 403 ? 'You cannot view these variables.' : 'The canvas could not be loaded.');
         }
-    }, [scope.apiPath]);
+    }, [scope.apiPath, shell.team.id]);
 
     useEffect(() => {
         void load();
@@ -78,7 +80,7 @@ export default function SharedVariablesCanvas({ shell, scope, canUpdate }: Props
             return;
         }
         setBusy(true);
-        const result = await postJSON(`${scope.apiPath}/links`, { source, target });
+        const result = await postJSON(`${scope.apiPath}/links`, { source, target }, team);
         setBusy(false);
         if (!result.ok) {
             setError('The resource could not be connected.');
@@ -91,7 +93,7 @@ export default function SharedVariablesCanvas({ shell, scope, canUpdate }: Props
         setBusy(true);
         const response = await fetch(`${scope.apiPath}/links/${encodeURIComponent(link.id)}`, {
             method: 'DELETE',
-            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': csrf() },
+            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': csrf(), ...team },
         });
         setBusy(false);
         if (!response.ok) {
