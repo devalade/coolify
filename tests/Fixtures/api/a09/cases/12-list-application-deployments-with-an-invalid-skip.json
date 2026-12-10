@@ -1,0 +1,30 @@
+{
+    "area": "a09",
+    "sequence": 12,
+    "name": "list-application-deployments-with-an-invalid-skip",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deployments/applications/a09-app",
+        "query": "skip=-1&take=0",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "The skip field must be at least 0. (and 1 more error)",
+            "errors": {
+                "skip": [
+                    "The skip field must be at least 0."
+                ],
+                "take": [
+                    "The take field must be at least 1."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

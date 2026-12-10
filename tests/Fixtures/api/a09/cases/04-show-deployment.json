@@ -1,0 +1,56 @@
+{
+    "area": "a09",
+    "sequence": 4,
+    "name": "show-deployment",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deployments/a09-dep-queued",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "id": 1000,
+            "application_id": "100",
+            "application_name": null,
+            "build_server_id": null,
+            "commit": "abcdef1234567890",
+            "commit_message": null,
+            "configuration_hash": null,
+            "current_process_id": null,
+            "deploy_started_at": null,
+            "deployment_url": null,
+            "deployment_uuid": "a09-dep-queued",
+            "destination_id": null,
+            "docker_registry_image_tag": null,
+            "finished_at": null,
+            "force_rebuild": false,
+            "git_type": null,
+            "github_deployment_id": null,
+            "github_deployment_state": null,
+            "horizon_job_id": null,
+            "horizon_job_worker": null,
+            "is_api": true,
+            "is_mcp": false,
+            "is_webhook": false,
+            "only_this_server": false,
+            "parent_deployment_uuid": null,
+            "pull_request_id": 0,
+            "restart_only": false,
+            "rollback": false,
+            "scan_gate_bypassed_by": null,
+            "scan_gate_result": null,
+            "server_id": null,
+            "server_name": null,
+            "status": "queued",
+            "created_at": "2026-01-05T10:00:00.000000Z",
+            "updated_at": "2026-01-05T10:00:00.000000Z"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a09",
+    "sequence": 7,
+    "name": "show-unknown-deployment",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deployments/a09-missing-deployment",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Deployment not found."
+        },
+        "body_format": "json"
+    }
+}

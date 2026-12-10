@@ -1,0 +1,61 @@
+{
+    "area": "a09",
+    "sequence": 11,
+    "name": "list-application-deployments-page",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deployments/applications/a09-app",
+        "query": "skip=1&take=1",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "count": 3,
+            "deployments": [
+                {
+                    "id": 1002,
+                    "application_id": "100",
+                    "deployment_uuid": "a09-dep-running",
+                    "pull_request_id": 0,
+                    "force_rebuild": false,
+                    "commit": "cafebabe",
+                    "status": "in_progress",
+                    "is_webhook": false,
+                    "created_at": "2026-01-05T09:00:00.000000Z",
+                    "updated_at": "2026-01-05T09:00:00.000000Z",
+                    "current_process_id": null,
+                    "restart_only": false,
+                    "git_type": null,
+                    "server_id": null,
+                    "application_name": null,
+                    "server_name": null,
+                    "deployment_url": null,
+                    "destination_id": null,
+                    "only_this_server": false,
+                    "rollback": false,
+                    "commit_message": null,
+                    "is_api": true,
+                    "build_server_id": null,
+                    "horizon_job_id": null,
+                    "horizon_job_worker": null,
+                    "finished_at": null,
+                    "docker_registry_image_tag": null,
+                    "configuration_hash": null,
+                    "parent_deployment_uuid": null,
+                    "scan_gate_result": null,
+                    "scan_gate_bypassed_by": null,
+                    "deploy_started_at": null,
+                    "is_mcp": false,
+                    "github_deployment_id": null,
+                    "github_deployment_state": null
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

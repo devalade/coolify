@@ -1,0 +1,25 @@
+{
+    "area": "a09",
+    "sequence": 16,
+    "name": "cancel-deployment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deployments/a09-dep-queued/cancel",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "message": "Deployment cancelled successfully.",
+            "deployment_uuid": "a09-dep-queued",
+            "status": "cancelled-by-user"
+        },
+        "body_format": "json"
+    }
+}

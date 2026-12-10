@@ -1,0 +1,28 @@
+{
+    "area": "a09",
+    "sequence": 42,
+    "name": "create-docker-image-preview-without-a-tag",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a09-image/previews",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"pull_request_id\":10}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "docker_tag": [
+                    "The docker tag field is required for a new Docker Image preview."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

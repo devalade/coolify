@@ -1,0 +1,29 @@
+{
+    "area": "a09",
+    "sequence": 58,
+    "name": "deploy-a-skipped-deployment",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-skip\"}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "deployments": [
+                {
+                    "message": "Deployment already queued for this commit.",
+                    "resource_uuid": "a09-skip",
+                    "deployment_uuid": "a09-dep-skip"
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

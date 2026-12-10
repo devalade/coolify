@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 49,
+    "name": "deploy-with-a-uuid-and-a-tag",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-app\",\"tag\":\"featured\"}"
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "You can only use uuid or tag, not both."
+        },
+        "body_format": "json"
+    }
+}

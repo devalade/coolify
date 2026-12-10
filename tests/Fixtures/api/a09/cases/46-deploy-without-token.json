@@ -1,0 +1,21 @@
+{
+    "area": "a09",
+    "sequence": 46,
+    "name": "deploy-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-app\"}"
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

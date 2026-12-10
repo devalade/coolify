@@ -1,0 +1,38 @@
+{
+    "area": "a09",
+    "sequence": 40,
+    "name": "create-docker-image-preview",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a09-image/previews",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a09-deploy-write-secret-0000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"pull_request_id\":9,\"docker_tag\":\"v1.2.3\"}"
+    },
+    "response": {
+        "status": 201,
+        "body": {
+            "message": "Preview deployment queued.",
+            "deployment_uuid": "ilqjwt1zrgfzycenrym8s6td",
+            "preview": {
+                "uuid": "svioeyz7fd4jdmbs64drqjz2",
+                "pull_request_id": 9,
+                "pull_request_html_url": null,
+                "git_type": null,
+                "status": "exited",
+                "domains": null,
+                "docker_compose_domains": null,
+                "domain_port_overrides": null,
+                "docker_registry_image_tag": "v1.2.3",
+                "last_online_at": "2026-12-07 17:47:36",
+                "created_at": "2026-12-10T02:24:18.000000Z",
+                "updated_at": "2026-12-10T02:24:18.000000Z"
+            }
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "area": "a09",
+    "sequence": 45,
+    "name": "show-created-compose-preview",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/applications/a09-compose/previews/5",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a09-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "uuid": "ygu1bkotyhftslufzi4dcskv",
+            "pull_request_id": 5,
+            "pull_request_html_url": null,
+            "git_type": "gitlab",
+            "status": "exited",
+            "domains": "https://5.web.example.com",
+            "docker_compose_domains": [
+                {
+                    "name": "web",
+                    "domain": "https://5.web.example.com",
+                    "redirect": null
+                }
+            ],
+            "domain_port_overrides": null,
+            "docker_registry_image_tag": null,
+            "last_online_at": "2026-12-07 17:47:36",
+            "created_at": "2026-12-10T02:24:39.000000Z",
+            "updated_at": "2026-12-10T02:24:39.000000Z"
+        },
+        "body_format": "json"
+    }
+}

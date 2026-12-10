@@ -1,0 +1,23 @@
+{
+    "area": "a09",
+    "sequence": 63,
+    "name": "deploy-when-the-queue-is-full",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-full\"}"
+    },
+    "response": {
+        "status": 429,
+        "body": {
+            "message": "Deployment queue is full. Please wait for existing deployments to complete."
+        },
+        "body_format": "json"
+    }
+}

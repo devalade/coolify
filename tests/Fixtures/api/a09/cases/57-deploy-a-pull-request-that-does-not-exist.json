@@ -1,0 +1,28 @@
+{
+    "area": "a09",
+    "sequence": 57,
+    "name": "deploy-a-pull-request-that-does-not-exist",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 3|a09-deploy-secret-00000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"uuid\":\"a09-app\",\"pull_request_id\":404}"
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "deployments": [
+                {
+                    "message": "Pull request 404 not found for this resource.",
+                    "resource_uuid": "a09-app"
+                }
+            ]
+        },
+        "body_format": "json"
+    }
+}

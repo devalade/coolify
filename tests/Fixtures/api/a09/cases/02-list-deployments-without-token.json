@@ -1,0 +1,21 @@
+{
+    "area": "a09",
+    "sequence": 2,
+    "name": "list-deployments-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deployments",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}
