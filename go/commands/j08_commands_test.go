@@ -365,7 +365,8 @@ func TestJ08RunManualDispatchesTasksAndDeletesBrokenSchedules(t *testing.T) {
 	client.Command("schedule:run-manual --type=backups").
 		AssertSuccessful().
 		AssertErrorOutputContains("Deleting backup 31 - missing database").
-		AssertErrorOutputContains("Failed to dispatch backup job for 32")
+		AssertErrorOutputContains("Dispatched backup job for: Valid (ID: 32, Frequency: daily)")
+	queued.AssertPushed[jobs.DatabaseBackup]()
 
 	if count := j08Count(t, ctx, "scheduled_database_backups", "id = 31"); count != 0 {
 		t.Fatalf("the backup with a missing database still exists")
