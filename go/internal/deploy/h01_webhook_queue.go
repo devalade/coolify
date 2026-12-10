@@ -229,29 +229,10 @@ func h01CancelSuperseded(ctx context.Context, current *models.ApplicationDeploym
 	return building, nil
 }
 
-// h01IsNextQueuable is next_queuable() for the server concurrency this helper
-// can observe: a deployment of the same application and pull request already
-// runs, or the server has no build slot left.
+// h01IsNextQueuable is next_queuable() for the GitHub webhook. E-01d shares the
+// check with the deploy API, so both admit deployments the same way.
 func h01IsNextQueuable(ctx context.Context, deployment *models.ApplicationDeploymentQueue, server *models.Server) bool {
-	running, err := model.Query[models.ApplicationDeploymentQueue]().
-		WhereEq("application_id", deployment.ApplicationID).
-		WhereEq("pull_request_id", deployment.PullRequestID).
-		WhereEq("status", string(models.DeploymentInProgress)).
-		Count(ctx)
-	if err != nil || running > 0 {
-		return false
-	}
-
-	concurrent := 2
-	if server.Settings != nil && server.Settings.ConcurrentBuilds > 0 {
-		concurrent = int(server.Settings.ConcurrentBuilds)
-	}
-	active, err := model.Query[models.ApplicationDeploymentQueue]().
-		WhereEq("server_id", server.ID).
-		WhereEq("status", string(models.DeploymentInProgress)).
-		Count(ctx)
-
-	return err == nil && active < concurrent
+	return E01DIsNextQueuable(ctx, deployment, server)
 }
 
 // h01ValidateGitRef rejects a reference that git could read as a flag.

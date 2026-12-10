@@ -52,7 +52,17 @@ func (e *Engine) e02DeployDockerfileBuildPack(ctx context.Context) error {
 			return err
 		}
 		if found {
-			return e.e02SkipBuild(ctx)
+			buildRequired := false
+			if e.Hooks.RequiresBuild != nil {
+				buildRequired, err = e.Hooks.RequiresBuild(ctx)
+				if err != nil {
+					return fmt.Errorf("read the pending deployment configuration: %w", err)
+				}
+			}
+			if !buildRequired {
+				return e.e02SkipBuild(ctx)
+			}
+			e.log("Build configuration changed. Rebuilding image.")
 		}
 	}
 	e.log("Image not found (" + e.productionImageName + "). Building new image.")
@@ -80,7 +90,7 @@ func (e *Engine) e02DeployDockerfileBuildPack(ctx context.Context) error {
 		return err
 	}
 	if scan := e.Hooks.ImageScan; scan != nil {
-		_ = scan.RememberDockerfileBaseImage(e.e02Dockerfile)
+		_ = scan.RememberDockerfileBaseImage(ctx, e.e02Dockerfile)
 	}
 	if err := e.saveRuntimeEnvironmentVariables(ctx); err != nil {
 		return err

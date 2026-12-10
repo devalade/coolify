@@ -9,7 +9,6 @@ import (
 	"context"
 	"time"
 
-	"go.laravel.com/db"
 	"go.laravel.com/queue"
 )
 
@@ -45,23 +44,27 @@ func (j ApplicationDeployment) Handle(ctx context.Context) error {
 			queueView = e01bNewDeploymentQueue(ctx, row)
 		}
 
-		return e01bFailUnbuildable(ctx, queueView, buildErr)
+		if err := e01bFailUnbuildable(ctx, queueView, buildErr); err != nil {
+			return err
+		}
+		e01dAfterDeployment(ctx, &e01bDeploymentView{Queue: queueView})
+
+		return nil
 	}
 
 	// Record the worker before the first remote command, so a deployment of a
-	// worker that stopped can be recognised.
-	values := db.Values{
-		"horizon_job_worker": e01bWorkerName(),
-		"updated_at":         time.Now().UTC(),
-	}
-	if attemptID := e01bAttemptID(ctx); attemptID != "" {
-		values["horizon_job_id"] = attemptID
-	}
-	if _, err := db.Table("application_deployment_queues").WhereEq("id", row.ID).Update(ctx, values); err != nil {
+	// worker that stopped can be recognised. A redelivered job that lost the
+	// claim leaves the row to the worker that owns it.
+	claimed, err := e01dClaimDeployment(ctx, row)
+	if err != nil {
 		return err
+	}
+	if !claimed {
+		return nil
 	}
 
 	runErr := view.Engine.Run(ctx)
+	e01dAfterDeployment(ctx, view)
 	if view.Queue.Status().IsFinal() {
 		return nil
 	}

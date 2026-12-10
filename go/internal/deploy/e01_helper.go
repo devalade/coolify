@@ -199,10 +199,10 @@ func (e *Engine) stopGracePeriod() int {
 // rollingUpdate is rolling_update().
 func (e *Engine) rollingUpdate(ctx context.Context) error {
 	if scan := e.Hooks.ImageScan; scan != nil {
-		if err := scan.ApplyStartPin(); err != nil {
+		if err := scan.ApplyStartPin(ctx); err != nil {
 			return err
 		}
-		if err := scan.CheckGate(e.productionImageName); err != nil {
+		if err := scan.CheckGate(ctx, e.productionImageName); err != nil {
 			return err
 		}
 	}

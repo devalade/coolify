@@ -316,6 +316,9 @@ type Application struct {
 	DockerComposeRaw                string
 	DockerComposeCustomStartCommand string
 	DockerComposeCustomBuildCommand string
+	// DockerComposeDomains is the stored per-service domain JSON that the
+	// SERVICE_URL_ and SERVICE_FQDN_ variables are generated from.
+	DockerComposeDomains string
 
 	Environment Environment
 	Settings    ApplicationSettings
@@ -375,20 +378,24 @@ type Hooks struct {
 	SaveGitSSHKnownHosts func(ctx context.Context, lines []string) error
 	// PreviewStatus posts the status comment of a preview deployment (E-07).
 	PreviewStatus func(ctx context.Context, status string, deploymentUUID string) error
+	// RequiresBuild answers whether the pending configuration changed in a way
+	// that needs a new image, so a found image is not reused. Nil keeps the
+	// pre-E-01d behavior and reuses the image.
+	RequiresBuild func(ctx context.Context) (bool, error)
 }
 
 // ImageScan is the image scan gate that a deployment runs before it starts the
 // new containers. E-21c implements it.
 type ImageScan interface {
-	ApplyStartPin() error
-	CheckGate(image string) error
-	LinkReusedScans() error
-	RememberDockerfileBaseImage(string) error
-	ForgetStaleComposeImageOverrides() error
+	ApplyStartPin(ctx context.Context) error
+	CheckGate(ctx context.Context, image string) error
+	LinkReusedScans(ctx context.Context)
+	RememberDockerfileBaseImage(ctx context.Context, dockerfile string) error
+	ForgetStaleComposeImageOverrides(ctx context.Context)
 	PinnedImage() *string
 	StartPinned() bool
-	DispatchScanAfterStart() error
-	RefreshSecurity() error
+	DispatchScanAfterStart(ctx context.Context) error
+	RefreshSecurity(ctx context.Context)
 }
 
 // HelperImage is the image of the deployment helper container.
