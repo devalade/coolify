@@ -21,7 +21,7 @@ func U07Databases(route *routing.Router) {
 		route.Post(base+"/backups/delete", databases.U07ScheduleDelete)
 		route.Post(base+"/backups/executions/delete", databases.U07ExecutionDelete)
 		route.Post(base+"/backups/executions/cleanup", databases.U07ExecutionCleanup)
-		route.Post(base+"/backups/import", databases.U07Import)
+		route.Post(base+"/backups/import", databases.U07Import).Timeout(databases.U07ImportTimeout)
 
 		route.Get("/download/backup/{executionId}", databases.U07BackupDownload).Name("download.backup")
 	})

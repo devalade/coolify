@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"time"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -43,7 +45,7 @@ func Options() laravel.Options {
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
-			Bare:     routes.X04MCP,
+			Bare:     routes.U27Bare,
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
@@ -131,7 +133,12 @@ func Options() laravel.Options {
 		// own request from the queries this listener sees.
 		QueryListener: middleware.U007QueryListener,
 
-		Commands:  commands.All,
+		Commands: commands.All,
+		// The server runs no scheduler, so the hourly cleanup of abandoned
+		// uploads is a tick of the server process.
+		Ticks: []laravel.Tick{
+			{Name: commands.U27UploadsTickName, Every: commands.U27UploadsTickEvery, Jitter: 5 * time.Minute, Immediately: true, Run: commands.U27ClearUploads},
+		},
 		Schedule:  commands.Schedule,
 		Listeners: listeners.All,
 		Jobs:      jobs.All,

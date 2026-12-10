@@ -1,13 +1,13 @@
 package databases
 
 // U-07: the restore form of a standalone database. A file on the server or an
-// uploaded archive is restored into the running database through the import
+// archive that U-27 staged after a chunked upload is restored into the running database through the import
 // engine of E-12, as App\Livewire\Project\Database\ImportForm starts it.
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	"io"
 	"log/slog"
 	"os"
 	"regexp"
@@ -16,6 +16,7 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/cache"
+	laravelconfig "go.laravel.com/config"
 	"go.laravel.com/model"
 	"go.laravel.com/str"
 	"go.laravel.com/web"
@@ -23,11 +24,18 @@ import (
 	"app/internal/audit"
 	"app/internal/auth/hash"
 	"app/internal/backup"
+	"app/internal/chunkupload"
 	"app/internal/containerfiles"
 	dbimport "app/internal/database"
 	"app/models"
 	"app/policies"
 )
+
+// U07ImportTimeout is how long a restore request may run. The route default of
+// 30 seconds would cancel the copy of a staged backup of up to 10 GiB to the
+// server; the restore itself is capped at 30 minutes by its transport and the
+// copy of 10 GiB takes about 20 minutes at 10 MB/s.
+const U07ImportTimeout = time.Hour
 
 // U07ImportOptions are the restore choices of the form.
 type U07ImportOptions struct {
@@ -40,15 +48,14 @@ type U07ImportOptions struct {
 
 // u07ImportForm is the restore form.
 type u07ImportForm struct {
-	Source            string      `json:"source"`
-	Path              string      `json:"path"`
-	Password          string      `json:"password"`
-	DumpAll           *string     `json:"dump_all"`
-	ReplaceExisting   *string     `json:"replace_existing"`
-	KeepOwners        *string     `json:"keep_owners"`
-	RestoreMySQLUsers *string     `json:"restore_mysql_users"`
-	SQLiteDatabase    string      `json:"sqlite_database"`
-	Backup            *web.Upload `json:"backup"`
+	Source            string  `json:"source"`
+	Path              string  `json:"path"`
+	Password          string  `json:"password"`
+	DumpAll           *string `json:"dump_all"`
+	ReplaceExisting   *string `json:"replace_existing"`
+	KeepOwners        *string `json:"keep_owners"`
+	RestoreMySQLUsers *string `json:"restore_mysql_users"`
+	SQLiteDatabase    string  `json:"sqlite_database"`
 }
 
 // U07Import answers POST .../backups/import: restore a backup.
@@ -105,15 +112,16 @@ func U07Import(r *web.Request) *web.Response {
 			return u07Invalid(map[string]any{"path": []string{dbimport.DatabaseImportOwnBackupsOnly}})
 		}
 	case "upload":
-		if form.Backup == nil {
-			return u07Invalid(map[string]any{"backup": []string{"Please select a file to import."}})
+		// The browser sent the file in chunks to POST /upload/backup/{uuid}
+		// (U-27), which staged the merged file for this database.
+		staged, ok := chunkupload.StagedFile(laravelconfig.From(r).App.StoragePath("app"), database.UUID)
+		if !ok {
+			return u07Invalid(map[string]any{"import": []string{"The completed upload was not found."}})
 		}
-		path, err := u07StoreUpload(form.Backup)
-		if err != nil {
-			return web.Fail(err)
+		if info, err := os.Stat(staged); err != nil || !info.Mode().IsRegular() {
+			return u07Invalid(map[string]any{"import": []string{"The completed upload was not found."}})
 		}
-		defer func() { _ = os.Remove(path) }()
-		uploadPath = path
+		uploadPath = staged
 	case "s3":
 		return u07Invalid(map[string]any{"source": []string{"Restoring from a backup storage is not available in this build yet."}})
 	default:
@@ -128,7 +136,20 @@ func U07Import(r *web.Request) *web.Response {
 	if !acquired {
 		return u07Invalid(map[string]any{"import": []string{"A database import is already running."}})
 	}
-	defer func() { _, _ = lock.Release(r.Context()) }()
+	defer func() {
+		// A cancelled request must still free the lock, or the next import waits
+		// for it to expire.
+		releaseCtx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 10*time.Second)
+		defer cancel()
+		_, _ = lock.Release(releaseCtx)
+	}()
+	if form.Source == "server" {
+		// A file on the server replaces an upload that was not imported, as
+		// discardStagedUpload() does under the same lock.
+		if staged, ok := chunkupload.StagedFile(laravelconfig.From(r).App.StoragePath("app"), database.UUID); ok {
+			_ = os.Remove(staged)
+		}
+	}
 
 	server, err := u06Server(r.Context(), database)
 	if err != nil {
@@ -153,6 +174,9 @@ func U07Import(r *web.Request) *web.Response {
 	}
 	transport := u07ImportTransport{remote: remote}
 	result, err := dbimport.ImportDatabase(r, transport, resource, source, importOptions)
+	if uploadPath != "" && u07DiscardsStagedUpload(r.Context(), err) {
+		_ = os.Remove(uploadPath)
+	}
 	if err != nil {
 		if refusal, ok := err.(dbimport.ImportError); ok {
 			return u07Invalid(map[string]any{"import": []string{refusal.Message}})
@@ -179,31 +203,25 @@ func U07Import(r *web.Request) *web.Response {
 	return u07RedirectToBackups(r)
 }
 
-// u07StoreUpload copies the uploaded backup to a temporary file that the
-// import reads.
-func u07StoreUpload(upload *web.Upload) (string, error) {
-	source, err := upload.Open()
-	if err != nil {
-		return "", fmt.Errorf("open the uploaded backup: %w", err)
+// u07DiscardsStagedUpload reports whether the staged upload is deleted after an
+// import. It is kept when the request stopped (the route timeout, a shutdown or
+// a client that left), because the backup was not restored and the user can
+// retry, and after a refusal before the copy. It is deleted after a restore,
+// after a failure past the copy, and after a refusal that marks the file as
+// unsafe.
+func u07DiscardsStagedUpload(ctx context.Context, err error) bool {
+	if err == nil {
+		return true
 	}
-	defer func() { _ = source.Close() }()
-	target, err := os.CreateTemp("", "coolify-database-import-*")
-	if err != nil {
-		return "", fmt.Errorf("create the uploaded backup: %w", err)
+	if ctx.Err() != nil || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, web.ErrShutdown) {
+		return false
 	}
-	if _, err := io.Copy(target, source); err != nil {
-		_ = target.Close()
-		_ = os.Remove(target.Name())
-
-		return "", fmt.Errorf("write the uploaded backup: %w", err)
-	}
-	if err := target.Close(); err != nil {
-		_ = os.Remove(target.Name())
-
-		return "", fmt.Errorf("close the uploaded backup: %w", err)
+	var refusal dbimport.ImportError
+	if errors.As(err, &refusal) {
+		return refusal.DiscardUpload
 	}
 
-	return target.Name(), nil
+	return true
 }
 
 // u07ImportTransport runs import commands on the database server.

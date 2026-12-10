@@ -1,10 +1,11 @@
-import { Form } from '@inertiajs/react';
+import { Form, router } from '@inertiajs/react';
 import { FolderKanban } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
 import type { Shell } from '@/components/app-shell/types';
 import { Button } from '@/components/ui/button';
+import { squareJpeg } from '@/lib/u27-square-jpeg';
 
 import { U03Card, U03DeleteDialog, U03Field, U03PageHeader } from './parts';
 import type { U03ProjectDetail } from './types';
@@ -19,6 +20,37 @@ interface ProjectEditProps {
 
 export default function ProjectEdit({ shell, project, iconUrl, canDelete, isEmpty }: ProjectEditProps) {
     const [deleting, setDeleting] = useState(false);
+    const iconInput = useRef<HTMLInputElement>(null);
+    const [iconBusy, setIconBusy] = useState(false);
+    const [iconError, setIconError] = useState('');
+    const iconAction = `/project/${project.uuid}/icon`;
+
+    const chooseIcon = async (file: File | undefined) => {
+        if (file === undefined) {
+            return;
+        }
+        setIconBusy(true);
+        setIconError('');
+        try {
+            const jpeg = await squareJpeg(file, 'project-icon.jpg');
+            router.post(
+                iconAction,
+                { icon: jpeg },
+                {
+                    forceFormData: true,
+                    preserveScroll: true,
+                    onError: (errors) => setIconError(errors.icon ?? 'The image could not be uploaded.'),
+                    onFinish: () => setIconBusy(false),
+                },
+            );
+        } catch {
+            setIconBusy(false);
+            setIconError('The image could not be processed in this browser.');
+        }
+        if (iconInput.current !== null) {
+            iconInput.current.value = '';
+        }
+    };
 
     return (
         <AppShell
@@ -38,6 +70,43 @@ export default function ProjectEdit({ shell, project, iconUrl, canDelete, isEmpt
                                 <FolderKanban aria-hidden="true" className="size-6" />
                             )}
                         </span>
+                        <div className="flex min-w-0 flex-1 flex-col gap-2">
+                            <div className="flex flex-wrap gap-2">
+                                <input
+                                    ref={iconInput}
+                                    type="file"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    className="hidden"
+                                    onChange={(event) => {
+                                        void chooseIcon(event.target.files?.[0]);
+                                    }}
+                                />
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    disabled={iconBusy}
+                                    onClick={() => iconInput.current?.click()}
+                                >
+                                    {iconBusy ? 'Uploading…' : 'Browse…'}
+                                </Button>
+                                {iconUrl ? (
+                                    <Button
+                                        type="button"
+                                        variant="destructive"
+                                        size="sm"
+                                        disabled={iconBusy}
+                                        onClick={() => router.delete(iconAction, { preserveScroll: true })}
+                                    >
+                                        Remove
+                                    </Button>
+                                ) : null}
+                            </div>
+                            <p className="text-muted-foreground text-[12px]">
+                                JPG, PNG, or WebP. Shown in the projects list.
+                            </p>
+                            {iconError ? <p className="text-destructive text-[11px]">{iconError}</p> : null}
+                        </div>
                     </div>
                     <Form action={`/project/${project.uuid}/edit`} method="post" className="flex flex-col gap-4">
                         {({ errors: formErrors, processing }) => (
