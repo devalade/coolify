@@ -96,7 +96,8 @@ func TestP11WritesTheSameRowsAsPHP(t *testing.T) {
 }
 
 // TestP11ResolvesTheApplicationTeam proves the team fallback that PHP reads
-// through the application when no token or team is given.
+// through the application when no token or team is given: an application
+// belongs to an environment, which belongs to a project that holds the team.
 func TestP11ResolvesTheApplicationTeam(t *testing.T) {
 	baseURL := os.Getenv("DATABASE_URL")
 	if baseURL == "" {
@@ -105,7 +106,9 @@ func TestP11ResolvesTheApplicationTeam(t *testing.T) {
 
 	dsn := p11PrepareDatabase(t, baseURL)
 	p11Truncate(t, dsn)
-	p11Exec(t, dsn, "insert into applications (uuid, team_id) values ('app-uuid-1', 9)")
+	p11Exec(t, dsn, "insert into projects (id, uuid, name, team_id) values (31, 'project-uuid-1', 'Acme', 9)")
+	p11Exec(t, dsn, "insert into environments (id, name, project_id, uuid) values (17, 'production', 31, 'environment-uuid-1')")
+	p11Exec(t, dsn, "insert into applications (id, uuid, name, git_repository, git_branch, build_pack, environment_id) values (5, 'app-uuid-1', 'Acme App', 'https://github.com/acme/app.git', 'main', 'dockerfile', 17)")
 
 	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(map[string]string{
 		"APP_KEY":              "base64:" + base64.StdEncoding.EncodeToString(bytes.Repeat([]byte{7}, 32)),
@@ -565,6 +568,8 @@ func p11PrepareDatabase(t *testing.T, baseURL string) string {
 	p11Exec(t, targetURL.String(), "drop table if exists audit_events cascade")
 	p11Exec(t, targetURL.String(), "drop sequence if exists audit_events_id_seq")
 	p11Exec(t, targetURL.String(), "drop table if exists applications cascade")
+	p11Exec(t, targetURL.String(), "drop table if exists environments cascade")
+	p11Exec(t, targetURL.String(), "drop table if exists projects cascade")
 
 	dump, err := os.ReadFile("../../../tests/Fixtures/schema/pgsql-schema.sql")
 	if err != nil {
@@ -576,7 +581,9 @@ func p11PrepareDatabase(t *testing.T, baseURL string) string {
 		"create sequence public.audit_events_id_seq",
 		"alter table public.audit_events alter column id set default nextval('public.audit_events_id_seq')",
 		"alter table public.audit_events add constraint audit_events_pkey primary key (id)",
-		"create table public.applications (id bigserial primary key, uuid varchar(255) not null unique, team_id bigint)",
+		p11CreateTableSQL(t, string(dump), "projects"),
+		p11CreateTableSQL(t, string(dump), "environments"),
+		p11CreateTableSQL(t, string(dump), "applications"),
 	} {
 		p11Exec(t, targetURL.String(), statement)
 	}
@@ -594,12 +601,14 @@ func p11CreateTableSQL(t *testing.T, dump, table string) string {
 	}
 
 	rest := dump[start:]
-	end := strings.Index(rest, "\n);")
+	end := strings.Index(rest, "\n)")
 	if end < 0 {
 		t.Fatalf("the CREATE TABLE for %s has no end", table)
 	}
 
-	return rest[:end+len("\n);")]
+	// A table with storage options continues after the closing paren with
+	// "\nWITH (...);", so the statement is closed here instead.
+	return rest[:end+2] + ";"
 }
 
 func p11DatabaseInput(t *testing.T, dsn string) map[string]any {

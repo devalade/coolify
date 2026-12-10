@@ -293,14 +293,20 @@ func (a actor) actorValue(attrs map[string]any, key string, fromUser func(*model
 }
 
 // teamIDFromApplication resolves the team of the application that an event
-// names, for an event recorded outside a request and without a token.
+// names, for an event recorded outside a request and without a token. An
+// application has no team column: its team is the team of the project that
+// holds its environment.
 func teamIDFromApplication(ctx context.Context, attrs map[string]any) (*int64, error) {
 	uuid, ok := attrs["application_uuid"].(string)
 	if !ok || uuid == "" {
 		return nil, nil
 	}
 
-	teamID, err := db.Table("applications").Where("uuid", "=", uuid).Value[int64](ctx, "team_id")
+	teamID, err := db.Table("applications").
+		Join("environments", "environments.id", "=", "applications.environment_id").
+		Join("projects", "projects.id", "=", "environments.project_id").
+		Where("applications.uuid", "=", uuid).
+		Value[int64](ctx, "projects.team_id")
 	if db.IsNotFound(err) {
 		return nil, nil
 	}
