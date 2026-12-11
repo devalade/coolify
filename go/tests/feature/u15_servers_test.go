@@ -62,6 +62,12 @@ var u15Tables = []string{
 	"server_host_scans",
 	"audit_events",
 	"oauth_identities",
+	// U-24 reads its image scan settings on the server security page.
+	"image_scans",
+	"image_sboms",
+	"image_scan_ignores",
+	"image_scan_policies",
+	"image_scan_notification_states",
 }
 
 type u15Fixture struct {
