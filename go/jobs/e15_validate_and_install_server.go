@@ -166,6 +166,11 @@ func e15ServerValidated(ctx context.Context, server *models.Server, exec servero
 	if err := models.F14Update(ctx, server, db.Values{"is_validating": false}); err != nil {
 		return fmt.Errorf("clear the validating flag of server %d: %w", server.ID, err)
 	}
+	// Every check passed, so the server works. The metadata is collected only from a working server, and the job
+	// stores these flags only after this step.
+	if err := e15MarkFunctional(ctx, server); err != nil {
+		return err
+	}
 	if err := e15GatherServerMetadata(ctx, server, exec); err != nil {
 		slog.WarnContext(ctx, "server metadata was not collected", "server_id", server.ID, "error", err)
 	}
@@ -174,6 +179,37 @@ func e15ServerValidated(ctx context.Context, server *models.Server, exec servero
 	e15DispatchEvent(ctx, events.ServerReachabilityChanged{Server: server})
 
 	return nil
+}
+
+// e15MarkFunctional stores that the server is reachable and usable, when the checks that just passed say so.
+func e15MarkFunctional(ctx context.Context, server *models.Server) error {
+	values := e15FunctionalValues(server.Settings)
+	if len(values) == 0 {
+		return nil
+	}
+	if err := models.F14Update(ctx, server.Settings, values); err != nil {
+		return fmt.Errorf("mark server %d as reachable and usable: %w", server.ID, err)
+	}
+	server.Settings.IsReachable = true
+	server.Settings.IsUsable = true
+
+	return nil
+}
+
+// e15FunctionalValues are the flags that still say a validated server does not work.
+func e15FunctionalValues(settings *models.ServerSetting) db.Values {
+	values := db.Values{}
+	if settings == nil {
+		return values
+	}
+	if !settings.IsReachable {
+		values["is_reachable"] = true
+	}
+	if !settings.IsUsable {
+		values["is_usable"] = true
+	}
+
+	return values
 }
 
 // e15DispatchEvent sends a domain event. A broadcast that fails does not fail

@@ -143,3 +143,18 @@ func TestE20fValidateAndInstallLoadsRelationsByTheirNames(t *testing.T) {
 	}()
 	_ = ValidateAndInstallServer{Server: models.Server{ID: 1}}.Handle(context.Background())
 }
+
+// TestE20fFunctionalValuesMarkAValidatedServerAsWorking is the gate of the E-20f ordering fix: the metadata of a server
+// is collected only when it is reachable and usable, and the job stored those flags after it collected the metadata.
+func TestE20fFunctionalValuesMarkAValidatedServerAsWorking(t *testing.T) {
+	values := e15FunctionalValues(&models.ServerSetting{})
+	if values["is_reachable"] != true || values["is_usable"] != true {
+		t.Fatalf("values = %v", values)
+	}
+	if got := e15FunctionalValues(&models.ServerSetting{IsReachable: true, IsUsable: true}); len(got) != 0 {
+		t.Fatalf("a working server needs no update: %v", got)
+	}
+	if got := e15FunctionalValues(nil); len(got) != 0 {
+		t.Fatalf("a server without settings needs no update: %v", got)
+	}
+}
