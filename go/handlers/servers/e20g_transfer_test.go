@@ -2,10 +2,13 @@ package servers
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"app/models"
 )
 
 // TestE20gImportOptionsWireTheClaimAndTheIconStorage is the gate of the third
@@ -58,5 +61,45 @@ func TestE20gStoreProjectIconRefusesAUUIDThatLeavesItsDirectory(t *testing.T) {
 	_, _, err := e20gWriteProjectIcon(t.TempDir(), "../../etc", []byte("jpeg-bytes"))
 	if err == nil || !strings.Contains(err.Error(), "UUID") {
 		t.Fatalf("a path UUID was accepted: %v", err)
+	}
+}
+
+// TestE20fAfterClaimQueuesTheValidationAndStartsTheChecklist is the gate of the E-20f import fix: the claim alone left the
+// server without the facts of the host and without the finish checklist that PHP starts.
+func TestE20fAfterClaimQueuesTheValidationAndStartsTheChecklist(t *testing.T) {
+	var calls []string
+	previousQueue, previousChecklist := e20fQueueValidation, e20fFinishChecklist
+	e20fQueueValidation = func(_ context.Context, server *models.Server) error {
+		calls = append(calls, "validate "+server.UUID)
+
+		return nil
+	}
+	e20fFinishChecklist = func(_ context.Context, serverID int64) {
+		calls = append(calls, "checklist")
+		_ = serverID
+	}
+	t.Cleanup(func() { e20fQueueValidation, e20fFinishChecklist = previousQueue, previousChecklist })
+
+	if err := e20fAfterClaim(context.Background(), &models.Server{ID: 3, UUID: "e20f-server"}); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(calls, ",") != "validate e20f-server,checklist" {
+		t.Fatalf("calls = %v", calls)
+	}
+
+	calls = nil
+	e20fQueueValidation = func(context.Context, *models.Server) error { return errors.New("queue down") }
+	if err := e20fAfterClaim(context.Background(), &models.Server{ID: 3, UUID: "e20f-server"}); err == nil || len(calls) != 0 {
+		t.Fatalf("a failed validation dispatch must fail the claim before the checklist: err = %v, calls = %v", err, calls)
+	}
+}
+
+func TestE20fSplitAllowlistSeparatesHostNamesFromAddresses(t *testing.T) {
+	hosts, addresses := e20gSplitAllowlist([]string{"coolify-minio", "10.221.1.0/24", "192.168.1.5", "db.internal"})
+	if strings.Join(hosts, ",") != "coolify-minio,db.internal" {
+		t.Fatalf("hosts = %v", hosts)
+	}
+	if strings.Join(addresses, ",") != "10.221.1.0/24,192.168.1.5" {
+		t.Fatalf("addresses = %v", addresses)
 	}
 }

@@ -10,12 +10,14 @@ import (
 	"encoding/base64"
 	"encoding/pem"
 	"fmt"
+	"log/slog"
 	"math/big"
 	"strconv"
 	"strings"
 	"time"
 
 	"go.laravel.com/db"
+	"go.laravel.com/model"
 
 	"app/internal/serverops"
 	"app/models"
@@ -93,6 +95,8 @@ const e15MetadataCommand = `echo "---PRETTY_NAME---" && grep PRETTY_NAME /etc/os
 // Docker details of a functional server and merges them into server_metadata.
 func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec serverops.Executor) error {
 	if !server.IsFunctional() {
+		slog.InfoContext(ctx, "server metadata skipped: the server is not functional", "server_id", server.ID)
+
 		return nil
 	}
 
@@ -101,10 +105,17 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 		return err
 	}
 	if output == "" {
+		slog.InfoContext(ctx, "server metadata skipped: the command printed nothing", "server_id", server.ID)
+
 		return nil
 	}
 
 	metadata := e15ParseMetadata(output)
+	// The transfer checklist writes server_metadata at the same time. Merge into the row as it is now, not into the
+	// copy the job was queued with.
+	if fresh, err := model.Find[models.Server](ctx, server.ID); err == nil {
+		server.ServerMetadata = fresh.ServerMetadata
+	}
 	if server.ServerMetadata == nil {
 		server.ServerMetadata = &db.JSON[map[string]any]{V: metadata}
 	} else {
@@ -113,9 +124,12 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 		}
 	}
 
-	if err := models.F14Update(ctx, server, db.Values{"server_metadata": server.ServerMetadata}); err != nil {
+	// The map above is changed in place, so model.Update sees no change against it and writes nothing. The row is
+	// written directly, as the transfer does.
+	if _, err := db.Table("servers").Where("id", "=", server.ID).Update(ctx, db.Values{"server_metadata": db.NewJSON(server.ServerMetadata.V)}); err != nil {
 		return fmt.Errorf("store the metadata of server %d: %w", server.ID, err)
 	}
+	slog.InfoContext(ctx, "server metadata stored", "server_id", server.ID, "keys", len(server.ServerMetadata.V))
 
 	return nil
 }

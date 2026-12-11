@@ -1,8 +1,10 @@
 package jobs
 
 import (
+	"context"
 	"crypto/x509"
 	"encoding/pem"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -127,5 +129,32 @@ func TestE15SSHTargetUsesTheServerSettings(t *testing.T) {
 	}
 	if !target.CloudflareTunnel || !target.HostKeyCheckEnforced || !target.ForceDisabled {
 		t.Fatalf("target flags = %+v", target)
+	}
+}
+
+// TestE20fValidateAndInstallLoadsRelationsByTheirNames is the gate of the E-20f fix: the job asked for "Settings" and
+// "PrivateKey", which the model does not know, so the job of every imported server panicked until it failed.
+func TestE20fValidateAndInstallLoadsRelationsByTheirNames(t *testing.T) {
+	defer func() {
+		// Without an application context the load stops at the database. A wrong relationship name stops before that.
+		if recovered := recover(); recovered != nil && strings.Contains(fmt.Sprint(recovered), "has no relationship") {
+			t.Fatalf("the job names a relationship that the server model does not have: %v", recovered)
+		}
+	}()
+	_ = ValidateAndInstallServer{Server: models.Server{ID: 1}}.Handle(context.Background())
+}
+
+// TestE20fFunctionalValuesMarkAValidatedServerAsWorking is the gate of the E-20f ordering fix: the metadata of a server
+// is collected only when it is reachable and usable, and the job stored those flags after it collected the metadata.
+func TestE20fFunctionalValuesMarkAValidatedServerAsWorking(t *testing.T) {
+	values := e15FunctionalValues(&models.ServerSetting{})
+	if values["is_reachable"] != true || values["is_usable"] != true {
+		t.Fatalf("values = %v", values)
+	}
+	if got := e15FunctionalValues(&models.ServerSetting{IsReachable: true, IsUsable: true}); len(got) != 0 {
+		t.Fatalf("a working server needs no update: %v", got)
+	}
+	if got := e15FunctionalValues(nil); len(got) != 0 {
+		t.Fatalf("a server without settings needs no update: %v", got)
 	}
 }

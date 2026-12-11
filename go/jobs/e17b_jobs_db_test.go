@@ -22,6 +22,7 @@ import (
 	"go.laravel.com/model"
 
 	"app/internal/serveractions"
+	"app/internal/serverops"
 	"app/models"
 	"app/resources"
 	"app/services"
@@ -643,3 +644,50 @@ AAAEBC9AjZ0ZE0Z6gyA+UOh2DXZD4iHcULuLdJMZnIkz65eds+u4lZSFgaNulqjU02PK7N
 olLefLMHbn+b//ggb6mUAAAACmdvbGRlbi1vbGQBAgM=
 -----END OPENSSH PRIVATE KEY-----
 `
+
+// TestE20fGatherServerMetadataKeepsTheTransferStateAndStoresTheHost is the gate of the E-20f metadata fix: the
+// collected details were not written to the row (model.Update skips the column), and the merge started from the copy
+// the job was queued with, not from the row.
+func TestE20fGatherServerMetadataKeepsTheTransferStateAndStoresTheHost(t *testing.T) {
+	ctx := e17bDatabase(t)
+
+	serverID := e17bSeedServer(t, ctx, "golden-server", "10.0.0.1")
+	stale, err := model.Find[models.Server](ctx, serverID)
+	if err != nil {
+		t.Fatalf("load the server: %v", err)
+	}
+	// The transfer writes its state after the job was queued.
+	if _, err := db.Exec(ctx, `update servers set server_metadata = '{"transfer":{"status":"claimed"}}' where id = ?`, serverID); err != nil {
+		t.Fatalf("write the transfer state: %v", err)
+	}
+	if err := model.LoadMissing(ctx, &stale, "settings"); err != nil {
+		t.Fatalf("load the settings: %v", err)
+	}
+	exec := e20fMetadataExec{output: "---PRETTY_NAME---\nDebian GNU/Linux 12\n---ARCH---\nx86_64\n---CPUS---\n2\n"}
+
+	if err := e15GatherServerMetadata(ctx, &stale, exec); err != nil {
+		t.Fatalf("e15GatherServerMetadata: %v", err)
+	}
+
+	row, err := model.Find[models.Server](ctx, serverID)
+	if err != nil {
+		t.Fatalf("reload the server: %v", err)
+	}
+	if row.ServerMetadata == nil {
+		t.Fatal("no metadata in the database")
+	}
+	if row.ServerMetadata.V["os"] != "Debian GNU/Linux 12" {
+		t.Fatalf("os = %v, metadata = %v", row.ServerMetadata.V["os"], row.ServerMetadata.V)
+	}
+	transfer, _ := row.ServerMetadata.V["transfer"].(map[string]any)
+	if transfer["status"] != "claimed" {
+		t.Fatalf("the transfer state was lost: %v", row.ServerMetadata.V)
+	}
+}
+
+// e20fMetadataExec answers every command with the same output.
+type e20fMetadataExec struct{ output string }
+
+func (e e20fMetadataExec) Execute(context.Context, []string, serverops.ExecOptions) (string, error) {
+	return e.output, nil
+}

@@ -15,6 +15,8 @@ if fetch_vm_key; then
     ssh_vm "$profile" '
       for c in $(docker ps -aq); do n=$(docker inspect -f "{{.Name}}" $c); case "$n" in /coolify-proxy*) ;; *) docker rm -f $c >/dev/null;; esac; done
       docker volume ls -q | grep -v "^coolify" | xargs -r docker volume rm >/dev/null 2>&1 || true
+      # Every deployment makes networks; after many resets Docker has no address pool left.
+      docker network prune -f >/dev/null 2>&1 || true
       rm -rf /data/coolify/applications/* /data/coolify/databases/* /data/coolify/services/* /data/coolify/sentinel/* /data/coolify/transfer
       echo "  $(hostname): $(docker ps --format "{{.Names}}" | tr "\n" " ")"' || echo "  $profile: not reachable, skipped"
   done
@@ -58,8 +60,8 @@ for side in source target; do
   C="$A"
   [[ "$side" == target ]] && C="$B"
   # The dev .env runs Cloud mode, where the import check refuses private addresses unless the
-  # instance allows them. The VMs of A are on a private network.
-  tinker "$C" '$s = App\Models\InstanceSettings::get(); $s->is_api_enabled = true; $s->webhook_allowed_internal_hosts = ["10.221.'"$A_SLOT"'.0/24"]; $s->save(); session(["currentTeam" => App\Models\Team::find(0)]); echo App\Models\User::find(0)->createToken("transfer-test", ["root"])->plainTextToken;' | tail -1 >"$STATE_DIR/$side.token"
+  # instance allows them. The VMs of A are on a private network, and full-e2e.sh uses the dev MinIO (coolify-minio) as S3.
+  tinker "$C" '$s = App\Models\InstanceSettings::get(); $s->is_api_enabled = true; $s->webhook_allowed_internal_hosts = ["10.221.'"$A_SLOT"'.0/24", "coolify-minio"]; $s->save(); session(["currentTeam" => App\Models\Team::find(0)]); echo App\Models\User::find(0)->createToken("transfer-test", ["root"])->plainTextToken;' | tail -1 >"$STATE_DIR/$side.token"
   chmod 600 "$STATE_DIR/$side.token"
   docker exec -u www-data "$C" php artisan horizon:terminate >/dev/null
 done

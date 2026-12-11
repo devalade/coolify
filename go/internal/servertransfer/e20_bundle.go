@@ -82,6 +82,8 @@ type BundleOptions struct {
 	AllowLocalhost bool
 	// TrustedHosts are host names that may resolve to a private address.
 	TrustedHosts []string
+	// AllowedAddresses are the addresses and CIDR ranges of the instance allowlist (webhook_allowed_internal_hosts).
+	AllowedAddresses []string
 	// ResolveHost returns the addresses of a host name. When it is nil, only
 	// localhost resolves, as in the rule without a resolver.
 	ResolveHost func(string) []string
@@ -725,13 +727,31 @@ func e20AllowedIP(ip net.IP, host string, opts BundleOptions) bool {
 		return true
 	}
 	if e20LocalhostIP(ip) {
-		return opts.AllowLocalhost && e20AllowedHostname(host, opts)
+		return opts.AllowLocalhost && (e20AllowedHostname(host, opts) || e20AllowlistedIP(ip, opts))
 	}
 	if ip.IsPrivate() {
-		return opts.AllowPrivateNetworks || e20AllowedHostname(host, opts)
+		return opts.AllowPrivateNetworks || e20AllowedHostname(host, opts) || e20AllowlistedIP(ip, opts)
 	}
 	if opts.AllowPrivateNetworks && e20IPv4InCIDR(ip, "100.64.0.0/10") {
 		return true
+	}
+
+	return e20AllowlistedIP(ip, opts)
+}
+
+// e20AllowlistedIP is SafeWebhookUrl::isAllowlistedIp: an allowlist entry is an address or a CIDR range.
+func e20AllowlistedIP(ip net.IP, opts BundleOptions) bool {
+	for _, entry := range opts.AllowedAddresses {
+		if strings.Contains(entry, "/") {
+			if e20IPv4InCIDR(ip, entry) {
+				return true
+			}
+
+			continue
+		}
+		if allowed := net.ParseIP(entry); allowed != nil && allowed.Equal(ip) {
+			return true
+		}
 	}
 
 	return false

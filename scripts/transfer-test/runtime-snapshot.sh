@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Write what Coolify runs on a VM of the source to a file: the workload containers (normalized docker inspect) and the
 # files that Coolify writes in /data/coolify. Take one after the source deployed and one after the target deployed
-# again, then compare them with `diff`. Values that change with every deployment are left out.
+# again, then compare them with `diff`. Values that change with every deployment are left out, and so are the
+# scanner containers (coolify-scan-*): an image scan starts them at any time and removes them when it is done.
 #
 # Usage: scripts/transfer-test/runtime-snapshot.sh <profile> <output file>
 source "$(dirname "$0")/lib.sh"
@@ -11,7 +12,7 @@ inspect="$(ssh_vm "$1" 'docker ps -q | xargs -r docker inspect')"
 # .env lines are sorted: their order has no meaning and follows the database IDs of the variables.
 files="$(ssh_vm "$1" 'cd /data/coolify && find applications databases services -type f -size -64k 2>/dev/null | sort | while read -r f; do printf "=== %s\n" "$f"; case "$f" in *.env) sort "$f" ;; *) cat "$f" ;; esac; echo; done')"
 jq -S '
-  map(select(.Name | test("^/coolify-(proxy|sentinel)$") | not)) | map({
+  map(select(.Name | test("^/coolify-(proxy|sentinel)$|^/coolify-scan-") | not)) | map({
     name: (.Name | ltrimstr("/")),
     image: .Config.Image, cmd: .Config.Cmd, entrypoint: .Config.Entrypoint, user: .Config.User, healthcheck: .Config.Healthcheck,
     env: ((.Config.Env // []) | map(select(test("^(SOURCE_COMMIT|HOSTNAME)=") | not)) | sort),
@@ -21,6 +22,7 @@ jq -S '
     networks: (.NetworkSettings.Networks | to_entries | map({network: .key, aliases: ((.value.Aliases // []) | map(select(test("^[0-9a-f]{12}$") | not)) | sort)}) | sort_by(.network))
   }) | sort_by(.name)' <<<"$inspect" >"$2"
 printf '%s\n' "$files" >>"$2"
-# Values that every deployment changes: the container name suffix, the artifact folder, and the deployment date.
-sed -i -E 's/-[0-9]{8}T[0-9]{6}/-<deployed>/g; s#/artifacts/[a-z0-9]+#/artifacts/<id>#g; s/^(Latest Deployment Date:).*/\1 <date>/; s/^(SOURCE_COMMIT)=.*/\1=<varies>/' "$2"
+# Values that every deployment changes: the container name suffix, the artifact folder, the deployment date, and
+# Docker names an anonymous volume with 64 random hex digits.
+sed -i -E 's/-[0-9]{8}T[0-9]{6}/-<deployed>/g; s#(volumes/|"Name": ")[0-9a-f]{64}#\1<anonymous-volume>#g; s#/artifacts/[a-z0-9]+#/artifacts/<id>#g; s/^(Latest Deployment Date:).*/\1 <date>/; s/^(SOURCE_COMMIT)=.*/\1=<varies>/' "$2"
 echo "runtime snapshot of $1: $(jq length <<<"$inspect") containers -> $2"

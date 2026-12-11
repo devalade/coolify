@@ -1,0 +1,69 @@
+# Go in front of the PHP app of a dev instance (F-06 split routing). Go publishes APP_PORT, PHP moves to E20F_PHP_PORT.
+# One container runs the web and one queue worker (go-high, go-default: the transfer jobs). Start it with front.sh.
+services:
+  coolify:
+    ports: !override
+      - "${DEV_BIND_ADDRESS:-127.0.0.1}:${E20F_PHP_PORT}:8080"
+      - "${DEV_BIND_ADDRESS:-127.0.0.1}:${FORWARD_PUSHER_PORT}:6001"
+      - "${DEV_BIND_ADDRESS:-127.0.0.1}:${FORWARD_TERMINAL_PORT}:6002"
+  go:
+    image: coolify-go-ssh:e20f
+    pull_policy: never
+    init: true
+    container_name: "${COMPOSE_PROJECT_NAME}-go"
+    ports:
+      - "${DEV_BIND_ADDRESS:-127.0.0.1}:${APP_PORT}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: sh -c "go build -o /tmp/app . && (/tmp/app queue:work redis --queue=go-high,go-default --concurrency=2 &) && exec /tmp/app"
+    healthcheck:
+      test: curl -sf http://127.0.0.1:8000/up || exit 1
+      interval: 5s
+      retries: 40
+      timeout: 2s
+    environment:
+      APP_NAME: "${APP_NAME}"
+      APP_URL: "${APP_URL}"
+      APP_KEY: "${APP_KEY}"
+      APP_ENV: local
+      COOLIFY_VERSION: "${COOLIFY_VERSION}"
+      UPSTREAM_PATH: /etc/coolify-upstream.json
+      APP_DEBUG: "true"
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+      LOG_CHANNEL: stderr
+      DATABASE_URL: "postgres://${DB_USERNAME:-coolify}:${DB_PASSWORD:-password}@postgres:5432/${DB_DATABASE:-coolify}"
+      DB_CONNECTION: ""
+      REDIS_URL: "redis://redis:6379"
+      REDIS_DB: "0"
+      REDIS_CACHE_DB: "1"
+      SESSION_DRIVER: redis
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      REDIS_QUEUE_CONNECTION: default
+      BCRYPT_ROUNDS: "10"
+      BROADCAST_CONNECTION: log
+      REVERB_APP_ID: "${PUSHER_APP_ID}"
+      REVERB_APP_KEY: "${PUSHER_APP_KEY}"
+      REVERB_APP_SECRET: "${PUSHER_APP_SECRET}"
+      REVERB_HOST: localhost
+      REVERB_PORT: "6001"
+      REVERB_SCHEME: http
+      GO_ROUTE_PREFIXES: "${E20F_GO_PREFIXES}"
+      GO_ROUTE_UPSTREAM: "http://coolify:8080"
+    volumes:
+      - "${E20F_SSH_MOUNT}:/var/www/html/storage/app/ssh"
+      - "gocache:/tmp/gocache"
+      - "${E20F_UPSTREAM}:/etc/coolify-upstream.json:ro"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      coolify:
+        condition: service_healthy
+    networks:
+      - coolify
+
+volumes:
+  gocache:

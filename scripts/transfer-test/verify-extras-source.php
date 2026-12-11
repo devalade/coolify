@@ -6,6 +6,7 @@ use App\Models\GithubRunnerConfig;
 use App\Models\GithubRunnerExecution;
 use App\Models\ManagedDnsRecord;
 use App\Models\Server;
+use Illuminate\Support\Carbon;
 
 $check = function (string $name, bool $ok, string $detail = '') {
     echo ($ok ? 'PASS ' : 'FAIL ').$name.($detail !== '' ? " ({$detail})" : '')."\n";
@@ -18,7 +19,11 @@ $check('source is transferred away', $server?->isTransferredAway() === true);
 $check('transfer succeeded', ($migration['status'] ?? null) === 'succeeded', (string) ($migration['error'] ?? ''));
 $check('precheck NOTE about resources on the other server', $messages->contains(fn ($m) => str_starts_with($m, "NOTE: project 'Second Server' also has 2 resources on other servers")));
 $check('runner config disabled on the source', GithubRunnerConfig::where('server_id', $server?->id)->value('is_enabled') === false);
-$check('runner execution cancelled on the source', GithubRunnerExecution::where('runner_name', 'coolify-runner-fake')->value('status')?->value === 'cancelled');
+// The fake runner has no container, so the runner check that runs every minute ends it as failed. When that happened
+// before the transfer started (full-e2e.sh takes minutes to get there), the transfer had no active runner to cancel.
+$runner = GithubRunnerExecution::where('runner_name', 'coolify-runner-fake')->first();
+$endedBeforeTransfer = $runner?->status?->value === 'failed' && filled($migration['started_at'] ?? null) && $runner->updated_at->lt(Carbon::parse($migration['started_at']));
+$check('runner execution cancelled on the source', $runner?->status?->value === 'cancelled' || $endedBeforeTransfer, $runner?->status?->value.($endedBeforeTransfer ? ', ended before the transfer started' : ''));
 $record = ManagedDnsRecord::where('name', 'whoami2.example.test')->first();
 $check('source keeps the DNS record for a take back, not owned', $record !== null && $record->owned === false);
 $check('source keeps the tunnel SSH DNS record for a take back, not owned', ManagedDnsRecord::where('name', 'ssh-debian.example.test')->value('owned') === false);

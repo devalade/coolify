@@ -17,6 +17,8 @@ $expected = [
     'Application.publish_directory' => 'The model fills the default when the value is empty.',
     'Application.dockerfile_location' => 'The model fills the default when the value is empty.',
     'Application.docker_compose_location' => 'The model fills the default when the value is empty.',
+    'ServerSetting.ssh_host_key_source' => 'The import marks a moved host key as transfer.',
+    'S3Storage.is_usable' => 'The target tests the storage connection before it uses the storage.',
 ];
 ['unexplained' => $unexplained, 'expected' => $expected] = ServerTransferSnapshot::diff($before, $after, $expected);
 foreach ($expected as $line) {

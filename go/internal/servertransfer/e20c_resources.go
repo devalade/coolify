@@ -414,6 +414,15 @@ type e20cApplicationPayload struct {
 	Warnings []string
 }
 
+// e20cTextForHook turns the pointer columns that the application hook normalizes into text.
+func e20cTextForHook(values db.Values) {
+	for _, column := range []string{"fqdn", "custom_network_aliases", "watch_paths"} {
+		if text, ok := values[column].(*string); ok && text != nil {
+			values[column] = *text
+		}
+	}
+}
+
 // importApplication writes an application and its children.
 func (im *e20cImporter) importApplication(ctx context.Context, payload map[string]any, environment *e20cEnvironment, created map[string]int) (e20cResource, error) {
 	destination, err := im.resolveDestination(payload["destination_uuid"])
@@ -490,9 +499,9 @@ func (im *e20cImporter) importApplication(ctx context.Context, payload map[strin
 	for column, value := range values {
 		updatingValues[column] = value
 	}
-	if fqdn, ok := updatingValues["fqdn"].(*string); ok && fqdn != nil {
-		updatingValues["fqdn"] = *fqdn
-	}
+	// The hook reads these columns as text. A pointer would skip the normalization, and the row would keep the
+	// bundle's comma list, which the PHP deploy reads as no aliases (it stores a JSON array).
+	e20cTextForHook(updatingValues)
 	if err := application.Updating(ctx, updatingValues); err != nil {
 		return e20cResource{}, fmt.Errorf("normalize application %s: %w", uuid, err)
 	}
