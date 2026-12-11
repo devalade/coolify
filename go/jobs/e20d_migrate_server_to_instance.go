@@ -116,11 +116,20 @@ func e20gMigratorOptions(ctx context.Context, server *models.Server) servertrans
 		Marker:         servertransfer.DefaultTransferMarker,
 		CoolifyVersion: e20dEnv("COOLIFY_VERSION", ""),
 	}
-	if exec, err := e20gExecutorFor(server); err == nil {
-		options.Exec = exec
+	// The key and the host key check settings come from the relations. A server that a handler found has none of them.
+	if err := e20fLoadServerRelations(ctx, server); err == nil {
+		if exec, err := e20gExecutorFor(server); err == nil {
+			options.Exec = exec
+		}
 	}
 
 	return options
+}
+
+// e20fLoadServerRelations loads the settings and the private key of a server for its SSH transport. A test replaces
+// it, so the migrator test does not need a database.
+var e20fLoadServerRelations = func(ctx context.Context, server *models.Server) error {
+	return model.LoadMissing(ctx, server, "settings", "private_key")
 }
 
 // e20gEnsureKeyFile writes the key file of a server. A test replaces it, so
