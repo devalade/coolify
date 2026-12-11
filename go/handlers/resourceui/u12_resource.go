@@ -112,19 +112,36 @@ type u12Page struct {
 // u12Load resolves the project, environment, and resource of the route inside
 // the session team. A record of another team, or a soft-deleted one, is a 404.
 func u12Load(r *web.Request) (*u12Page, *web.Response) {
+	return u12LoadScoped(r, false)
+}
+
+// u12LoadScoped is u12Load; with anyTeam the project may belong to any team of
+// the user, as ResourceScans::find does for the image scan screens, and the
+// page carries the team of the project.
+func u12LoadScoped(r *web.Request, anyTeam bool) (*u12Page, *web.Response) {
 	user := models.CurrentUser(r.Context())
 	if user == nil {
 		return nil, web.RedirectRoute("login")
 	}
-	teamID, ok := teamscope.U006SessionTeamID(r)
-	if !ok {
-		return nil, web.Redirect("/team/select")
+	projects := model.Query[models.Project]().WhereEq("uuid", r.PathValue("project_uuid"))
+	if anyTeam {
+		teamIDs, err := db.Table("team_user").WhereEq("user_id", user.ID).Pluck[int64](r, "team_id")
+		if err != nil {
+			return nil, web.Fail(fmt.Errorf("load the teams of user %d: %w", user.ID, err))
+		}
+		if len(teamIDs) == 0 {
+			return nil, web.Abort(404)
+		}
+		projects = projects.WhereIn("team_id", teamIDs)
+	} else {
+		teamID, ok := teamscope.U006SessionTeamID(r)
+		if !ok {
+			return nil, web.Redirect("/team/select")
+		}
+		projects = projects.WhereEq("team_id", teamID)
 	}
 
-	project, err := model.Query[models.Project]().
-		WhereEq("team_id", teamID).
-		WhereEq("uuid", r.PathValue("project_uuid")).
-		First(r)
+	project, err := projects.First(r)
 	if db.IsNotFound(err) {
 		return nil, web.Abort(404)
 	}
@@ -148,7 +165,7 @@ func u12Load(r *web.Request) (*u12Page, *web.Response) {
 		return nil, failure
 	}
 
-	return &u12Page{User: user, TeamID: teamID, Project: &project, Environment: &environment, Resource: resource}, nil
+	return &u12Page{User: user, TeamID: project.TeamID, Project: &project, Environment: &environment, Resource: resource}, nil
 }
 
 func u12LoadResource(r *web.Request, environmentID int64) (*u12Resource, *web.Response) {
@@ -496,7 +513,11 @@ func u12Render(r *web.Request, page *u12Page, component string, props inertia.Pr
 
 // u12Show loads the page, authorizes the view, and renders the section.
 func u12Show(r *web.Request, supports func(*u12Resource) bool, build func(*web.Request, *u12Page) (string, inertia.Props, *web.Response)) *web.Response {
-	page, failure := u12Load(r)
+	return u12ShowScoped(r, false, supports, build)
+}
+
+func u12ShowScoped(r *web.Request, anyTeam bool, supports func(*u12Resource) bool, build func(*web.Request, *u12Page) (string, inertia.Props, *web.Response)) *web.Response {
+	page, failure := u12LoadScoped(r, anyTeam)
 	if failure != nil {
 		return failure
 	}
@@ -516,7 +537,11 @@ func u12Show(r *web.Request, supports func(*u12Resource) bool, build func(*web.R
 
 // u12Write loads the page and authorizes the update ability for a write.
 func u12Write(r *web.Request, supports func(*u12Resource) bool) (*u12Page, *web.Response) {
-	page, failure := u12Load(r)
+	return u12WriteScoped(r, false, supports)
+}
+
+func u12WriteScoped(r *web.Request, anyTeam bool, supports func(*u12Resource) bool) (*u12Page, *web.Response) {
+	page, failure := u12LoadScoped(r, anyTeam)
 	if failure != nil {
 		return nil, failure
 	}

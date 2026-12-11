@@ -54,7 +54,7 @@ func u24Transferred(loaded *u24Context) bool {
 // U24ScanNow answers POST .../vulnerabilities/scan: queue a scan of the images
 // of the resource, once a minute.
 func U24ScanNow(r *web.Request) *web.Response {
-	page, failure := u12Write(r, u12AnyKind)
+	page, failure := u12WriteScoped(r, true, u12AnyKind)
 	if failure != nil {
 		return failure
 	}
@@ -120,7 +120,7 @@ func U24ScanNow(r *web.Request) *web.Response {
 // replacing the image of a compose service, so the next deploy uses the image
 // of the compose file again.
 func U24RemoveOverride(r *web.Request) *web.Response {
-	page, failure := u12Write(r, u12OnlyApplication)
+	page, failure := u12WriteScoped(r, true, u12OnlyApplication)
 	if failure != nil {
 		return failure
 	}
@@ -214,19 +214,19 @@ func u24UpdateDeps(r *web.Request, page *u12Page) imagescan.ImageUpdateDeps {
 
 			return status, "", nil
 		},
-		RestartDatabase: func(ctx context.Context, database any) (string, error) {
+		RestartDatabase: func(ctx context.Context, database any, restore *imagescan.ImageRestore) (string, error) {
 			resource, ok := database.(models.Resource)
 			if !ok {
 				return "", fmt.Errorf("%T is not a database", database)
 			}
-			if _, err := queue.Dispatch(ctx, jobs.DatabaseLifecycle{Kind: resource.Type(), ID: resource.ResourceKey(), Action: "restart"}); err != nil {
+			if _, err := queue.Dispatch(ctx, jobs.DatabaseLifecycle{Kind: resource.Type(), ID: resource.ResourceKey(), Action: "restart", Restore: restore}); err != nil {
 				return "", fmt.Errorf("queue the restart of database %s: %w", resource.ResourceUUID(), err)
 			}
 
 			return "", nil
 		},
-		RestartService: func(ctx context.Context, service *models.Service) error {
-			if _, err := queue.Dispatch(ctx, jobs.A12bServiceLifecycle{ServiceID: service.ID, Action: "restart", PullLatest: true}); err != nil {
+		RestartService: func(ctx context.Context, service *models.Service, restore *imagescan.ImageRestore) error {
+			if _, err := queue.Dispatch(ctx, jobs.A12bServiceLifecycle{ServiceID: service.ID, Action: "restart", PullLatest: true, Restore: restore}); err != nil {
 				return fmt.Errorf("queue the restart of service %s: %w", service.UUID, err)
 			}
 
@@ -289,6 +289,11 @@ func u24Refusal(action *imagescan.SecurityAction) string {
 }
 
 func u24UpdateFailed(r *web.Request, err error) *web.Response {
+	// A denied policy and Coolify's own resource are a 403, as the
+	// AuthorizationException that the PHP component rethrows.
+	if web.StatusOf(err) == http.StatusForbidden {
+		return web.Fail(err)
+	}
 	var refused *imagescan.ImageUpdateRefused
 	if errors.As(err, &refused) {
 		return u24Back(r, "error", refused.Message)
@@ -301,7 +306,7 @@ func u24UpdateFailed(r *web.Request, err error) *web.Response {
 // U24UpdateImage answers POST .../vulnerabilities/update: update the image to
 // a candidate of an action of the main card.
 func U24UpdateImage(r *web.Request) *web.Response {
-	page, failure := u12Write(r, u12AnyKind)
+	page, failure := u12WriteScoped(r, true, u12AnyKind)
 	if failure != nil {
 		return failure
 	}
@@ -321,9 +326,6 @@ func U24UpdateImage(r *web.Request) *web.Response {
 		return u24Back(r, "error", "Image scanning is off for this resource.")
 	}
 
-	if page.Resource.Kind != kindService && page.Resource.ID == 0 {
-		return u24Back(r, "error", "Coolify does not change the images of its own resources.")
-	}
 	target := loaded.model
 	if page.Resource.Kind == kindService {
 		var found *imagescan.E21dOwner
@@ -369,7 +371,7 @@ func U24UpdateImage(r *web.Request) *web.Response {
 // U24UpdateImages answers POST .../vulnerabilities/update-images: a merged
 // service update, every image of the action in one change and one restart.
 func U24UpdateImages(r *web.Request) *web.Response {
-	page, failure := u12Write(r, func(resource *u12Resource) bool { return resource.Kind == kindService })
+	page, failure := u12WriteScoped(r, true, func(resource *u12Resource) bool { return resource.Kind == kindService })
 	if failure != nil {
 		return failure
 	}
@@ -425,7 +427,7 @@ func U24UpdateImages(r *web.Request) *web.Response {
 // U24Rebuild answers POST .../vulnerabilities/rebuild: rebuild the running
 // commit of an application without cache and redeploy it.
 func U24Rebuild(r *web.Request) *web.Response {
-	page, failure := u12Load(r)
+	page, failure := u12LoadScoped(r, true)
 	if failure != nil {
 		return failure
 	}
@@ -503,7 +505,7 @@ func U24Rebuild(r *web.Request) *web.Response {
 // U24Ignore answers POST .../vulnerabilities/ignore: ignore a vulnerability ID
 // or all vulnerabilities of a package.
 func U24Ignore(r *web.Request) *web.Response {
-	page, failure := u12Write(r, u12AnyKind)
+	page, failure := u12WriteScoped(r, true, u12AnyKind)
 	if failure != nil {
 		return failure
 	}
@@ -675,7 +677,7 @@ func U24SecurityExport(r *web.Request) *web.Response {
 	if format != "markdown" && format != "ids" && format != "csv" && format != "json" {
 		return web.Abort(http.StatusNotFound)
 	}
-	page, failure := u12Load(r)
+	page, failure := u12LoadScoped(r, true)
 	if failure != nil {
 		return failure
 	}

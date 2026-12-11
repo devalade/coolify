@@ -6,6 +6,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 
+import U24Select from './U24Select';
 import type { U24Settings } from './u24-types';
 
 function save(settings: U24Settings, field: string, value: string) {
@@ -38,20 +39,13 @@ function RuleSelect({
     return (
         <div className="grid content-start gap-1.5">
             <Label htmlFor={id}>{label}</Label>
-            <select
+            <U24Select
                 id={id}
                 value={value}
                 disabled={!settings.canEdit}
-                onChange={(event) => save(settings, field, event.target.value)}
-                className="border-input h-9 rounded-md border bg-transparent px-3 text-sm disabled:opacity-50"
-            >
-                {inheritLabel ? <option value="">{inheritLabel}</option> : null}
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
+                onChange={(next) => save(settings, field, next)}
+                options={inheritLabel ? [{ value: '', label: inheritLabel }, ...options] : options}
+            />
             {helper ? <p className="text-muted-foreground text-[11px]">{helper}</p> : null}
         </div>
     );

@@ -12,14 +12,14 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 
+import U24Select from './U24Select';
+
 export interface U24IgnoreTarget {
     target: string;
     kind: 'vulnerability' | 'package';
     owner: string;
     neverAllowed: boolean;
 }
-
-const FIELD = 'border-input h-9 rounded-md border bg-transparent px-3 text-sm';
 
 /** The modal every Ignore button opens. A refused ignore keeps it open with the message. */
 export default function U24IgnoreDialog({
@@ -102,28 +102,28 @@ export default function U24IgnoreDialog({
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div className="grid gap-1.5">
                             <Label htmlFor="u24-ignore-scope">Scope</Label>
-                            <select
+                            <U24Select
                                 id="u24-ignore-scope"
                                 value={scope}
-                                onChange={(event) => setScope(event.target.value)}
-                                className={FIELD}
-                            >
-                                <option value="resource">This resource</option>
-                                {canIgnoreForTeam ? <option value="team">All team resources</option> : null}
-                            </select>
+                                onChange={setScope}
+                                options={[
+                                    { value: 'resource', label: 'This resource' },
+                                    ...(canIgnoreForTeam ? [{ value: 'team', label: 'All team resources' }] : []),
+                                ]}
+                            />
                         </div>
                         <div className="grid gap-1.5">
                             <Label htmlFor="u24-ignore-expires">Expires</Label>
-                            <select
+                            <U24Select
                                 id="u24-ignore-expires"
                                 value={expires}
-                                onChange={(event) => setExpires(event.target.value)}
-                                className={FIELD}
-                            >
-                                <option value="30">30 days</option>
-                                <option value="90">90 days</option>
-                                {target?.neverAllowed ? <option value="never">Never</option> : null}
-                            </select>
+                                onChange={setExpires}
+                                options={[
+                                    { value: '30', label: '30 days' },
+                                    { value: '90', label: '90 days' },
+                                    ...(target?.neverAllowed ? [{ value: 'never', label: 'Never' }] : []),
+                                ]}
+                            />
                             {target !== null && !target.neverAllowed ? (
                                 <p className="text-muted-foreground text-[11px]">
                                     Attackers are using or are likely to use this problem, so its ignore expires.

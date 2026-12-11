@@ -123,6 +123,21 @@ func TestU24ScanNowQueuesOnceAMinuteAndStaysInTheTeam(t *testing.T) {
 	queued.AssertPushedTimes[jobs.ScanResourceImages](1)
 }
 
+func TestU24ScanNowClearsTheQueuedMarkWhenTheDispatchFails(t *testing.T) {
+	// The database queue has no jobs table in this schema, so the dispatch fails.
+	app := u24AppWithEnv(t, map[string]string{"QUEUE_CONNECTION": "database"})
+	u24SeedScans(t, app)
+	progressKey := imagescan.ProgressCacheKey(imagescan.ScanOwner{Type: models.ApplicationMorphName, ID: 1})
+
+	app.client.ActingAs(app.owner).PostJSON(u24Path1+"/scan", map[string]any{}).AssertStatus(500)
+
+	if _, ok, err := cache.Get[any](app.client.Context(), progressKey); err != nil || ok {
+		t.Fatalf("the queued mark of a scan that never queued is still set: present %v, %v", ok, err)
+	}
+	// Without the mark the page does not show a scan that is not running.
+	app.client.ActingAs(app.owner).Get(u24Path1).AssertOK().AssertProp("security.scanning", false)
+}
+
 func TestU24IgnoreChecksTheScanResultsAndTheTeam(t *testing.T) {
 	app := u24App(t)
 	u24SeedScans(t, app)
@@ -252,6 +267,51 @@ func TestU24UpdateOfAnImageThatIsNotOfferedChangesNothing(t *testing.T) {
 	app.client.ActingAs(app.owner).PostJSON(u24Path1+"/update-images", map[string]any{"key": "x"}).AssertNotFound()
 }
 
+// TestU24ImageUpdateOfCoolifyItselfChangesNothing: the card of a resource with
+// the key 0 offers no update button, so a posted update is refused as PHP
+// refuses it. The 403 of UpdateResourceImage itself is covered in
+// internal/imagescan.
+func TestU24ImageUpdateOfCoolifyItselfChangesNothing(t *testing.T) {
+	app := u24App(t)
+	u24SeedScans(t, app)
+	ctx := app.client.Context()
+	now := time.Now().UTC()
+	imageName, tag := "nginx", "1.27"
+	if err := db.Table("applications").Insert(ctx, db.Values{
+		"id": 0, "uuid": "u24-application-0", "name": "Coolify", "git_repository": "https://example.com/coolify.git", "git_branch": "main", "build_pack": "dockerimage", "environment_id": 1,
+		"docker_registry_image_name": imageName, "docker_registry_image_tag": tag,
+		"destination_type": models.StandaloneDockerMorphName, "destination_id": 1,
+	}); err != nil {
+		t.Fatalf("seed application 0: %v", err)
+	}
+	if err := db.Table("application_settings").Insert(ctx, db.Values{"id": 3, "application_id": 0}); err != nil {
+		t.Fatalf("seed settings 0: %v", err)
+	}
+	if err := db.Table("image_scans").Insert(ctx, db.Values{
+		"id": 20, "uuid": "u24-scan-app-0", "server_id": 1, "image_id": "sha256:u24app0",
+		"resource_type": models.ApplicationMorphName, "resource_id": 0, "image_ref": "nginx:1.27",
+		"status": "completed", "findings": db.NewJSON(u24Findings), "summary": db.NewJSON(map[string]any{}),
+		"candidates": db.NewJSON(map[string]any{"status": "ok", "checked_at": now.Format(time.RFC3339), "entries": []map[string]any{
+			{"ref": "nginx:1.28", "kind": "line", "better": true, "digest": "sha256:" + strings.Repeat("c", 64),
+				"fixed_ids": []string{"CVE-2024-0001", "CVE-2024-0003"}, "fixes": []string{"CVE-2024-0001", "CVE-2024-0003"}},
+		}}),
+		"scanned_at": now, "created_at": now, "updated_at": now,
+	}); err != nil {
+		t.Fatalf("seed the scan of application 0: %v", err)
+	}
+	queued := queuetest.New(app.client)
+	path := "/project/u23-project-1/environment/u23-environment-1/application/u24-application-0/vulnerabilities"
+
+	owner := app.client.ActingAs(app.owner)
+	owner.Get(path).AssertOK().AssertProp("security.card.rows.0.primary.button", nil)
+	owner.PostJSON(path+"/update", map[string]any{"ref": "nginx:1.28"})
+	queued.AssertNotPushed(func(queuetest.Job[jobs.ApplicationDeployment]) bool { return true })
+	tagNow, err := db.Table("applications").WhereEq("id", 0).Value[string](ctx, "docker_registry_image_tag")
+	if err != nil || tagNow != "1.27" {
+		t.Fatalf("tag of application 0 = %q, %v; want it unchanged", tagNow, err)
+	}
+}
+
 func TestU24ExportsAndSBOMStayInTheTeam(t *testing.T) {
 	app := u24App(t)
 	u24SeedScans(t, app)
@@ -291,6 +351,63 @@ func TestU24ExportsAndSBOMStayInTheTeam(t *testing.T) {
 	other.Get(u24Path1 + "/sbom/u24-scan-1/cyclonedx").AssertNotFound()
 	// The package list is part of the page.
 	owner.Get(u24Path1).AssertOK().AssertProp("security.packages.total", 1).AssertProp("security.packages.items.0.name", "openssl")
+}
+
+// TestU24SecurityScreensFindTheResourceInAnyTeamOfTheUser: PHP finds the
+// resource with ResourceScans::find over every team of the user, not only the
+// team of the session. Jane belongs to team 0 and team 1 and works in team 0.
+func TestU24SecurityScreensFindTheResourceInAnyTeamOfTheUser(t *testing.T) {
+	app := u24App(t)
+	u24SeedScans(t, app)
+	ctx := app.client.Context()
+	now := time.Now().UTC()
+	for _, id := range []int64{1, 2} {
+		if err := db.Table("image_sboms").Insert(ctx, db.Values{
+			"id": id, "server_id": id, "image_id": "sha256:u24" + u23ID(id), "platform": "linux/amd64", "last_used_at": now,
+			"packages": db.NewJSON([]map[string]any{{"name": "openssl", "version": "3.0.1", "type": "deb", "purl": "pkg:deb/openssl@3.0.1"}}),
+		}); err != nil {
+			t.Fatalf("seed sbom: %v", err)
+		}
+		if _, err := db.Table("image_scans").WhereEq("id", id).Update(ctx, db.Values{"image_sbom_id": id}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := db.Table("team_user").Insert(ctx, db.Values{
+		"team_id": 1, "user_id": app.owner.ID, "role": "owner", "created_at": now, "updated_at": now,
+	}); err != nil {
+		t.Fatalf("seed the second membership: %v", err)
+	}
+
+	jane := app.client.ActingAs(app.owner)
+	for _, id := range []int64{1, 2} {
+		path := "/project/u23-project-" + u23ID(id) + "/environment/u23-environment-" + u23ID(id) + "/application/u24-application-" + u23ID(id) + "/vulnerabilities"
+		// A write comes first: only a GET switches the session to the team of the resource.
+		jane.PostJSON(path+"/ignore", map[string]any{
+			"target": "CVE-2024-0001", "kind": "vulnerability", "scope": "resource", "expires": "30", "reason": "Not reachable",
+		})
+		// The ignore belongs to the team of the resource, not to the session team.
+		teamID, err := db.Table("image_scan_ignores").WhereEq("resource_id", id).Value[int64](ctx, "team_id")
+		if err != nil || teamID != id-1 {
+			t.Fatalf("team of the ignore of app %d = %d, %v; want the team %d of the resource", id, teamID, err, id-1)
+		}
+		jane.Get(path).AssertOK().AssertProp("security.findings.findingCount", 2)
+		if body := jane.Get(path + "/export/csv").AssertOK().Body; !strings.Contains(body, "libx") {
+			t.Fatalf("csv of app %d = %q", id, body)
+		}
+		jane.Get(path + "/sbom/u24-scan-" + u23ID(id) + "/cyclonedx").AssertOK().AssertSee("CycloneDX")
+	}
+
+	// Alex belongs to team 0 only: team 1 is out of reach, and Casey cannot reach team 0.
+	alex := app.client.ActingAs(app.member)
+	alex.Get(u24Path1).AssertOK()
+	alex.Get(u24Path2).AssertNotFound()
+	alex.Get(u24Path2 + "/export/csv").AssertNotFound()
+	alex.Get(u24Path2 + "/sbom/u24-scan-2/cyclonedx").AssertNotFound()
+	alex.PostJSON(u24Path2+"/scan", map[string]any{}).AssertNotFound()
+	casey := app.client.ActingAs(app.other)
+	casey.Get(u24Path1).AssertNotFound()
+	casey.Get(u24Path1 + "/export/csv").AssertNotFound()
+	casey.Get(u24Path1 + "/sbom/u24-scan-1/cyclonedx").AssertNotFound()
 }
 
 func TestU24FleetPageListsTheTeamOnly(t *testing.T) {
@@ -358,8 +475,10 @@ func TestU24DatabaseImageUpdateRestartsTheDatabaseOfTheTeamOnly(t *testing.T) {
 	queued.AssertNotPushed(func(queuetest.Job[jobs.DatabaseLifecycle]) bool { return true })
 
 	app.client.ActingAs(app.owner).PostJSON(u24DatabasePath+"/update", map[string]any{"ref": "postgres:16.4-alpine"})
+	// The job carries what puts the old image back when the restart does not start.
 	queued.AssertPushed(func(job queuetest.Job[jobs.DatabaseLifecycle]) bool {
-		return job.Job.ID == 1 && job.Job.Action == "restart"
+		return job.Job.ID == 1 && job.Job.Action == "restart" && job.Job.Restore != nil &&
+			len(job.Job.Restore.Images) == 1 && job.Job.Restore.Images[0].Image == "postgres:16.1-alpine"
 	})
 	image, err := db.Table("standalone_postgresqls").WhereEq("id", 1).Value[string](app.client.Context(), "image")
 	if err != nil || image != "postgres:16.4-alpine" {

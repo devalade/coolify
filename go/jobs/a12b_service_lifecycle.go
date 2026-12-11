@@ -15,6 +15,7 @@ import (
 
 	"app/internal/compose"
 	"app/internal/deploy"
+	"app/internal/imagescan"
 	"app/internal/serviceops"
 	"app/internal/ssh"
 	"app/internal/status"
@@ -31,6 +32,10 @@ type A12bServiceLifecycle struct {
 	PullLatest bool
 	// DockerCleanup asks the stop to clean the disk of the server.
 	DockerCleanup bool
+	// Restore puts the old images back when the restart of an image update
+	// does not start, as the inline restart of PHP does. Nil for every other
+	// action.
+	Restore *imagescan.ImageRestore `json:",omitempty"`
 	// Exec is the remote transport. A worker leaves it nil and gets SSH.
 	Exec serviceops.Transport `json:"-"`
 }
@@ -40,8 +45,18 @@ func (A12bServiceLifecycle) JobOptions() queue.Options {
 	return queue.Options{Queue: "go-high", Tries: 1, Timeout: 10 * time.Minute}
 }
 
-// Handle runs the action.
+// Handle runs the action. When the restart of an image update fails before the
+// containers are running, the old images are put back.
 func (j A12bServiceLifecycle) Handle(ctx context.Context) error {
+	err := j.handle(ctx)
+	if err != nil && !isStartedError(err) {
+		j.Restore.Apply(ctx)
+	}
+
+	return err
+}
+
+func (j A12bServiceLifecycle) handle(ctx context.Context) error {
 	service, err := model.Query[models.Service]().
 		With("applications", "databases", "environment.project").
 		Find(ctx, j.ServiceID)
@@ -87,7 +102,7 @@ func (j A12bServiceLifecycle) start(ctx context.Context, transport serviceops.Tr
 		return fmt.Errorf("start service %s: %w", view.UUID, err)
 	}
 	if err := parts.storeInspected(ctx, view, result.Containers); err != nil {
-		return err
+		return startedError{err}
 	}
 
 	return nil
