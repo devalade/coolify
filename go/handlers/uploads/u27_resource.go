@@ -45,24 +45,12 @@ func u27Find(ctx context.Context, uuid string, teamID int64) (*u27Target, error)
 		return nil, fmt.Errorf("find service %s: %w", uuid, err)
 	}
 
-	for _, lookup := range []func(context.Context, string, int64) (models.Resource, error){
-		u27Database[models.StandalonePostgresql](models.PostgresqlDatabasesOfTeam),
-		u27Database[models.StandaloneMysql](models.MysqlDatabasesOfTeam),
-		u27Database[models.StandaloneMariadb](models.MariadbDatabasesOfTeam),
-		u27Database[models.StandaloneMongodb](models.MongodbDatabasesOfTeam),
-		u27Database[models.StandaloneRedis](models.RedisDatabasesOfTeam),
-		u27Database[models.StandaloneKeydb](models.KeydbDatabasesOfTeam),
-		u27Database[models.StandaloneDragonfly](models.DragonflyDatabasesOfTeam),
-		u27Database[models.StandaloneClickhouse](models.ClickhouseDatabasesOfTeam),
-		u27Database[models.StandaloneSqlite](models.SqliteDatabasesOfTeam),
-	} {
-		database, err := lookup(ctx, uuid, teamID)
-		if err != nil {
-			return nil, err
-		}
-		if database != nil {
-			return &u27Target{UUID: database.ResourceUUID(), Authorize: policies.UploadDatabaseBackup(database)}, nil
-		}
+	database, err := u27FindDatabase(ctx, uuid, teamID)
+	if err != nil {
+		return nil, err
+	}
+	if database != nil {
+		return database, nil
 	}
 
 	serviceDatabase, err := model.Query[models.ServiceDatabase]().
@@ -100,4 +88,31 @@ func u27Database[T any, PT interface {
 
 		return resource, nil
 	}
+}
+
+// u27FindDatabase is queryDatabaseByUuidWithinTeam(): the standalone database
+// of the team with this uuid, of any type. The instance database (id 0) is
+// never a target.
+func u27FindDatabase(ctx context.Context, uuid string, teamID int64) (*u27Target, error) {
+	for _, lookup := range []func(context.Context, string, int64) (models.Resource, error){
+		u27Database[models.StandalonePostgresql](models.PostgresqlDatabasesOfTeam),
+		u27Database[models.StandaloneMysql](models.MysqlDatabasesOfTeam),
+		u27Database[models.StandaloneMariadb](models.MariadbDatabasesOfTeam),
+		u27Database[models.StandaloneMongodb](models.MongodbDatabasesOfTeam),
+		u27Database[models.StandaloneRedis](models.RedisDatabasesOfTeam),
+		u27Database[models.StandaloneKeydb](models.KeydbDatabasesOfTeam),
+		u27Database[models.StandaloneDragonfly](models.DragonflyDatabasesOfTeam),
+		u27Database[models.StandaloneClickhouse](models.ClickhouseDatabasesOfTeam),
+		u27Database[models.StandaloneSqlite](models.SqliteDatabasesOfTeam),
+	} {
+		database, err := lookup(ctx, uuid, teamID)
+		if err != nil {
+			return nil, err
+		}
+		if database != nil {
+			return &u27Target{UUID: database.ResourceUUID(), Authorize: policies.UploadDatabaseBackup(database)}, nil
+		}
+	}
+
+	return nil, nil
 }

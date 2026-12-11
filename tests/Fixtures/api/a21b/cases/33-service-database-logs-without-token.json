@@ -1,0 +1,21 @@
+{
+    "area": "a21b",
+    "sequence": 33,
+    "name": "service-database-logs-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/databases/a21b-db-postgres/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

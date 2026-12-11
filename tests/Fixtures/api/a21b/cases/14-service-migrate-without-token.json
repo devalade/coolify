@@ -1,0 +1,21 @@
+{
+    "area": "a21b",
+    "sequence": 14,
+    "name": "service-migrate-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a21b-service/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

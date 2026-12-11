@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 16,
+    "name": "service-migrate-unknown-service",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a21b-missing/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a21b-write-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}

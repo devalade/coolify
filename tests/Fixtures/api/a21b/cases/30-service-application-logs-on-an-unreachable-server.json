@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 30,
+    "name": "service-application-logs-on-an-unreachable-server",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/applications/a21b-app-web/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a21b-sensitive-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Server is not functional."
+        },
+        "body_format": "json"
+    }
+}

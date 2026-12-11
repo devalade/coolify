@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 61,
+    "name": "get-services-service-applications-application-start-needs-post",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/applications/a21b-app-web/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a21b-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 405,
+        "body": {
+            "message": "This endpoint has changed to a POST request."
+        },
+        "body_format": "json"
+    }
+}

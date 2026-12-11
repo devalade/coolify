@@ -1,0 +1,21 @@
+{
+    "area": "a21b",
+    "sequence": 25,
+    "name": "service-application-logs-post-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a21b-service/applications/a21b-app-web/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

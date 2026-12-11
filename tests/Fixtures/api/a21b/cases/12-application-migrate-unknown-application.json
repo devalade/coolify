@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 12,
+    "name": "application-migrate-unknown-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a21b-missing/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a21b-write-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

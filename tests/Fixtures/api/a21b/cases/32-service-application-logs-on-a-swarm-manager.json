@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 32,
+    "name": "service-application-logs-on-a-swarm-manager",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-swarm-service/applications/a21b-swarm-service-app/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a21b-sensitive-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 501,
+        "body": {
+            "message": "This operation is not supported for Swarm servers yet."
+        },
+        "body_format": "json"
+    }
+}

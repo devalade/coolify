@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 8,
+    "name": "application-start-unknown-application",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a21b-missing/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a21b-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Application not found."
+        },
+        "body_format": "json"
+    }
+}

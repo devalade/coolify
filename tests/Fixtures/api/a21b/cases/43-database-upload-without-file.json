@@ -1,0 +1,30 @@
+{
+    "area": "a21b",
+    "sequence": 43,
+    "name": "database-upload-without-file",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a21b-postgres/imports/uploads",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a21b-write-secret-000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "upload_id": [
+                    "The upload id field is required."
+                ],
+                "file": [
+                    "The file field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

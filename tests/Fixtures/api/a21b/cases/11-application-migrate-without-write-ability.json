@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 11,
+    "name": "application-migrate-without-write-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a21b-app/migrate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a21b-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

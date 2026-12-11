@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 28,
+    "name": "service-application-logs-unknown-application",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/applications/a21b-missing/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a21b-sensitive-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service application not found."
+        },
+        "body_format": "json"
+    }
+}
