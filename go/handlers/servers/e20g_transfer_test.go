@@ -93,3 +93,13 @@ func TestE20fAfterClaimQueuesTheValidationAndStartsTheChecklist(t *testing.T) {
 		t.Fatalf("a failed validation dispatch must fail the claim before the checklist: err = %v, calls = %v", err, calls)
 	}
 }
+
+func TestE20fSplitAllowlistSeparatesHostNamesFromAddresses(t *testing.T) {
+	hosts, addresses := e20gSplitAllowlist([]string{"coolify-minio", "10.221.1.0/24", "192.168.1.5", "db.internal"})
+	if strings.Join(hosts, ",") != "coolify-minio,db.internal" {
+		t.Fatalf("hosts = %v", hosts)
+	}
+	if strings.Join(addresses, ",") != "10.221.1.0/24,192.168.1.5" {
+		t.Fatalf("addresses = %v", addresses)
+	}
+}

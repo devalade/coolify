@@ -47,6 +47,8 @@ type ImportOptions struct {
 	AllowLocalhost bool
 	// TrustedHosts may resolve to a private address.
 	TrustedHosts []string
+	// AllowedAddresses are the addresses and CIDR ranges of the instance allowlist.
+	AllowedAddresses []string
 	// StoreProjectIcon stores the bytes of an imported project icon and returns
 	// the path and the storage type. Nil keeps the icon out and warns.
 	StoreProjectIcon func(ctx context.Context, projectUUID string, contents []byte) (path string, storageType string, err error)
@@ -315,6 +317,7 @@ func e20cBundleOptions(bundle map[string]any, opts ImportOptions) BundleOptions 
 		AllowPrivateNetworks: opts.AllowPrivateNetworks,
 		AllowLocalhost:       opts.AllowLocalhost,
 		TrustedHosts:         opts.TrustedHosts,
+		AllowedAddresses:     opts.AllowedAddresses,
 		ResolveHost:          resolver,
 	}
 }

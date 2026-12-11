@@ -5,14 +5,17 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 
 	laravelconfig "go.laravel.com/config"
 	"go.laravel.com/model"
 	"go.laravel.com/queue"
 
+	"app/internal/netpolicy"
 	"app/internal/servertransfer"
 	"app/jobs"
 	"app/models"
@@ -35,7 +38,14 @@ type e20gServerClaimer interface {
 // claim the source instance fails the transfer, and without the icon storage a
 // project icon of the bundle is lost.
 func e20gImportOptions(ctx context.Context, teamID int64, input map[string]any, instanceURL, instanceVersion string) servertransfer.ImportOptions {
+	policy := netpolicy.Load(ctx)
+	trusted, addresses := e20gSplitAllowlist(policy.Allowlist)
+
 	return servertransfer.ImportOptions{
+		// The PHP bundle rule is built without allowPrivateNetworks: a private backup endpoint needs the allowlist.
+		AllowLocalhost:   policy.AllowLocalhost,
+		TrustedHosts:     trusted,
+		AllowedAddresses: addresses,
 		TeamID:           teamID,
 		DryRun:           a04TruthyInput(input, "dry_run"),
 		PreserveUUIDs:    a06BooleanValue(input, "preserve_uuids", true),
@@ -45,6 +55,20 @@ func e20gImportOptions(ctx context.Context, teamID int64, input map[string]any, 
 		StoreProjectIcon: e20gStoreProjectIcon,
 		Claim:            e20gClaimForTeam(teamID),
 	}
+}
+
+// e20gSplitAllowlist separates the host names of the instance allowlist from its addresses and CIDR ranges.
+func e20gSplitAllowlist(allowlist []string) (hosts, addresses []string) {
+	for _, entry := range allowlist {
+		if strings.Contains(entry, "/") || net.ParseIP(entry) != nil {
+			addresses = append(addresses, entry)
+
+			continue
+		}
+		hosts = append(hosts, entry)
+	}
+
+	return hosts, addresses
 }
 
 // e20gClaimForTeam takes management of the imported server of a team, as the
