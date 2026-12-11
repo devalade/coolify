@@ -21,6 +21,7 @@ use App\Models\SharedEnvironmentVariable;
 use App\Models\StandalonePostgresql;
 use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Tests\Support\ServerTransferFuzzer as Fuzzer;
 
 $server = Server::where('uuid', 'development-qemu-debian-root')->firstOrFail();
@@ -176,8 +177,13 @@ $preview->forceFill(['application_id' => $app->id, 'pull_request_id' => 42, 'pul
     'fqdn' => "http://pr-42.whoami2.{$ip}.sslip.io", 'max_restart_count' => 3, 'docker_registry_image_tag' => 'pr-42'])->save();
 foreach (['StandaloneMysql', 'StandaloneMongodb', 'StandaloneKeydb', 'StandaloneDragonfly', 'StandaloneClickhouse', 'StandaloneRedis', 'StandaloneSqlite'] as $type) {
     foreach (("App\\Models\\{$type}")::where('name', 'like', 'idle-%')->get() as $database) {
-        // ssl_mode has a check constraint; pg-ssl covers it.
-        Fuzzer::fill($database, ['status', 'is_public', 'public_port', 'init_scripts', 'sqlite_databases', 'ssl_mode'], ['description' => "idle {$type}"]);
+        // ssl_mode has a check constraint; pg-ssl covers it. The importer refuses a ports_mappings value that is not a port
+        // mapping, so the column gets a valid mapping instead of the generated text.
+        $values = ['description' => "idle {$type}"];
+        if (Schema::hasColumn($database->getTable(), 'ports_mappings')) {
+            $values['ports_mappings'] = '127.0.0.1:18081:6379';
+        }
+        Fuzzer::fill($database, ['status', 'is_public', 'public_port', 'init_scripts', 'sqlite_databases', 'ssl_mode'], $values);
     }
 }
 
