@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"go.laravel.com/db"
+	"go.laravel.com/model"
 
 	"app/internal/serverops"
 	"app/models"
@@ -110,6 +111,11 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 	}
 
 	metadata := e15ParseMetadata(output)
+	// The transfer checklist writes server_metadata at the same time. Merge into the row as it is now, not into the
+	// copy the job was queued with.
+	if fresh, err := model.Find[models.Server](ctx, server.ID); err == nil {
+		server.ServerMetadata = fresh.ServerMetadata
+	}
 	if server.ServerMetadata == nil {
 		server.ServerMetadata = &db.JSON[map[string]any]{V: metadata}
 	} else {
@@ -121,6 +127,7 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 	if err := models.F14Update(ctx, server, db.Values{"server_metadata": server.ServerMetadata}); err != nil {
 		return fmt.Errorf("store the metadata of server %d: %w", server.ID, err)
 	}
+	slog.InfoContext(ctx, "server metadata stored", "server_id", server.ID, "keys", len(server.ServerMetadata.V))
 
 	return nil
 }
