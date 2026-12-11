@@ -21,6 +21,7 @@ jq -S '
     networks: (.NetworkSettings.Networks | to_entries | map({network: .key, aliases: ((.value.Aliases // []) | map(select(test("^[0-9a-f]{12}$") | not)) | sort)}) | sort_by(.network))
   }) | sort_by(.name)' <<<"$inspect" >"$2"
 printf '%s\n' "$files" >>"$2"
-# Values that every deployment changes: the container name suffix, the artifact folder, and the deployment date.
-sed -i -E 's/-[0-9]{8}T[0-9]{6}/-<deployed>/g; s#/artifacts/[a-z0-9]+#/artifacts/<id>#g; s/^(Latest Deployment Date:).*/\1 <date>/; s/^(SOURCE_COMMIT)=.*/\1=<varies>/' "$2"
+# Values that every deployment changes: the container name suffix, the artifact folder, the deployment date, and
+# Docker names an anonymous volume with 64 random hex digits.
+sed -i -E 's/-[0-9]{8}T[0-9]{6}/-<deployed>/g; s#(volumes/|"Name": ")[0-9a-f]{64}#\1<anonymous-volume>#g; s#/artifacts/[a-z0-9]+#/artifacts/<id>#g; s/^(Latest Deployment Date:).*/\1 <date>/; s/^(SOURCE_COMMIT)=.*/\1=<varies>/' "$2"
 echo "runtime snapshot of $1: $(jq length <<<"$inspect") containers -> $2"

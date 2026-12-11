@@ -85,6 +85,9 @@ check 'every record and value of A is on B (db.diff)' grep -q '^=== 0 unexplaine
 echo '=== 5. deploy and restart everything from B'
 # The fake Infisical token of seed-extras.php cannot give secrets to a deployment.
 tinker "$B" "App\\Models\\SecretManagerLink::query()->delete();" >/dev/null
+# The image scan opt-in of the server moved with it, so B scans the images of the redeploys. The real traefik/whoami image
+# has critical findings and the strict server rules block it, which is not what this test checks.
+tinker "$B" "App\\Models\\ServerSetting::query()->update(['is_image_scan_enabled' => false]);" >/dev/null
 for u in "$APP" "$NET2"; do call "$B_PORT" "$TB" POST "/deploy?uuid=$u&force=true" >/dev/null; done
 for u in "$PG" "$MD"; do call "$B_PORT" "$TB" POST "/databases/$u/restart" >/dev/null; done
 call "$B_PORT" "$TB" POST "/services/$SVC/restart" >/dev/null
