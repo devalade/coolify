@@ -123,17 +123,21 @@ func U15GithubRunners(r *web.Request) *web.Response {
 	}
 
 	return inertia.Render("Server/GithubRunners", inertia.Props{
-		"server":          u13Summary(server),
-		"canManage":       canManage,
-		"canBuild":        server.CanBuildApplications(),
-		"isBuildServer":   server.IsBuildServer(),
-		"apps":            apps,
-		"config":          configView,
-		"enabled":         enabled,
-		"executions":      executions,
-		"sysboxInstalled": u15bSysboxInstalled(r.Context(), server),
-		"defaultImage":    models.DefaultGithubRunnerImage,
-		"runLabels":       models.RunnerDefaultLabels,
+		"server":        u13Summary(server),
+		"canManage":     canManage,
+		"canBuild":      server.CanBuildApplications(),
+		"isBuildServer": server.IsBuildServer(),
+		"apps":          apps,
+		"config":        configView,
+		"enabled":       enabled,
+		"executions":    executions,
+		// Optional, like the lazy SysboxStatus component of PHP: the SSH check runs
+		// only when the page asks for it, that is when Docker mode is Sysbox.
+		"sysboxInstalled": inertia.Optional(func(ctx context.Context) (bool, error) {
+			return u15bSysboxInstalled(ctx, server), nil
+		}),
+		"defaultImage": models.DefaultGithubRunnerImage,
+		"runLabels":    models.RunnerDefaultLabels,
 	})
 }
 

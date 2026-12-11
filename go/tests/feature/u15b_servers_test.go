@@ -56,6 +56,12 @@ var u15bTables = []string{
 	"github_runner_executions",
 	"integration_tokens",
 	"audit_events",
+	// U-24 reads its image scan settings on the server security page.
+	"image_scans",
+	"image_sboms",
+	"image_scan_ignores",
+	"image_scan_policies",
+	"image_scan_notification_states",
 }
 
 type u15bFixture struct {

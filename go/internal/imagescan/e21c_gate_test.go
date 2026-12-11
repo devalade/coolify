@@ -237,7 +237,7 @@ func TestE21CScanNotifications(t *testing.T) {
 		{"id": "CVE-2024-2", "severity": "critical", "package": "lodash", "version": "4.17.20", "type": "npm", "fixState": "fixed", "fixedIn": "4.17.21", "kev": true, "epss": 0.4},
 	})
 	second.DeploymentQueueID = nil
-	scanned := time.Date(2026, 12, 9, 8, 0, 0, 0, time.UTC)
+	scanned := time.Now().UTC().Add(-time.Minute)
 	second.ScannedAt = &scanned
 	if err := model.Save(ctx, second); err != nil {
 		t.Fatalf("save the second scan: %v", err)

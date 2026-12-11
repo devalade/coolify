@@ -1,4 +1,5 @@
 import { Link, router, useForm } from '@inertiajs/react';
+import { useEffect } from 'react';
 
 import type { Shell } from '@/components/app-shell/types';
 import { SettingsSection, StatusBadge } from '@/components/server/ServerShell';
@@ -61,7 +62,7 @@ interface GithubRunnersProps {
     config: RunnerConfig;
     enabled: boolean;
     executions: Execution[];
-    sysboxInstalled: boolean;
+    sysboxInstalled?: boolean;
     defaultImage: string;
     runLabels: string[];
 }
@@ -95,6 +96,15 @@ export default function ServerGithubRunners({
         allowPullRequests: config.allowPullRequests,
     });
     const selected = apps.find((app) => app.id === form.data.githubAppId);
+    const sysboxMode = form.data.dockerMode === 'sysbox';
+    const sysboxChecked = sysboxInstalled !== undefined;
+
+    // The server is asked about Sysbox only while Isolated Docker is chosen.
+    useEffect(() => {
+        if (sysboxMode && !sysboxChecked) {
+            router.reload({ only: ['sysboxInstalled'] });
+        }
+    }, [sysboxMode, sysboxChecked]);
 
     const save = () => {
         form.post(`/server/${server.uuid}/github-runners`, { preserveScroll: true });
@@ -431,7 +441,9 @@ export default function ServerGithubRunners({
 
                             {form.data.dockerMode === 'sysbox' ? (
                                 <div className="rounded-lg border px-3 py-2 text-[12px]">
-                                    {sysboxInstalled ? (
+                                    {!sysboxChecked ? (
+                                        <p className="text-muted-foreground">Checking for Sysbox on this server...</p>
+                                    ) : sysboxInstalled ? (
                                         <p className="text-success">
                                             Sysbox is installed. Jobs get a private Docker daemon in an unprivileged
                                             container.
