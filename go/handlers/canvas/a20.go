@@ -589,7 +589,7 @@ func A20TagsStoreLink(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if !allowed {
-		return a20Unauthorized()
+		return a20ResourceUnauthorized(resource, a20UpdateDatabaseDenied)
 	}
 
 	tagged, err := a20ResourceHasTag(r.Context(), *tag, resource)
@@ -654,7 +654,7 @@ func A20TagsDestroyLink(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if !allowed {
-		return a20Unauthorized()
+		return a20ResourceUnauthorized(resource, a20UpdateDatabaseDenied)
 	}
 	if _, err := db.Table("taggables").
 		WhereEq("tag_id", tag.ID).
@@ -746,7 +746,7 @@ func A20SharedVariablesStoreLink(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if !allowed {
-		return a20Unauthorized()
+		return a20ResourceUnauthorized(resource, a20GenericDenied)
 	}
 
 	existing, err := model.Query[models.EnvironmentVariable]().
@@ -830,7 +830,7 @@ func A20SharedVariablesDestroyLink(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if !allowed {
-		return a20Unauthorized()
+		return a20ResourceUnauthorized(resource, a20GenericDenied)
 	}
 
 	variables, err := model.Query[models.EnvironmentVariable]().

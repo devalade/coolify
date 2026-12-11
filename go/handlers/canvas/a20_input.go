@@ -10,6 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 	"go.laravel.com/web"
@@ -17,6 +18,7 @@ import (
 	"app/internal/canvas"
 	"app/middleware"
 	"app/models"
+	"app/policies"
 )
 
 // a20RequiredPositions and a20PresentPositions are the two positions rules of
@@ -555,14 +557,37 @@ func a20ResourceHasTag(ctx context.Context, tag models.Tag, resource a20IndexedR
 }
 
 // a20CanAccessResourceOf reports whether the user may write the resource: its
-// project, its environment, the resource grant, or the team.
+// project, its environment, the resource grant, or the team. The instance
+// database also needs the database policy, which keeps it with the root team
+// admins.
 func a20CanAccessResourceOf(ctx context.Context, user *models.User, resource a20IndexedResource) (bool, error) {
+	if a20IsInstanceDatabase(resource) {
+		row, err := policies.U26FindResource(ctx, resource.morphType, resource.id)
+		if err != nil {
+			return false, fmt.Errorf("load the instance database: %w", err)
+		}
+		if row == nil {
+			return false, nil
+		}
+		allowed, err := auth.Allows(ctx, user, policies.UpdateDatabase(row))
+		if err != nil || !allowed {
+			return false, err
+		}
+	}
+
 	_, project, environment, err := a20ResourceLocation(ctx, resource)
 	if err != nil || project == nil {
 		return false, err
 	}
 
 	return a20CanAccessResource(ctx, user, *project, *environment, resource.uuid, a20LevelWrite)
+}
+
+// a20IsInstanceDatabase is the isInstanceDatabase check of DatabasePolicy: a
+// standalone database at id 0.
+func a20IsInstanceDatabase(resource a20IndexedResource) bool {
+	return resource.id == 0 && a20ResourceTable(resource.morphType) != "" &&
+		resource.morphType != models.ApplicationMorphName && resource.morphType != models.ServiceMorphName
 }
 
 func a20ResourceLocation(ctx context.Context, resource a20IndexedResource) (int64, *models.Project, *models.Environment, error) {
