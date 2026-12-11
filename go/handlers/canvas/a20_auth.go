@@ -247,3 +247,23 @@ func a20TeamID(r *web.Request) (int64, bool) {
 func a20Unauthorized() *web.Response {
 	return a20Message(403, "This action is unauthorized.")
 }
+
+const (
+	// a20UpdateDatabaseDenied is DatabasePolicy::update's text, for the tag links.
+	a20UpdateDatabaseDenied = "You need at least admin or owner permissions to update this database."
+	// a20GenericDenied is what the exception handler says for a policy that
+	// returns false, as manageEnvironment does for the shared variable links.
+	a20GenericDenied = "You are not authorized to perform this action."
+)
+
+// a20ResourceUnauthorized is the 403 of authorize() on a resource. The
+// exception handler returns a policy text with the Unauthorized error to a JSON
+// caller; the instance database is the denial the canvas checks beyond the
+// grants.
+func a20ResourceUnauthorized(resource a20IndexedResource, message string) *web.Response {
+	if !a20IsInstanceDatabase(resource) {
+		return a20Unauthorized()
+	}
+
+	return web.JSON(map[string]any{"message": message, "error": "Unauthorized"}).WithStatus(403)
+}
