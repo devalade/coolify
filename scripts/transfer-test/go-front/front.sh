@@ -16,4 +16,6 @@ fi
 # The Go image has no release.json; PHP takes the version from it when COOLIFY_VERSION is empty.
 export COOLIFY_VERSION=${COOLIFY_VERSION:-$(jq -r .stable.coolify release.json)}
 export E20F_GO_PREFIXES=${E20F_GO_PREFIXES-/api/v1/servers}
+# The Go image has no upstream.json: without it the Sentinel check asks for version 0.0.0.
+export E20F_UPSTREAM=$PWD/upstream.json
 exec docker compose -p coolify-dev-$name "${files[@]}" -f scripts/transfer-test/go-front/front.yml --env-file .env --env-file $envf --profile mailpit --profile minio "$@"

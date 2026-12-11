@@ -124,7 +124,9 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 		}
 	}
 
-	if err := models.F14Update(ctx, server, db.Values{"server_metadata": server.ServerMetadata}); err != nil {
+	// The map above is changed in place, so model.Update sees no change against it and writes nothing. The row is
+	// written directly, as the transfer does.
+	if _, err := db.Table("servers").Where("id", "=", server.ID).Update(ctx, db.Values{"server_metadata": db.NewJSON(server.ServerMetadata.V)}); err != nil {
 		return fmt.Errorf("store the metadata of server %d: %w", server.ID, err)
 	}
 	slog.InfoContext(ctx, "server metadata stored", "server_id", server.ID, "keys", len(server.ServerMetadata.V))

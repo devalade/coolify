@@ -27,6 +27,7 @@ services:
       APP_KEY: "${APP_KEY}"
       APP_ENV: local
       COOLIFY_VERSION: "${COOLIFY_VERSION}"
+      UPSTREAM_PATH: /etc/coolify-upstream.json
       APP_DEBUG: "true"
       SERVER_HOST: 0.0.0.0
       SERVER_PORT: "8000"
@@ -53,6 +54,7 @@ services:
     volumes:
       - "${E20F_SSH_MOUNT}:/var/www/html/storage/app/ssh"
       - "gocache:/tmp/gocache"
+      - "${E20F_UPSTREAM}:/etc/coolify-upstream.json:ro"
     depends_on:
       postgres:
         condition: service_healthy
