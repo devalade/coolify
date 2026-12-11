@@ -27,7 +27,7 @@ func UsedOnSameHost(ctx context.Context, server *models.Server, publicKeyBody st
 
 	for index := range others {
 		other := &others[index]
-		if err := model.LoadMissing(ctx, other, "PrivateKey", "Settings"); err != nil {
+		if err := model.LoadMissing(ctx, other, "private_key", "settings"); err != nil {
 			continue
 		}
 		otherFingerprint := ""

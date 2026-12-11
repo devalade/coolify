@@ -50,7 +50,7 @@ func e19Result(result ssh.Result, err error) (string, error) {
 
 // e19Server loads a server with the rows that its SSH connection needs.
 func e19Server(ctx context.Context, id int64) (*models.Server, error) {
-	server, err := model.Query[models.Server]().WhereEq("id", id).With("Settings", "PrivateKey").First(ctx)
+	server, err := model.Query[models.Server]().WhereEq("id", id).With("settings", "private_key").First(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("load server %d: %w", id, err)
 	}

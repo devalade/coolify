@@ -79,7 +79,7 @@ func (j VolumeBackup) Handle(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("load volume backup %d: %w", j.BackupID, err)
 	}
-	if err := model.LoadMissing(ctx, &backup, "Team"); err != nil {
+	if err := model.LoadMissing(ctx, &backup, "team"); err != nil {
 		return fmt.Errorf("load the team of volume backup %d: %w", backup.ID, err)
 	}
 

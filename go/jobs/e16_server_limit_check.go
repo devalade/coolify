@@ -38,7 +38,7 @@ func (j ServerLimitCheck) Handle(ctx context.Context) error {
 	byID := make(map[int64]*models.Server, len(servers))
 	for index := range servers {
 		server := &servers[index]
-		if err := model.LoadMissing(ctx, server, "Settings"); err != nil {
+		if err := model.LoadMissing(ctx, server, "settings"); err != nil {
 			return fmt.Errorf("load the settings of server %d: %w", server.ID, err)
 		}
 		if server.IsTransferredAway() {
