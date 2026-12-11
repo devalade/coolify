@@ -18,7 +18,7 @@ type GeneralNotification struct {
 func (GeneralNotification) Event() string { return "general" }
 
 // QueueName is the queue the notification is sent on.
-func (GeneralNotification) QueueName() string { return HighQueue }
+func (GeneralNotification) QueueName() string { return GoHighQueue }
 
 // Messages builds the message for every channel the team receives general
 // notifications on. Email has no message for this event.

@@ -164,7 +164,12 @@ func u007ReadRedisMaintenance(r *web.Request) (map[string]any, bool, error) {
 	cfg := config.From(r)
 	key := cfg.Cache.Prefix + u007MaintenanceCacheKey
 
-	raw, err := redis.Connection(r, cfg.Cache.RedisConnection).Get(r, key).Result()
+	connection := cfg.Cache.RedisConnection
+	if _, ok := cfg.Redis.Connections[J10PHPCacheConnection]; ok {
+		connection = J10PHPCacheConnection
+	}
+
+	raw, err := redis.Connection(r, connection).Get(r, key).Result()
 	if errors.Is(err, redis.Nil) {
 		return nil, false, nil
 	}

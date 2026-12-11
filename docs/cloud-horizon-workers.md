@@ -166,3 +166,90 @@ values before you change pool sizes:
 
 Label metrics only by queue and job class. Do not label by resource ID or
 occurrence UUID.
+
+## Go workers and scheduler (task J-10)
+
+The Go application (`go/`) runs its own queue workers and scheduler. They do
+not use Horizon and they do not read the PHP queues: Go jobs use the `go-`
+queues on the same Redis, so PHP and Go never consume each other's payloads.
+`go/deploy/docker-compose.go.yml` starts them with `--profile go`.
+
+| Compose service         | Command                                   | Go queues                     | Default jobs at the same time |
+|-------------------------|-------------------------------------------|-------------------------------|-------------------------------|
+| `go`                    | web (`./app`), no queue work, no schedule | none                          | n/a                           |
+| `go-worker`             | `queue:work redis`                        | `go-high`, `go-default`       | 4 (`GO_WORKER_CONCURRENCY`)   |
+| `go-worker-maintenance` | `queue:work redis`                        | `go-maintenance`              | 2 (`GO_WORKER_MAINTENANCE_CONCURRENCY`) |
+| `go-worker-webhooks`    | `queue:work redis`                        | `go-webhooks`                 | 2 (`GO_WORKER_WEBHOOKS_CONCURRENCY`)    |
+| `go-scheduler`          | `schedule:leader`                         | the Go-only tasks, or the J-01 schedule with `GO_SCHEDULER_ENABLED=true` | one leader |
+
+- The split follows the PHP one: `high` and `default` share the self-hosted
+  supervisor (PHP `HORIZON_MAX_PROCESSES` is 4), and `maintenance` and
+  `webhooks` have their own pool, as on Cloud. A job that names no queue goes
+  to `go-default` (`bootstrap.Options` sets it as the queue of the `redis`
+  connection). `commands.J10Pools` is the one list; a test fails when a job,
+  notification channel or `OnQueue` call names a queue that no pool reads, and
+  when the compose file does not start every pool.
+- Timeouts and retries are per job (`JobOptions` of each job: the same one try
+  that PHP's `tries = 1` gives most jobs, three for the few that retry). A
+  Go worker has no global timeout. A running job renews its 60 s reservation
+  every 15 s, so there is no `retry_after`. A job whose worker is killed is
+  taken by another worker after 60 s and counts as one attempt.
+- On `SIGTERM` a worker finishes its running jobs. `stop_grace_period` is 2 h
+  (`GO_WORKER_STOP_GRACE_PERIOD`) because a deployment can run 61 minutes, and
+  6 minutes for the webhooks pool (the Stripe job has a 5 minute timeout).
+- Scale a pool with its `*_CONCURRENCY` variable or `docker compose up --scale
+  go-worker=2`. Do not scale `go-scheduler` to run tasks twice: a second
+  instance takes the lock `j10:scheduler-leader` (cache lock, 30 s, renewed
+  every 10 s) only when the leader stops or loses it, and then starts
+  `schedule:work`. `schedule:leader` refuses a cache store that other processes
+  cannot see.
+- All Go services get `QUEUE_CONNECTION=redis` and `CACHE_STORE=redis`. The
+  framework default is the database queue and a per-process memory cache, with
+  which jobs go to the wrong place and locks do nothing. `REDIS_CACHE_DB=2`
+  moves the Go cache off Redis database 1, which PHP's `optimize:clear`
+  flushes at every start. Queues and locks stay in database 0, shared by all
+  instances; the maintenance flag of `artisan down` is still read from PHP's
+  database 1 (`REDIS_PHP_CACHE_DB`).
+- `DATABASE_URL` and `REDIS_URL` are not set in the compose file. When they are
+  missing, the Go application builds them in code from `DB_HOST`, `DB_PORT`,
+  `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` and `REDIS_HOST`, `REDIS_PORT`,
+  `REDIS_PASSWORD` of the PHP `.env` (PHP's names and defaults), escaping the
+  password, so the `/ + =` characters of a generated password are safe. A
+  `DATABASE_URL` or `REDIS_URL` in the `.env` wins.
+- **Scheduler before the cutover.** PHP's `schedule:work` still runs the whole
+  schedule, and the Go lock keys differ from PHP's, so a Go scheduler that ran
+  the whole J-01 table too would run every task twice. By default
+  (`GO_SCHEDULER_ENABLED=false`) `go-scheduler` runs only the hourly
+  `uploads:clear` and `cleanup:database-import-uploads` for the Go storage
+  volume. At the cutover set `GO_SCHEDULER_ENABLED=true` for Go and
+  `SCHEDULER_ENABLED=false` for PHP in the same change, never one without the
+  other.
+- `storage/` is the volume `coolify-go-storage`, shared by all five services;
+  `storage/app/ssh`, `applications`, `databases`, `services`, `backups` and
+  `images` are the same `/data/coolify/*` directories as in the `coolify`
+  service. The Go image runs as user 9999, like the PHP image.
+- The hourly U-27 upload cleanup is no longer a tick of the web process (a
+  tick runs in every replica). The scheduler leader runs `uploads:clear` and
+  `cleanup:database-import-uploads` hourly, in the Go-only schedule and in the
+  full one.
+- Leader lock: each renewal has a deadline of a sixth of the lock lifetime, and
+  the scheduler is stopped at two thirds of the lifetime after the last
+  successful renewal even if a renewal hangs. After it loses the lock it is
+  killed if it has not exited within 5 seconds.
+- Health: workers beat a file every 15 s from a tick that runs only in
+  `queue:work` (it also reads the queue size from Redis), the scheduler beats
+  on every poll or renewal that reached Redis, standby or leader. The container health check is
+  `./app workers:health --role=worker|scheduler`.
+
+Check after every deploy that a dispatched job runs. The command dispatches a
+probe job to each queue and waits until a worker has written its proof:
+
+```bash
+docker compose ... exec go-worker ./app queue:check
+docker compose ... exec go-worker ./app horizon:manage --action=pending
+docker compose ... exec go-scheduler ./app schedule:list
+```
+
+Restart workers after a deploy with `docker compose ... up -d` (the stop
+grace period lets running jobs finish) or `./app queue:restart` (workers exit
+after their current job and Docker starts them again).

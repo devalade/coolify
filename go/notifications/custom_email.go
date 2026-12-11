@@ -6,6 +6,10 @@ import "time"
 // base class and the internal notifications all call onQueue("high").
 const HighQueue = "high"
 
+// GoHighQueue is the Go queue of those notifications (J-10): the Go workers
+// read go-high, and nothing reads PHP's "high" queue.
+const GoHighQueue = "go-high"
+
 // CustomEmailTries is the attempt budget of App\Notifications\CustomEmailNotification.
 const CustomEmailTries = 5
 
@@ -30,7 +34,7 @@ func CustomEmailBackoff() []time.Duration {
 type CustomEmailNotification struct{}
 
 // QueueName is the queue the notification is sent on.
-func (CustomEmailNotification) QueueName() string { return HighQueue }
+func (CustomEmailNotification) QueueName() string { return GoHighQueue }
 
 // Tries is the number of attempts the queue may make.
 func (CustomEmailNotification) Tries() int { return CustomEmailTries }

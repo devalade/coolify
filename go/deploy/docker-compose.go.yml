@@ -3,24 +3,83 @@
 # other request to GO_ROUTE_UPSTREAM, so the proxy in front has one upstream.
 #
 #   GO_ROUTE_PREFIXES=/api/v1 \
-#   docker compose -f docker-compose.yml -f docker-compose.prod.yml \
+#   docker compose --env-file /data/coolify/source/.env \
+#     -f docker-compose.yml -f docker-compose.prod.yml \
 #     -f go/deploy/docker-compose.go.yml --profile go up -d
 #
 # Without a proxy, publish ${APP_PORT:-8000}:8000 on this service instead of on
 # coolify. When a flag is removed from GO_ROUTE_PREFIXES the path goes back to
 # PHP, so a prefix can be rolled back on its own.
+#
+# J-10: the profile starts five services from one image.
+#
+#   go                  web, answers HTTP and runs no queue work and no schedule
+#   go-worker           queue:work go-high,go-default
+#   go-worker-maintenance  queue:work go-maintenance (Docker cleanups, patch checks)
+#   go-worker-webhooks  queue:work go-webhooks (GitHub, Stripe, limit checks)
+#   go-scheduler        schedule:leader, one leader; the Go-only tasks until
+#                       GO_SCHEDULER_ENABLED=true (see the service)
+#
+# The queue list is commands.J10Pools; TestJ10ComposeStartsEveryPool keeps the
+# two equal. Timeouts and retries are per job (queue.Options of each job, the
+# same one try that PHP's `tries = 1` gives most of them), the workers have no
+# global timeout. Scale a pool with its *_CONCURRENCY variable (jobs at the same
+# time in one process) or with `docker compose up --scale go-worker=2`; a job is
+# claimed by one worker. Never scale go-scheduler by hand to run tasks twice:
+# a second instance only waits on the leader lock.
+#
+# Check that a dispatched job runs after every deploy:
+#   docker compose ... exec go-worker ./app queue:check
+x-go-volumes: &go-volumes
+  # storage/ holds the staged uploads (storage/app/upload, storage/app/chunks),
+  # the framework caches and the logs, and the web and the workers must see the
+  # same files: the web stages a backup, a worker imports it.
+  - go-storage:/app/storage
+  # The same bind mounts as the coolify service, so the keys, the backups and
+  # the generated files of the PHP application are the ones Go reads.
+  - /data/coolify/ssh:/app/storage/app/ssh
+  - /data/coolify/applications:/app/storage/app/applications
+  - /data/coolify/databases:/app/storage/app/databases
+  - /data/coolify/services:/app/storage/app/services
+  - /data/coolify/backups:/app/storage/app/backups
+  - /data/coolify/images:/app/storage/app/images
+
+x-go-environment: &go-environment
+  # DATABASE_URL and REDIS_URL are not set here: when they are missing, the Go
+  # application builds them from DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME,
+  # DB_PASSWORD and REDIS_HOST, REDIS_PORT, REDIS_PASSWORD of the PHP .env
+  # (bootstrap/j10_urls.go), escaping the password. Interpolating the password
+  # here would break on the / + = characters of a generated password. A
+  # DATABASE_URL or REDIS_URL in the .env still wins.
+  #
+  # The web, the workers and the scheduler share the queue, the scheduler
+  # locks and queue:restart through Redis. Without these the framework falls
+  # back to the database queue and a per-process memory cache.
+  QUEUE_CONNECTION: redis
+  CACHE_STORE: redis
+  # The Go cache lives in Redis database 2: PHP's optimize:clear flushes
+  # database 1 at every start. Queue and locks stay in database 0, which every
+  # scheduler and worker instance shares. The maintenance flag is still read
+  # from PHP's database 1 (REDIS_PHP_CACHE_DB).
+  REDIS_CACHE_DB: "2"
+
+x-go-service: &go-service
+  image: "${REGISTRY_URL:-docker.io}/coollabsio/coolify-go:${LATEST_IMAGE:-latest}"
+  profiles: ["go"]
+  restart: always
+  env_file:
+    - /data/coolify/source/.env
+  networks:
+    - coolify
+  volumes: *go-volumes
+
 services:
   go:
-    image: "${REGISTRY_URL:-docker.io}/coollabsio/coolify-go:${LATEST_IMAGE:-latest}"
-    profiles: ["go"]
-    restart: always
-    env_file:
-      - /data/coolify/source/.env
+    <<: *go-service
     environment:
-      - GO_ROUTE_PREFIXES=${GO_ROUTE_PREFIXES:-}
-      - GO_ROUTE_UPSTREAM=${GO_ROUTE_UPSTREAM:-http://coolify:8080}
-    networks:
-      - coolify
+      <<: *go-environment
+      GO_ROUTE_PREFIXES: "${GO_ROUTE_PREFIXES:-}"
+      GO_ROUTE_UPSTREAM: "${GO_ROUTE_UPSTREAM:-http://coolify:8080}"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=coolify"
@@ -33,3 +92,68 @@ services:
     depends_on:
       coolify:
         condition: service_started
+
+  go-worker:
+    <<: *go-service
+    command: ["./app", "queue:work", "redis", "--queue=go-high,go-default", "--concurrency=${GO_WORKER_CONCURRENCY:-4}"]
+    environment: *go-environment
+    # On SIGTERM a worker stops taking jobs and finishes the running ones.
+    # Deployments run up to an hour, so wait longer than that before Docker
+    # kills the worker. A killed job is taken by another worker after 60 s,
+    # and counts as one attempt.
+    stop_grace_period: "${GO_WORKER_STOP_GRACE_PERIOD:-2h}"
+    healthcheck:
+      test: ["CMD", "./app", "workers:health", "--role=worker", "--max-age=90"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+  go-worker-maintenance:
+    <<: *go-service
+    command: ["./app", "queue:work", "redis", "--queue=go-maintenance", "--concurrency=${GO_WORKER_MAINTENANCE_CONCURRENCY:-2}"]
+    environment: *go-environment
+    stop_grace_period: "${GO_WORKER_STOP_GRACE_PERIOD:-2h}"
+    healthcheck:
+      test: ["CMD", "./app", "workers:health", "--role=worker", "--max-age=90"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+  go-worker-webhooks:
+    <<: *go-service
+    command: ["./app", "queue:work", "redis", "--queue=go-webhooks", "--concurrency=${GO_WORKER_WEBHOOKS_CONCURRENCY:-2}"]
+    environment: *go-environment
+    # The Stripe job has a 5 minute timeout.
+    stop_grace_period: 6m
+    healthcheck:
+      test: ["CMD", "./app", "workers:health", "--role=worker", "--max-age=90"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+  go-scheduler:
+    <<: *go-service
+    command: ["./app", "schedule:leader"]
+    environment:
+      <<: *go-environment
+      # false: only the Go tasks (hourly upload cleanups), because PHP's
+      # schedule:work still runs the whole schedule and the Go lock keys differ
+      # from PHP's, so the full table would run twice. Set true together with
+      # SCHEDULER_ENABLED=false for PHP at the cutover, never before.
+      GO_SCHEDULER_ENABLED: "${GO_SCHEDULER_ENABLED:-false}"
+    # The leader waits for the running tasks, which can last an hour
+    # (cleanup:stucked-resources), then releases the lock.
+    stop_grace_period: "${GO_SCHEDULER_STOP_GRACE_PERIOD:-5m}"
+    healthcheck:
+      test: ["CMD", "./app", "workers:health", "--role=scheduler", "--max-age=60"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+volumes:
+  go-storage:
+    name: coolify-go-storage

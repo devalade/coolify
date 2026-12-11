@@ -1,8 +1,6 @@
 package bootstrap
 
 import (
-	"time"
-
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -60,6 +58,17 @@ func Options() laravel.Options {
 			// the framework store stays off and queue:retry does not try to
 			// delete a row it cannot name.
 			cfg.Queue.Failed.Discard = true
+
+			// J-10: DATABASE_URL and REDIS_URL from the PHP variables.
+			j10ApplyConnectionURLs(cfg, env)
+
+			// J-10: a job, queued notification or queued mail that names no
+			// queue goes to the connection's queue. The framework default
+			// ("default", or REDIS_QUEUE) has no Go worker, so it is fixed to
+			// the queue the default worker pool reads.
+			redisQueue := cfg.Queue.Connections["redis"]
+			redisQueue.Queue = commands.J10DefaultQueue
+			cfg.Queue.Connections["redis"] = redisQueue
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			// U0-07: the PHP application trusts every proxy, so a request
@@ -135,11 +144,12 @@ func Options() laravel.Options {
 		QueryListener: middleware.U007QueryListener,
 
 		Commands: commands.All,
-		// The server runs no scheduler, so the hourly cleanup of abandoned
-		// uploads is a tick of the server process.
-		Ticks: []laravel.Tick{
-			{Name: commands.U27UploadsTickName, Every: commands.U27UploadsTickEvery, Jitter: 5 * time.Minute, Immediately: true, Run: commands.U27ClearUploads},
-		},
+		// J-10: the only tick is the worker heartbeat, which runs in queue
+		// workers alone. A tick runs in every web replica and every worker, so
+		// work that must run once belongs to the J-01 schedule, which the
+		// scheduler leader runs. The hourly U-27 upload cleanup moved there:
+		// uploads:clear and cleanup:database-import-uploads are J-01 tasks.
+		Ticks:     commands.J10Ticks(),
 		Schedule:  commands.Schedule,
 		Listeners: listeners.All,
 		Jobs:      jobs.All,
