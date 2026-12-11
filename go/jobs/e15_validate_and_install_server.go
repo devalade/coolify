@@ -177,6 +177,11 @@ func e15ServerValidated(ctx context.Context, server *models.Server, exec servero
 
 	e15DispatchEvent(ctx, events.ServerValidated{TeamID: &server.TeamID, ServerUUID: &server.UUID})
 	e15DispatchEvent(ctx, events.ServerReachabilityChanged{Server: server})
+	if server.IsSentinelEnabled() {
+		if _, err := queue.Dispatch(ctx, CheckAndStartSentinel{Server: *server}); err != nil {
+			slog.WarnContext(ctx, "could not queue the Sentinel check", "server_id", server.ID, "error", err)
+		}
+	}
 
 	return nil
 }

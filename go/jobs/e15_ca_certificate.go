@@ -10,6 +10,7 @@ import (
 	"encoding/base64"
 	"encoding/pem"
 	"fmt"
+	"log/slog"
 	"math/big"
 	"strconv"
 	"strings"
@@ -93,6 +94,8 @@ const e15MetadataCommand = `echo "---PRETTY_NAME---" && grep PRETTY_NAME /etc/os
 // Docker details of a functional server and merges them into server_metadata.
 func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec serverops.Executor) error {
 	if !server.IsFunctional() {
+		slog.InfoContext(ctx, "server metadata skipped: the server is not functional", "server_id", server.ID)
+
 		return nil
 	}
 
@@ -101,6 +104,8 @@ func e15GatherServerMetadata(ctx context.Context, server *models.Server, exec se
 		return err
 	}
 	if output == "" {
+		slog.InfoContext(ctx, "server metadata skipped: the command printed nothing", "server_id", server.ID)
+
 		return nil
 	}
 
