@@ -252,16 +252,23 @@ func ImportDatabase(ctx context.Context, transport ImportTransport, resource Imp
 		if err := os.Chmod(options.UploadPath, 0o600); err != nil {
 			return ImportResult{}, NewImportError("Could not protect the uploaded backup before the copy to the server.", 422)
 		}
+		// The copy creates the file before its first byte arrives, so a copy
+		// that fails or is canceled leaves a partial file: it is part of the
+		// cleanup from here on.
+		cleanup.ServerTmpPath = serverPath
 		if err := transport.Copy(ctx, options.UploadPath, serverPath); err != nil {
+			e12CleanUp(ctx, transport, cleanup)
+
 			return ImportResult{}, fmt.Errorf("copy the uploaded backup to the server: %w", err)
 		}
 		var copyErr error
 		commands, copyErr = e12CopyIntoContainer(ctx, transport, serverPath, magic, resource, operationID, containerPath, options, &cleanup)
 		if copyErr != nil {
+			e12CleanUp(ctx, transport, cleanup)
+
 			return ImportResult{}, copyErr
 		}
 		commands = append(commands, "rm -f "+docker.EscapeShellValue(serverPath))
-		cleanup.ServerTmpPath = serverPath
 	case "server":
 		if err := e12AssertServerPath(source.Path); err != nil {
 			return ImportResult{}, err
@@ -320,16 +327,35 @@ func ImportDatabase(ctx context.Context, transport ImportTransport, resource Imp
 	// The finish listener removes the temporary files, also when the restore
 	// failed, so a failed import does not leave them on the server or in the
 	// container.
-	if cleanupCommands := ImportCleanupCommands(cleanup, false); len(cleanupCommands) > 0 {
-		if _, err := transport.Run(ctx, cleanupCommands); err != nil && restoreErr == nil {
-			return result, fmt.Errorf("clean up after the database import: %w", err)
-		}
+	if err := e12CleanUp(ctx, transport, cleanup); err != nil && restoreErr == nil {
+		return result, fmt.Errorf("clean up after the database import: %w", err)
 	}
 	if restoreErr != nil {
 		return result, restoreErr
 	}
 
 	return result, nil
+}
+
+// e12CleanUpTimeout is how long the cleanup of a failed or canceled import may
+// take.
+const e12CleanUpTimeout = 2 * time.Minute
+
+// e12CleanUp removes the temporary files and helper containers of an import.
+// It runs on a context that the caller's cancellation does not reach: a
+// canceled import is the case that leaves files behind. After a cancellation
+// the SSH session is gone and its restore can still run, so the cleanup also
+// stops it.
+func e12CleanUp(ctx context.Context, transport ImportTransport, cleanup ImportCleanup) error {
+	commands := ImportCleanupCommands(cleanup, ctx.Err() != nil)
+	if len(commands) == 0 {
+		return nil
+	}
+	detached, cancel := context.WithTimeout(context.WithoutCancel(ctx), e12CleanUpTimeout)
+	defer cancel()
+	_, err := transport.Run(detached, commands)
+
+	return err
 }
 
 // e12CopyIntoContainer copies a backup into the database container. bz2, xz and

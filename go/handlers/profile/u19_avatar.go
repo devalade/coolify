@@ -12,6 +12,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/internal/avatar"
+	"app/internal/uploadlimit"
 	"app/models"
 )
 
@@ -43,6 +44,21 @@ func U19UploadAvatar(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	// LimitLivewireUploads: the hourly budget of the user and the free disk space.
+	release, err := uploadlimit.ReserveUpload(r.Context(), user.ID, form.Avatar.Size)
+	if err != nil {
+		var refusal *uploadlimit.Error
+		if errors.As(err, &refusal) {
+			u19Toast(r, u19ToastError, "The profile picture could not be saved: "+refusal.Message)
+
+			return web.Back()
+		}
+
+		return web.Fail(err)
+	}
+	stored := false
+	defer func() { release(stored) }()
+
 	file, err := form.Avatar.Open()
 	if err != nil {
 		return web.Fail(fmt.Errorf("open the uploaded picture: %w", err))
@@ -62,6 +78,7 @@ func U19UploadAvatar(r *web.Request) *web.Response {
 
 		return web.Back()
 	}
+	stored = true
 	u19Toast(r, u19ToastSuccess, "Profile picture updated.")
 
 	return web.Back()

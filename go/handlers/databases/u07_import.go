@@ -185,7 +185,9 @@ func U07Import(r *web.Request) *web.Response {
 		return web.Fail(fmt.Errorf("restore database %s: %w", database.UUID, err))
 	}
 	if commands := dbimport.ImportCleanupCommands(result.Cleanup, true); len(commands) > 0 {
-		if _, err := transport.Run(r, commands); err != nil {
+		cleanup, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 2*time.Minute)
+		defer cancel()
+		if _, err := transport.Run(cleanup, commands); err != nil {
 			// The restore succeeded; a stray temporary file is not worth failing it.
 			slog.WarnContext(r.Context(), "clean up a database import failed", "database", database.UUID, "error", err)
 		}

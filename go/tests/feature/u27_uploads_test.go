@@ -27,7 +27,9 @@ import (
 	"go.laravel.com/webtest"
 
 	"app/bootstrap"
+	"app/handlers/databases"
 	"app/handlers/uploads"
+	"app/internal/containerfiles"
 	"app/internal/reicons"
 	"app/internal/uploadlimit"
 	"app/models"
@@ -134,7 +136,7 @@ func u27Database(t *testing.T) string {
 		t.Fatalf("read the PHP schema: %v", err)
 	}
 	ctx := target.Context(context.Background())
-	for _, table := range append(append([]string{}, u06Tables...), "applications", "services", "service_databases") {
+	for _, table := range append(append([]string{}, u06Tables...), "applications", "services", "service_databases", "s3_storages") {
 		if err := u006CreateTable(t, ctx, string(dump), table, true); err != nil {
 			t.Fatal(err)
 		}
@@ -527,18 +529,19 @@ func TestU27IconUploadsAreCheckedByTheirBytes(t *testing.T) {
 
 func TestU27ImportOfAnUploadWithoutAStagedFileIsRefused(t *testing.T) {
 	f := u27App(t)
+	remote := &u27FakeRemote{}
+	restore := databases.U27UseRemote(func(context.Context, *models.Server) (containerfiles.Remote, error) { return remote, nil })
+	t.Cleanup(restore)
 
-	response := f.client.ActingAs(f.jane).WithHeader("Accept", "text/html, application/xhtml+xml").WithoutRedirects().
-		Post("/project/u06-project-0001/environment/u06-environment-0001/database/u06-postgres-0001/backups/import", url.Values{
-			"source":   {"upload"},
-			"password": {u06Password},
-		})
-	if response.Status != http.StatusFound && response.Status != http.StatusUnprocessableEntity {
-		t.Fatalf("status = %d: %s", response.Status, response.Body)
+	response := f.client.ActingAs(f.jane).WithHeader("Accept", "application/json").
+		Post(u27ImportPath, url.Values{"source": {"upload"}, "password": {u06Password}})
+
+	response.AssertStatus(http.StatusUnprocessableEntity).
+		AssertJSON(map[string]any{"errors": map[string]any{"import": []any{"The completed upload was not found."}}})
+	if len(remote.uploaded) != 0 || len(remote.lines) != 0 {
+		t.Fatalf("the server was contacted without a staged file: uploaded %v, lines %v", remote.uploaded, remote.lines)
 	}
-	if !strings.Contains(response.Body, "completed upload was not found") && response.Status == http.StatusUnprocessableEntity {
-		t.Fatalf("body = %s", response.Body)
-	}
+	f.assertImportLockFree(t)
 }
 
 func TestU27TemporaryUploadsShareABudget(t *testing.T) {

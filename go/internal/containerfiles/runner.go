@@ -3,6 +3,7 @@ package containerfiles
 import (
 	"context"
 	"errors"
+	"io"
 	"os"
 
 	"app/internal/ssh"
@@ -66,12 +67,11 @@ func (r SSHRunner) Stream(ctx context.Context, lines []string, write func([]byte
 
 // Upload writes the local file to the server with `tee`. PHP stages it with
 // scp; both leave the SSH user's file in the staging directory for docker cp.
+// The file goes to the SSH stdin in small blocks, never as one string: a backup
+// can be 10 GiB.
 func (r SSHRunner) Upload(ctx context.Context, localPath, remotePath string) error {
-	content, err := os.ReadFile(localPath)
-	if err != nil {
-		return err
-	}
-	_, err = r.RunCommand(ctx, "tee "+ShellArgument(remotePath)+" > /dev/null", string(content), RemoteOptions{})
+	open := func() (io.ReadCloser, error) { return os.Open(localPath) }
+	_, err := r.Runner.RunCommandReader(ctx, r.Target, "tee "+ShellArgument(remotePath)+" > /dev/null", open, ssh.RunOptions{})
 
 	return err
 }

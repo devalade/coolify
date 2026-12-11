@@ -19,6 +19,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/internal/avatar"
 	"app/internal/teamscope"
 	"app/models"
 	"app/policies"
@@ -77,13 +78,14 @@ func U03Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	icons := avatar.U27ProjectIconURLs(r, projects)
 	cards := make([]U03Project, 0, len(projects))
 	for _, project := range projects {
 		card := U03Project{
 			UUID:             project.UUID,
 			Name:             project.Name,
 			Description:      u03String(project.Description),
-			IconURL:          u27IconURL(r, &project),
+			IconURL:          u27IconURL(icons, &project),
 			EnvironmentCount: len(project.Environments),
 			CreatedAt:        u03Date(project.CreatedAt),
 		}
@@ -280,7 +282,7 @@ func U03Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	iconURL := u27IconURL(r, project)
+	iconURL := u27IconURL(avatar.U27ProjectIconURLs(r, []models.Project{*project}), project)
 	canDelete, err := auth.Allows(r.Context(), u03User(r), policies.DeleteProject(project))
 	if err != nil {
 		return web.Fail(err)

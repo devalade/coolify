@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/urls"
 	"go.laravel.com/web"
 
+	"app/internal/avatar"
 	"app/internal/teamscope"
 	"app/models"
 	"app/policies"
@@ -27,15 +28,16 @@ const u01InvitationExpirationDays = 3
 
 // U01Project is a project card of the dashboard.
 type U01Project struct {
-	UUID             string `json:"uuid"`
-	Name             string `json:"name"`
-	Description      string `json:"description"`
-	Environments     int    `json:"environments"`
-	ResourceCount    int    `json:"resourceCount"`
-	Href             string `json:"href"`
-	FirstEnvironment string `json:"firstEnvironment"`
-	CanUpdate        bool   `json:"canUpdate"`
-	CanCreate        bool   `json:"canCreate"`
+	UUID             string  `json:"uuid"`
+	Name             string  `json:"name"`
+	Description      string  `json:"description"`
+	Environments     int     `json:"environments"`
+	ResourceCount    int     `json:"resourceCount"`
+	Href             string  `json:"href"`
+	FirstEnvironment string  `json:"firstEnvironment"`
+	CanUpdate        bool    `json:"canUpdate"`
+	CanCreate        bool    `json:"canCreate"`
+	IconURL          *string `json:"iconUrl"`
 }
 
 // U01Server is a server card of the dashboard.
@@ -184,6 +186,7 @@ func U01Dashboard(r *web.Request) *web.Response {
 
 	resolver := policies.NewResolver(ctx)
 	props.Projects = make([]U01Project, 0, len(projects))
+	icons := avatar.U27ProjectIconURLs(ctx, projects)
 	for _, project := range projects {
 		firstEnvironment := ""
 		if len(project.Environments) > 0 {
@@ -203,6 +206,7 @@ func U01Dashboard(r *web.Request) *web.Response {
 			FirstEnvironment: firstEnvironment,
 			CanUpdate:        canUpdate,
 			CanCreate:        props.CanCreateAny,
+			IconURL:          u01IconURL(icons, project.UUID),
 		})
 	}
 
@@ -331,4 +335,14 @@ func u01InvitationHref(ctx context.Context, uuid string) (string, error) {
 	}
 
 	return parsed.RequestURI(), nil
+}
+
+// u01IconURL is the address of the icon of a project, or nil when it has none.
+func u01IconURL(icons map[string]string, uuid string) *string {
+	address, ok := icons[uuid]
+	if !ok {
+		return nil
+	}
+
+	return &address
 }

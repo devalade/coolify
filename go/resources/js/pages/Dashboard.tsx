@@ -27,6 +27,7 @@ interface Project {
     firstEnvironment: string;
     canUpdate: boolean;
     canCreate: boolean;
+    iconUrl: string | null;
 }
 
 interface Server {
@@ -194,8 +195,12 @@ export default function Dashboard({
                                                 className="absolute inset-0 rounded-xl"
                                             />
                                             <div className="flex min-w-0 items-start gap-3">
-                                                <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-lg border">
-                                                    <FolderKanban aria-hidden="true" className="size-4" />
+                                                <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border">
+                                                    {project.iconUrl ? (
+                                                        <img src={project.iconUrl} alt="" className="size-full object-cover" />
+                                                    ) : (
+                                                        <FolderKanban aria-hidden="true" className="size-4" />
+                                                    )}
                                                 </span>
                                                 <div className="min-w-0 flex-1 self-center">
                                                     <h3 className="truncate text-[13px] font-semibold">
