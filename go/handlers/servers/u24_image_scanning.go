@@ -1,8 +1,8 @@
 package servers
 
 import (
+	"crypto/rand"
 	"fmt"
-	"math/rand/v2"
 	"net/http"
 	"slices"
 	"strconv"
@@ -366,14 +366,10 @@ func U24DeleteScannerData(r *web.Request) *web.Response {
 	return web.Back()
 }
 
+// u24RunID is 24 lowercase characters of crypto/rand.Text, the name of the
+// scan files on the server.
 func u24RunID() string {
-	const letters = "abcdefghijklmnopqrstuvwxyz0123456789"
-	id := make([]byte, 24)
-	for index := range id {
-		id[index] = letters[rand.IntN(len(letters))]
-	}
-
-	return string(id)
+	return strings.ToLower(rand.Text())[:24]
 }
 
 // U24LimitRequest is one scanner limit change.

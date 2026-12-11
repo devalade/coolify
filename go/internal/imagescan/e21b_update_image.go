@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/cache"
 	"go.laravel.com/crypt"
 	"go.laravel.com/db"
@@ -25,6 +26,10 @@ type ImageUpdateRefused struct{ Message string }
 
 func (e *ImageUpdateRefused) Error() string { return e.Message }
 
+// ErrCoolifyOwnResource is the 403 of an image update of a resource with the
+// key 0, which is Coolify itself, as the AuthorizationException of PHP.
+var ErrCoolifyOwnResource = auth.Deny("Coolify does not change the images of its own resources.")
+
 const e21bNoComposeService = "No service of the compose file runs this image in a way Coolify can change. Change the version in the compose file."
 
 // ImageUpdateDeps are the actions that UpdateResourceImage calls. A nil field
@@ -36,8 +41,11 @@ type ImageUpdateDeps struct {
 	Deploy func(ctx context.Context, application *models.Application) (string, string, error)
 	// RestartDatabase restarts a standalone database. A non-nil error is a
 	// failure; a non-empty message is a refusal.
-	RestartDatabase func(ctx context.Context, database any) (string, error)
-	RestartService  func(ctx context.Context, service *models.Service) error
+	// restore is what puts the old image back. A caller that queues the
+	// restart hands it to the job, which applies it when the restart fails to
+	// start, as the inline run of PHP does.
+	RestartDatabase func(ctx context.Context, database any, restore *ImageRestore) (string, error)
+	RestartService  func(ctx context.Context, service *models.Service, restore *ImageRestore) error
 	// StartRunning reports whether a start of the service is still running.
 	StartRunning func(ctx context.Context, serviceUUID string) bool
 	// Authorize checks that the user may update the resource.
@@ -62,20 +70,20 @@ func (d ImageUpdateDeps) deploy(ctx context.Context, application *models.Applica
 	return d.Deploy(ctx, application)
 }
 
-func (d ImageUpdateDeps) restartDatabase(ctx context.Context, database any) (string, error) {
+func (d ImageUpdateDeps) restartDatabase(ctx context.Context, database any, restore *ImageRestore) (string, error) {
 	if d.RestartDatabase == nil {
 		return "", errors.New("no database start engine")
 	}
 
-	return d.RestartDatabase(ctx, database)
+	return d.RestartDatabase(ctx, database, restore)
 }
 
-func (d ImageUpdateDeps) restartService(ctx context.Context, service *models.Service) error {
+func (d ImageUpdateDeps) restartService(ctx context.Context, service *models.Service, restore *ImageRestore) error {
 	if d.RestartService == nil {
 		return errors.New("no service start engine")
 	}
 
-	return d.RestartService(ctx, service)
+	return d.RestartService(ctx, service, restore)
 }
 
 // ImageChange is one image change: the owner, the scanned image, the new tag,
@@ -103,7 +111,7 @@ func UpdateResourceImage(ctx context.Context, deps ImageUpdateDeps, resource any
 	if service != nil {
 		target = service
 	}
-	if err := e21bAuthorizeImageUpdate(ctx, deps, target, user); err != nil {
+	if err := e21bAuthorizeImageUpdate(ctx, deps, target, resource, user); err != nil {
 		return err
 	}
 
@@ -156,7 +164,7 @@ func UpdateResourceImage(ctx context.Context, deps ImageUpdateDeps, resource any
 // UpdateResourceImageParts updates several images of one service in one change
 // and one restart.
 func UpdateResourceImageParts(ctx context.Context, deps ImageUpdateDeps, service *models.Service, parts []ImageUpdatePart, user *models.User) error {
-	if err := e21bAuthorizeImageUpdate(ctx, deps, service, user); err != nil {
+	if err := e21bAuthorizeImageUpdate(ctx, deps, service, service, user); err != nil {
 		return err
 	}
 	if len(parts) == 0 {
@@ -209,14 +217,19 @@ func UpdateResourceImageParts(ctx context.Context, deps ImageUpdateDeps, service
 	return e21bAuditImageUpdate(ctx, deps, owner, user, updated, log)
 }
 
-func e21bAuthorizeImageUpdate(ctx context.Context, deps ImageUpdateDeps, target any, user *models.User) error {
+// e21bAuthorizeImageUpdate is authorizeFor of PHP: the update policy of the
+// target, then a refusal for Coolify itself. The key 0 of the resource counts
+// as well as the key 0 of the service it belongs to.
+func e21bAuthorizeImageUpdate(ctx context.Context, deps ImageUpdateDeps, target, resource any, user *models.User) error {
 	if deps.Authorize != nil {
 		if err := deps.Authorize(ctx, target, user); err != nil {
 			return err
 		}
 	}
-	if owner, err := NewScanOwner(target); err == nil && owner.ID == 0 {
-		return errors.New("Coolify does not change the images of its own resources.")
+	for _, subject := range []any{target, resource} {
+		if owner, err := NewScanOwner(subject); err == nil && owner.ID == 0 {
+			return ErrCoolifyOwnResource
+		}
 	}
 
 	return nil
@@ -428,11 +441,9 @@ func e21bUpdateDatabaseImage(ctx context.Context, deps ImageUpdateDeps, owner Sc
 		return nil, err
 	}
 	oldImage := owner.Image
-	restore := func() {
-		e21bForgetPin(ctx, owner)
-		if !change.sameTag {
-			_ = e21bSaveStandaloneImage(ctx, owner, oldImage)
-		}
+	restore := &ImageRestore{PinKeys: []string{e21bPinKey(owner)}}
+	if !change.sameTag {
+		restore.Images = []RestoreImage{{Type: owner.Type, ID: owner.ID, Image: oldImage}}
 	}
 	if change.sameTag {
 		if err := e21bPin(ctx, owner, change); err != nil {
@@ -444,14 +455,14 @@ func e21bUpdateDatabaseImage(ctx context.Context, deps ImageUpdateDeps, owner Sc
 		}
 	}
 
-	message, restartErr := deps.restartDatabase(ctx, database)
+	message, restartErr := deps.restartDatabase(ctx, database, restore)
 	if restartErr != nil {
-		restore()
+		restore.Apply(ctx)
 
 		return nil, &ImageUpdateRefused{Message: "The restart failed. Coolify kept the old image."}
 	}
 	if message != "" {
-		restore()
+		restore.Apply(ctx)
 
 		return nil, &ImageUpdateRefused{Message: message}
 	}
@@ -640,7 +651,7 @@ func e21bUpdateComposeApplication(ctx context.Context, deps ImageUpdateDeps, own
 	if deployErr != nil || status != "queued" {
 		application.DockerComposeImageOverrides = oldOverrides
 		_ = model.Save(ctx, &application)
-		restoreVariables()
+		e21bRestoreVariables(ctx, restoreVariables)
 		if pinned {
 			e21bForgetPin(ctx, owner)
 		}
@@ -762,22 +773,18 @@ func e21bUpdateServiceImages(ctx context.Context, deps ImageUpdateDeps, service 
 		return nil, err
 	}
 
-	if err := deps.restartService(ctx, service); err != nil {
-		if len(targets) > 0 {
-			service.DockerComposeRaw = oldCompose
-			_ = model.Save(ctx, service)
-			for key, target := range targets {
-				subResource, loadErr := e21bLoadServicePart(ctx, target.owner)
-				if loadErr != nil {
-					continue
-				}
-				_ = e21bSaveServicePartImage(ctx, subResource, oldImages[key])
-			}
+	restore := &ImageRestore{Variables: restoreVariables}
+	if pinned {
+		restore.PinKeys = []string{e21bPinKey(serviceOwner)}
+	}
+	if len(targets) > 0 {
+		restore.Compose = &RestoreCompose{ServiceID: service.ID, Raw: oldCompose}
+		for key, target := range targets {
+			restore.Images = append(restore.Images, RestoreImage{Type: target.owner.Type, ID: target.owner.ID, Image: oldImages[key]})
 		}
-		restoreVariables()
-		if pinned {
-			e21bForgetPin(ctx, serviceOwner)
-		}
+	}
+	if err := deps.restartService(ctx, service, restore); err != nil {
+		restore.Apply(ctx)
 
 		return nil, &ImageUpdateRefused{Message: "The restart failed. Coolify kept the old image."}
 	}
@@ -1388,9 +1395,11 @@ func e21bServiceVariableOwner(service *models.Service) e21bVariableOwnerRef {
 	return e21bVariableOwnerRef{resourceType: e21bMorphService, resourceID: service.ID}
 }
 
-func e21bSetVariables(ctx context.Context, owner e21bVariableOwnerRef, variables map[string]string) (func(), error) {
+// e21bSetVariables writes the variables and returns what puts the old values
+// back.
+func e21bSetVariables(ctx context.Context, owner e21bVariableOwnerRef, variables map[string]string) ([]RestoreVariable, error) {
 	if len(variables) == 0 {
-		return func() {}, nil
+		return nil, nil
 	}
 	type oldValue struct {
 		row     models.EnvironmentVariable
@@ -1418,38 +1427,30 @@ func e21bSetVariables(ctx context.Context, owner e21bVariableOwnerRef, variables
 		}
 	}
 
+	restore := make([]RestoreVariable, 0, len(variables))
 	for key, value := range variables {
 		entry := old[key]
+		restore = append(restore, RestoreVariable{ResourceType: owner.resourceType, ResourceID: owner.resourceID, Key: key, Value: entry.value, Created: entry.created})
 		if entry.created {
 			encrypted := crypt.Encrypted[string]{Value: value}
 			row := models.EnvironmentVariable{Key: key, Value: &encrypted, ResourceableType: &owner.resourceType, ResourceableID: &owner.resourceID}
 			row.IsPreview = false
 			if err := model.Create(ctx, &row); err != nil {
+				e21bRestoreVariables(ctx, restore)
+
 				return nil, fmt.Errorf("create variable %s: %w", key, err)
 			}
-			entry.row = row
-			old[key] = entry
 
 			continue
 		}
 		if err := model.Update(ctx, &entry.row, db.Values{"value": value}); err != nil {
+			e21bRestoreVariables(ctx, restore)
+
 			return nil, fmt.Errorf("save variable %s: %w", key, err)
 		}
 	}
 
-	return func() {
-		for key, entry := range old {
-			if entry.created {
-				if entry.row.ID != 0 {
-					_, _ = model.Destroy[models.EnvironmentVariable](ctx, entry.row.ID)
-				}
-
-				continue
-			}
-			_ = model.Update(ctx, &entry.row, db.Values{"value": entry.value})
-			_ = key
-		}
-	}, nil
+	return restore, nil
 }
 
 // Service parts -------------------------------------------------------------

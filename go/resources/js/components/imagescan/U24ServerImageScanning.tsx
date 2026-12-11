@@ -15,6 +15,7 @@ import {
 import { Label } from '@/components/ui/label';
 
 import U24ScanSettings from './U24ScanSettings';
+import U24Select from './U24Select';
 import type { U24ServerImageScanning as Scanning } from './u24-types';
 
 type Step = 'idle' | 'pending' | 'running' | 'success' | 'error';
@@ -87,21 +88,13 @@ function LimitSelect({
     return (
         <div className="grid content-start gap-1.5">
             <Label htmlFor={id}>{label}</Label>
-            <select
+            <U24Select
                 id={id}
                 value={value}
                 disabled={disabled}
-                onChange={(event) =>
-                    router.patch(`${base}/limits`, { field, value: event.target.value }, { preserveScroll: true })
-                }
-                className="border-input h-9 rounded-md border bg-transparent px-3 text-sm disabled:opacity-50"
-            >
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
+                onChange={(next) => router.patch(`${base}/limits`, { field, value: next }, { preserveScroll: true })}
+                options={options}
+            />
             <p className="text-muted-foreground text-[11px]">{helper}</p>
         </div>
     );

@@ -198,7 +198,7 @@ func U24SecuritySBOM(r *web.Request) *web.Response {
 	if format != "cyclonedx" && format != "spdx" {
 		return web.Abort(http.StatusNotFound)
 	}
-	page, failure := u12Load(r)
+	page, failure := u12LoadScoped(r, true)
 	if failure != nil {
 		return failure
 	}

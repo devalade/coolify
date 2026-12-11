@@ -428,7 +428,7 @@ type u24SecurityProps struct {
 // U24SecurityPage answers GET .../vulnerabilities: the Security page of an
 // application, a service, or a database.
 func U24SecurityPage(r *web.Request) *web.Response {
-	return u12Show(r, u12AnyKind, func(r *web.Request, page *u12Page) (string, inertia.Props, *web.Response) {
+	return u12ShowScoped(r, true, u12AnyKind, func(r *web.Request, page *u12Page) (string, inertia.Props, *web.Response) {
 		props, err := u24BuildProps(r, page)
 		if err != nil {
 			return "", nil, web.Fail(err)

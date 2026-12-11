@@ -16,6 +16,7 @@ import (
 	"go.laravel.com/queue"
 
 	"app/internal/database"
+	"app/internal/imagescan"
 	"app/internal/status"
 	"app/models"
 )
@@ -28,6 +29,10 @@ type DatabaseLifecycle struct {
 	Action string // start, restart, or stop
 	// DockerCleanup dispatches the server cleanup after a stop.
 	DockerCleanup bool
+	// Restore puts the old image back when the restart of an image update
+	// does not start, as the inline restart of PHP does. Nil for every other
+	// action.
+	Restore *imagescan.ImageRestore `json:",omitempty"`
 	// Exec is the remote transport. A worker leaves it nil and gets SSH.
 	Exec database.Transport `json:"-"`
 }
@@ -37,8 +42,18 @@ func (DatabaseLifecycle) JobOptions() queue.Options {
 	return queue.Options{Queue: "go-high", Tries: 1, Timeout: 10 * time.Minute}
 }
 
-// Handle runs the action.
+// Handle runs the action. When the restart of an image update fails before the
+// container is running, the old image is put back.
 func (j DatabaseLifecycle) Handle(ctx context.Context) error {
+	err := j.handle(ctx)
+	if err != nil && !isStartedError(err) {
+		j.Restore.Apply(ctx)
+	}
+
+	return err
+}
+
+func (j DatabaseLifecycle) handle(ctx context.Context) error {
 	row, err := a11bJobDatabaseRow(ctx, j.Kind, j.ID)
 	if err != nil {
 		return err
@@ -168,7 +183,7 @@ func (j DatabaseLifecycle) start(ctx context.Context, row a11bJobRow, server *mo
 				"status":         status.ContainerStatus(containers[0]),
 				"last_online_at": date.Now(ctx),
 			}); err != nil {
-				return fmt.Errorf("store the started status of database %s: %w", row.UUID, err)
+				return startedError{fmt.Errorf("store the started status of database %s: %w", row.UUID, err)}
 			}
 		}
 	}
@@ -398,4 +413,16 @@ func a11bJobVariables(ctx context.Context, morphName string, id int64) ([]models
 	}
 
 	return variables, nil
+}
+
+// startedError marks a failure after the start went through, so the old image
+// of an image update stays gone: the new one runs.
+type startedError struct{ error }
+
+func (e startedError) Unwrap() error { return e.error }
+
+func isStartedError(err error) bool {
+	var started startedError
+
+	return errors.As(err, &started)
 }

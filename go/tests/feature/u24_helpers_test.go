@@ -2,6 +2,7 @@ package feature_test
 
 import (
 	"context"
+	"maps"
 	"net/url"
 	"os"
 	"slices"
@@ -36,8 +37,15 @@ var u24Tables = append(slices.Clone(u23Tables),
 func u24App(t *testing.T) u23Fixture {
 	t.Helper()
 
+	return u24AppWithEnv(t, nil)
+}
+
+// u24AppWithEnv is u24App with some environment values replaced.
+func u24AppWithEnv(t *testing.T, overrides map[string]string) u23Fixture {
+	t.Helper()
+
 	databaseURL := u24Database(t)
-	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(map[string]string{
+	env := map[string]string{
 		"APP_ENV":           "testing",
 		"APP_DEBUG":         "true",
 		"APP_KEY":           "base64:Zm9vYmFyYmF6cXV4Zm9vYmFyYmF6cXV4Zm9vYmFyYmE=",
@@ -54,7 +62,9 @@ func u24App(t *testing.T) u23Fixture {
 		"SESSION_DRIVER":    "memory",
 		"SMS_SENDER":        "log",
 		"WORKFLOW_STORE":    "memory",
-	}))
+	}
+	maps.Copy(env, overrides)
+	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(env))
 	u23Seed(t, client.Context())
 
 	return u23Fixture{

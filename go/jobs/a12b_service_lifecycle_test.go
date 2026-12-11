@@ -298,6 +298,7 @@ var a12bTables = []string{
 	"server_settings",
 	"servers",
 	"standalone_dockers",
+	"standalone_postgresqls",
 	"service_applications",
 	"service_databases",
 	"services",
