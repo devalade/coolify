@@ -81,6 +81,8 @@ type U00Shell struct {
 	Version              string          `json:"version"`
 	// AdminLink shows the Admin entry: the root user on Cloud or a dev instance.
 	AdminLink bool `json:"adminLink"`
+	// BillingLink is the Subscription entry on Coolify Cloud, or empty.
+	BillingLink string `json:"billingLink"`
 	// Star is the star button of a resource or server page, or null.
 	Star *starui.U26State `json:"star"`
 }
@@ -183,6 +185,9 @@ func u00Shell(r *web.Request, user *models.User) (U00Shell, error) {
 	}
 
 	if err := u26Extend(r, user, &shell, teamID, hasTeam); err != nil {
+		return U00Shell{}, err
+	}
+	if err := u25Extend(r, user, &shell, teamID, hasTeam); err != nil {
 		return U00Shell{}, err
 	}
 
