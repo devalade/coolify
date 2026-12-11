@@ -82,7 +82,7 @@ func (r *Runner) EstablishNewMultiplexedConnection(ctx context.Context, t Target
 	}
 	command += common + "-- " + userAtHost + " true"
 
-	result := runLocal(ctx, command, "", r.options.MuxEstablishTimeout, nil, nil)
+	result := runLocal(ctx, command, strings.NewReader(""), r.options.MuxEstablishTimeout, nil, nil)
 	if result.StartErr != nil {
 		return false, result.StartErr
 	}
@@ -123,7 +123,7 @@ func (r *Runner) ConnectionHealthy(ctx context.Context, t Target) bool {
 	command += common + "-- " + userAtHost + ` 'echo "health_check_ok"'`
 
 	timeout := max(r.options.MuxHealthCheckTimeout, t.connectionTimeout(r.options))
-	result := runLocal(ctx, command, "", timeout, nil, nil)
+	result := runLocal(ctx, command, strings.NewReader(""), timeout, nil, nil)
 
 	// A master that refuses new sessions (sshd MaxSessions, often filled by
 	// commands that still run after their local client was killed) prints a
@@ -158,7 +158,7 @@ func (r *Runner) runMuxControl(ctx context.Context, t Target, operation string) 
 		return localResult{ExitCode: -1, StartErr: err}, false
 	}
 
-	result := runLocal(ctx, command, "", r.options.MuxHealthCheckTimeout, nil, nil)
+	result := runLocal(ctx, command, strings.NewReader(""), r.options.MuxHealthCheckTimeout, nil, nil)
 
 	return result, result.TimedOut
 }

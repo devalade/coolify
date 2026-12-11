@@ -697,10 +697,16 @@ func (s *Service) Upload(ctx context.Context, localPath, destination string) err
 	if err == nil {
 		_, err = s.Remote.RunLines(ctx, []string{"docker cp " + ShellArgument(staged) + " " + ShellArgument(s.Container+":"+destination)}, RemoteOptions{})
 	}
-	_, _ = s.Remote.RunLines(ctx, []string{"rm -rf " + ShellArgument(directory)}, RemoteOptions{IgnoreErrors: true})
+	// The staging directory is removed also when ctx is canceled: a canceled
+	// upload is the case that leaves the file behind.
+	cleanup, cancel := context.WithTimeout(context.WithoutCancel(ctx), uploadCleanupTimeout)
+	defer cancel()
+	_, _ = s.Remote.RunLines(cleanup, []string{"rm -rf " + ShellArgument(directory)}, RemoteOptions{IgnoreErrors: true})
 
 	return err
 }
+
+const uploadCleanupTimeout = time.Minute
 
 var uploadTempDir = regexp.MustCompile(`^/tmp/coolify-upload-[A-Za-z0-9]{10}$`)
 

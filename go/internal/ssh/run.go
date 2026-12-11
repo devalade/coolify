@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"math"
 	"strings"
 	"sync"
@@ -58,7 +59,7 @@ func (r *Runner) Run(ctx context.Context, t Target, commands []string, opts RunO
 			return Result{}, err
 		}
 
-		return r.runOnce(ctx, t, command, BatchInput(script), opts)
+		return r.runOnce(ctx, t, command, strings.NewReader(BatchInput(script)), opts)
 	})
 }
 
@@ -75,6 +76,31 @@ func (r *Runner) RunCommand(ctx context.Context, t Target, remoteCommand, input 
 		if err != nil {
 			return Result{}, err
 		}
+
+		return r.runOnce(ctx, t, command, strings.NewReader(input), opts)
+	})
+}
+
+// RunCommandReader is RunCommand for input that is too large to hold in
+// memory: open is called for every attempt and the reader that it returns is
+// copied to stdin in small blocks, then closed. A retry after a lost
+// connection opens the input again, so the remote command always sees the
+// whole input from the start.
+func (r *Runner) RunCommandReader(ctx context.Context, t Target, remoteCommand string, open func() (io.ReadCloser, error), opts RunOptions) (Result, error) {
+	if strings.TrimSpace(remoteCommand) == "" {
+		return Result{}, errors.New("ssh: the remote command is empty")
+	}
+
+	return r.runWithRetry(ctx, opts, func() (Result, error) {
+		command, err := r.stdinCommand(ctx, t, remoteCommand, opts.DisableMultiplexing)
+		if err != nil {
+			return Result{}, err
+		}
+		input, err := open()
+		if err != nil {
+			return Result{}, fmt.Errorf("ssh: open the input of the remote command: %w", err)
+		}
+		defer input.Close()
 
 		return r.runOnce(ctx, t, command, input, opts)
 	})
@@ -98,7 +124,7 @@ func (r *Runner) WriteFile(ctx context.Context, t Target, path, content string) 
 	return err
 }
 
-func (r *Runner) runOnce(ctx context.Context, t Target, command, input string, opts RunOptions) (Result, error) {
+func (r *Runner) runOnce(ctx context.Context, t Target, command string, input io.Reader, opts RunOptions) (Result, error) {
 	timeout := opts.Timeout
 	if timeout <= 0 {
 		timeout = r.options.CommandTimeout

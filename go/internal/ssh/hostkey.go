@@ -162,7 +162,7 @@ func (r *Runner) ScanHostKey(ctx context.Context, t Target) (string, error) {
 		return "", err
 	}
 
-	result := runLocal(ctx, command, "", connectTimeout+5*time.Second, nil, nil)
+	result := runLocal(ctx, command, strings.NewReader(""), connectTimeout+5*time.Second, nil, nil)
 	raw, readErr := os.ReadFile(scanFile)
 	if readErr != nil && !errors.Is(readErr, os.ErrNotExist) {
 		return "", readErr

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/url"
 	"os"
+	"strconv"
 	"testing"
 	"time"
 
@@ -472,4 +473,28 @@ func u01Seed(t *testing.T, ctx context.Context) {
 	}); err != nil {
 		t.Fatalf("seed the activity: %v", err)
 	}
+}
+
+// U-27b: a project card of the dashboard shows the icon of the project, and a
+// project without an icon has none.
+func TestTheDashboardProjectCardsCarryTheProjectIcons(t *testing.T) {
+	client, user := u01Client(t)
+	ctx := client.Context()
+
+	client.ActingAs(user).Get("/").AssertOK().AssertInertia("Dashboard").AssertProp("projects.0.iconUrl", nil)
+
+	project, err := model.Query[models.Project]().WhereEq("name", "Alpha Project").First(ctx)
+	if err != nil {
+		t.Fatalf("load the project: %v", err)
+	}
+	if _, err := db.Exec(ctx, "update projects set icon_path = ?, icon_storage_type = 'local' where id = ?", "project-icons/"+project.UUID+"/icon.jpg", project.ID); err != nil {
+		t.Fatalf("give the project an icon: %v", err)
+	}
+	project, err = model.Query[models.Project]().WhereEq("id", project.ID).First(ctx)
+	if err != nil {
+		t.Fatalf("reload the project: %v", err)
+	}
+
+	address := "/project/" + project.UUID + "/icon?v=" + strconv.FormatInt(project.UpdatedAt.Unix(), 10)
+	client.ActingAs(user).Get("/").AssertOK().AssertInertia("Dashboard").AssertProp("projects.0.iconUrl", address)
 }

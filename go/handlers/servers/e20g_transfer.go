@@ -6,25 +6,19 @@ import (
 	"fmt"
 	"log/slog"
 	"net"
-	"os"
-	"path/filepath"
-	"regexp"
 	"strings"
 
 	laravelconfig "go.laravel.com/config"
 	"go.laravel.com/model"
 	"go.laravel.com/queue"
 
+	"app/internal/avatar"
 	"app/internal/netpolicy"
 	"app/internal/servertransfer"
 	"app/jobs"
 	"app/models"
 	"app/notifications"
 )
-
-// e20gProjectUUIDPattern is the rule of ProjectIconStorageService: the UUID is
-// a path segment, so it must not leave the project-icons directory.
-var e20gProjectUUIDPattern = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
 
 // e20gServerClaimer is the part of the E-20e claimer that an import uses. The
 // claimer also marks a server as transferred away, which an import does not
@@ -52,7 +46,7 @@ func e20gImportOptions(ctx context.Context, teamID int64, input map[string]any, 
 		AdoptMode:        a06BooleanValue(input, "adopt_mode", true),
 		InstanceURL:      instanceURL,
 		InstanceVersion:  instanceVersion,
-		StoreProjectIcon: e20gStoreProjectIcon,
+		StoreProjectIcon: avatar.U27StoreImportedProjectIcon,
 		Claim:            e20gClaimForTeam(teamID),
 	}
 }
@@ -145,37 +139,4 @@ func e20fStartFinishChecklist(ctx context.Context, serverID int64) {
 	if err := notifications.Send(ctx, &team, notifications.GeneralNotification{Message: message, Success: false, AppURL: laravelconfig.From(ctx).App.URL}); err != nil {
 		slog.WarnContext(ctx, "could not tell the team about the transfer finish checklist", "server_uuid", server.UUID, "error", err)
 	}
-}
-
-// e20gStoreProjectIcon stores an imported icon in the icon storage of this
-// instance, as ProjectIconStorageService::storeProjectContents does. The icon
-// is already a compressed JPEG.
-func e20gStoreProjectIcon(ctx context.Context, projectUUID string, contents []byte) (string, string, error) {
-	settings, err := models.InstanceSettingsFor(ctx)
-	if err != nil {
-		return "", "", fmt.Errorf("load the instance settings: %w", err)
-	}
-	if settings != nil && settings.AvatarStorageType == "s3" && settings.AvatarS3StorageID != nil {
-		return "", "", errors.New("this instance stores project icons on S3, which an import does not copy")
-	}
-
-	return e20gWriteProjectIcon(laravelconfig.From(ctx).App.StoragePath("app", "images"), projectUUID, contents)
-}
-
-// e20gWriteProjectIcon writes the icon below a storage root and returns the
-// path of the project column and its storage type.
-func e20gWriteProjectIcon(root, projectUUID string, contents []byte) (string, string, error) {
-	if !e20gProjectUUIDPattern.MatchString(projectUUID) {
-		return "", "", errors.New("the project UUID is not valid")
-	}
-	path := filepath.Join("project-icons", projectUUID, "icon.jpg")
-	fullPath := filepath.Join(root, path)
-	if err := os.MkdirAll(filepath.Dir(fullPath), 0o755); err != nil {
-		return "", "", fmt.Errorf("create the icon directory of project %s: %w", projectUUID, err)
-	}
-	if err := os.WriteFile(fullPath, contents, 0o644); err != nil {
-		return "", "", fmt.Errorf("write the icon of project %s: %w", projectUUID, err)
-	}
-
-	return filepath.ToSlash(path), "local", nil
 }

@@ -7,10 +7,13 @@ import (
 	"fmt"
 	"image"
 	"regexp"
+	"slices"
 	"strconv"
+	"strings"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
+	"go.laravel.com/model"
 
 	"app/models"
 )
@@ -115,6 +118,32 @@ func U27StoreProjectIcon(ctx context.Context, project *models.Project, contents 
 	return nil
 }
 
+// U27StoreImportedProjectIcon stores the icon of a project that a server
+// transfer imported, on the disk of the instance settings like an uploaded icon,
+// and returns the path and the storage type that the project row keeps. The
+// project already exists; the icon is a compressed JPEG.
+func U27StoreImportedProjectIcon(ctx context.Context, projectUUID string, contents []byte) (string, string, error) {
+	if _, err := U27ProjectIconPath(projectUUID); err != nil {
+		return "", "", err
+	}
+	project, err := model.Query[models.Project]().WhereEq("uuid", projectUUID).First(ctx)
+	if err != nil {
+		return "", "", fmt.Errorf("find project %q for its icon: %w", projectUUID, err)
+	}
+	if err := U27StoreProjectIcon(ctx, &project, contents); err != nil {
+		return "", "", err
+	}
+	stored, err := model.Query[models.Project]().WhereEq("uuid", projectUUID).First(ctx)
+	if err != nil {
+		return "", "", fmt.Errorf("reload project %q after its icon: %w", projectUUID, err)
+	}
+	if stored.IconPath == nil || stored.IconStorageType == nil {
+		return "", "", fmt.Errorf("project %q has no icon after it was stored", projectUUID)
+	}
+
+	return *stored.IconPath, *stored.IconStorageType, nil
+}
+
 // U27ProjectIconContents returns the stored icon, or false when the project has
 // none, its disk is unavailable, or the file is gone.
 func U27ProjectIconContents(ctx context.Context, project *models.Project) ([]byte, bool) {
@@ -145,20 +174,61 @@ func U27DeleteProjectIcon(ctx context.Context, project *models.Project) error {
 	})
 }
 
-// U27ProjectIconURL is project_icon_url(): where a browser loads the icon of the
-// project, or an empty string when the project has none. The version in the
-// address is the update time, so a new icon is fetched again.
-func U27ProjectIconURL(ctx context.Context, project *models.Project) string {
-	if project.IconPath == nil || *project.IconPath == "" {
-		return ""
+// U27ProjectIconURLs is project_icon_url() for a list of projects, keyed by the
+// uuid of the project: where a browser loads the icon, with the update time in
+// the address so that a new icon is fetched again. A project without an icon
+// has no entry. It reads the instance settings once and the usable S3 storages
+// of all icons in one query, however many icons sit on S3.
+func U27ProjectIconURLs(ctx context.Context, projects []models.Project) map[string]string {
+	urls := make(map[string]string, len(projects))
+
+	s3IDs := []int64{}
+	for _, project := range projects {
+		if u27IconOnS3(&project) && !slices.Contains(s3IDs, *project.IconS3StorageID) {
+			s3IDs = append(s3IDs, *project.IconS3StorageID)
+		}
 	}
-	version := int64(0)
-	if project.UpdatedAt != nil {
-		version = project.UpdatedAt.Unix()
-	}
-	if direct := CDNURL(ctx, project.IconStorageType, project.IconS3StorageID, project.IconPath, version); direct != "" {
-		return direct
+	cdn := ""
+	usable := map[int64]bool{}
+	if len(s3IDs) > 0 {
+		if settings, err := models.InstanceSettingsFor(ctx); err == nil && settings.ImageCdnURL != nil {
+			cdn = strings.TrimRight(strings.TrimSpace(*settings.ImageCdnURL), "/")
+		}
+		if cdn != "" {
+			ids, err := model.Query[models.S3Storage]().
+				WhereIn("id", s3IDs).
+				WhereEq("team_id", 0).
+				WhereEq("is_usable", true).
+				Pluck[int64](ctx, "id")
+			if err == nil {
+				for _, id := range ids {
+					usable[id] = true
+				}
+			}
+		}
 	}
 
-	return "/project/" + project.UUID + "/icon?v=" + strconv.FormatInt(version, 10)
+	for _, project := range projects {
+		if project.IconPath == nil || *project.IconPath == "" {
+			continue
+		}
+		version := int64(0)
+		if project.UpdatedAt != nil {
+			version = project.UpdatedAt.Unix()
+		}
+		if cdn != "" && u27IconOnS3(&project) && usable[*project.IconS3StorageID] {
+			urls[project.UUID] = cdn + "/" + strings.TrimLeft(*project.IconPath, "/") + "?v=" + strconv.FormatInt(version, 10)
+
+			continue
+		}
+		urls[project.UUID] = "/project/" + project.UUID + "/icon?v=" + strconv.FormatInt(version, 10)
+	}
+
+	return urls
+}
+
+func u27IconOnS3(project *models.Project) bool {
+	return project.IconPath != nil && *project.IconPath != "" &&
+		project.IconStorageType != nil && *project.IconStorageType == "s3" &&
+		project.IconS3StorageID != nil && *project.IconS3StorageID != 0
 }

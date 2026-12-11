@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"os/exec"
-	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -34,7 +33,7 @@ type localResult struct {
 // The pipes are read and written here instead of letting os/exec copy them,
 // because a mux client can leave a background master that inherited a pipe: on
 // a timeout every end is closed, so a wait never blocks on that inheritance.
-func runLocal(ctx context.Context, command, input string, timeout time.Duration, stdout, stderr io.Writer) localResult {
+func runLocal(ctx context.Context, command string, input io.Reader, timeout time.Duration, stdout, stderr io.Writer) localResult {
 	result := localResult{}
 
 	runCtx := ctx
@@ -92,7 +91,7 @@ func runLocal(ctx context.Context, command, input string, timeout time.Duration,
 	go func() {
 		defer writers.Done()
 		defer stdinWrite.Close()
-		_, _ = io.Copy(stdinWrite, strings.NewReader(input))
+		_, _ = io.Copy(stdinWrite, input)
 	}()
 
 	wait := make(chan error, 1)

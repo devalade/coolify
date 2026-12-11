@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"go.laravel.com/cache"
+	"go.laravel.com/config"
 )
 
 const (
@@ -139,6 +140,18 @@ func ReserveTemporary(ctx context.Context, userID, incoming int64, directory str
 			_, _, _ = cache.Increment(release, budgetKey, -incoming)
 		}
 	}, nil
+}
+
+// TemporaryUploadWindow is the longest time one temporary upload may take
+// (FileUploadConfiguration::maxUploadTime(), 5 minutes).
+const TemporaryUploadWindow = 5 * time.Minute
+
+// ReserveUpload is ReserveTemporary for an upload that a handler receives in one
+// request, such as an icon or an avatar, with the temporary directory and the
+// window of the Livewire upload endpoint. The caller calls the returned
+// function with whether the upload succeeded.
+func ReserveUpload(ctx context.Context, userID, incoming int64) (func(successful bool), error) {
+	return ReserveTemporary(ctx, userID, incoming, config.From(ctx).App.StoragePath("app", "livewire-tmp"), TemporaryUploadWindow)
 }
 
 func counter(ctx context.Context, key string) (int64, error) {

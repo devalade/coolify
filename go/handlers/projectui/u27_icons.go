@@ -15,6 +15,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/internal/avatar"
+	"app/internal/uploadlimit"
 	"app/models"
 )
 
@@ -82,6 +83,21 @@ func U27IconStore(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	// LimitLivewireUploads: the hourly budget of the user and the free disk space.
+	release, err := uploadlimit.ReserveUpload(r.Context(), u03User(r).ID, form.Icon.Size)
+	if err != nil {
+		var refusal *uploadlimit.Error
+		if errors.As(err, &refusal) {
+			u03FlashToast(r, "error", "The project icon could not be saved: "+refusal.Message)
+
+			return web.Redirect(u03ProjectHref(project.UUID) + "/edit")
+		}
+
+		return web.Fail(err)
+	}
+	stored := false
+	defer func() { release(stored) }()
+
 	file, err := form.Icon.Open()
 	if err != nil {
 		return web.Fail(fmt.Errorf("open the uploaded icon: %w", err))
@@ -108,6 +124,7 @@ func U27IconStore(r *web.Request) *web.Response {
 
 		return web.Redirect(u03ProjectHref(project.UUID) + "/edit")
 	}
+	stored = true
 	u03FlashToast(r, "success", "Project icon updated.")
 
 	return web.Redirect(u03ProjectHref(project.UUID) + "/edit")
@@ -146,10 +163,11 @@ func U27IconDestroy(r *web.Request) *web.Response {
 	return web.Redirect(u03ProjectHref(project.UUID) + "/edit")
 }
 
-// u27IconURL is the address of the icon of a project for a page, or nil.
-func u27IconURL(r *web.Request, project *models.Project) *string {
-	address := avatar.U27ProjectIconURL(r, project)
-	if address == "" {
+// u27IconURL is the address of the icon of a project for a page, or nil. icons
+// comes from avatar.U27ProjectIconURLs.
+func u27IconURL(icons map[string]string, project *models.Project) *string {
+	address, ok := icons[project.UUID]
+	if !ok {
 		return nil
 	}
 

@@ -3,8 +3,6 @@ package servers
 import (
 	"context"
 	"errors"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 
@@ -31,36 +29,6 @@ func TestE20gImportOptionsWireTheClaimAndTheIconStorage(t *testing.T) {
 	}
 	if !options.PreserveUUIDs || !options.AdoptMode || options.DryRun {
 		t.Fatalf("the import flags are wrong: %+v", options)
-	}
-}
-
-// TestE20gStoreProjectIconWritesTheJPEGOfTheProject proves the storage writes
-// the path that the project row keeps.
-func TestE20gStoreProjectIconWritesTheJPEGOfTheProject(t *testing.T) {
-	root := t.TempDir()
-
-	path, storageType, err := e20gWriteProjectIcon(root, "e20gproject", []byte("jpeg-bytes"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if path != "project-icons/e20gproject/icon.jpg" || storageType != "local" {
-		t.Fatalf("path = %q, storage type = %q", path, storageType)
-	}
-	contents, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(path)))
-	if err != nil {
-		t.Fatalf("read the stored icon: %v", err)
-	}
-	if string(contents) != "jpeg-bytes" {
-		t.Fatalf("stored icon = %q", contents)
-	}
-}
-
-// TestE20gStoreProjectIconRefusesAUUIDThatLeavesItsDirectory proves the UUID
-// stays a single path segment.
-func TestE20gStoreProjectIconRefusesAUUIDThatLeavesItsDirectory(t *testing.T) {
-	_, _, err := e20gWriteProjectIcon(t.TempDir(), "../../etc", []byte("jpeg-bytes"))
-	if err == nil || !strings.Contains(err.Error(), "UUID") {
-		t.Fatalf("a path UUID was accepted: %v", err)
 	}
 }
 
