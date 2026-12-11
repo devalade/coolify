@@ -64,7 +64,7 @@ func (j ServerPatchCheck) Handle(ctx context.Context) error {
 		}
 	}()
 
-	if err := model.LoadMissing(ctx, server, "Settings", "Team"); err != nil {
+	if err := model.LoadMissing(ctx, server, "settings", "team"); err != nil {
 		return fmt.Errorf("load server %d: %w", server.ID, err)
 	}
 	if server.Settings == nil || server.Team == nil || server.IsTransferredAway() {

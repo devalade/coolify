@@ -35,7 +35,7 @@ func (ServerCheck) JobOptions() queue.Options {
 
 func (j ServerCheck) Handle(ctx context.Context) error {
 	server := &j.Server
-	if err := model.LoadMissing(ctx, server, "Settings"); err != nil {
+	if err := model.LoadMissing(ctx, server, "settings"); err != nil {
 		return fmt.Errorf("load server %d: %w", server.ID, err)
 	}
 	if server.Settings == nil {
