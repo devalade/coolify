@@ -100,7 +100,7 @@ export default function TerminalIndex({ shell, servers }: Props) {
                             <div className="flex w-full flex-col gap-1.5 sm:w-96">
                                 <span className="text-[12px] font-medium">Target</span>
                                 <Select
-                                    value={selected}
+                                    value={selected === '' ? null : selected}
                                     onValueChange={(value) => {
                                         const next = value ?? '';
                                         setSelected(next);

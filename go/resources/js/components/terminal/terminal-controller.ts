@@ -432,9 +432,14 @@ export class TerminalController {
             const stamp = new Date().toLocaleTimeString();
             this.term?.write(`\r\n\x1b[33m── Connection lost at ${stamp} ──\x1b[0m\r\n`);
         }
+        // A socket that never opened did not lose a connection: say it could not connect.
+        const error =
+            !this.opened && outcome.error === TERMINAL_ERRORS.connectionLost
+                ? TERMINAL_ERRORS.connectionFailed
+                : outcome.error;
         this.update({
             status: 'error',
-            error: outcome.error,
+            error,
             remainingSeconds: null,
             authRejected: outcome.kind === 'auth-rejected',
         });
