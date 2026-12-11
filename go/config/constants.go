@@ -231,14 +231,7 @@ func constantsFromEnv(env *laravelconfig.Env, versions versions) Constants {
 			FileName: "service-templates-latest.json",
 			CacheKey: "coolify:service-templates-bundle",
 		},
-		Terminal: TerminalConstants{
-			Protocol:            env.String("TERMINAL_PROTOCOL", ""),
-			Host:                env.String("TERMINAL_HOST", ""),
-			Port:                env.String("TERMINAL_PORT", ""),
-			CommandTimeout:      0,
-			DetachKeys:          "ctrl-p,ctrl-q",
-			ConsoleHistoryLines: 200,
-		},
+		Terminal: TerminalFromEnv(env),
 		Pusher: PusherConstants{
 			Host:   env.String("PUSHER_HOST", ""),
 			Port:   env.String("PUSHER_PORT", ""),

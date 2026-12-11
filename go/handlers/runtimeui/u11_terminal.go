@@ -172,6 +172,10 @@ func U11TerminalSession(load U11Loader) func(*web.Request) *web.Response {
 			return u11Error(http.StatusNotImplemented, errU11TerminalNotWired.Error())
 		}
 		token, err := U11IssueTerminalSession(r, server, name, mode)
+		var refusal U16Refusal
+		if errors.As(err, &refusal) {
+			return u11Error(refusal.RefusalStatus(), refusal.Error())
+		}
 		if err != nil {
 			u11cLogError(r.Context(), "terminal session could not start", server, err)
 

@@ -207,6 +207,9 @@ func TestU11TheTerminalChecksTheTargetBeforeItIssuesASession(t *testing.T) {
 		AssertJSONPath("servers.0.terminalEnabled", true)
 
 	target := "u11-server-0001:" + u11Application + "-1001"
+	// U-16 wires the hook when the routes register; this test checks the
+	// answer of a page whose terminal service is missing.
+	runtimeui.U11IssueTerminalSession = nil
 	client.ActingAs(user).PostJSON(app+"/terminal/session", map[string]any{"container": target}).
 		AssertStatus(501)
 

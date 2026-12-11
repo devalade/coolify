@@ -3,6 +3,7 @@ import { TerminalSquare } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { U04Select } from '@/components/application/ApplicationShell';
+import TerminalConsole, { type TerminalSessionStart } from '@/components/terminal/terminal-console';
 import { Button } from '@/components/ui/button';
 
 import { getJSON, postJSON } from './u11-http';
@@ -20,7 +21,7 @@ interface Session {
  * ported from App\Livewire\Project\Shared\ExecuteContainerCommand and
  * Terminal. It lists the running containers on the servers that allow a
  * terminal, checks the target on the server, and hands the session token to
- * the terminal client through the `coolify:terminal-session` window event.
+ * the terminal console (components/terminal/terminal-console) that starts it.
  */
 export default function U11TerminalPanel({ terminal }: { terminal: U11TerminalPage }) {
     const [state, setState] = useState<U11TerminalState | null>(null);
@@ -28,7 +29,9 @@ export default function U11TerminalPanel({ terminal }: { terminal: U11TerminalPa
     const [connecting, setConnecting] = useState(false);
     const [message, setMessage] = useState('');
     const [session, setSession] = useState<Session | null>(null);
+    const [start, setStart] = useState<TerminalSessionStart | null>(null);
     const autoConnected = useRef(false);
+    const nonce = useRef(0);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -64,11 +67,8 @@ export default function U11TerminalPanel({ terminal }: { terminal: U11TerminalPa
             return;
         }
         setSession(result.data);
-        window.dispatchEvent(
-            new CustomEvent('coolify:terminal-session', {
-                detail: { container, token: result.data.token, mode: result.data.mode },
-            }),
-        );
+        nonce.current += 1;
+        setStart({ token: result.data.token, mode: result.data.mode, nonce: nonce.current });
     };
 
     useEffect(() => {
@@ -154,14 +154,7 @@ export default function U11TerminalPanel({ terminal }: { terminal: U11TerminalPa
                 </p>
             ))}
 
-            <div
-                data-terminal-surface=""
-                className="bg-background text-muted-foreground flex min-h-56 items-center justify-center rounded-lg border p-4 text-center text-[12px]"
-            >
-                {session
-                    ? `Session ready in ${session.mode === 'attach' ? 'console' : 'shell'} mode. The terminal client attaches with the one-time token.`
-                    : 'Pick a container to open a terminal. Sessions end after a few hours and are logged.'}
-            </div>
+            <TerminalConsole session={start} />
         </section>
     );
 }

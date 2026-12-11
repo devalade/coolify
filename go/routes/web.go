@@ -40,6 +40,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U14Servers(route)
 	U15Servers(route)
 	U15bServers(route)
+	U16Terminal(route)
 	U17Security(route)
 	U17BSecurity(route)
 	U18Team(route)

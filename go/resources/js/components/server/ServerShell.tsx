@@ -19,6 +19,7 @@ import {
     ShieldAlert,
     ShieldCheck,
     SlidersHorizontal,
+    SquareTerminal,
     Trash2,
     TriangleAlert,
 } from 'lucide-react';
@@ -43,6 +44,7 @@ export type ServerSection =
     | 'analytics'
     | 'cloudflare-tunnel'
     | 'resources'
+    | 'terminal'
     | 'security'
     | 'patches'
     | 'vulnerabilities'
@@ -74,7 +76,7 @@ interface ServerShellProps {
     children: ReactNode;
 }
 
-function serverNav(uuid: string): { label: string; items: ServerNavItem[] }[] {
+function serverNav(uuid: string, canOpenTerminal: boolean): { label: string; items: ServerNavItem[] }[] {
     const base = `/server/${uuid}`;
 
     return [
@@ -146,6 +148,9 @@ function serverNav(uuid: string): { label: string; items: ServerNavItem[] }[] {
                 },
                 { key: 'analytics', label: 'Analytics', href: `${base}/analytics`, icon: BarChart3 },
                 { key: 'resources', label: 'Resources', href: `${base}/resources`, icon: Boxes },
+                ...(canOpenTerminal
+                    ? [{ key: 'terminal' as const, label: 'Terminal', href: `${base}/terminal`, icon: SquareTerminal }]
+                    : []),
             ],
         },
         {
@@ -174,7 +179,8 @@ function serverNav(uuid: string): { label: string; items: ServerNavItem[] }[] {
  * x-server.sidebar). New server screens add their entry here.
  */
 export default function ServerShell({ shell, server, active, activeSub, actions, children }: ServerShellProps) {
-    const groups = serverNav(server.uuid);
+    // navbar.blade.php: the user can access the terminal and the server is functional.
+    const groups = serverNav(server.uuid, shell.terminalAccess && server.isFunctional);
 
     return (
         <AppShell shell={shell} title={server.name}>

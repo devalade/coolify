@@ -78,7 +78,10 @@ type U00Shell struct {
 	Cloud                bool            `json:"cloud"`
 	InstanceAdmin        bool            `json:"instanceAdmin"`
 	TeamWide             bool            `json:"teamWide"`
-	Version              string          `json:"version"`
+	// TerminalAccess shows the Terminal entry: the user is an admin or owner
+	// of the team (the canAccessTerminal gate).
+	TerminalAccess bool   `json:"terminalAccess"`
+	Version        string `json:"version"`
 	// AdminLink shows the Admin entry: the root user on Cloud or a dev instance.
 	AdminLink bool `json:"adminLink"`
 	// Star is the star button of a resource or server page, or null.
@@ -168,6 +171,12 @@ func u00Shell(r *web.Request, user *models.User) (U00Shell, error) {
 			return U00Shell{}, err
 		}
 		shell.TeamWide = wide
+
+		terminal, err := user.IsAdminOfTeam(r, teamID)
+		if err != nil {
+			return U00Shell{}, fmt.Errorf("read the team role of user %d: %w", user.ID, err)
+		}
+		shell.TerminalAccess = terminal
 
 		notifications, err := models.LoadTeamNotificationSettings(r, teamID)
 		if err != nil {

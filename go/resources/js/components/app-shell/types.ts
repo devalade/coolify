@@ -38,6 +38,8 @@ export interface Shell {
     cloud: boolean;
     instanceAdmin: boolean;
     teamWide: boolean;
+    /** The Terminal entry: an admin or owner of the team. */
+    terminalAccess: boolean;
     version: string;
     /** The Admin entry: the root user on Cloud or a development instance. */
     adminLink: boolean;
