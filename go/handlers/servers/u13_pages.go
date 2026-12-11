@@ -31,6 +31,7 @@ type U13ServerSummary struct {
 	IsLocalhost   bool   `json:"isLocalhost"`
 	IsTransferred bool   `json:"isTransferred"`
 	CanValidate   bool   `json:"canValidate"`
+	IsFunctional  bool   `json:"isFunctional"`
 }
 
 // U13PrivateKeyOption is one key of the picker of the two screens.
@@ -66,6 +67,7 @@ func u13Summary(server *models.Server) U13ServerSummary {
 		IsLocalhost:   server.IsLocalhost(),
 		IsTransferred: server.IsTransferredAway(),
 		CanValidate:   server.CanBeValidated(),
+		IsFunctional:  server.IsFunctional(),
 	}
 }
 

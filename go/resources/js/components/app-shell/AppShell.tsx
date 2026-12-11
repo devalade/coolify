@@ -15,6 +15,7 @@ import {
     Search,
     Settings,
     Server as ServerIcon,
+    SquareTerminal,
     Tags,
     ShieldAlert,
     Users,
@@ -148,7 +149,13 @@ export default function AppShell({ shell, title, breadcrumb, children }: AppShel
 }
 
 function Nav({ shell, url, onSearch }: { shell: Shell; url: string; onSearch: () => void }) {
-    const sections = navSections(shell.teamWide, shell.instanceAdmin, shell.adminLink, shell.billingLink);
+    const sections = navSections(
+        shell.teamWide,
+        shell.instanceAdmin,
+        shell.adminLink,
+        shell.billingLink,
+        shell.terminalAccess,
+    );
 
     return (
         <div className="flex min-h-0 flex-1 flex-col px-2 py-2">
@@ -212,6 +219,7 @@ function navSections(
     instanceAdmin: boolean,
     adminLink: boolean,
     billingLink: string,
+    terminalAccess: boolean,
 ): { label: string; items: NavItem[] }[] {
     const sections: { label: string; items: NavItem[] }[] = [
         {
@@ -233,6 +241,7 @@ function navSections(
                 { label: 'Servers', href: '/servers', icon: ServerIcon },
                 { label: 'Destinations', href: '/destinations', icon: Network },
                 ...(teamWide ? [{ label: 'Storage', href: '/storages', icon: HardDrive }] : []),
+                ...(terminalAccess && teamWide ? [{ label: 'Terminal', href: '/terminal', icon: SquareTerminal }] : []),
             ],
         },
     ];

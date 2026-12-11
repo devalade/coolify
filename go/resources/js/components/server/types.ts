@@ -13,6 +13,7 @@ export interface ServerSummary {
     isLocalhost: boolean;
     isTransferred: boolean;
     canValidate: boolean;
+    isFunctional: boolean;
 }
 
 export interface PrivateKeyOption {
