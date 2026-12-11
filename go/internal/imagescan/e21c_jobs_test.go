@@ -317,10 +317,12 @@ func e21cSummary() *db.JSON[map[string]any] {
 	return &value
 }
 
+// e21cNowPointer is a scan time one hour ago. RefreshSummaries judges staleness
+// against the real clock (two days), so a fixed date would turn stale.
 func e21cNowPointer() *time.Time {
-	now := time.Date(2026, 12, 9, 7, 0, 0, 0, time.UTC)
+	scanned := time.Now().UTC().Add(-time.Hour)
 
-	return &now
+	return &scanned
 }
 
 func cacheGet(t *testing.T, ctx context.Context, key string) (any, bool, error) {
