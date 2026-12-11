@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 7,
+    "name": "application-start-without-deploy-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a21b-app/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a21b-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

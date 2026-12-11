@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 67,
+    "name": "get-server-validate-without-write-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/a21b-server/validate",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a21b-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: write"
+        },
+        "body_format": "json"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 65,
+    "name": "get-deploy-without-deploy-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a21b-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: deploy"
+        },
+        "body_format": "json"
+    }
+}

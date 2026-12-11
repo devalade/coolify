@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 26,
+    "name": "service-application-logs-post-with-read-ability",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/services/a21b-service/applications/a21b-app-web/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a21b-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read:sensitive"
+        },
+        "body_format": "json"
+    }
+}

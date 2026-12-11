@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 34,
+    "name": "service-database-logs-with-read-ability",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/databases/a21b-db-postgres/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|a21b-read-secret-0000000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 403,
+        "body": {
+            "message": "Missing required permissions: read:sensitive"
+        },
+        "body_format": "json"
+    }
+}

@@ -79,6 +79,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	a07Applications(v1)
 	a08Applications(v1)
 	a12Services(v1)
+	a21bRoutes(v1)
 	// Servers. A-03 owns ServersController; the rest of the server subsystem
 	// is A-04, A-05, and A-06.
 	v1.Get("/servers", servers.Index).Middleware(middleware.APIAbility{Abilities: []string{"read"}})

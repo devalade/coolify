@@ -210,9 +210,14 @@ func u27Error(status int, message string) *web.Response {
 // u27MimeType is the file's type with the slash made safe for a file name, as
 // the controller returns it: str_replace('/', '-', getMimeType()).
 func u27MimeType(path string) string {
+	return strings.ReplaceAll(u27DetectedMimeType(path), "/", "-")
+}
+
+// u27DetectedMimeType is the type of the file's first bytes, with the slash.
+func u27DetectedMimeType(path string) string {
 	file, err := os.Open(path)
 	if err != nil {
-		return "application-octet-stream"
+		return "application/octet-stream"
 	}
 	defer func() { _ = file.Close() }()
 	head := make([]byte, 512)
@@ -222,5 +227,5 @@ func u27MimeType(path string) string {
 		detected = "application/gzip"
 	}
 
-	return strings.ReplaceAll(detected, "/", "-")
+	return detected
 }

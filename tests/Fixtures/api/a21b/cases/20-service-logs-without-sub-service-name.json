@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 20,
+    "name": "service-logs-without-sub-service-name",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a21b-sensitive-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 400,
+        "body": {
+            "message": "Sub service name is required."
+        },
+        "body_format": "json"
+    }
+}

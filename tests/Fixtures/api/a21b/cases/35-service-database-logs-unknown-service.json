@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 35,
+    "name": "service-database-logs-unknown-service",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-missing/databases/a21b-db-postgres/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 6|a21b-sensitive-secret-00000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 404,
+        "body": {
+            "message": "Service not found."
+        },
+        "body_format": "json"
+    }
+}

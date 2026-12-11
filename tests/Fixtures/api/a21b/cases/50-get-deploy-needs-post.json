@@ -1,0 +1,22 @@
+{
+    "area": "a21b",
+    "sequence": 50,
+    "name": "get-deploy-needs-post",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/deploy",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 4|a21b-deploy-secret-00000000000000000000"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 405,
+        "body": {
+            "message": "This endpoint has changed to a POST request."
+        },
+        "body_format": "json"
+    }
+}

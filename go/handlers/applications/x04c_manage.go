@@ -581,11 +581,38 @@ func X04cPreviewLogs(r *web.Request) *web.Response {
 		return x04cMessage(http.StatusNotFound, "Preview not found.")
 	}
 
+	return x04cApplicationLogs(r, application, int(pullRequestID))
+}
+
+// Logs answers GET /api/v1/applications/{uuid}/logs: the logs of the running
+// container of an application.
+func Logs(r *web.Request) *web.Response {
+	teamID, failure := a07TeamID(r)
+	if failure != nil {
+		return failure
+	}
+
+	application, failure := a08FindApplication(r, teamID)
+	if failure != nil {
+		return failure
+	}
+	if err := auth.Authorize(r.Context(), policies.ViewApplication(application)); err != nil {
+		return web.Fail(err)
+	}
+
+	return x04cApplicationLogs(r, application, 0)
+}
+
+// x04cApplicationLogs reads the logs of the container of an application, or of
+// one of its previews (pullRequestID above 0), as ApplicationsController::
+// logs_by_uuid does once it has found the application and the preview.
+func x04cApplicationLogs(r *web.Request, application *models.Application, pullRequestID int) *web.Response {
 	server, err := application.DestinationServer(r.Context())
 	if err != nil {
 		return web.Fail(err)
 	}
-	if server == nil {
+	// PHP lists no containers of a swarm server, so there is nothing to read.
+	if server == nil || server.IsSwarm() {
 		return x04cMessage(http.StatusBadRequest, "Application is not running.")
 	}
 	target, err := containerfiles.TargetForServer(r.Context(), server)
@@ -594,9 +621,9 @@ func X04cPreviewLogs(r *web.Request) *web.Response {
 	}
 	runner := ssh.NewRunner(ssh.DefaultOptions())
 
-	containers, err := x04cPreviewContainers(r.Context(), runner, target, application.UUID, int(pullRequestID))
+	containers, err := x04cPreviewContainers(r.Context(), runner, target, application.UUID, pullRequestID)
 	if err != nil {
-		return web.Fail(fmt.Errorf("list the containers of preview %d: %w", pullRequestID, err))
+		return web.Fail(fmt.Errorf("list the containers of application %s: %w", application.UUID, err))
 	}
 	if len(containers) == 0 {
 		return x04cMessage(http.StatusBadRequest, "Application is not running.")
@@ -630,7 +657,7 @@ func X04cPreviewLogs(r *web.Request) *web.Response {
 		docker.ContainerLogsCommand(false, container.ID, lines, showTimestamps),
 	}, ssh.RunOptions{})
 	if err != nil {
-		return web.Fail(fmt.Errorf("read the logs of preview %d: %w", pullRequestID, err))
+		return web.Fail(fmt.Errorf("read the logs of application %s: %w", application.UUID, err))
 	}
 
 	secrets, err := x04cPreviewLogSecrets(r.Context(), application)
@@ -638,7 +665,7 @@ func X04cPreviewLogs(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.JSON(map[string]any{"logs": secrets.Redact(result.Stdout)})
+	return web.JSON(map[string]any{"logs": secrets.Redact(docker.RemoveAnsiColors(result.Stdout))})
 }
 
 // X04cPreviewUpdate answers PATCH

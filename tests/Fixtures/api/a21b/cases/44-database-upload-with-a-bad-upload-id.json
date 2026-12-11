@@ -1,0 +1,31 @@
+{
+    "area": "a21b",
+    "sequence": 44,
+    "name": "database-upload-with-a-bad-upload-id",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a21b-postgres/imports/uploads",
+        "query": "",
+        "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 2|a21b-write-secret-000000000000000000000",
+            "Content-Type": "application/json"
+        },
+        "body": "{\"upload_id\":\"not-a-uuid\"}"
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Validation failed.",
+            "errors": {
+                "upload_id": [
+                    "The upload id field must be a valid UUID."
+                ],
+                "file": [
+                    "The file field is required."
+                ]
+            }
+        },
+        "body_format": "json"
+    }
+}

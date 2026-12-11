@@ -1,0 +1,21 @@
+{
+    "area": "a21b",
+    "sequence": 39,
+    "name": "database-upload-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/databases/a21b-postgres/imports/uploads",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

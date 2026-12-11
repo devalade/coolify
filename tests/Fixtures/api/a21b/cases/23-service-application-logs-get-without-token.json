@@ -1,0 +1,21 @@
+{
+    "area": "a21b",
+    "sequence": 23,
+    "name": "service-application-logs-get-without-token",
+    "request": {
+        "method": "GET",
+        "path": "/api/v1/services/a21b-service/applications/a21b-app-web/logs",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}

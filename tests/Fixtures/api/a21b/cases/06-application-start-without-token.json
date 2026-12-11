@@ -1,0 +1,21 @@
+{
+    "area": "a21b",
+    "sequence": 6,
+    "name": "application-start-without-token",
+    "request": {
+        "method": "POST",
+        "path": "/api/v1/applications/a21b-app/start",
+        "query": "",
+        "headers": {
+            "Accept": "application/json"
+        },
+        "body": null
+    },
+    "response": {
+        "status": 401,
+        "body": {
+            "message": "Unauthenticated."
+        },
+        "body_format": "json"
+    }
+}
