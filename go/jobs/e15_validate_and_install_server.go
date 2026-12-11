@@ -39,7 +39,7 @@ func (ValidateAndInstallServer) JobOptions() queue.Options {
 
 func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 	server := &j.Server
-	if err := model.LoadMissing(ctx, server, "Settings", "PrivateKey", "SSLCertificates", "StandaloneDockers"); err != nil {
+	if err := model.LoadMissing(ctx, server, "settings", "private_key", "ssl_certificates", "standalone_dockers"); err != nil {
 		return fmt.Errorf("load server %d: %w", server.ID, err)
 	}
 	if server.Settings == nil {

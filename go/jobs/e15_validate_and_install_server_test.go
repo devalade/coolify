@@ -1,8 +1,10 @@
 package jobs
 
 import (
+	"context"
 	"crypto/x509"
 	"encoding/pem"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -128,4 +130,16 @@ func TestE15SSHTargetUsesTheServerSettings(t *testing.T) {
 	if !target.CloudflareTunnel || !target.HostKeyCheckEnforced || !target.ForceDisabled {
 		t.Fatalf("target flags = %+v", target)
 	}
+}
+
+// TestE20fValidateAndInstallLoadsRelationsByTheirNames is the gate of the E-20f fix: the job asked for "Settings" and
+// "PrivateKey", which the model does not know, so the job of every imported server panicked until it failed.
+func TestE20fValidateAndInstallLoadsRelationsByTheirNames(t *testing.T) {
+	defer func() {
+		// Without an application context the load stops at the database. A wrong relationship name stops before that.
+		if recovered := recover(); recovered != nil && strings.Contains(fmt.Sprint(recovered), "has no relationship") {
+			t.Fatalf("the job names a relationship that the server model does not have: %v", recovered)
+		}
+	}()
+	_ = ValidateAndInstallServer{Server: models.Server{ID: 1}}.Handle(context.Background())
 }
