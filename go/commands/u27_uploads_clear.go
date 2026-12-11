@@ -2,9 +2,8 @@ package commands
 
 // U-27: uploads:clear of the Pion chunk package. It removes the chunks of
 // uploads that were abandoned: no chunk arrived for an hour (config/chunk-upload.php,
-// clear.timestamp "-1 HOURS"). The Go container has no scheduler process, so
-// the server runs the same cleanup hourly as the tick of u27_uploads_tick.go;
-// this command stays for a manual run.
+// clear.timestamp "-1 HOURS"). The J-01 schedule runs it hourly on the
+// scheduler leader (J-10).
 
 import (
 	"context"

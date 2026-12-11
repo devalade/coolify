@@ -43,7 +43,7 @@ func (f u27Fixture) age(t *testing.T, path string, age time.Duration) {
 	}
 }
 
-func TestU27TheHourlyTickClearsAbandonedUploads(t *testing.T) {
+func TestU27TheHourlyCleanupClearsAbandonedUploads(t *testing.T) {
 	f := u27App(t)
 	app := filepath.Join(f.storage, "app")
 
@@ -66,8 +66,8 @@ func TestU27TheHourlyTickClearsAbandonedUploads(t *testing.T) {
 	write(filepath.Join(app, "upload", "u27-hours-db", "restore"))
 	f.age(t, filepath.Join(app, "upload", "u27-hours-db"), 2*time.Hour)
 
-	if err := f.client.Tick(commands.U27UploadsTickName); err != nil {
-		t.Fatalf("run the tick: %v", err)
+	if err := commands.U27ClearUploads(f.client.Context()); err != nil {
+		t.Fatalf("run the cleanup: %v", err)
 	}
 
 	for path, want := range map[string]bool{

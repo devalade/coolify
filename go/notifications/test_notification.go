@@ -29,7 +29,7 @@ type TestNotification struct {
 func (TestNotification) Event() string { return "test" }
 
 // QueueName is the queue the notification is sent on.
-func (TestNotification) QueueName() string { return HighQueue }
+func (TestNotification) QueueName() string { return GoHighQueue }
 
 // Messages builds the test message for the forced channel, or for every channel
 // the team receives test notifications on.
