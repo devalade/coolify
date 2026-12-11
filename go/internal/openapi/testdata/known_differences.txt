@@ -1,0 +1,21 @@
+# Differences between the Go router and ../../openapi.json (the PHP spec).
+# Format: kind METHOD /path # reason. Kinds: go-only, spec-only, param-names.
+# The gate (TestRouteParity) fails on a difference that is not listed and on a
+# listed one that is gone, so fixing a route means deleting its line here.
+
+# Go has a route and PHP has the same route, but PHP does not annotate it.
+go-only GET /disable # PHP routes/api.php:64 post_required answers 405; no OpenAPI attribute
+go-only GET /teams/current # PHP routes/api.php:83 alias of GET /team; no OpenAPI attribute
+go-only POST /sentinel/push # PHP routes/api.php:498 SentinelController::push; no OpenAPI attribute
+
+# The spec documents it, PHP routes it, Go does not (yet). These are Go gaps.
+spec-only GET /applications/{uuid}/logs # PHP ApplicationsController::logs_by_uuid
+spec-only POST /applications/{uuid}/migrate # PHP ApplicationsController::migrate_by_uuid
+spec-only POST /applications/{uuid}/start # PHP ApplicationsController::action_deploy; Go has stop and restart only
+spec-only GET /services/{uuid}/logs # PHP ServicesController::logs_by_uuid
+spec-only POST /services/{uuid}/migrate # PHP ServicesController::migrate_by_uuid
+spec-only GET /services/{uuid}/applications/{app_uuid}/logs # PHP ServiceApplicationsController::logs_by_uuid
+spec-only POST /services/{uuid}/applications/{app_uuid}/logs # PHP matches get and post
+spec-only GET /services/{uuid}/databases/{database_uuid}/logs # PHP ServiceDatabasesController::logs
+spec-only POST /databases/{uuid}/imports/uploads # PHP DatabasesController::upload_import
+spec-only POST /services/{uuid}/databases/{database_uuid}/imports/uploads # PHP ServiceDatabasesController::upload_import
