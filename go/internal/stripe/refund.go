@@ -111,7 +111,7 @@ func (b *Billing) Refund(ctx context.Context, team models.Team) (Result, error) 
 
 	if err := b.Client.Post(ctx, "/v1/refunds", url.Values{
 		"payment_intent": {paymentIntent},
-	}, "", nil); err != nil {
+	}, "refund-"+paymentIntent, nil); err != nil {
 		return b.refundFailure(ctx, team.ID, err), nil
 	}
 

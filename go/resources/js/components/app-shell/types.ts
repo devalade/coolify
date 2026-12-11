@@ -41,6 +41,8 @@ export interface Shell {
     version: string;
     /** The Admin entry: the root user on Cloud or a development instance. */
     adminLink: boolean;
+    /** The Subscription entry on Coolify Cloud, or an empty string. */
+    billingLink: string;
     /** The star button of a resource or server page. */
     star: ShellStar | null;
 }

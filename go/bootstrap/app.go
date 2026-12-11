@@ -87,6 +87,7 @@ func Options() laravel.Options {
 			m.Web.Append(middleware.U006KeepConcurrentTeamSwitch{})
 			m.Web.Append(middleware.U006SwitchToResourceTeam{})
 			m.Web.Append(middleware.U006DecideWhatToDoWithUser{})
+			m.Web.Append(middleware.U25SubscriptionGate{})
 			m.Web.Append(middleware.U002RequireTeamTwoFactor{})
 
 			m.Web.Append(inertia.Middleware{

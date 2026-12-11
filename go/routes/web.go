@@ -54,6 +54,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	U26Pages(route, cfg)
 	U27Uploads(route)
 	U24ImageScan(route)
+	U25Subscription(route)
 	H05Webhooks(route)
 	H01Webhooks(route)
 	H02Webhooks(route)
