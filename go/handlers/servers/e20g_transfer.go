@@ -4,15 +4,19 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"regexp"
 
 	laravelconfig "go.laravel.com/config"
 	"go.laravel.com/model"
+	"go.laravel.com/queue"
 
 	"app/internal/servertransfer"
+	"app/jobs"
 	"app/models"
+	"app/notifications"
 )
 
 // e20gProjectUUIDPattern is the rule of ProjectIconStorageService: the UUID is
@@ -59,7 +63,63 @@ func e20gClaimForTeam(teamID int64) func(ctx context.Context, serverUUID string)
 			return nil, fmt.Errorf("load the imported server %s: %w", serverUUID, err)
 		}
 
-		return claimer.Claim(ctx, &server)
+		claim, err := claimer.Claim(ctx, &server)
+		if err != nil {
+			return nil, err
+		}
+		if err := e20fAfterClaim(ctx, &server); err != nil {
+			return nil, err
+		}
+
+		return claim, nil
+	}
+}
+
+// e20fQueueValidation and e20fFinishChecklist are replaced by a test, which has no queue and no database.
+var (
+	e20fQueueValidation = func(ctx context.Context, server *models.Server) error {
+		_, err := queue.Dispatch(ctx, jobs.ValidateAndInstallServer{Server: *server})
+
+		return err
+	}
+	e20fFinishChecklist = e20fStartFinishChecklist
+)
+
+// e20fAfterClaim is what the PHP importer does once it manages the server: the same check as the Validate button, which
+// fills the facts of the host, then the finish checklist. A running proxy and Docker are kept as they are.
+func e20fAfterClaim(ctx context.Context, server *models.Server) error {
+	if err := e20fQueueValidation(ctx, server); err != nil {
+		return fmt.Errorf("queue the validation of server %s: %w", server.UUID, err)
+	}
+	e20fFinishChecklist(ctx, server.ID)
+
+	return nil
+}
+
+// e20fStartFinishChecklist starts the steps that finish the transfer on this instance, and sends the team one
+// notification that points to them. A failure here never fails the import: the server is imported and claimed already.
+func e20fStartFinishChecklist(ctx context.Context, serverID int64) {
+	server, err := model.Find[models.Server](ctx, serverID)
+	if err != nil {
+		slog.WarnContext(ctx, "could not start the transfer finish checklist", "server_id", serverID, "error", err)
+
+		return
+	}
+	items, err := servertransfer.E20eChecklistFactory(ctx).Start(ctx, &server)
+	if err != nil {
+		slog.WarnContext(ctx, "could not start the transfer finish checklist", "server_uuid", server.UUID, "error", err)
+
+		return
+	}
+	team, err := model.Find[models.Team](ctx, server.TeamID)
+	if err != nil {
+		slog.WarnContext(ctx, "could not tell the team about the transfer finish checklist", "server_uuid", server.UUID, "error", err)
+
+		return
+	}
+	message := fmt.Sprintf("Server '%s' was transferred to this instance. Open the server to finish the transfer: %d steps to check.", server.Name, len(items))
+	if err := notifications.Send(ctx, &team, notifications.GeneralNotification{Message: message, Success: false, AppURL: laravelconfig.From(ctx).App.URL}); err != nil {
+		slog.WarnContext(ctx, "could not tell the team about the transfer finish checklist", "server_uuid", server.UUID, "error", err)
 	}
 }
 

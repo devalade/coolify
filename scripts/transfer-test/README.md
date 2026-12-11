@@ -65,11 +65,31 @@ VM server on A → Transfer, and use the target URL `http://localhost:<B port>` 
 | `manual-setup.sh` | Reset plus the fake extra records, then prints what to open and enter for a manual test |
 | `seed-inventory.php` | Seeds a large database-only demo server (no deploys) on the current instance |
 | `full-e2e.sh`, `seed-full.php` | The full coverage test and its records |
+| `go-front/` | Go in front of the PHP applications: compose override, image, `front.sh` |
 | `snapshot.sh`, `snapshot.php`, `snapshot-diff.php` | Write and compare the records of a server (`Tests\Support\ServerTransferSnapshot`) |
 | `runtime-snapshot.sh` | Writes the containers and Coolify files of a VM for a comparison |
 
 Tokens and the VM SSH key are written to `<main checkout>/.dev-instances/transfer-test/<source>/` (not in git).
 For a full manual test of every transferred setting, see `docs/server-transfer-full-coverage.md`.
+
+## Running the tests against Go
+
+The tests also run with the Go application in front of both instances (E-20f). Go answers the `/api/v1/servers` routes
+(transfer export, import, migrate) and sends everything else to PHP. `go-front/` holds the compose override, the image,
+and `front.sh`. One Go container per instance runs the web and one queue worker (`go-high`, `go-default`; the transfer
+job runs there).
+
+```bash
+docker build -t coolify-go:dev -f go/docker/development/Dockerfile go
+docker build -t coolify-go-ssh:e20f scripts/transfer-test/go-front
+for n in main transfer-target; do scripts/transfer-test/go-front/front.sh $n up -d --no-deps --force-recreate go; done
+# the container compiles the app first: wait until http://localhost:<A port>/up and <B port>/up answer
+```
+
+`E20F_GO_PREFIXES= scripts/transfer-test/go-front/front.sh <name> up -d --no-deps --force-recreate go` (empty value) gives
+a PHP-only run through the same proxy. Both instances must use the same setting: the target of a PHP-only run must not
+route the import to Go. Rebuild the images after a change of `go/`: the source is copied into the image.
+If the checkout is on a branch other than main, set `TRANSFER_TEST_SOURCE=main` (the instance name).
 
 ## Options
 
