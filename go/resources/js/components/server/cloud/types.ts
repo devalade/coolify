@@ -36,4 +36,13 @@ export interface CloudFormProps {
     scripts: SavedScript[];
     defaultName: string;
     scanImages: boolean;
+    /** The order started on the onboarding page; the flag travels with every request. */
+    fromOnboarding: boolean;
+}
+
+/** The URL of the order page, which keeps from_onboarding while the flow stays on the cloud pages. */
+export function orderUrl(provider: CloudProviderInfo, token: CloudToken | null, fromOnboarding: boolean): string {
+    const path = token === null ? `/servers/new/${provider.type}` : `/servers/new/${provider.type}/${token.uuid}`;
+
+    return fromOnboarding ? `${path}?from_onboarding=1` : path;
 }

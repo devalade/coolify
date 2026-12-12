@@ -28,6 +28,9 @@ import (
 type ValidateAndInstallServer struct {
 	Server   models.Server `queue:"model"`
 	Attempts int
+	// ActivityID is the activity_log row that shows the progress, when a page
+	// follows the validation. Zero writes no log.
+	ActivityID int64
 	// Exec is the remote transport. A worker leaves it nil and gets SSH.
 	Exec serverops.Executor `json:"-"`
 }
@@ -55,12 +58,16 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 	}
 
 	exec := j.Exec
+	activity := j.openActivity(ctx)
 	if exec == nil {
 		keyPath, err := e15EnsureKeyFile(server)
 		if err != nil {
 			return j.e15Fail(ctx, server, serverops.UnexpectedMessage(err))
 		}
 		exec = e15SSHExecutor{runner: ssh.NewRunner(ssh.DefaultOptions()), target: e15SSHTarget(server, keyPath)}
+	}
+	if activity != nil {
+		exec = e15LoggedExecutor{inner: exec, activity: activity}
 	}
 
 	outcome, err := serverops.Install(ctx, exec, serverops.InstallServer{
@@ -92,9 +99,13 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 	case outcome.Message != "":
 		return j.e15Fail(ctx, server, outcome.Message)
 	case outcome.Succeeded:
+		activity.append(ctx, "stdout", "Server validated.")
+		activity.finish(ctx, 0)
+
 		return nil
 	case outcome.Retry:
-		_, err := queue.Delay(30*time.Second).Dispatch(ctx, ValidateAndInstallServer{Server: *server, Attempts: j.Attempts + 1})
+		activity.append(ctx, "stdout", "Installed. Checking again in 30 seconds.")
+		_, err := queue.Delay(30*time.Second).Dispatch(ctx, ValidateAndInstallServer{Server: *server, Attempts: j.Attempts + 1, ActivityID: j.ActivityID})
 		if err != nil {
 			return fmt.Errorf("queue the retry of server %d: %w", server.ID, err)
 		}
@@ -107,11 +118,26 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 
 // e15Fail stores the message the user sees and clears the validating flag.
 func (j ValidateAndInstallServer) e15Fail(ctx context.Context, server *models.Server, message string) error {
+	if j.ActivityID != 0 {
+		activity := j.openActivity(ctx)
+		activity.append(ctx, "stderr", serverops.PlainMessage(message))
+		activity.finish(ctx, 1)
+	}
 	if err := models.F14Update(ctx, server, db.Values{"validation_logs": message, "is_validating": false}); err != nil {
 		return fmt.Errorf("store the validation log of server %d: %w", server.ID, err)
 	}
 
 	return nil
+}
+
+// openActivity opens the log of the page that follows this validation, or
+// returns nil when the job has none.
+func (j ValidateAndInstallServer) openActivity(ctx context.Context) *e15Activity {
+	if j.ActivityID == 0 {
+		return nil
+	}
+
+	return e15OpenActivity(ctx, j.ActivityID)
 }
 
 // e15ApplyProgress writes the flags and versions that the checks changed.

@@ -9,7 +9,7 @@ import { CheckField, FieldError, LimitReached, SummaryChips, TextField } from '.
 import { ImageScanningSection } from './ImageScanningSection';
 import { MultiPicker } from './MultiPicker';
 import { PrivateKeyPicker } from './PrivateKeyPicker';
-import type { Choice, CloudFormProps } from './types';
+import { orderUrl, type Choice, type CloudFormProps } from './types';
 
 export interface HostingerCatalog {
     error: string;
@@ -37,6 +37,7 @@ export function HostingerForm({
     canCreateKey,
     defaultName,
     scanImages,
+    fromOnboarding,
 }: CloudFormProps & { catalog: HostingerCatalog }) {
     const [pickedKey, setPickedKey] = useState<number | null>(null);
     const form = useForm({
@@ -79,7 +80,7 @@ export function HostingerForm({
                 post_install_script_id: post_install_script_id === '' ? null : Number(post_install_script_id),
             };
         });
-        form.post(`/servers/new/${provider.type}/${token.uuid}`, {
+        form.post(orderUrl(provider, token, fromOnboarding), {
             preserveScroll: true,
         });
     };

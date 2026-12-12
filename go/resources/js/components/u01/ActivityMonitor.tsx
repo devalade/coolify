@@ -40,6 +40,7 @@ export function ActivityMonitor({
             return;
         }
         let cancelled = false;
+        let timer = 0;
         const poll = () => {
             void fetch(`/activity/${activityId}`, { headers: { Accept: 'application/json' } })
                 .then(async (response) => (response.ok ? ((await response.json()) as ActivityPayload) : null))
@@ -48,6 +49,9 @@ export function ActivityMonitor({
                         return;
                     }
                     setActivity(payload);
+                    if (!payload.pollActive) {
+                        window.clearInterval(timer);
+                    }
                     if (payload.status === 'finished') {
                         window.dispatchEvent(new CustomEvent(finishedEvent, { detail: { activityId } }));
                     }
@@ -55,7 +59,7 @@ export function ActivityMonitor({
                 .catch(() => undefined);
         };
         poll();
-        const timer = window.setInterval(poll, 1000);
+        timer = window.setInterval(poll, 1000);
 
         return () => {
             cancelled = true;

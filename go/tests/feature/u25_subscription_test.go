@@ -575,6 +575,8 @@ func TestU25GateSendsUnboardedTeamsToOnboarding(t *testing.T) {
 	jane.Get("/projects").AssertRedirectToRoute("onboarding")
 	jane.Get("/profile/appearance").AssertOK()
 	jane.Get("/onboarding").AssertOK()
+	// The monitor of the validation step polls the activity before the wizard ends.
+	jane.Get("/activity/1").AssertOK()
 	app.client.WithoutRedirects().ActingAs(app.alex).Get("/projects").AssertOK()
 }
 

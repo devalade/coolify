@@ -10,7 +10,7 @@ import { CheckField, FieldError, LimitReached, SummaryChips, TextField } from '.
 import { ImageScanningSection } from './ImageScanningSection';
 import { MultiPicker } from './MultiPicker';
 import { PrivateKeyPicker } from './PrivateKeyPicker';
-import type { Choice, CloudFormProps } from './types';
+import { orderUrl, type Choice, type CloudFormProps } from './types';
 
 export interface VultrCatalog {
     error: string;
@@ -33,6 +33,7 @@ export function VultrForm({
     scripts,
     defaultName,
     scanImages,
+    fromOnboarding,
 }: CloudFormProps & { catalog: VultrCatalog }) {
     const [cloudInitOpen, setCloudInitOpen] = useState(false);
     const [pickedKey, setPickedKey] = useState<number | null>(null);
@@ -87,7 +88,7 @@ export function VultrForm({
             ...current,
             os_id: current.os_id === '' ? null : Number(current.os_id),
         }));
-        form.post(`/servers/new/${provider.type}/${token.uuid}`, {
+        form.post(orderUrl(provider, token, fromOnboarding), {
             preserveScroll: true,
         });
     };

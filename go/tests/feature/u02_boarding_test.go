@@ -48,6 +48,8 @@ var u02Tables = []string{
 	"projects",
 	"project_settings",
 	"environments",
+	"activity_log",
+	"ssl_certificates",
 }
 
 func TestTheOnboardingOpensOnTheWelcomeStep(t *testing.T) {

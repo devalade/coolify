@@ -1,4 +1,4 @@
-import { Form } from '@inertiajs/react';
+import { Form, Link, router } from '@inertiajs/react';
 import {
     ArrowRight,
     CheckCircle2,
@@ -12,14 +12,16 @@ import {
     Server as ServerIcon,
     Settings,
 } from 'lucide-react';
-import { useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 
 import { HelpDialog } from '@/components/app-shell/HelpDialog';
+import { ProviderIcon } from '@/components/server/cloud/ProviderIcon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Toaster } from '@/components/ui/sonner';
+import { ActivityMonitor } from '@/components/u01/ActivityMonitor';
 import { cn } from '@/lib/utils';
 
 interface Option {
@@ -45,6 +47,19 @@ interface RemoteServer {
     isCloudflareTunnel: boolean;
 }
 
+interface Validation {
+    activityId: number | null;
+    status: 'idle' | 'running' | 'finished' | 'failed';
+    message: string;
+}
+
+interface CloudProvider {
+    type: string;
+    label: string;
+    description: string;
+    href: string;
+}
+
 interface OnboardingProps {
     step: string;
     minDockerVersion: string;
@@ -63,6 +78,8 @@ interface OnboardingProps {
     selectedProject: number;
     createdProject: Option | null;
     serverReachable: boolean;
+    validation: Validation;
+    cloudProviders: CloudProvider[];
 }
 
 const STEPS = ['Server', 'Validation', 'Project'] as const;
@@ -182,7 +199,7 @@ function Explanation() {
     );
 }
 
-function SelectServerType({ createdServer, serverReachable }: OnboardingProps) {
+function SelectServerType({ createdServer, serverReachable, cloudProviders }: OnboardingProps) {
     return (
         <>
             <Stepper current={1} />
@@ -211,6 +228,36 @@ function SelectServerType({ createdServer, serverReachable }: OnboardingProps) {
                                 />
                             </div>
                         </section>
+
+                        {cloudProviders.length > 0 ? (
+                            <section aria-labelledby="onboarding-provision">
+                                <h3 id="onboarding-provision" className="text-base font-semibold">
+                                    Provision a server
+                                </h3>
+                                <p className="text-muted-foreground mb-3 text-sm">
+                                    Create a server with a cloud provider.
+                                </p>
+                                <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+                                    {cloudProviders.map((provider) => (
+                                        <Link
+                                            key={provider.type}
+                                            href={provider.href}
+                                            className="bg-card hover:border-foreground/20 flex min-h-36 flex-col gap-4 rounded-[10px] border p-4 text-left shadow-sm transition-all hover:-translate-y-px hover:shadow-md"
+                                        >
+                                            <ProviderIcon type={provider.type} label="" className="size-10 shrink-0" />
+                                            <span className="block">
+                                                <span className="mb-1 block text-[14px] font-semibold">
+                                                    {provider.label}
+                                                </span>
+                                                <span className="text-muted-foreground block text-sm">
+                                                    {provider.description}
+                                                </span>
+                                            </span>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </section>
+                        ) : null}
 
                         {!serverReachable && createdServer ? (
                             <section
@@ -614,7 +661,7 @@ function CreateServer({ remoteServer, selectedPrivateKey }: OnboardingProps) {
     );
 }
 
-function ValidateServer({ createdServer, minDockerVersion }: OnboardingProps) {
+function ValidateServer({ createdServer, minDockerVersion, validation }: OnboardingProps) {
     const checkpoints = [
         { icon: KeyRound, title: 'Test SSH connection', description: 'Verify key-based authentication' },
         { icon: ServerIcon, title: 'Check OS compatibility', description: 'Verify supported Linux distribution' },
@@ -625,6 +672,29 @@ function ValidateServer({ createdServer, minDockerVersion }: OnboardingProps) {
         },
         { icon: Globe, title: 'Configure network', description: 'Set up Docker networks and proxy' },
     ];
+    const serverId = createdServer?.id ?? 0;
+    const running = validation.status === 'running';
+
+    // The job writes the activity while it installs. Reload only its state, so the page notices the end.
+    useEffect(() => {
+        if (!running) {
+            return;
+        }
+        const timer = window.setInterval(() => {
+            router.reload({ only: ['validation'] });
+        }, 2000);
+
+        return () => {
+            window.clearInterval(timer);
+        };
+    }, [running]);
+
+    // A validated server moves on to the project step, as refreshBoardingIndex does in the PHP component.
+    useEffect(() => {
+        if (validation.status === 'finished') {
+            router.post('/onboarding/server/continue', { server: serverId });
+        }
+    }, [validation.status, serverId]);
 
     return (
         <>
@@ -650,22 +720,69 @@ function ValidateServer({ createdServer, minDockerVersion }: OnboardingProps) {
                             ))}
                         </ul>
 
-                        <Form action="/onboarding/server/validate" method="post">
-                            {({ processing }) => (
-                                <>
-                                    <input type="hidden" name="server" value={createdServer?.id ?? 0} />
-                                    <input
-                                        type="hidden"
-                                        name="remoteServerPort"
-                                        value={createdServer?.port ?? 22}
-                                    />
-                                    <input type="hidden" name="remoteServerUser" value={createdServer?.user ?? 'root'} />
-                                    <Button type="submit" className="w-full justify-center" disabled={processing}>
-                                        Start validation
-                                    </Button>
-                                </>
-                            )}
-                        </Form>
+                        {validation.activityId !== null ? (
+                            <section
+                                aria-label="Server validation"
+                                data-validation-status={validation.status}
+                                className="flex flex-col gap-3 rounded-[10px] border p-4"
+                            >
+                                <ActivityMonitor activityId={validation.activityId} header="Server validation logs" />
+                                {validation.status === 'running' ? (
+                                    <p role="status" className="text-muted-foreground text-[12px]">
+                                        Validating the server. Installing Docker can take a few minutes.
+                                    </p>
+                                ) : null}
+                                {validation.status === 'finished' ? (
+                                    <p role="status" className="text-[12px] font-medium">
+                                        Server validated. Opening the project step...
+                                    </p>
+                                ) : null}
+                                {validation.status === 'failed' ? (
+                                    <p
+                                        role="alert"
+                                        className="border-destructive/40 text-destructive rounded-md border px-3 py-2 text-[12px] break-words"
+                                    >
+                                        {validation.message === '' ? 'The validation failed.' : validation.message}
+                                    </p>
+                                ) : null}
+                                {validation.status === 'failed' && createdServer ? (
+                                    <Link
+                                        href={`/onboarding?step=select-server-type&selectedServerType=remote&selectedExistingServer=${createdServer.id}&reachable=0`}
+                                        className="text-muted-foreground hover:text-foreground self-start text-[12px] underline"
+                                    >
+                                        Change the SSH port or user
+                                    </Link>
+                                ) : null}
+                            </section>
+                        ) : null}
+
+                        {validation.status === 'finished' ? (
+                            <Form action="/onboarding/server/continue" method="post">
+                                {({ processing }) => (
+                                    <>
+                                        <input type="hidden" name="server" value={serverId} />
+                                        <Button type="submit" className="w-full justify-center" disabled={processing}>
+                                            Continue
+                                        </Button>
+                                    </>
+                                )}
+                            </Form>
+                        ) : (
+                            <Form action="/onboarding/server/install" method="post">
+                                {({ processing }) => (
+                                    <>
+                                        <input type="hidden" name="server" value={serverId} />
+                                        <Button
+                                            type="submit"
+                                            className="w-full justify-center"
+                                            disabled={processing || running}
+                                        >
+                                            {running ? 'Validating...' : validation.status === 'failed' ? 'Try again' : 'Start validation'}
+                                        </Button>
+                                    </>
+                                )}
+                            </Form>
+                        )}
                     </div>
                 }
             >

@@ -7,7 +7,7 @@ import { DigitalOceanForm, type DigitalOceanCatalog } from '@/components/server/
 import { HetznerForm, type HetznerCatalog } from '@/components/server/cloud/HetznerForm';
 import { HostingerForm, type HostingerCatalog } from '@/components/server/cloud/HostingerForm';
 import { ProviderTokenPicker } from '@/components/server/cloud/ProviderTokenPicker';
-import type { CloudFormProps, CloudProviderInfo, CloudToken } from '@/components/server/cloud/types';
+import { orderUrl, type CloudFormProps, type CloudProviderInfo, type CloudToken } from '@/components/server/cloud/types';
 import { VultrForm, type VultrCatalog } from '@/components/server/cloud/VultrForm';
 import type { PrivateKeyOption } from '@/components/server/types';
 import { buttonVariants } from '@/components/ui/button';
@@ -24,6 +24,7 @@ interface CreateCloudProps {
     scripts: CloudFormProps['scripts'];
     defaultName: string;
     scanImages: boolean;
+    fromOnboarding: boolean;
     catalog?: HetznerCatalog | DigitalOceanCatalog | VultrCatalog | HostingerCatalog;
 }
 
@@ -71,7 +72,7 @@ export default function ServerCreateCloud({ shell, token, tokens, catalog, ...re
                     <div className="flex flex-wrap items-center gap-2">
                         {token ? (
                             <Link
-                                href={`/servers/new/${provider.type}`}
+                                href={orderUrl(provider, null, rest.fromOnboarding)}
                                 className={buttonVariants({
                                     variant: 'outline',
                                 })}
@@ -79,14 +80,22 @@ export default function ServerCreateCloud({ shell, token, tokens, catalog, ...re
                                 Change token
                             </Link>
                         ) : null}
-                        <Link href="/servers/new" className={buttonVariants({ variant: 'outline' })}>
+                        <Link
+                            href={rest.fromOnboarding ? '/onboarding?step=select-server-type' : '/servers/new'}
+                            className={buttonVariants({ variant: 'outline' })}
+                        >
                             Change method
                         </Link>
                     </div>
                 </div>
 
                 {formProps === null ? (
-                    <ProviderTokenPicker provider={provider} tokens={tokens} canAddToken />
+                    <ProviderTokenPicker
+                        provider={provider}
+                        tokens={tokens}
+                        canAddToken
+                        fromOnboarding={rest.fromOnboarding}
+                    />
                 ) : (
                     <Deferred
                         data="catalog"

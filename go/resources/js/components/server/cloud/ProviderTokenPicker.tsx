@@ -4,17 +4,19 @@ import { KeyRound, Plus } from 'lucide-react';
 import { SettingsSection } from '@/components/server/ServerShell';
 import { buttonVariants } from '@/components/ui/button';
 
-import type { CloudProviderInfo, CloudToken } from './types';
+import { orderUrl, type CloudProviderInfo, type CloudToken } from './types';
 
 /** Step 1 of the PHP page: choose the cloud credential for the new server. */
 export function ProviderTokenPicker({
     provider,
     tokens,
     canAddToken,
+    fromOnboarding,
 }: {
     provider: CloudProviderInfo;
     tokens: CloudToken[];
     canAddToken: boolean;
+    fromOnboarding: boolean;
 }) {
     return (
         <div className="flex flex-col gap-4">
@@ -45,7 +47,7 @@ export function ProviderTokenPicker({
                         {tokens.map((token) => (
                             <Link
                                 key={token.uuid}
-                                href={`/servers/new/${provider.type}/${token.uuid}`}
+                                href={orderUrl(provider, token, fromOnboarding)}
                                 className="bg-card hover:border-foreground/20 group flex min-h-24 min-w-0 flex-col rounded-xl border p-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md"
                             >
                                 <div className="flex items-start gap-3">
