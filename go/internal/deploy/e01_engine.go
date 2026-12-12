@@ -253,6 +253,11 @@ func (e *Engine) postDeployment(ctx context.Context) error {
 	if err := e.runPostDeploymentCommand(ctx); err != nil {
 		e.logWarning("Post deployment command failed: " + err.Error())
 	}
+	if e.Deployment.PullRequestID == 0 && e.Hooks.MaintenancePage != nil {
+		if err := e.Hooks.MaintenancePage(ctx); err != nil {
+			e.logWarning("Maintenance page update failed for " + e.Deployment.UUID + ": " + err.Error())
+		}
+	}
 	if scan := e.Hooks.ImageScan; scan != nil {
 		if err := scan.DispatchScanAfterStart(ctx); err != nil {
 			e.logWarning("Image scan dispatch failed: " + err.Error())

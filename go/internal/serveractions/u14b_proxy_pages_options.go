@@ -2,9 +2,6 @@ package serveractions
 
 import (
 	"context"
-	"fmt"
-
-	"go.laravel.com/db"
 
 	"app/models"
 )
@@ -31,44 +28,10 @@ func NewProxyPagesOptions(ctx context.Context, server *models.Server, baseConfig
 
 // HasMaintenanceResources is Server::maintenanceResources()->isNotEmpty():
 // applications and services of the server that are in maintenance mode, on a
-// standalone Traefik or Caddy proxy.
+// standalone Traefik or Caddy proxy. The error page container stays while one
+// exists.
 func HasMaintenanceResources(ctx context.Context, server *models.Server) (bool, error) {
-	if server.IsSwarm() || (server.ProxyType() != models.ProxyTraefik && server.ProxyType() != models.ProxyCaddy) {
-		return false, nil
-	}
-	serviceCount, err := db.Table("services").
-		WhereEq("server_id", server.ID).
-		WhereEq("is_maintenance_enabled", true).
-		Count(ctx)
-	if err != nil {
-		return false, fmt.Errorf("count the services of server %d in maintenance mode: %w", server.ID, err)
-	}
-	if serviceCount > 0 {
-		return true, nil
-	}
-	for _, destination := range []struct{ table, morph string }{
-		{"standalone_dockers", models.StandaloneDockerMorphName},
-		{"swarm_dockers", `App\Models\SwarmDocker`},
-	} {
-		ids, err := db.Table(destination.table).WhereEq("server_id", server.ID).Pluck[int64](ctx, "id")
-		if err != nil {
-			return false, fmt.Errorf("list the %s of server %d: %w", destination.table, server.ID, err)
-		}
-		if len(ids) == 0 {
-			continue
-		}
-		applications, err := db.Table("applications").
-			WhereEq("destination_type", destination.morph).
-			WhereIn("destination_id", ids).
-			WhereEq("is_maintenance_enabled", true).
-			Count(ctx)
-		if err != nil {
-			return false, fmt.Errorf("count the applications of server %d in maintenance mode: %w", server.ID, err)
-		}
-		if applications > 0 {
-			return true, nil
-		}
-	}
+	resources, err := LoadMaintenanceResources(ctx, server)
 
-	return false, nil
+	return len(resources) > 0, err
 }

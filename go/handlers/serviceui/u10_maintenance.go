@@ -15,6 +15,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/handlers/applications"
+	"app/jobs"
 	"app/models"
 	"app/policies"
 )
@@ -73,6 +74,9 @@ func U10ServiceMaintenanceToggle(r *web.Request) *web.Response {
 	if err := model.Update(r.Context(), page.Service, db.Values{"is_maintenance_enabled": enabled}); err != nil {
 		return web.Fail(fmt.Errorf("toggle maintenance mode of service %q: %w", page.Service.UUID, err))
 	}
+	if !u10SyncServiceMaintenance(r, page.Service) {
+		return web.Redirect(u08TabHref(page.Project.UUID, page.Environment.UUID, page.Service.UUID, "maintenance"))
+	}
 	if enabled {
 		u08FlashToast(r, "success", "Maintenance mode enabled.")
 	} else {
@@ -104,6 +108,9 @@ func U10ServiceMaintenanceSave(r *web.Request) *web.Response {
 	if err := model.Update(r.Context(), page.Service, db.Values{"maintenance_page": u10ServiceBlank(form.Page)}); err != nil {
 		return web.Fail(fmt.Errorf("save the maintenance page of service %q: %w", page.Service.UUID, err))
 	}
+	if page.Service.IsMaintenanceEnabled && !u10SyncServiceMaintenance(r, page.Service) {
+		return web.Redirect(u08TabHref(page.Project.UUID, page.Environment.UUID, page.Service.UUID, "maintenance"))
+	}
 
 	u08FlashToast(r, "success", "Maintenance page saved.")
 
@@ -122,10 +129,25 @@ func U10ServiceMaintenanceReset(r *web.Request) *web.Response {
 	if err := model.Update(r.Context(), page.Service, db.Values{"maintenance_page": nil}); err != nil {
 		return web.Fail(fmt.Errorf("reset the maintenance page of service %q: %w", page.Service.UUID, err))
 	}
+	if page.Service.IsMaintenanceEnabled && !u10SyncServiceMaintenance(r, page.Service) {
+		return web.Redirect(u08TabHref(page.Project.UUID, page.Environment.UUID, page.Service.UUID, "maintenance"))
+	}
 
 	u08FlashToast(r, "success", "Default maintenance page restored.")
 
 	return web.Redirect(u08TabHref(page.Project.UUID, page.Environment.UUID, page.Service.UUID, "maintenance"))
+}
+
+// u10SyncServiceMaintenance writes the maintenance state to the server of the
+// service. A failure shows as an error toast and the saved state stays.
+func u10SyncServiceMaintenance(r *web.Request, service *models.Service) bool {
+	if err := jobs.SyncServiceMaintenancePage(r.Context(), service); err != nil {
+		u08FlashToast(r, "error", err.Error())
+
+		return false
+	}
+
+	return true
 }
 
 // u10ServiceMaintenanceSupported reports whether the server of the service
