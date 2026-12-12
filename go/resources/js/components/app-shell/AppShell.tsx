@@ -42,6 +42,8 @@ interface AppShellProps {
     title: string;
     /** The trail of records above the page, as links. */
     breadcrumb?: { label: string; href: string }[];
+    /** The page fills the space under the header, with no width limit or padding (the canvases). */
+    fullBleed?: boolean;
     children: ReactNode;
 }
 
@@ -54,7 +56,7 @@ interface NavItem {
 }
 
 /** The signed-in frame of the application, ported from layouts/app.blade.php. */
-export default function AppShell({ shell, title, breadcrumb, children }: AppShellProps) {
+export default function AppShell({ shell, title, breadcrumb, fullBleed = false, children }: AppShellProps) {
     const url = usePage().url;
     const [searchOpen, setSearchOpen] = useState(false);
     useRequestFailureToast();
@@ -138,7 +140,7 @@ export default function AppShell({ shell, title, breadcrumb, children }: AppShel
                     </div>
                 </header>
 
-                <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-5 lg:px-6">{children}</main>
+                <main className={cn('flex w-full flex-1 flex-col', !fullBleed && 'mx-auto max-w-7xl px-4 py-5 lg:px-6')}>{children}</main>
             </div>
 
             <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
