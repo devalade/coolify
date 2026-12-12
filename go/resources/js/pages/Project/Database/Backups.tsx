@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { BackupUpload } from '@/components/database/u27-backup-upload';
+import { postJSON } from '@/components/shared/u11-http';
 
 import { DatabaseNav, U06Card } from './parts';
 import type { U06Database, U06Environment, U06Project } from './types';
@@ -440,6 +441,7 @@ export default function DatabaseBackups({
                             base={backups}
                             databaseUuid={database.uuid}
                             view={importView}
+                            storages={storages.filter((storage) => storage.usable)}
                             canUpdate={canUpdate}
                             databaseLabel={database.typeLabel}
                         />
@@ -790,17 +792,48 @@ function ImportCard({
     base,
     databaseUuid,
     view,
+    storages,
     canUpdate,
     databaseLabel,
 }: {
     base: string;
     databaseUuid: string;
     view: U07Import;
+    storages: U07Storage[];
     canUpdate: boolean;
     databaseLabel: string;
 }) {
     const [source, setSource] = useState('server');
     const [uploaded, setUploaded] = useState(false);
+    const [storageUuid, setStorageUuid] = useState(storages[0]?.uuid ?? '');
+    const [s3Path, setS3Path] = useState('');
+    const [checking, setChecking] = useState(false);
+    const [fileSize, setFileSize] = useState<number | null>(null);
+    const [checkError, setCheckError] = useState('');
+    const [sqliteFile, setSqliteFile] = useState(view.sqliteFiles[0] ?? '');
+
+    const resetCheck = () => {
+        setFileSize(null);
+        setCheckError('');
+    };
+    const checkFile = async () => {
+        setChecking(true);
+        resetCheck();
+        const result = await postJSON<{ size?: number; sqliteDatabase?: string; message?: string }>(
+            `${base}/import/check`,
+            { s3_storage_uuid: storageUuid, path: s3Path },
+        );
+        setChecking(false);
+        if (result.ok && typeof result.data?.size === 'number') {
+            setFileSize(result.data.size);
+            if (result.data.sqliteDatabase) {
+                setSqliteFile(result.data.sqliteDatabase);
+            }
+
+            return;
+        }
+        setCheckError(result.data?.message ?? 'The storage could not be checked.');
+    };
 
     return (
         <U06Card title="Import backup" description={`Restore a ${databaseLabel} backup into this database.`}>
@@ -821,6 +854,7 @@ function ImportCard({
                     onSuccess={() => {
                         setUploaded(false);
                         setSource('server');
+                        resetCheck();
                     }}
                     className="flex flex-col gap-4"
                 >
@@ -835,14 +869,64 @@ function ImportCard({
                                     options={[
                                         { value: 'server', label: 'File on the server' },
                                         { value: 'upload', label: 'Upload a file', disabled: !uploaded },
+                                        ...(storages.length > 0 ? [{ value: 's3', label: 'Backup storage' }] : []),
                                     ]}
                                 />
-                                <Field
-                                    name="path"
-                                    label="File path on the server"
-                                    value=""
-                                    placeholder="/data/coolify/backups/databases/..."
-                                />
+                                {source === 's3' ? (
+                                    <>
+                                        <Select
+                                            name="s3_storage_uuid"
+                                            label="Storage"
+                                            value={storageUuid}
+                                            onChange={(value) => {
+                                                setStorageUuid(value);
+                                                resetCheck();
+                                            }}
+                                            options={storages.map((storage) => ({
+                                                value: storage.uuid,
+                                                label: storage.name,
+                                            }))}
+                                        />
+                                        <div className="flex flex-col gap-1.5 sm:col-span-2">
+                                            <Label htmlFor="s3-path">File path in the storage</Label>
+                                            <div className="flex items-center gap-2">
+                                                <Input
+                                                    id="s3-path"
+                                                    name="path"
+                                                    value={s3Path}
+                                                    onChange={(event) => {
+                                                        setS3Path(event.target.value);
+                                                        resetCheck();
+                                                    }}
+                                                    placeholder="/data/coolify/backups/databases/..."
+                                                />
+                                                <Button
+                                                    type="button"
+                                                    variant="outline"
+                                                    disabled={checking || s3Path.trim() === ''}
+                                                    onClick={() => void checkFile()}
+                                                >
+                                                    {checking ? 'Checking...' : 'Check file'}
+                                                </Button>
+                                            </div>
+                                            {fileSize !== null ? (
+                                                <p className="text-[11px] text-emerald-600">
+                                                    File found in the storage. Size: {formatBytes(fileSize)}
+                                                </p>
+                                            ) : null}
+                                            {checkError ? (
+                                                <p className="text-destructive text-[11px]">{checkError}</p>
+                                            ) : null}
+                                        </div>
+                                    </>
+                                ) : (
+                                    <Field
+                                        name="path"
+                                        label="File path on the server"
+                                        value=""
+                                        placeholder="/data/coolify/backups/databases/..."
+                                    />
+                                )}
                                 <BackupUpload
                                     url={`/upload/backup/${databaseUuid}`}
                                     onReset={() => {
@@ -873,7 +957,8 @@ function ImportCard({
                                     <Select
                                         name="sqlite_database"
                                         label="Restore into"
-                                        value={view.sqliteFiles[0]}
+                                        value={sqliteFile}
+                                        onChange={setSqliteFile}
                                         options={view.sqliteFiles.map((file) => ({ value: file, label: file }))}
                                     />
                                 ) : null}
@@ -905,9 +990,10 @@ function ImportCard({
                             </div>
                             {errors.import ? <p className="text-destructive text-[11px]">{errors.import}</p> : null}
                             {errors.path ? <p className="text-destructive text-[11px]">{errors.path}</p> : null}
+                            {errors.source ? <p className="text-destructive text-[11px]">{errors.source}</p> : null}
 
                             <div className="flex items-center justify-end">
-                                <Button type="submit" disabled={processing}>
+                                <Button type="submit" disabled={processing || (source === 's3' && fileSize === null)}>
                                     <Database aria-hidden="true" className="size-3.5" />
                                     Restore backup
                                 </Button>

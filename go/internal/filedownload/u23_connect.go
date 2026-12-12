@@ -123,8 +123,15 @@ func u23GuardedDial(policy secretmanagers.URLPolicy) func(ctx context.Context, n
 // u23HTTPClient is the client of a connection test: it dials only checked
 // addresses and never follows a redirect.
 func u23HTTPClient(storage *models.S3Storage, policy secretmanagers.URLPolicy) *http.Client {
+	return guardedHTTPClient(storage, policy, 15*time.Second)
+}
+
+// guardedHTTPClient is the client of a storage request. A total of zero lets a
+// download run as long as bytes keep coming; the header and the handshake
+// still have their limits.
+func guardedHTTPClient(storage *models.S3Storage, policy secretmanagers.URLPolicy, total time.Duration) *http.Client {
 	return &http.Client{
-		Timeout: 15 * time.Second,
+		Timeout: total,
 		Transport: &http.Transport{
 			Proxy:                 nil,
 			ForceAttemptHTTP2:     true,
