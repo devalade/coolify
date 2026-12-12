@@ -59,6 +59,8 @@ var u13Tables = []string{
 	"services",
 	"additional_destinations",
 	"audit_events",
+	"cloud_provider_tokens",
+	"cloud_init_scripts",
 }
 
 type u13Fixture struct {
