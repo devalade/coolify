@@ -1,10 +1,10 @@
-import { Link, router, useForm } from '@inertiajs/react';
-import { ChevronDown, Plus, Server as ServerIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useForm } from '@inertiajs/react';
+import { ChevronDown, Server as ServerIcon } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
 
 import AppShell from '@/components/app-shell/AppShell';
 import type { Shell } from '@/components/app-shell/types';
-import { AddPrivateKeyDialog } from '@/components/server/AddPrivateKeyDialog';
+import { PrivateKeyPicker } from '@/components/server/cloud/PrivateKeyPicker';
 import type { PrivateKeyOption, RoleOption } from '@/components/server/types';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +24,24 @@ interface CreateProps {
     selectedRole: string;
     scanImages: boolean;
     limitReached: boolean;
+    providers: { type: string; label: string; description: string }[];
+}
+
+function ProviderIcon({ type, label }: { type: string; label: string }) {
+    if (type === 'digital-ocean') {
+        return (
+            <svg role="img" aria-label={label} viewBox="0 0 24 24" fill="#0080FF" className="size-8 shrink-0">
+                <path d="M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z" />
+            </svg>
+        );
+    }
+
+    return (
+        <svg role="img" aria-label={label} viewBox="0 0 200 200" className="size-8 shrink-0">
+            <rect width="200" height="200" fill="#D50C2D" rx="8" />
+            <path d="M40 40 H60 V90 H140 V40 H160 V160 H140 V110 H60 V160 H40 Z" fill="white" />
+        </svg>
+    );
 }
 
 export default function ServerCreate({
@@ -39,15 +57,12 @@ export default function ServerCreate({
     selectedRole,
     scanImages,
     limitReached,
+    providers,
 }: CreateProps) {
     const [pickedKey, setPickedKey] = useState<number | null>(null);
     const [selectedRoleValue, setSelectedRoleValue] = useState(selectedRole);
     const [advanced, setAdvanced] = useState(false);
     const [roleOpen, setRoleOpen] = useState(false);
-    const [keyListOpen, setKeyListOpen] = useState(false);
-    const [keyMenuOpen, setKeyMenuOpen] = useState(false);
-    const [manualOpen, setManualOpen] = useState(false);
-    const menuRef = useRef<HTMLDivElement>(null);
 
     const activeKeyId = pickedKey ?? selectedKeyId;
     const form = useForm({
@@ -62,33 +77,16 @@ export default function ServerCreate({
     });
 
     useEffect(() => {
-        const onPointerDown = (event: MouseEvent) => {
-            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-                setKeyMenuOpen(false);
-            }
-        };
-        window.addEventListener('mousedown', onPointerDown);
-
-        return () => window.removeEventListener('mousedown', onPointerDown);
-    }, []);
-
-    useEffect(() => {
         if (pickedKey === null && selectedKeyId > 0) {
             form.setData('private_key_id', selectedKeyId);
         }
     }, [pickedKey, selectedKeyId]);
 
-    const currentKey = privateKeys.find((key) => key.id === activeKeyId);
     const currentRole = serverRoles.find((role) => role.value === selectedRoleValue);
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
         form.post('/servers');
-    };
-
-    const generate = (kind: 'ed25519' | 'rsa') => {
-        setKeyMenuOpen(false);
-        router.post('/servers/keys/generate', { type: kind }, { preserveScroll: true });
     };
 
     return (
@@ -104,30 +102,60 @@ export default function ServerCreate({
                 </div>
 
                 {!type ? (
-                    <section className="bg-card rounded-xl border shadow-sm">
-                        <div className="border-b px-4 py-3">
-                            <h2 className="text-[13px] font-semibold">Add a server</h2>
-                            <p className="text-muted-foreground mt-0.5 text-[11px]">
-                                Connect a server you already manage.
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">
-                            <Link
-                                href="/servers/new/manual"
-                                className="bg-card group hover:border-foreground/20 flex min-h-32 flex-col rounded-xl border p-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md"
-                            >
-                                <span className="bg-muted text-muted-foreground flex size-8 items-center justify-center rounded-lg border">
-                                    <ServerIcon aria-hidden="true" className="size-4" />
-                                </span>
-                                <div className="mt-auto pt-5">
-                                    <h3 className="text-[13px] font-semibold">IP address or domain</h3>
-                                    <p className="text-muted-foreground mt-1 text-[11px] leading-4">
-                                        Connect an existing server over SSH.
+                    <div className="flex flex-col gap-6">
+                        <section className="bg-card rounded-xl border shadow-sm">
+                            <div className="border-b px-4 py-3">
+                                <h2 className="text-[13px] font-semibold">Add a server</h2>
+                                <p className="text-muted-foreground mt-0.5 text-[11px]">
+                                    Connect a server you already manage.
+                                </p>
+                            </div>
+                            <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">
+                                <Link
+                                    href="/servers/new/manual"
+                                    className="bg-card group hover:border-foreground/20 flex min-h-32 flex-col rounded-xl border p-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md"
+                                >
+                                    <span className="bg-muted text-muted-foreground flex size-8 items-center justify-center rounded-lg border">
+                                        <ServerIcon aria-hidden="true" className="size-4" />
+                                    </span>
+                                    <div className="mt-auto pt-5">
+                                        <h3 className="text-[13px] font-semibold">IP address or domain</h3>
+                                        <p className="text-muted-foreground mt-1 text-[11px] leading-4">
+                                            Connect an existing server over SSH.
+                                        </p>
+                                    </div>
+                                </Link>
+                            </div>
+                        </section>
+
+                        {providers.length > 0 ? (
+                            <section className="bg-card rounded-xl border shadow-sm">
+                                <div className="border-b px-4 py-3">
+                                    <h2 className="text-[13px] font-semibold">Provision a server</h2>
+                                    <p className="text-muted-foreground mt-0.5 text-[11px]">
+                                        Create a server with a cloud provider.
                                     </p>
                                 </div>
-                            </Link>
-                        </div>
-                    </section>
+                                <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">
+                                    {providers.map((provider) => (
+                                        <Link
+                                            key={provider.type}
+                                            href={`/servers/new/${provider.type}`}
+                                            className="bg-card group hover:border-foreground/20 flex min-h-32 flex-col rounded-xl border p-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md"
+                                        >
+                                            <ProviderIcon type={provider.type} label={provider.label} />
+                                            <div className="mt-auto pt-5">
+                                                <h3 className="text-[13px] font-semibold">{provider.label}</h3>
+                                                <p className="text-muted-foreground mt-1 text-[11px] leading-4">
+                                                    {provider.description}
+                                                </p>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </section>
+                        ) : null}
+                    </div>
                 ) : (
                     <form onSubmit={submit} className="flex flex-col gap-6">
                         <section className="bg-card rounded-xl border shadow-sm">
@@ -159,115 +187,21 @@ export default function ServerCreate({
                                         placeholder="For example 127.0.0.1 or server.example.com"
                                         required
                                     />
-                                    {form.errors.ip ? <p className="text-destructive text-xs">{form.errors.ip}</p> : null}
-                                </div>
-
-                                <div className="flex items-end gap-3">
-                                    <div className="relative min-w-0 flex-1">
-                                        <p className="mb-1.5 text-[12px] font-medium">Private key</p>
-                                        <button
-                                            type="button"
-                                            aria-label="Private key"
-                                            onClick={() => {
-                                                setKeyMenuOpen(false);
-                                                setKeyListOpen((open) => !open);
-                                            }}
-                                            className="border-input bg-transparent flex h-9 w-full items-center justify-between gap-2 rounded-md border px-3 text-left text-[13px] shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-                                        >
-                                            <span className="truncate">
-                                                {currentKey ? currentKey.name : 'Select a private key'}
-                                            </span>
-                                            <ChevronDown aria-hidden="true" className="size-3.5 opacity-55" />
-                                        </button>
-                                        {keyListOpen ? (
-                                            <div
-                                                role="listbox"
-                                                aria-label="Private keys"
-                                                className="bg-popover text-popover-foreground absolute z-50 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border p-1 shadow-md"
-                                            >
-                                                {privateKeys.length === 0 ? (
-                                                    <p className="text-muted-foreground px-2 py-1.5 text-[12px]">
-                                                        No private keys yet.
-                                                    </p>
-                                                ) : null}
-                                                {privateKeys.map((key) => (
-                                                    <button
-                                                        key={key.id}
-                                                        type="button"
-                                                        role="option"
-                                                        aria-selected={key.id === activeKeyId}
-                                                        onClick={() => {
-                                                            setPickedKey(key.id);
-                                                            form.setData('private_key_id', key.id);
-                                                            setKeyListOpen(false);
-                                                        }}
-                                                        className={cn(
-                                                            'hover:bg-accent flex w-full items-center rounded-md px-2 py-1.5 text-left text-[13px]',
-                                                            key.id === activeKeyId && 'bg-accent font-medium',
-                                                        )}
-                                                    >
-                                                        <span className="truncate">{key.name}</span>
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        ) : null}
-                                        {form.errors.private_key_id ? (
-                                            <p className="text-destructive mt-1 text-xs">{form.errors.private_key_id}</p>
-                                        ) : null}
-                                    </div>
-
-                                    {canCreateKey ? (
-                                        <div ref={menuRef} className="relative shrink-0">
-                                            <Button
-                                                type="button"
-                                                onClick={() => {
-                                                    setKeyListOpen(false);
-                                                    setKeyMenuOpen((open) => !open);
-                                                }}
-                                                aria-haspopup="menu"
-                                                aria-expanded={keyMenuOpen}
-                                            >
-                                                <Plus aria-hidden="true" className="size-3.5" />
-                                                New key
-                                                <ChevronDown aria-hidden="true" className="size-3 opacity-55" />
-                                            </Button>
-                                            {keyMenuOpen ? (
-                                                <div
-                                                    role="menu"
-                                                    className="bg-popover text-popover-foreground absolute right-0 z-50 mt-1 w-52 rounded-lg border p-1 shadow-md"
-                                                >
-                                                    <button
-                                                        type="button"
-                                                        role="menuitem"
-                                                        className="hover:bg-accent flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px]"
-                                                        onClick={() => generate('ed25519')}
-                                                    >
-                                                        Generate ED25519
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        role="menuitem"
-                                                        className="hover:bg-accent flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px]"
-                                                        onClick={() => generate('rsa')}
-                                                    >
-                                                        Generate RSA
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        role="menuitem"
-                                                        className="hover:bg-accent flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px]"
-                                                        onClick={() => {
-                                                            setKeyMenuOpen(false);
-                                                            setManualOpen(true);
-                                                        }}
-                                                    >
-                                                        Add manually
-                                                    </button>
-                                                </div>
-                                            ) : null}
-                                        </div>
+                                    {form.errors.ip ? (
+                                        <p className="text-destructive text-xs">{form.errors.ip}</p>
                                     ) : null}
                                 </div>
+
+                                <PrivateKeyPicker
+                                    privateKeys={privateKeys}
+                                    value={activeKeyId}
+                                    onChange={(id) => {
+                                        setPickedKey(id);
+                                        form.setData('private_key_id', id);
+                                    }}
+                                    canCreateKey={canCreateKey}
+                                    error={form.errors.private_key_id}
+                                />
 
                                 <div className="grid gap-4 border-t pt-4 lg:grid-cols-2">
                                     <div className="flex flex-col gap-2">
@@ -348,7 +282,9 @@ export default function ServerCreate({
                                                     onClick={() => setRoleOpen((open) => !open)}
                                                     className="border-input bg-transparent flex h-9 w-full items-center justify-between gap-2 rounded-md border px-3 text-left text-[13px] shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
                                                 >
-                                                    <span className="truncate">{currentRole ? currentRole.label : 'Select a role'}</span>
+                                                    <span className="truncate">
+                                                        {currentRole ? currentRole.label : 'Select a role'}
+                                                    </span>
                                                     <ChevronDown aria-hidden="true" className="size-3.5 opacity-55" />
                                                 </button>
                                                 {roleOpen ? (
@@ -373,7 +309,9 @@ export default function ServerCreate({
                                                                     role.value === selectedRoleValue && 'bg-accent',
                                                                 )}
                                                             >
-                                                                <span className="text-[13px] font-medium">{role.label}</span>
+                                                                <span className="text-[13px] font-medium">
+                                                                    {role.label}
+                                                                </span>
                                                                 <span className="text-muted-foreground text-[11px]">
                                                                     {role.description}
                                                                 </span>
@@ -411,8 +349,6 @@ export default function ServerCreate({
                         </section>
                     </form>
                 )}
-
-                <AddPrivateKeyDialog open={manualOpen} onOpenChange={setManualOpen} />
             </div>
         </AppShell>
     );

@@ -131,35 +131,7 @@ func U13Store(r *web.Request) *web.Response {
 	}
 
 	scanImages := form.ScanImages != nil && *form.ScanImages == "on"
-	err = db.Transaction(r.Context(), func(ctx context.Context) error {
-		if err := model.Create(ctx, &server); err != nil {
-			return err
-		}
-		proxy := &db.JSON[map[string]any]{V: map[string]any{
-			"type":             string(models.ProxyTraefik),
-			"status":           "exited",
-			"redirect_enabled": true,
-		}}
-		if err := models.F14Update(ctx, &server, db.Values{"proxy": proxy}); err != nil {
-			return err
-		}
-		if err := a03CreateServerSettings(ctx, &server, role); err != nil {
-			return err
-		}
-		if err := a03CreateServerDefaults(ctx, &server); err != nil {
-			return err
-		}
-		if scanImages {
-			settings, err := a03SettingsOf(ctx, server.ID)
-			if err != nil {
-				return err
-			}
-
-			return models.F14Update(ctx, settings, db.Values{"is_image_scan_enabled": true})
-		}
-
-		return nil
-	})
+	err = u13CreateServerRows(r.Context(), &server, role, scanImages)
 	if err != nil {
 		return web.Fail(fmt.Errorf("create server %q of team %d: %w", name, teamID, err))
 	}

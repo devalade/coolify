@@ -2,6 +2,7 @@ package servers
 
 import (
 	"fmt"
+	"net/http"
 	"sort"
 	"strings"
 	"time"
@@ -150,14 +151,24 @@ func U13CreatePage(r *web.Request) *web.Response {
 	}
 
 	selectedType := r.PathValue("type")
+	if provider, ok := u13bProviderByType(selectedType); ok {
+		return u13bCloudPage(r, teamID, provider)
+	}
 	switch selectedType {
 	case "", "manual":
 	default:
-		// The cloud provisioning pages are not ported yet, so an unknown
-		// method opens the chooser instead of a dead end.
+		// Vultr and Hostinger are not ported yet (U-13c), so they open the
+		// chooser instead of a dead end.
 		selectedType = ""
 	}
+	if r.PathValue("token_uuid") != "" {
+		return web.Abort(http.StatusNotFound)
+	}
 
+	cards, err := u13bChooserCards(r, teamID)
+	if err != nil {
+		return web.Fail(err)
+	}
 	keys, err := u13PrivateKeyOptions(r, teamID, 0)
 	if err != nil {
 		return web.Fail(err)
@@ -210,6 +221,7 @@ func U13CreatePage(r *web.Request) *web.Response {
 		"selectedRole":  props.SelectedRole,
 		"scanImages":    props.ScanImages,
 		"limitReached":  props.LimitReached,
+		"providers":     cards,
 	})
 }
 
