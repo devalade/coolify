@@ -84,6 +84,8 @@ type U02Props struct {
 	SelectedProject       int64           `json:"selectedProject"`
 	CreatedProject        *U02Option      `json:"createdProject"`
 	ServerReachable       bool            `json:"serverReachable"`
+	Validation            U02Validation   `json:"validation"`
+	CloudProviders        []U02Provider   `json:"cloudProviders"`
 }
 
 // U02Page answers GET /onboarding. A member of the active team is sent to the
@@ -109,6 +111,12 @@ func U02Page(r *web.Request) *web.Response {
 	if err != nil {
 		return u02Refusal(err)
 	}
+	if props.Step == u02SelectServerType {
+		props.CloudProviders, err = u02LoadProviders(r, teamID)
+		if err != nil {
+			return web.Fail(err)
+		}
+	}
 
 	return inertia.Render("Onboarding", inertia.Props{
 		"step":                  props.Step,
@@ -128,6 +136,8 @@ func U02Page(r *web.Request) *web.Response {
 		"selectedProject":       props.SelectedProject,
 		"createdProject":        props.CreatedProject,
 		"serverReachable":       props.ServerReachable,
+		"validation":            props.Validation,
+		"cloudProviders":        props.CloudProviders,
 	})
 }
 
@@ -141,6 +151,7 @@ type u02State struct {
 	Key            int64
 	PrivateKeyType string
 	Project        int64
+	Activity       int64
 	Reachable      bool
 	HasReachable   bool
 }
@@ -165,6 +176,9 @@ func (s u02State) url() string {
 	if s.Project != 0 {
 		values.Set("selectedProject", strconv.FormatInt(s.Project, 10))
 	}
+	if s.Activity != 0 {
+		values.Set("activity", strconv.FormatInt(s.Activity, 10))
+	}
 	if s.HasReachable && !s.Reachable {
 		values.Set("reachable", "0")
 	}
@@ -188,6 +202,8 @@ func u02BuildProps(r *web.Request, teamID int64) (U02Props, error) {
 		PrivateKeys:        []U02Option{},
 		Projects:           []U02Option{},
 		RemoteServer:       U02RemoteServer{Name: u02RandomName(), Port: 22, User: "root"},
+		Validation:         U02Validation{Status: u02ValidationIdle},
+		CloudProviders:     []U02Provider{},
 	}
 
 	if props.ServerType == "localhost" {
@@ -240,7 +256,13 @@ func u02BuildProps(r *web.Request, teamID int64) (U02Props, error) {
 	case u02ValidateServer:
 		if props.CreatedServer == nil {
 			props.Step = u02SelectServerType
+			break
 		}
+		validation, err := u02LoadValidation(r, teamID, props.CreatedServer.ID, u02QueryInt(query, "activity"))
+		if err != nil {
+			return U02Props{}, err
+		}
+		props.Validation = validation
 	case u02CreateResource:
 		if props.CreatedProject == nil || props.CreatedServer == nil {
 			props.Step = u02CreateProject

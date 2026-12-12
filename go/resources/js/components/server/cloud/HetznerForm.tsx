@@ -10,7 +10,7 @@ import { CheckField, FieldError, LimitReached, SummaryChips, TextField } from '.
 import { ImageScanningSection } from './ImageScanningSection';
 import { MultiPicker } from './MultiPicker';
 import { PrivateKeyPicker } from './PrivateKeyPicker';
-import type { Choice, CloudFormProps } from './types';
+import { orderUrl, type Choice, type CloudFormProps } from './types';
 
 export interface HetznerCatalog {
     error: string;
@@ -45,6 +45,7 @@ export function HetznerForm({
     scripts,
     defaultName,
     scanImages,
+    fromOnboarding,
 }: CloudFormProps & { catalog: HetznerCatalog }) {
     const [cloudInitOpen, setCloudInitOpen] = useState(false);
     const [pickedKey, setPickedKey] = useState<number | null>(null);
@@ -118,7 +119,7 @@ export function HetznerForm({
             ...current,
             image: current.image === '' ? null : Number(current.image),
         }));
-        form.post(`/servers/new/${provider.type}/${token.uuid}`, {
+        form.post(orderUrl(provider, token, fromOnboarding), {
             preserveScroll: true,
         });
     };

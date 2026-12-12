@@ -24,6 +24,8 @@ var u25AllowedPrefixes = []string{
 	"passkeys/",
 	"admin/",
 	"invitations",
+	// The activity monitor of the onboarding validation step polls here.
+	"activity/",
 }
 
 // u25AllowedPaths are the Go-only paths that serve what a Livewire update

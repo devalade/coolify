@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"strconv"
 	"strings"
 
@@ -20,6 +21,7 @@ import (
 
 	"app/internal/audit"
 	"app/internal/cloud"
+	"app/internal/teamscope"
 	"app/jobs"
 	"app/models"
 	"app/policies"
@@ -313,15 +315,16 @@ func u13bCloudPage(r *web.Request, teamID int64, provider u13bProvider) *web.Res
 			AccountURL:  provider.AccountURL,
 			AccountText: provider.AccountText,
 		},
-		"tokens":        u13bTokenViews(tokens, provider),
-		"token":         nil,
-		"limitReached":  !a03SelfHosted() && u13ServerLimitReached(r, teamID),
-		"privateKeys":   keys,
-		"selectedKeyId": selectedKeyID,
-		"canCreateKey":  canCreateKey,
-		"scripts":       scripts,
-		"defaultName":   "server-" + strings.ToLower(str.Random(6)),
-		"scanImages":    team.ScanImagesOnNewServers,
+		"tokens":         u13bTokenViews(tokens, provider),
+		"token":          nil,
+		"limitReached":   !a03SelfHosted() && u13ServerLimitReached(r, teamID),
+		"privateKeys":    keys,
+		"selectedKeyId":  selectedKeyID,
+		"canCreateKey":   canCreateKey,
+		"scripts":        scripts,
+		"defaultName":    "server-" + strings.ToLower(str.Random(6)),
+		"scanImages":     team.ScanImagesOnNewServers,
+		"fromOnboarding": fromOnboarding(r),
 	}
 
 	if selected != nil {
@@ -506,8 +509,37 @@ func (c *u13bStoreContext) createServer(server *models.Server) error {
 	return u13CreateServerRows(c.r.Context(), server, models.ServerRoleBoth, c.scanImages)
 }
 
+// fromOnboarding reports whether the order started on the onboarding page,
+// which links here with from_onboarding=1 and keeps the flag on the form.
+func fromOnboarding(r *web.Request) bool {
+	return r.URL.Query().Get("from_onboarding") == "1"
+}
+
+// finishBoarding ends the onboarding of the team after a cloud server was
+// ordered from it. The PHP components turn show_boarding off and open the
+// server page, so the wizard does not come back for a server that is
+// provisioning.
+func (c *u13bStoreContext) finishBoarding() error {
+	team, err := teamscope.U006Team(c.r.Context(), c.teamID)
+	if err != nil {
+		return err
+	}
+	if team.ShowBoarding {
+		if err := models.F14Update(c.r, team, db.Values{"show_boarding": false}); err != nil {
+			return fmt.Errorf("stop the onboarding of team %d: %w", c.teamID, err)
+		}
+	}
+
+	return teamscope.U006Remember(c.r, models.CurrentUser(c.r.Context()), team)
+}
+
 // finish queues the validation of the new server and opens its page.
 func (c *u13bStoreContext) finish(server *models.Server) *web.Response {
+	if fromOnboarding(c.r) {
+		if err := c.finishBoarding(); err != nil {
+			slog.ErrorContext(c.r.Context(), "the onboarding of the team was not turned off", "team_id", c.teamID, "error", err)
+		}
+	}
 	if _, err := queue.Dispatch(c.r, jobs.ValidateNewCloudServer{Server: *server}); err != nil {
 		u13FlashToast(c.r, "error", "The server was created, but its validation could not be queued. Validate it from the server page.")
 

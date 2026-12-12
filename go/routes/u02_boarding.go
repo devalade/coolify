@@ -22,6 +22,8 @@ func U02Boarding(route *routing.Router) {
 		route.Post("/onboarding/private-key/select", boardinghandlers.U02PrivateKeySelect).Name("onboarding.private-key.select")
 		route.Post("/onboarding/server", boardinghandlers.U02ServerStore).Name("onboarding.server.store")
 		route.Post("/onboarding/server/validate", boardinghandlers.U02ServerValidate).Name("onboarding.server.validate")
+		route.Post("/onboarding/server/install", boardinghandlers.U02ServerInstall).Name("onboarding.server.install")
+		route.Post("/onboarding/server/continue", boardinghandlers.U02ServerContinue).Name("onboarding.server.continue")
 		route.Post("/onboarding/project", boardinghandlers.U02ProjectCreate).Name("onboarding.project.create")
 		route.Post("/onboarding/project/select", boardinghandlers.U02ProjectSelect).Name("onboarding.project.select")
 		route.Post("/onboarding/resource", boardinghandlers.U02Resource).Name("onboarding.resource")
