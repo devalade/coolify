@@ -177,6 +177,19 @@ func U11ApplicationTerminal(r *web.Request) *web.Response {
 	})
 }
 
+// U10bApplicationFiles answers GET of the file browser screen.
+func U10bApplicationFiles(r *web.Request) *web.Response {
+	_, screen, failure := u11ApplicationLoad(r)
+	if failure != nil {
+		return failure
+	}
+
+	return inertia.Render("Project/Application/Files", inertia.Props{
+		"screen": screen,
+		"files":  runtimeui.U10bFilesPage{Base: u04ApplicationHref(screen.Project.UUID, screen.Environment.UUID, screen.Application.UUID)},
+	})
+}
+
 // U11ApplicationMetrics answers GET of the metrics screen.
 func U11ApplicationMetrics(r *web.Request) *web.Response {
 	subject, screen, failure := u11ApplicationLoad(r)

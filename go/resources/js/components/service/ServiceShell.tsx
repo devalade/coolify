@@ -8,6 +8,7 @@ import {
     Compass,
     CopyPlus,
     FileCode2,
+    FolderOpen,
     Globe,
     HardDrive,
     KeyRound,
@@ -36,6 +37,7 @@ export type U08Tab =
     | 'maintenance'
     | 'logs'
     | 'terminal'
+    | 'files'
     | 'analytics'
     | 'scheduled-tasks'
     | 'webhooks'
@@ -93,6 +95,7 @@ export default function ServiceShell({
         { key: 'maintenance', label: 'Maintenance', href: `${base}/maintenance`, icon: Wrench },
         { key: 'logs', label: 'Logs', href: `${base}/logs`, icon: ScrollText },
         { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
+        { key: 'files', label: 'Files', href: `${base}/files`, icon: FolderOpen },
         { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
         { key: 'vulnerabilities', label: 'Security', href: `${base}/vulnerabilities`, icon: ShieldAlert },
         { key: 'tags', label: 'Tags', href: `${base}/tags`, icon: Tag },

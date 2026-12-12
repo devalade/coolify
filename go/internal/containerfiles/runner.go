@@ -43,26 +43,24 @@ func (r SSHRunner) RunCommand(ctx context.Context, command, input string, option
 	return result.Stdout, nil
 }
 
-// Stream passes the output of the command to write as it arrives. The SSH
-// runner also keeps the output for its result, so a caller that streams a file
-// larger than the download cap needs a transport without that buffer.
+// Stream passes the output of the command to write as it arrives. It keeps no
+// copy of the output and never retries, so a download of a gigabyte stays out of
+// memory and never sends its first bytes twice.
 func (r SSHRunner) Stream(ctx context.Context, lines []string, write func([]byte) error, options RemoteOptions) error {
-	var writeErr error
-	_, err := r.Runner.Run(ctx, r.Target, lines, ssh.RunOptions{
+	return r.Runner.RunStream(ctx, r.Target, lines, writerFunc(write), ssh.RunOptions{
 		Timeout: options.Timeout,
 		NoSudo:  options.NoSudo,
-		OnOutput: func(stream ssh.Stream, chunk []byte) {
-			if stream != ssh.StreamStdout || writeErr != nil {
-				return
-			}
-			writeErr = write(chunk)
-		},
 	})
-	if writeErr != nil {
-		return writeErr
+}
+
+type writerFunc func([]byte) error
+
+func (f writerFunc) Write(chunk []byte) (int, error) {
+	if err := f(chunk); err != nil {
+		return 0, err
 	}
 
-	return err
+	return len(chunk), nil
 }
 
 // Upload writes the local file to the server with `tee`. PHP stages it with

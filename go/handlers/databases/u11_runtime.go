@@ -146,6 +146,19 @@ func U11DatabaseTerminal(r *web.Request) *web.Response {
 	})
 }
 
+// U10bDatabaseFiles answers GET of the file browser screen.
+func U10bDatabaseFiles(r *web.Request) *web.Response {
+	_, page, failure := u11DatabaseLoad(r)
+	if failure != nil {
+		return failure
+	}
+
+	return inertia.Render("Project/Database/Files", inertia.Props{
+		"page":  page,
+		"files": runtimeui.U10bFilesPage{Base: page.Base},
+	})
+}
+
 // U11DatabaseMetrics answers GET of the metrics screen.
 func U11DatabaseMetrics(r *web.Request) *web.Response {
 	subject, page, failure := u11DatabaseLoad(r)
