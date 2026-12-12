@@ -10,6 +10,31 @@ import (
 // generateLabelsApplication is generateLabelsApplication(): the proxy labels of
 // the container, followed by the Coolify labels of every container.
 func (e *Engine) generateLabelsApplication() []string {
+	labels := e.proxyLabels()
+	labels = e.useDestinationNetworkInCaddyLabels(labels)
+	if preview := e.e07Preview(); preview != nil {
+		labels = append(labels, e.App.PreviewCustomLabels...)
+	}
+	if e.App.Settings.IsContainerLabelEscape {
+		for index, label := range labels {
+			labels[index] = e01EscapeDollarSign(label)
+		}
+	}
+
+	return append(labels, e.defaultLabels()...)
+}
+
+// ProxyLabelsForApplication is generateLabelsApplication($application) without
+// a preview: the Traefik and Caddy labels of the domains of an application. A
+// read-only application stores them as its custom labels.
+func ProxyLabelsForApplication(app Application, server Server, destination Destination) []string {
+	engine := &Engine{App: app, Server: server, Destination: destination}
+
+	return engine.proxyLabels()
+}
+
+// proxyLabels are the router, middleware and service labels of the domains.
+func (e *Engine) proxyLabels() []string {
 	ports := e.mainPorts()
 	var onlyPort *int
 	if len(ports) > 0 {
@@ -73,17 +98,7 @@ func (e *Engine) generateLabelsApplication() []string {
 		labels = e06RawRedirectReplacement(labels)
 	}
 
-	labels = e.useDestinationNetworkInCaddyLabels(labels)
-	if preview != nil {
-		labels = append(labels, e.App.PreviewCustomLabels...)
-	}
-	if e.App.Settings.IsContainerLabelEscape {
-		for index, label := range labels {
-			labels[index] = e01EscapeDollarSign(label)
-		}
-	}
-
-	return append(labels, e.defaultLabels()...)
+	return labels
 }
 
 // useDestinationNetworkInCaddyLabels swaps the network of the labels when a

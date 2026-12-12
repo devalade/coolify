@@ -46,6 +46,7 @@ var u14Tables = []string{
 	"projects",
 	"environments",
 	"applications",
+	"application_settings",
 	"application_previews",
 	"services",
 	"service_applications",
@@ -353,12 +354,19 @@ func TestDisablingTrafficAnalyticsOnAServerWithoutProxyNeedsNoSSH(t *testing.T) 
 func u14Setup(t *testing.T) u14Fixture {
 	t.Helper()
 
+	return u14SetupEnv(t, "testing")
+}
+
+// u14SetupEnv seeds the U-14 fixture on an instance with the given APP_ENV.
+func u14SetupEnv(t *testing.T, appEnv string) u14Fixture {
+	t.Helper()
+
 	if baseURL := os.Getenv("DATABASE_URL"); baseURL == "" {
 		t.Skip("set DATABASE_URL to run the U-14 server screen tests")
 	}
 
 	client := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(map[string]string{
-		"APP_ENV":           "testing",
+		"APP_ENV":           appEnv,
 		"APP_DEBUG":         "true",
 		"APP_KEY":           "base64:Zm9vYmFyYmF6cXV4Zm9vYmFyYmF6cXV4Zm9vYmFyYmE=",
 		"BASE_CONFIG_PATH":  "/data/coolify",

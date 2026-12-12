@@ -9,6 +9,7 @@ import U14ServerShell from '@/components/server/U14ServerShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Shell } from '@/components/app-shell/types';
 
 interface ProxyProps {
@@ -38,8 +39,6 @@ interface ProxyProps {
 
 const textareaClass =
     'border-input dark:bg-input/30 flex w-full rounded-md border bg-transparent px-3 py-2 font-mono text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]';
-
-const selectClass = 'border-input bg-background h-9 w-full rounded-md border px-3 text-sm shadow-xs';
 
 export default function ServerProxy(props: ProxyProps) {
     const { shell, server, canManage, isFunctional, proxyType } = props;
@@ -264,19 +263,23 @@ export default function ServerProxy(props: ProxyProps) {
                         <div className="grid gap-4 lg:grid-cols-2">
                             <div className="flex flex-col gap-1.5">
                                 <Label htmlFor="generateExactLabels">Generated labels</Label>
-                                <select
-                                    id="generateExactLabels"
-                                    className={selectClass}
+                                <Select
                                     value={props.generateExactLabels ? '1' : '0'}
                                     disabled={!canManage || savingSettings}
-                                    onChange={(event) => {
-                                        const value = event.target.value;
-                                        instantSave('generate_exact_labels', value);
+                                    onValueChange={(value) => {
+                                        if (value !== null) {
+                                            instantSave('generate_exact_labels', value);
+                                        }
                                     }}
                                 >
-                                    <option value="0">Labels for all supported proxies</option>
-                                    <option value="1">Labels for the active proxy only</option>
-                                </select>
+                                    <SelectTrigger id="generateExactLabels" className="w-full">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="0">Labels for all supported proxies</SelectItem>
+                                        <SelectItem value="1">Labels for the active proxy only</SelectItem>
+                                    </SelectContent>
+                                </Select>
                                 <p className="text-muted-foreground text-[11px]">
                                     All supported proxies keeps routing working after a proxy switch; the active proxy
                                     only generates fewer labels, but every resource must be redeployed after a switch.
@@ -285,20 +288,25 @@ export default function ServerProxy(props: ProxyProps) {
 
                             <div className="flex flex-col gap-1.5">
                                 <Label htmlFor="redirectEnabled">Unknown requests</Label>
-                                <select
-                                    id="redirectEnabled"
-                                    className={selectClass}
+                                <Select
                                     value={redirectEnabled ? '1' : '0'}
                                     disabled={!canManage || savingSettings}
-                                    onChange={(event) => {
-                                        const value = event.target.value === '1';
-                                        setRedirectEnabled(value);
-                                        instantSave('redirect_enabled', value ? '1' : '0');
+                                    onValueChange={(value) => {
+                                        if (value === null) {
+                                            return;
+                                        }
+                                        setRedirectEnabled(value === '1');
+                                        instantSave('redirect_enabled', value);
                                     }}
                                 >
-                                    <option value="0">Return the default 503 response</option>
-                                    <option value="1">Use custom request handling</option>
-                                </select>
+                                    <SelectTrigger id="redirectEnabled" className="w-full">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="0">Return the default 503 response</SelectItem>
+                                        <SelectItem value="1">Use custom request handling</SelectItem>
+                                    </SelectContent>
+                                </Select>
                                 <p className="text-muted-foreground text-[11px]">
                                     Control the 503 response for unknown hosts and stopped services. Custom request
                                     handling shows an error page or redirects to a URL.

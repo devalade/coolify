@@ -14,6 +14,7 @@ import (
 	"app/internal/proxy"
 	"app/internal/serveractions"
 	"app/models"
+	"app/services"
 )
 
 // U14ProxyStart starts or restarts the proxy of a server with the stored
@@ -96,7 +97,31 @@ func (j U14ProxyStart) Handle(ctx context.Context) error {
 		return fmt.Errorf("record the running proxy of server %d: %w", server.ID, err)
 	}
 
+	return u14AfterProxyStart(ctx, exec, server)
+}
+
+// u14AfterProxyStart is ProxyStatusChangedNotification for a running proxy: the
+// catch-all configuration with its error page container, then the dashboard
+// routes. The maintenance pages belong to task U-10c.
+func u14AfterProxyStart(ctx context.Context, exec serveractions.Executor, server *models.Server) error {
+	options := serveractions.NewProxyPagesOptions(ctx, server, u14JobBaseConfigPath(), services.From(ctx).Billing.IsCloud())
+	if err := serveractions.SetupDefaultRedirect(ctx, exec, server, options); err != nil {
+		return fmt.Errorf("write the default redirect of server %d: %w", server.ID, err)
+	}
+	if err := serveractions.SetupDynamicProxyConfiguration(ctx, exec, server, options); err != nil {
+		return fmt.Errorf("write the dashboard routes of server %d: %w", server.ID, err)
+	}
+
 	return nil
+}
+
+// u14JobBaseConfigPath is constants.coolify.base_config_path.
+func u14JobBaseConfigPath() string {
+	if basePath := os.Getenv("BASE_CONFIG_PATH"); basePath != "" {
+		return basePath
+	}
+
+	return "/data/coolify"
 }
 
 // u14JobProxyJSON copies the proxy attribute of the server.
@@ -128,12 +153,7 @@ func u14JobStoredHash(server *models.Server) string {
 
 // u14JobProxyPath is Server::proxyPath().
 func u14JobProxyPath(ctx context.Context, server *models.Server) string {
-	basePath := os.Getenv("BASE_CONFIG_PATH")
-	if basePath == "" {
-		basePath = "/data/coolify"
-	}
-
-	return serveractions.ProxyPath(server, basePath)
+	return serveractions.ProxyPath(server, u14JobBaseConfigPath())
 }
 
 // u14JobNetworks lists the networks of the destinations of the server.

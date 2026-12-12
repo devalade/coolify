@@ -2,6 +2,7 @@ package servers
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 	"time"
 
@@ -194,13 +195,21 @@ func U14SentinelSave(r *web.Request) *web.Response {
 	}
 	u14Audit(r, "ui.server.sentinel.updated", server, map[string]any{"changed_fields": changed})
 	if server.Settings.IsSentinelEnabled {
-		if response := u14QueueSentinelRestart(r, server); response != nil {
+		if response := u14QueueSentinelRestart(r, server, ""); response != nil {
 			return response
 		}
 	}
 	u14FlashToast(r, "success", "Sentinel settings updated. Restarting Sentinel.")
 
 	return web.Back()
+}
+
+var u14SentinelImagePattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$`)
+
+// U14SentinelRestartRequest is the restart form. CustomImage is the Sentinel
+// image of the development override.
+type U14SentinelRestartRequest struct {
+	CustomImage *string `json:"custom_image"`
 }
 
 // U14SentinelRestart answers POST /server/{server_uuid}/sentinel/restart.
@@ -212,7 +221,20 @@ func U14SentinelRestart(r *web.Request) *web.Response {
 	if response := u14RequireManageSentinel(r, server); response != nil {
 		return response
 	}
-	if response := u14QueueSentinelRestart(r, server); response != nil {
+	form, err := r.Validate[U14SentinelRestartRequest]()
+	if err != nil {
+		return web.Fail(err)
+	}
+	// The override is a development tool: production ignores the field.
+	customImage := ""
+	if config.From(r).App.Env == "local" {
+		customImage = strings.TrimSpace(u14StringOf(form.CustomImage))
+		// The image goes into a shell command on the server.
+		if customImage != "" && !u14SentinelImagePattern.MatchString(customImage) {
+			return web.Invalid("custom_image", "The custom Docker image must be a valid image name.")
+		}
+	}
+	if response := u14QueueSentinelRestart(r, server, customImage); response != nil {
 		return response
 	}
 	u14Audit(r, "ui.server.sentinel.restarted", server, nil)
@@ -242,7 +264,7 @@ func U14SentinelToken(r *web.Request) *web.Response {
 	}); err != nil {
 		return web.Fail(fmt.Errorf("save the Sentinel token of server %d: %w", server.ID, err))
 	}
-	if response := u14QueueSentinelRestart(r, server); response != nil {
+	if response := u14QueueSentinelRestart(r, server, ""); response != nil {
 		return response
 	}
 	u14Audit(r, "ui.server.sentinel.token_regenerated", server, nil)
@@ -283,7 +305,7 @@ func U14SentinelDefaults(r *web.Request) *web.Response {
 	if err := a04ApplySettings(r.Context(), server.Settings, values); err != nil {
 		return web.Fail(fmt.Errorf("restore the Sentinel defaults of server %d: %w", server.ID, err))
 	}
-	if response := u14QueueSentinelRestart(r, server); response != nil {
+	if response := u14QueueSentinelRestart(r, server, ""); response != nil {
 		return response
 	}
 	u14Audit(r, "ui.server.sentinel.defaults_restored", server, nil)
@@ -294,7 +316,7 @@ func U14SentinelDefaults(r *web.Request) *web.Response {
 
 // u14QueueSentinelRestart queues the Sentinel restart that the page shows as
 // "Restarting".
-func u14QueueSentinelRestart(r *web.Request, server *models.Server) *web.Response {
+func u14QueueSentinelRestart(r *web.Request, server *models.Server, customImage string) *web.Response {
 	waiting := time.Now()
 	if err := models.F14Update(r.Context(), server, db.Values{
 		"sentinel_waiting_since": waiting,
@@ -302,7 +324,7 @@ func u14QueueSentinelRestart(r *web.Request, server *models.Server) *web.Respons
 	}); err != nil {
 		return web.Fail(fmt.Errorf("mark the Sentinel restart of server %d: %w", server.ID, err))
 	}
-	if _, err := queue.Dispatch(r.Context(), jobs.E20eRestartSentinel{Server: *server}); err != nil {
+	if _, err := queue.Dispatch(r.Context(), jobs.E20eRestartSentinel{Server: *server, CustomImage: customImage}); err != nil {
 		return web.Fail(fmt.Errorf("queue the Sentinel restart of server %d: %w", server.ID, err))
 	}
 

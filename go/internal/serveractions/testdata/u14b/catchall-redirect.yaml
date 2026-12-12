@@ -1,0 +1,32 @@
+http:
+  routers:
+    catchall:
+      entryPoints:
+        - https
+      service: noop
+      rule: PathPrefix(`/`)
+      tls:
+        certResolver: letsencrypt
+      priority: -1000
+      middlewares:
+        - redirect-regexp
+    catchall-http:
+      entryPoints:
+        - http
+      service: noop
+      rule: PathPrefix(`/`)
+      priority: -1000
+      middlewares:
+        - redirect-regexp
+  services:
+    noop:
+      loadBalancer:
+        servers:
+          -
+            url: ''
+  middlewares:
+    redirect-regexp:
+      redirectRegex:
+        regex: '(.*)'
+        replacement: 'https://example.com/away?x=1'
+        permanent: false

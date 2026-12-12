@@ -1,0 +1,35 @@
+http:
+  routers:
+    catchall:
+      entryPoints:
+        - https
+      service: noop
+      rule: PathPrefix(`/`)
+      tls: {}
+      priority: -1000
+      middlewares:
+        - error-pages
+    catchall-http:
+      entryPoints:
+        - http
+      service: noop
+      rule: PathPrefix(`/`)
+      priority: -1000
+      middlewares:
+        - error-pages
+  services:
+    noop:
+      loadBalancer:
+        servers: {}
+    error-pages:
+      loadBalancer:
+        servers:
+          -
+            url: 'http://coolify-proxy-error-pages:80'
+  middlewares:
+    error-pages:
+      errors:
+        status:
+          - '503'
+        service: error-pages
+        query: /503.html

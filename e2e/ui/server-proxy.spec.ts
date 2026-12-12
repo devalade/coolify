@@ -1,6 +1,6 @@
 import { expect, test } from '../fixtures.js';
 import { sshTarget } from '../lib/env.js';
-import { generatePrivateKey, openNewServer, submitNewServer, validateServer, revalidateButton } from './pages/servers.js';
+import { addPrivateKey, generatePrivateKey, openNewServer, submitNewServer, validateServer, revalidateButton } from './pages/servers.js';
 import { serverSection, serverSidebarLink } from './pages/server-proxy.js';
 
 type PrivateKey = { uuid: string; name: string };
@@ -57,8 +57,11 @@ serverTest('proxy, Sentinel and analytics screens work on a validated server', a
     serverTest.setTimeout(20 * 60_000);
     const serverName = name('u14-server');
 
+    // The SSH target only accepts its own key, so the journey adds that key instead of generating one.
+    const keyName = name('u14-key');
     await openNewServer(page);
-    removeAfterTest.keys([await generatePrivateKey(page)]);
+    removeAfterTest.keys([keyName]);
+    await expect(await addPrivateKey(page, keyName, target!.privateKey)).toBeHidden();
     const uuid = await submitNewServer(page, { name: serverName, host: target!.host, port: target!.port, user: target!.user });
     removeAfterTest.server(uuid);
 
