@@ -42,9 +42,6 @@ type DeleteResource struct {
 	// NextAfterCancel starts the next queued deployment of a server whose build
 	// slot a cancelled deployment freed. Nil leaves that to the queue worker.
 	NextAfterCancel func(ctx context.Context, serverIDs []int64) `json:"-"`
-	// SyncMaintenance rewrites the maintenance page of the resource. Nil skips
-	// the page, which keeps serving the deleted resource until the next deploy.
-	SyncMaintenance func(ctx context.Context) error `json:"-"`
 	// DeleteBackupFiles deletes the backup files of the resource and returns
 	// the errors. Nil leaves the files, as PHP does when it cannot delete them.
 	DeleteBackupFiles func(ctx context.Context) []string `json:"-"`
@@ -134,10 +131,15 @@ func (j DeleteResource) deleteApplication(ctx context.Context) error {
 	}
 
 	j.deleteBackupFiles(ctx)
+	// The servers come from the destination rows, which the deletion removes.
+	var maintenanceServers []models.Server
+	if application.IsMaintenanceEnabled {
+		maintenanceServers, _ = application.MaintenanceServers(ctx)
+	}
 	if err := e26DeleteApplicationRows(ctx, application.ID, options); err != nil {
 		return err
 	}
-	j.syncMaintenance(ctx, application.IsMaintenanceEnabled)
+	j.syncMaintenance(ctx, maintenanceServers)
 
 	return nil
 }
@@ -217,10 +219,14 @@ func (j DeleteResource) deleteService(ctx context.Context) error {
 	}
 
 	j.deleteBackupFiles(ctx)
+	var maintenanceServers []models.Server
+	if service.IsMaintenanceEnabled {
+		maintenanceServers, _ = ServiceMaintenanceServers(ctx, &service)
+	}
 	if err := e26DeleteServiceRows(ctx, &service); err != nil {
 		return err
 	}
-	j.syncMaintenance(ctx, service.IsMaintenanceEnabled)
+	j.syncMaintenance(ctx, maintenanceServers)
 
 	return nil
 }
@@ -319,11 +325,13 @@ func (j DeleteResource) deleteBackupFiles(ctx context.Context) {
 	}
 }
 
-func (j DeleteResource) syncMaintenance(ctx context.Context, enabled bool) {
-	if !enabled || j.SyncMaintenance == nil {
+// syncMaintenance removes the maintenance route of the deleted resource from the
+// servers it ran on. A failure is only logged: the resource is already gone.
+func (j DeleteResource) syncMaintenance(ctx context.Context, servers []models.Server) {
+	if len(servers) == 0 {
 		return
 	}
-	if err := j.SyncMaintenance(ctx); err != nil {
+	if err := SyncMaintenanceServers(ctx, servers); err != nil {
 		slog.WarnContext(ctx, "maintenance page cleanup failed while deleting a resource", "kind", j.Kind, "id", j.ID, "error", err)
 	}
 }

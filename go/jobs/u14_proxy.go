@@ -101,12 +101,15 @@ func (j U14ProxyStart) Handle(ctx context.Context) error {
 }
 
 // u14AfterProxyStart is ProxyStatusChangedNotification for a running proxy: the
-// catch-all configuration with its error page container, then the dashboard
-// routes. The maintenance pages belong to task U-10c.
+// catch-all configuration with its error page container, the maintenance pages,
+// then the dashboard routes.
 func u14AfterProxyStart(ctx context.Context, exec serveractions.Executor, server *models.Server) error {
 	options := serveractions.NewProxyPagesOptions(ctx, server, u14JobBaseConfigPath(), services.From(ctx).Billing.IsCloud())
 	if err := serveractions.SetupDefaultRedirect(ctx, exec, server, options); err != nil {
 		return fmt.Errorf("write the default redirect of server %d: %w", server.ID, err)
+	}
+	if err := SetupServerMaintenancePages(ctx, exec, server); err != nil {
+		return err
 	}
 	if err := serveractions.SetupDynamicProxyConfiguration(ctx, exec, server, options); err != nil {
 		return fmt.Errorf("write the dashboard routes of server %d: %w", server.ID, err)
@@ -193,12 +196,18 @@ func u14JobE14Server(ctx context.Context, server *models.Server) (proxy.E14Serve
 		dockerVersion = *server.Settings.DockerVersion
 	}
 
+	caddyfile, err := serveractions.StartCaddyfile(ctx, server)
+	if err != nil {
+		return proxy.E14Server{}, err
+	}
+
 	return proxy.E14Server{
 		ProxyType:     string(server.ProxyType()),
 		Swarm:         server.IsSwarm(),
 		NonRoot:       server.IsNonRoot(),
 		DockerVersion: dockerVersion,
 		ProxyPath:     u14JobProxyPath(ctx, server),
+		Caddyfile:     caddyfile,
 		Networks:      networks,
 		AllNetworks:   networks,
 	}, nil

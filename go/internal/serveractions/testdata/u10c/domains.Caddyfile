@@ -1,0 +1,105 @@
+import /dynamic/*.caddy
+
+https://app.example.com {
+	@coolify-maintenance-appone-0 path /*
+	handle @coolify-maintenance-appone-0 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-appone.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+http://plain.example.com {
+	@coolify-maintenance-appone-1 path /api/v1*
+	handle @coolify-maintenance-appone-1 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-appone.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+https://Mixed.Example.com {
+	@coolify-maintenance-appone-2 path /Docs*
+	handle @coolify-maintenance-appone-2 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-appone.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+http://compose.example.com, https://compose.example.com {
+	@coolify-maintenance-apptwo-0 path /*
+	handle @coolify-maintenance-apptwo-0 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-apptwo.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+http://compose2.example.com {
+	@coolify-maintenance-apptwo-1 path /*
+	handle @coolify-maintenance-apptwo-1 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-apptwo.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+http://svc.example.com, https://svc.example.com {
+	@coolify-maintenance-svcone-0 path /*
+	handle @coolify-maintenance-svcone-0 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-svcone.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+http://svc.example.com {
+	@coolify-maintenance-svcone-1 path /admin*
+	handle @coolify-maintenance-svcone-1 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-svcone.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}
+
+https://svc-force.example.com {
+	@coolify-maintenance-svcone-2 path /*
+	handle @coolify-maintenance-svcone-2 {
+		reverse_proxy coolify-proxy-error-pages:80 {
+			rewrite /maintenance-svcone.html
+			header_down Retry-After 300
+			handle_response {
+				copy_response 503
+			}
+		}
+	}
+}

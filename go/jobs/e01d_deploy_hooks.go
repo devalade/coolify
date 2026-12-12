@@ -30,8 +30,21 @@ func e01dWireHooks(ctx context.Context, engine *deploy.Engine, application *mode
 	engine.Hooks.ContainersStatus = func(ctx context.Context) error {
 		return e01dRefreshContainersStatus(ctx, server, application)
 	}
+	engine.Hooks.MaintenancePage = e01dMaintenancePage(application)
 	engine.Hooks.RequiresBuild = func(ctx context.Context) (bool, error) {
 		return e01dRequiresBuild(ctx, application)
+	}
+}
+
+// e01dMaintenancePage updates the maintenance routes of an application that is
+// in maintenance mode, because a deployment can change its domains.
+func e01dMaintenancePage(application *models.Application) func(ctx context.Context) error {
+	return func(ctx context.Context) error {
+		if !application.IsMaintenanceEnabled {
+			return nil
+		}
+
+		return SyncApplicationMaintenancePage(ctx, application)
 	}
 }
 

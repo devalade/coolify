@@ -226,12 +226,18 @@ func u14E14Server(ctx context.Context, server *models.Server) (proxy.E14Server, 
 		dockerVersion = *server.Settings.DockerVersion
 	}
 
+	caddyfile, err := serveractions.StartCaddyfile(ctx, server)
+	if err != nil {
+		return proxy.E14Server{}, err
+	}
+
 	return proxy.E14Server{
 		ProxyType:     string(server.ProxyType()),
 		Swarm:         server.IsSwarm(),
 		NonRoot:       server.IsNonRoot(),
 		DockerVersion: dockerVersion,
 		ProxyPath:     u14ProxyPath(ctx, server),
+		Caddyfile:     caddyfile,
 		Networks:      networks,
 		AllNetworks:   networks,
 	}, nil

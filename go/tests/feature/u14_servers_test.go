@@ -50,6 +50,7 @@ var u14Tables = []string{
 	"application_previews",
 	"services",
 	"service_applications",
+	"additional_destinations",
 	"audit_events",
 }
 

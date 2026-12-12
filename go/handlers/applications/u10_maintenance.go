@@ -3,8 +3,8 @@ package applications
 // U-10: the maintenance screen of an application, ported from
 // App\Livewire\Project\Shared\Maintenance and the HasMaintenancePage trait. The
 // screen turns maintenance mode on and off and stores the custom page HTML.
-// Writing the page to the servers of the resource belongs to the proxy service
-// and is not part of this screen.
+// Each change that the proxy shows is written to the servers of the application
+// right away, as syncMaintenancePage() does.
 
 import (
 	"fmt"
@@ -16,6 +16,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
+	"app/jobs"
 	"app/models"
 	"app/policies"
 )
@@ -81,6 +82,9 @@ func U10ApplicationMaintenanceToggle(r *web.Request) *web.Response {
 	if err := model.Update(r, application, db.Values{"is_maintenance_enabled": enabled}); err != nil {
 		return web.Fail(fmt.Errorf("toggle maintenance mode of application %q: %w", application.UUID, err))
 	}
+	if !u10SyncApplicationMaintenance(r, application) {
+		return web.Redirect(u10ApplicationMaintenanceHref(project.UUID, environment.UUID, application.UUID))
+	}
 	if enabled {
 		u10FlashToast(r, "success", "Maintenance mode enabled.")
 	} else {
@@ -112,6 +116,9 @@ func U10ApplicationMaintenanceSave(r *web.Request) *web.Response {
 	if err := model.Update(r, application, db.Values{"maintenance_page": u10Blank(form.Page)}); err != nil {
 		return web.Fail(fmt.Errorf("save the maintenance page of application %q: %w", application.UUID, err))
 	}
+	if application.IsMaintenanceEnabled && !u10SyncApplicationMaintenance(r, application) {
+		return web.Redirect(u10ApplicationMaintenanceHref(project.UUID, environment.UUID, application.UUID))
+	}
 
 	u10FlashToast(r, "success", "Maintenance page saved.")
 
@@ -130,10 +137,26 @@ func U10ApplicationMaintenanceReset(r *web.Request) *web.Response {
 	if err := model.Update(r, application, db.Values{"maintenance_page": nil}); err != nil {
 		return web.Fail(fmt.Errorf("reset the maintenance page of application %q: %w", application.UUID, err))
 	}
+	if application.IsMaintenanceEnabled && !u10SyncApplicationMaintenance(r, application) {
+		return web.Redirect(u10ApplicationMaintenanceHref(project.UUID, environment.UUID, application.UUID))
+	}
 
 	u10FlashToast(r, "success", "Default maintenance page restored.")
 
 	return web.Redirect(u10ApplicationMaintenanceHref(project.UUID, environment.UUID, application.UUID))
+}
+
+// u10SyncApplicationMaintenance writes the maintenance state to the servers of
+// the application. A failure shows as an error toast and the saved state stays,
+// as handleError() does in the Livewire component.
+func u10SyncApplicationMaintenance(r *web.Request, application *models.Application) bool {
+	if err := jobs.SyncApplicationMaintenancePage(r.Context(), application); err != nil {
+		u10FlashToast(r, "error", err.Error())
+
+		return false
+	}
+
+	return true
 }
 
 // u10ApplicationMaintenanceSupported reports whether a server of the

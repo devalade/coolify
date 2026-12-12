@@ -281,6 +281,8 @@ var e26Tables = []string{
 	"taggables",
 	"ssl_certificates",
 	"standalone_mysqls",
+	"swarm_dockers",
+	"additional_destinations",
 }
 
 func e26Database(t *testing.T) context.Context {

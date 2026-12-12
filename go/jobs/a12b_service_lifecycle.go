@@ -7,6 +7,7 @@ package jobs
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"time"
 
 	"go.laravel.com/db"
@@ -94,6 +95,12 @@ func (j A12bServiceLifecycle) handle(ctx context.Context) error {
 
 // start runs the start (or restart) and stores the status of every part.
 func (j A12bServiceLifecycle) start(ctx context.Context, transport serviceops.Transport, view *serviceops.Service, parts a12bLifecycleParts, restart bool) error {
+	if parts.service.IsMaintenanceEnabled {
+		// Domains can change with the compose file, so the maintenance routes follow them.
+		if err := SyncServiceMaintenancePage(ctx, parts.service); err != nil {
+			slog.WarnContext(ctx, "maintenance page update failed while starting service", "service_uuid", view.UUID, "error", err)
+		}
+	}
 	result, err := serviceops.Start(ctx, transport, view, serviceops.StartOptions{
 		PullLatestImages: j.PullLatest,
 		StopBeforeStart:  restart,

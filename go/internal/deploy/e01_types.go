@@ -378,6 +378,11 @@ type Hooks struct {
 	SaveGitSSHKnownHosts func(ctx context.Context, lines []string) error
 	// PreviewStatus posts the status comment of a preview deployment (E-07).
 	PreviewStatus func(ctx context.Context, status string, deploymentUUID string) error
+	// MaintenancePage updates the maintenance routes of the application after a
+	// deployment, as syncMaintenancePage() does, because the domains can change
+	// with a deployment. It does nothing unless the application is in
+	// maintenance mode. Nil skips it.
+	MaintenancePage func(ctx context.Context) error
 	// RequiresBuild answers whether the pending configuration changed in a way
 	// that needs a new image, so a found image is not reused. Nil keeps the
 	// pre-E-01d behavior and reuses the image.

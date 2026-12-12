@@ -1,0 +1,86 @@
+{
+  "scenarios": [
+    {
+      "name": "domains",
+      "resources": [
+        {
+          "kind": "application",
+          "uuid": "appone",
+          "build_pack": "nixpacks",
+          "fqdn": "https://app.example.com,http://plain.example.com/api/v1,https://app.example.com/,https://skip_me.example.com,ftp://files.example.com,https://Mixed.Example.com/Docs,https://bad.example.com/a b,example.org",
+          "force_https": true
+        },
+        {
+          "kind": "application",
+          "uuid": "apptwo",
+          "build_pack": "dockercompose",
+          "docker_compose_domains": "{\"web\":{\"domain\":\"https://compose.example.com,http://compose2.example.com:8080\"},\"worker\":{\"domain\":\"\"}}",
+          "force_https": false,
+          "custom_labels": "traefik.http.routers.ignored.rule=Host(`ignored.example.com`)",
+          "readonly_labels": false
+        },
+        {
+          "kind": "service",
+          "uuid": "svcone",
+          "maintenance_page": "<h1>Back soon</h1>",
+          "domains": [
+            {"url": "https://svc.example.com", "force_https": false},
+            {"url": "http://svc.example.com/admin", "force_https": false},
+            {"url": "  https://svc-force.example.com  ", "force_https": true}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "labels",
+      "resources": [
+        {
+          "kind": "application",
+          "uuid": "labelone",
+          "build_pack": "dockerimage",
+          "fqdn": "https://ignored.example.com",
+          "force_https": true,
+          "readonly_labels": false,
+          "custom_labels": "traefik.enable=true\ntraefik.http.routers.my-app.rule=Host(`labels.example.com`) && PathPrefix(`/shop`)\ntraefik.http.routers.my-app.entryPoints=http, https\ntraefik.http.routers.my-app.tls.certresolver=letsencrypt\ntraefik.http.routers.my-app.priority=50\ntraefik.http.routers.other.rule=Host(`other.example.com`)\ntraefik.http.routers.other.tls=true\ntraefik.http.routers.opts.rule=Host(`opts.example.com`)\ntraefik.http.routers.opts.tls.options=modern\ntraefik.http.routers.notls.rule=Host(`notls.example.com`)\ntraefik.http.routers.norule.entryPoints=http\ntraefik.http.routers.Upper.RULE=Host(`upper.example.com`)\ncaddy=labels.example.com\ncaddy.handle_path=/shop/*\ncaddy_1=https://second.example.com, http://second.example.com\ncaddy_2=bad address with ;\ncaddy_3=third.example.com\ncaddy_3.handle=/api*\n# traefik.http.routers.comment.rule=Host(`comment.example.com`)\nnot a label"
+        },
+        {
+          "kind": "application",
+          "uuid": "labelbase",
+          "build_pack": "nixpacks",
+          "fqdn": "https://ignored2.example.com",
+          "readonly_labels": false,
+          "custom_labels_base64": true,
+          "custom_labels": "traefik.http.routers.encoded.rule=Host(`encoded.example.com`)\ncaddy=encoded.example.com"
+        },
+        {
+          "kind": "application",
+          "uuid": "labeloff",
+          "build_pack": "nixpacks",
+          "fqdn": "https://off.example.com",
+          "force_https": true,
+          "readonly_labels": false,
+          "custom_labels": "traefik.enable=FALSE\ntraefik.http.routers.never.rule=Host(`never.example.com`)\ncaddy=off-caddy.example.com"
+        },
+        {
+          "kind": "application",
+          "uuid": "readonly",
+          "build_pack": "nixpacks",
+          "fqdn": "https://readonly.example.com",
+          "force_https": false,
+          "readonly_labels": true,
+          "custom_labels": "traefik.http.routers.hidden.rule=Host(`hidden.example.com`)"
+        }
+      ]
+    },
+    {
+      "name": "none",
+      "resources": []
+    },
+    {
+      "name": "nodomains",
+      "resources": [
+        {"kind": "application", "uuid": "nodomain", "build_pack": "nixpacks", "fqdn": null, "force_https": false}
+      ]
+    }
+  ]
+}
