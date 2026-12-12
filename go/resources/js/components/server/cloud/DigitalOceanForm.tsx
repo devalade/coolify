@@ -3,11 +3,10 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 
 import { SettingsSection } from '@/components/server/ServerShell';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 
 import { CloudInitSection } from './CloudInitSection';
 import { CloudSelect } from './CloudSelect';
-import { LimitReached, SummaryChips, TextField } from './CloudFormShared';
+import { CheckField, LimitReached, SummaryChips, TextField } from './CloudFormShared';
 import { ImageScanningSection } from './ImageScanningSection';
 import { MultiPicker } from './MultiPicker';
 import { PrivateKeyPicker } from './PrivateKeyPicker';
@@ -191,24 +190,21 @@ export function DigitalOceanForm({
                         options={catalog.sshKeys}
                         selected={data.digitalocean_ssh_key_ids}
                         onChange={(selected) => setData('digitalocean_ssh_key_ids', selected)}
+                        parse={Number}
                         searchPlaceholder="Search SSH keys…"
                         emptyText="No account keys found"
                     />
-                    <div className="grid justify-items-start gap-3 lg:grid-cols-2">
-                        <label className="flex items-center gap-2 text-[13px]">
-                            <Checkbox
-                                checked={data.enable_ipv6}
-                                onCheckedChange={(checked) => setData('enable_ipv6', checked === true)}
-                            />
-                            Enable IPv6
-                        </label>
-                        <label className="flex items-center gap-2 text-[13px]">
-                            <Checkbox
-                                checked={data.monitoring}
-                                onCheckedChange={(checked) => setData('monitoring', checked === true)}
-                            />
-                            Enable DigitalOcean monitoring
-                        </label>
+                    <div className="grid items-start justify-items-start gap-3 lg:grid-cols-2">
+                        <CheckField
+                            label="Enable IPv6"
+                            checked={data.enable_ipv6}
+                            onChange={(checked) => setData('enable_ipv6', checked)}
+                        />
+                        <CheckField
+                            label="Enable DigitalOcean monitoring"
+                            checked={data.monitoring}
+                            onChange={(checked) => setData('monitoring', checked)}
+                        />
                     </div>
                     <div className="border-t pt-4">
                         <CloudInitSection

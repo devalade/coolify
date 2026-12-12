@@ -198,9 +198,9 @@ func (f *U13bDigitalOceanRequest) Rules() validation.Rules {
 	)
 }
 
-// u13bDropletWait is the pause between two reads of a droplet that has no
+// u13bProviderWait is the pause between two reads of an instance that has no
 // public address yet.
-var u13bDropletWait = time.Second
+var u13bProviderWait = time.Second
 
 // U13bDigitalOceanStore answers POST /servers/new/digital-ocean/{token_uuid}:
 // order the droplet, track it, wait for its address, and queue its validation.
@@ -254,7 +254,7 @@ func U13bDigitalOceanStore(r *web.Request) *web.Response {
 
 	// A droplet that never reports an address keeps the placeholder: the server
 	// page backfills it later.
-	if ready, waitErr := digitalOcean.WaitForPublicIP(r.Context(), droplet, true, form.EnableIPv6, 30, u13bDropletWait); waitErr == nil {
+	if ready, waitErr := digitalOcean.WaitForPublicIP(r.Context(), droplet, true, form.EnableIPv6, 30, u13bProviderWait); waitErr == nil {
 		if address := digitalOcean.GetPublicIPAddress(ready, true, form.EnableIPv6); address != nil {
 			values := map[string]any{"ip": *address}
 			if status := u13bOptionalText(ready["status"]); status != nil {

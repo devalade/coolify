@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { SettingsSection } from '@/components/server/ServerShell';
 import { Skeleton } from '@/components/ui/skeleton';
 import { buttonVariants } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 
@@ -70,6 +71,33 @@ export function TextField({
             <Input id={id} value={value} onChange={(event) => onChange(event.target.value)} />
             {helper ? <p className="text-muted-foreground text-[11px]">{helper}</p> : null}
             <FieldError message={error} />
+        </div>
+    );
+}
+
+/**
+ * A checkbox with an optional help line under it. A row of these must use
+ * items-start, or a checkbox without help centres itself against the taller
+ * cell next to it.
+ */
+export function CheckField({
+    label,
+    checked,
+    onChange,
+    helper,
+}: {
+    label: string;
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+    helper?: string;
+}) {
+    return (
+        <div className="flex min-w-0 flex-col gap-1">
+            <label className="flex items-center gap-2 text-[13px]">
+                <Checkbox checked={checked} onCheckedChange={(next) => onChange(next === true)} />
+                {label}
+            </label>
+            {helper ? <p className="text-muted-foreground text-[11px]">{helper}</p> : null}
         </div>
     );
 }

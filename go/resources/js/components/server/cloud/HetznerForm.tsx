@@ -3,11 +3,10 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 
 import { SettingsSection } from '@/components/server/ServerShell';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 
 import { CloudInitSection } from './CloudInitSection';
 import { CloudSelect } from './CloudSelect';
-import { FieldError, LimitReached, SummaryChips, TextField } from './CloudFormShared';
+import { CheckField, FieldError, LimitReached, SummaryChips, TextField } from './CloudFormShared';
 import { ImageScanningSection } from './ImageScanningSection';
 import { MultiPicker } from './MultiPicker';
 import { PrivateKeyPicker } from './PrivateKeyPicker';
@@ -239,6 +238,7 @@ export function HetznerForm({
                         options={catalog.sshKeys}
                         selected={data.hetzner_ssh_key_ids}
                         onChange={(selected) => setData('hetzner_ssh_key_ids', selected)}
+                        parse={Number}
                         searchPlaceholder="Search SSH keys…"
                         emptyText="No account keys found"
                     />
@@ -249,6 +249,7 @@ export function HetznerForm({
                             options={catalog.firewalls}
                             selected={data.hetzner_firewall_ids}
                             onChange={(selected) => setData('hetzner_firewall_ids', selected)}
+                            parse={Number}
                             searchPlaceholder="Search firewalls…"
                             emptyText="No firewalls found"
                         />
@@ -262,38 +263,30 @@ export function HetznerForm({
                             }))}
                             selected={data.hetzner_network_ids}
                             onChange={(selected) => setData('hetzner_network_ids', selected)}
+                            parse={Number}
                             searchPlaceholder="Search networks…"
                             emptyText="No compatible networks"
                         />
                     </div>
-                    <div className="grid justify-items-start gap-3 lg:grid-cols-3">
-                        <label className="flex items-center gap-2 text-[13px]">
-                            <Checkbox
-                                checked={data.enable_ipv4}
-                                onCheckedChange={(checked) => setData('enable_ipv4', checked === true)}
-                            />
-                            Enable IPv4
-                        </label>
-                        <label className="flex items-center gap-2 text-[13px]">
-                            <Checkbox
-                                checked={data.enable_ipv6}
-                                onCheckedChange={(checked) => setData('enable_ipv6', checked === true)}
-                            />
-                            Enable IPv6
-                        </label>
-                        <div className="flex flex-col gap-1">
-                            <label className="flex items-center gap-2 text-[13px]">
-                                <Checkbox
-                                    checked={data.enable_backups}
-                                    onCheckedChange={(checked) => setData('enable_backups', checked === true)}
-                                />
-                                Enable Hetzner backups
-                            </label>
-                            <p className="text-muted-foreground text-[11px]">
-                                Adds 20% to the provider server price
-                                {selectedType?.backupPrice ? ` (${selectedType.backupPrice}/mo)` : ''}.
-                            </p>
-                        </div>
+                    <div className="grid items-start justify-items-start gap-3 lg:grid-cols-3">
+                        <CheckField
+                            label="Enable IPv4"
+                            checked={data.enable_ipv4}
+                            onChange={(checked) => setData('enable_ipv4', checked)}
+                        />
+                        <CheckField
+                            label="Enable IPv6"
+                            checked={data.enable_ipv6}
+                            onChange={(checked) => setData('enable_ipv6', checked)}
+                        />
+                        <CheckField
+                            label="Enable Hetzner backups"
+                            checked={data.enable_backups}
+                            onChange={(checked) => setData('enable_backups', checked)}
+                            helper={`Adds 20% to the provider server price${
+                                selectedType?.backupPrice ? ` (${selectedType.backupPrice}/mo)` : ''
+                            }.`}
+                        />
                     </div>
                     <FieldError message={errors.enable_ipv4} />
                     <div className="border-t pt-4">

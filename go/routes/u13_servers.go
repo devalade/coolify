@@ -23,6 +23,8 @@ func U13Servers(route *routing.Router) {
 			route.Post("/servers", servers.U13Store).Name("server.store")
 			route.Post("/servers/new/hetzner/{token_uuid}", servers.U13bHetznerStore).Name("server.create.hetzner.store")
 			route.Post("/servers/new/digital-ocean/{token_uuid}", servers.U13bDigitalOceanStore).Name("server.create.digital-ocean.store")
+			route.Post("/servers/new/vultr/{token_uuid}", servers.U13cVultrStore).Name("server.create.vultr.store")
+			route.Post("/servers/new/hostinger/{token_uuid}", servers.U13cHostingerStore).Name("server.create.hostinger.store")
 			route.Post("/servers/keys", servers.U13PrivateKeyStore).Name("server.private-key.store")
 			route.Post("/servers/keys/generate", servers.U13PrivateKeyGenerate).Name("server.private-key.generate")
 

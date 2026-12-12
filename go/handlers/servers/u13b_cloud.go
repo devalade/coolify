@@ -26,7 +26,7 @@ import (
 )
 
 // U13b's screens are the cloud provisioning pages of App\Livewire\Server\New:
-// ByHetzner and ByDigitalOcean. They share the token picker, the SSH key, the
+// ByHetzner and ByDigitalOcean, and U-13c adds ByVultr and ByHostinger. They share the token picker, the SSH key, the
 // cloud-init script and the image scanning choice, and each provider adds its
 // own catalog and create call.
 
@@ -53,12 +53,28 @@ var u13bProviders = []u13bProvider{
 		AccountText: "affiliate link",
 	},
 	{
+		Type:        "vultr",
+		Provider:    "vultr",
+		Label:       "Vultr",
+		Description: "Provision from Vultr Cloud.",
+		AccountURL:  "https://coolify.io/vultr",
+		AccountText: "affiliate link",
+	},
+	{
 		Type:        "digital-ocean",
 		Provider:    "digitalocean",
 		Label:       "DigitalOcean",
 		Description: "Provision a new Droplet.",
 		AccountURL:  "https://coolify.io/digitalocean",
 		AccountText: "referral link",
+	},
+	{
+		Type:        "hostinger",
+		Provider:    "hostinger",
+		Label:       "Hostinger",
+		Description: "Purchase and provision a new VPS.",
+		AccountURL:  "https://www.hostinger.com/vps/coolify-hosting?ref=coolify.io",
+		AccountText: "affiliate link",
 	},
 }
 
@@ -136,6 +152,24 @@ func u13bDigitalOcean(token string) *cloud.DigitalOcean {
 	}
 
 	return digitalOcean
+}
+
+func u13bVultr(token string) *cloud.Vultr {
+	vultr := cloud.NewVultr(token)
+	if u13bProviderClient != nil {
+		vultr.Client = u13bProviderClient
+	}
+
+	return vultr
+}
+
+func u13bHostinger(token string) *cloud.Hostinger {
+	hostinger := cloud.NewHostinger(token)
+	if u13bProviderClient != nil {
+		hostinger.Client = u13bProviderClient
+	}
+
+	return hostinger
 }
 
 // u13bChooserCards lists the providers of the "Provision a server" section of
@@ -304,6 +338,16 @@ func u13bCloudPage(r *web.Request, teamID int64, provider u13bProvider) *web.Res
 			props["catalog"] = inertia.Defer(func(ctx context.Context) (U13bDigitalOceanCatalog, error) {
 				return u13bLoadDigitalOceanCatalog(ctx, secret), nil
 			})
+		case "vultr":
+			secret := token.Token.Value
+			props["catalog"] = inertia.Defer(func(ctx context.Context) (U13cVultrCatalog, error) {
+				return u13cLoadVultrCatalog(ctx, secret), nil
+			})
+		case "hostinger":
+			secret := token.Token.Value
+			props["catalog"] = inertia.Defer(func(ctx context.Context) (U13cHostingerCatalog, error) {
+				return u13cLoadHostingerCatalog(ctx, secret), nil
+			})
 		}
 	}
 
@@ -316,9 +360,17 @@ func u13bCloudPage(r *web.Request, teamID int64, provider u13bProvider) *web.Res
 func u13bProviderMessage(provider string, err error) string {
 	var apiError *cloud.APIError
 	var rateLimit *cloud.RateLimitError
+	var hostingerError *cloud.HostingerError
+	var pending *cloud.HostingerOrderPendingError
 	switch {
-	case errors.As(err, &apiError), errors.As(err, &rateLimit):
-		return err.Error()
+	case errors.As(err, &apiError):
+		return apiError.Error()
+	case errors.As(err, &rateLimit):
+		return rateLimit.Error()
+	case errors.As(err, &hostingerError):
+		return hostingerError.Error()
+	case errors.As(err, &pending):
+		return pending.Error()
 	default:
 		return provider + " API error: " + err.Error()
 	}

@@ -274,7 +274,9 @@ func TestTheChooserListsTheCloudProvidersForAnAdmin(t *testing.T) {
 		AssertOK().
 		AssertInertia("Server/Create").
 		AssertProp("providers.0.type", "hetzner").
-		AssertProp("providers.1.type", "digital-ocean")
+		AssertProp("providers.1.type", "vultr").
+		AssertProp("providers.2.type", "digital-ocean").
+		AssertProp("providers.3.type", "hostinger")
 	fixture.client.ActingAs(fixture.member).Get("/servers/new").AssertForbidden()
 }
 
