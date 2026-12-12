@@ -2,9 +2,11 @@ package servers
 
 import (
 	"context"
+	"fmt"
 	"strings"
 
 	"go.laravel.com/db"
+	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/internal/audit"
@@ -201,8 +203,11 @@ func UpdateProxy(r *web.Request) *web.Response {
 	if a04Has(input, "generate_exact_labels") {
 		settingsValues["generate_exact_labels"] = a04TruthyInput(input, "generate_exact_labels")
 	}
+	certificateResolverChanged := false
 	if a04Has(input, "traefik_certificate_resolver") {
-		settingsValues["traefik_certificate_resolver"] = a04NonEmptyOrNil(input, "traefik_certificate_resolver")
+		resolver := a04NonEmptyOrNil(input, "traefik_certificate_resolver")
+		settingsValues["traefik_certificate_resolver"] = resolver
+		certificateResolverChanged = u14StringOf(settings.TraefikCertificateResolver) != u14StringOf(resolver)
 	}
 	if err := a04ApplySettings(r.Context(), settings, settingsValues); err != nil {
 		return web.Fail(err)
@@ -222,11 +227,8 @@ func UpdateProxy(r *web.Request) *web.Response {
 		}); err != nil {
 			return web.Fail(err)
 		}
-		// StartProxy runs on the deployment queue in task E-14.
-		//
-		// The default redirect files and the dynamic proxy configuration of a
-		// reachable server are written there too; a server that is not
-		// functional keeps only its database settings here.
+		// StartProxy runs on the deployment queue in task E-14; the job also
+		// writes the default redirect and the dynamic proxy configuration.
 	}
 
 	changed := make([]string, 0, len(input))
@@ -246,6 +248,19 @@ func UpdateProxy(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	// Apply the redirect file on the server only when it is reachable (the
+	// database settings are saved above). The catch-all router in that file
+	// uses the certificate resolver too, and so do Coolify's own dashboard
+	// routes.
+	if fresh.IsFunctional() && (redirectChanged || certificateResolverChanged) {
+		if err := model.LoadMissing(r.Context(), fresh, "private_key"); err != nil {
+			return web.Fail(fmt.Errorf("load the SSH key of server %d: %w", fresh.ID, err))
+		}
+		if err := U14ApplyProxyFiles(r.Context(), fresh, certificateResolverChanged); err != nil {
+			return web.Fail(err)
+		}
+	}
+
 	payload, err := a04ProxyPayload(r.Context(), fresh)
 	if err != nil {
 		return web.Fail(err)

@@ -359,6 +359,11 @@ func (e e17SSHExecutor) Execute(ctx context.Context, commands []string, options 
 	return result.Stdout, err
 }
 
+// Upload stages a file on the server for Server::uploadProxyFile().
+func (e e17SSHExecutor) Upload(ctx context.Context, remotePath, contents string) error {
+	return e.runner.WriteFile(ctx, e.target, remotePath, contents)
+}
+
 // e17RegistryURL is coolifyRegistryUrl(): the registry setting of the
 // instance, or the configured default.
 func e17RegistryURL(ctx context.Context) string {

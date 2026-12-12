@@ -330,7 +330,12 @@ func a01AuthorizeKeyChange(r *web.Request, key *models.PrivateKey) *web.Response
 // a01KeyInUse applies PrivateKey::isInUse().
 func a01KeyInUse(r *web.Request, keyID int64) (bool, error) {
 	for _, table := range []string{"servers", "s3_storages", "applications", "github_apps", "gitlab_apps", "gitea_apps"} {
-		exists, err := db.Table(table).Where("private_key_id", "=", keyID).Exists(r)
+		query := db.Table(table).Where("private_key_id", "=", keyID)
+		// Server and Application use SoftDeletes, so a deleted one does not hold the key.
+		if table == "servers" || table == "applications" {
+			query = query.WhereNull("deleted_at")
+		}
+		exists, err := query.Exists(r)
 		if err != nil {
 			return false, err
 		}

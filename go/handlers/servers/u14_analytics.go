@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
+	"go.laravel.com/model"
 	"go.laravel.com/queue"
 	"go.laravel.com/web"
 
@@ -146,6 +147,16 @@ func U14AnalyticsToggle(r *web.Request) *web.Response {
 		SaveServer: func(ctx context.Context) error {
 			return u14SaveProxyJSON(ctx, server, proxyJSON)
 		},
+		RegenerateLabels: func(ctx context.Context) error {
+			// The labels read the settings and the proxy attribute that the
+			// action just saved, so read the server again.
+			fresh, err := model.Query[models.Server]().With("settings").Find(ctx, server.ID)
+			if err != nil {
+				return fmt.Errorf("reload server %d: %w", server.ID, err)
+			}
+
+			return jobs.U14bRegenerateReadonlyLabels(ctx, &fresh)
+		},
 		RestartProxy: func(ctx context.Context) error {
 			_, err := queue.Dispatch(ctx, jobs.U14ProxyStart{Server: *server, Restart: true})
 
@@ -280,7 +291,7 @@ func U14AnalyticsSettings(r *web.Request) *web.Response {
 		},
 	})
 	if server.Settings.IsSentinelEnabled {
-		if response := u14QueueSentinelRestart(r, server); response != nil {
+		if response := u14QueueSentinelRestart(r, server, ""); response != nil {
 			return response
 		}
 	}

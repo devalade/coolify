@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface Option {
     uuid: string;
@@ -115,8 +116,6 @@ interface AnalyticsProps {
     settings: Settings;
     analytics: AnalyticsData;
 }
-
-const selectClass = 'border-input bg-background h-9 w-full rounded-md border px-3 text-sm shadow-xs';
 
 export default function ServerAnalytics({ shell, server, canManage, settings, analytics }: AnalyticsProps) {
     const [confirmToggle, setConfirmToggle] = useState(false);
@@ -249,33 +248,39 @@ export default function ServerAnalytics({ shell, server, canManage, settings, an
                             />
                             <div className="flex flex-col gap-1.5">
                                 <Label htmlFor="isGeoipEnabled">Geolocation</Label>
-                                <select
-                                    id="isGeoipEnabled"
-                                    className={selectClass}
+                                <Select
                                     value={form.data.geoip_enabled}
-                                    onChange={(event) => form.setData('geoip_enabled', event.target.value)}
+                                    onValueChange={(value) => form.setData('geoip_enabled', value ?? '1')}
                                     disabled={!canManage}
                                 >
-                                    <option value="1">Enabled</option>
-                                    <option value="0">Disabled</option>
-                                </select>
+                                    <SelectTrigger id="isGeoipEnabled" className="w-full">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="1">Enabled</SelectItem>
+                                        <SelectItem value="0">Disabled</SelectItem>
+                                    </SelectContent>
+                                </Select>
                                 <p className="text-muted-foreground text-[11px]">
                                     Country enrichment from visitor IPs. Disable to skip GeoIP lookups.
                                 </p>
                             </div>
                             <div className="flex flex-col gap-1.5">
                                 <Label htmlFor="trafficIpMode">Client IP addresses</Label>
-                                <select
-                                    id="trafficIpMode"
-                                    className={selectClass}
+                                <Select
                                     value={form.data.traffic_ip_mode}
-                                    onChange={(event) => form.setData('traffic_ip_mode', event.target.value)}
+                                    onValueChange={(value) => form.setData('traffic_ip_mode', value ?? 'full')}
                                     disabled={!canManage}
                                 >
-                                    <option value="full">Full</option>
-                                    <option value="anonymized">Anonymized (/24 IPv4, /48 IPv6)</option>
-                                    <option value="off">Disabled</option>
-                                </select>
+                                    <SelectTrigger id="trafficIpMode" className="w-full">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="full">Full</SelectItem>
+                                        <SelectItem value="anonymized">Anonymized (/24 IPv4, /48 IPv6)</SelectItem>
+                                        <SelectItem value="off">Disabled</SelectItem>
+                                    </SelectContent>
+                                </Select>
                                 <p className="text-muted-foreground text-[11px]">
                                     How Sentinel stores visitor IPs for the Top IPs list. Anonymized keeps only the
                                     network. Disabled does not store IPs or visitor cities.

@@ -280,14 +280,16 @@ func U17StorePrivateKey(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	if message := models.PrivateKeyValidationError(strings.TrimSpace(form.Value), true); message != "" {
+	// A browser form posts a textarea with CRLF line breaks, and ssh refuses a key with a CR.
+	value := strings.ReplaceAll(form.Value, "\r\n", "\n")
+	if message := models.PrivateKeyValidationError(strings.TrimSpace(value), true); message != "" {
 		return web.Invalid("value", message)
 	}
 
 	key := models.PrivateKey{
 		Name:        form.Name,
 		Description: u17NullableText(form.Description),
-		PrivateKey:  integrationKeySecret(form.Value),
+		PrivateKey:  integrationKeySecret(value),
 		TeamID:      teamID,
 	}
 	if err := model.Create(r, &key); err != nil {

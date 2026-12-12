@@ -204,6 +204,7 @@ func U14ProxySave(r *web.Request) *web.Response {
 	}
 
 	settingsValues := db.Values{}
+	certificateResolverChanged := false
 	if form.GenerateExactLabels != nil {
 		settingsValues["generate_exact_labels"] = u14FormBool(form.GenerateExactLabels)
 	}
@@ -213,6 +214,9 @@ func U14ProxySave(r *web.Request) *web.Response {
 			settingsValues["traefik_certificate_resolver"] = nil
 		} else {
 			settingsValues["traefik_certificate_resolver"] = value
+		}
+		if server.Settings != nil {
+			certificateResolverChanged = u14StringOf(server.Settings.TraefikCertificateResolver) != value
 		}
 	}
 	if len(settingsValues) > 0 {
@@ -235,8 +239,17 @@ func U14ProxySave(r *web.Request) *web.Response {
 		}
 	}
 
-	if err := u14WriteDefaultRedirect(r.Context(), server); err != nil {
-		return web.Fail(err)
+	// Coolify's own dashboard and catch-all routes use the resolver too.
+	if certificateResolverChanged {
+		if err := u14SetupDynamicProxyConfiguration(r.Context(), server); err != nil {
+			return web.Fail(err)
+		}
+	}
+	if form.Configuration != nil || form.RedirectEnabled != nil || form.RedirectURL != nil ||
+		form.CustomErrorPage != nil || certificateResolverChanged {
+		if err := u14WriteDefaultRedirect(r.Context(), server); err != nil {
+			return web.Fail(err)
+		}
 	}
 
 	changed := []string{}

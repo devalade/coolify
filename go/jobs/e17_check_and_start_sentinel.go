@@ -122,6 +122,7 @@ func e17SentinelOptions(ctx context.Context, server *models.Server, latest strin
 		},
 	}
 	if settings != nil {
+		options.Debug = settings.IsSentinelDebugEnabled
 		options.MetricsEnabled = server.IsMetricsEnabled()
 		options.MetricsRefreshRateSeconds = e17Int32(settings.SentinelMetricsRefreshRateSeconds)
 		options.MetricsHistoryDays = e17Int32(settings.SentinelMetricsHistoryDays)

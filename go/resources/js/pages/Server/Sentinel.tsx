@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface SentinelProps {
     shell: Shell;
@@ -38,13 +39,41 @@ interface SentinelProps {
     pushUrlInsecure: boolean;
 }
 
-const selectClass = 'border-input bg-background h-9 w-full rounded-md border px-3 text-sm shadow-xs';
+const customImageKey = (serverUuid: string) => `sentinel_custom_docker_image_${serverUuid}`;
+
+function readCustomImage(serverUuid: string): string {
+    try {
+        return window.localStorage.getItem(customImageKey(serverUuid)) ?? '';
+    } catch {
+        return '';
+    }
+}
+
+function storeCustomImage(serverUuid: string, image: string) {
+    try {
+        if (image === '') {
+            window.localStorage.removeItem(customImageKey(serverUuid));
+        } else {
+            window.localStorage.setItem(customImageKey(serverUuid), image);
+        }
+    } catch {
+        // The override is a development convenience; without storage it applies to this restart only.
+    }
+}
 
 export default function ServerSentinel(props: SentinelProps) {
     const { shell, server, canManage, isFunctional, isSentinel } = props;
     const [status, setStatus] = useState({ key: props.status, label: props.statusLabel, type: props.statusType });
     const [pushProblem, setPushProblem] = useState(props.pushProblem);
     const [confirm, setConfirm] = useState<'restart' | 'token' | 'defaults' | null>(null);
+    // The override of the development image lives in the browser, as in the Livewire page.
+    const [customImage, setCustomImage] = useState('');
+
+    useEffect(() => {
+        if (props.isDev) {
+            setCustomImage(readCustomImage(server.uuid));
+        }
+    }, [props.isDev, server.uuid]);
 
     const form = useForm({
         sentinel_url: props.sentinelUrl,
@@ -89,8 +118,22 @@ export default function ServerSentinel(props: SentinelProps) {
         router.post(`/server/${server.uuid}${url}`, data, {
             preserveScroll: true,
             onSuccess: () => setConfirm(null),
-            onError: () => toast.error('The action could not be completed.'),
+            onError: (errors) => toast.error(Object.values(errors)[0] ?? 'The action could not be completed.'),
         });
+    };
+
+    const restart = () => post('/sentinel/restart', props.isDev ? { custom_image: customImage.trim() } : {});
+
+    const applyCustomImage = () => {
+        const image = customImage.trim();
+        storeCustomImage(server.uuid, image);
+        restart();
+    };
+
+    const restoreDefaults = () => {
+        storeCustomImage(server.uuid, '');
+        setCustomImage('');
+        post('/sentinel/defaults');
     };
 
     const save = () => {
@@ -275,16 +318,19 @@ export default function ServerSentinel(props: SentinelProps) {
                             </div>
                             <div className="mt-4 flex flex-col gap-1.5">
                                 <Label htmlFor="isMetricsEnabled">Metrics</Label>
-                                <select
-                                    id="isMetricsEnabled"
-                                    className={selectClass}
+                                <Select
                                     value={form.data.is_metrics_enabled}
-                                    onChange={(event) => form.setData('is_metrics_enabled', event.target.value)}
+                                    onValueChange={(value) => form.setData('is_metrics_enabled', value ?? '1')}
                                     disabled={!canManage}
                                 >
-                                    <option value="1">Collect metrics</option>
-                                    <option value="0">Do not collect metrics</option>
-                                </select>
+                                    <SelectTrigger id="isMetricsEnabled" className="w-full">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="1">Collect metrics</SelectItem>
+                                        <SelectItem value="0">Do not collect metrics</SelectItem>
+                                    </SelectContent>
+                                </Select>
                             </div>
                             {canManage ? (
                                 <div className="mt-4">
@@ -301,18 +347,47 @@ export default function ServerSentinel(props: SentinelProps) {
                             title="Development overrides"
                             description="Local testing controls that are unavailable in production."
                         >
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="isSentinelDebugEnabled">Debug logging</Label>
-                                <select
-                                    id="isSentinelDebugEnabled"
-                                    className={selectClass}
-                                    value={form.data.debug_enabled}
-                                    onChange={(event) => form.setData('debug_enabled', event.target.value)}
-                                    disabled={!canManage}
-                                >
-                                    <option value="0">Standard logging</option>
-                                    <option value="1">Enable debug logging</option>
-                                </select>
+                            <div className="grid gap-4 lg:grid-cols-2">
+                                <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="isSentinelDebugEnabled">Debug logging</Label>
+                                    <Select
+                                        value={form.data.debug_enabled}
+                                        onValueChange={(value) => form.setData('debug_enabled', value ?? '0')}
+                                        disabled={!canManage}
+                                    >
+                                        <SelectTrigger id="isSentinelDebugEnabled" className="w-full">
+                                            <SelectValue />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="0">Standard logging</SelectItem>
+                                            <SelectItem value="1">Enable debug logging</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="sentinelCustomDockerImage">Custom Docker image</Label>
+                                    <div className="flex items-start gap-2">
+                                        <Input
+                                            id="sentinelCustomDockerImage"
+                                            className="min-w-0 flex-1"
+                                            placeholder="sentinel:latest"
+                                            value={customImage}
+                                            onChange={(event) => setCustomImage(event.target.value)}
+                                            disabled={!canManage}
+                                        />
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            disabled={!canManage}
+                                            onClick={applyCustomImage}
+                                        >
+                                            Apply and restart
+                                        </Button>
+                                    </div>
+                                    <p className="text-muted-foreground text-[11px]">
+                                        Leave empty to use the default Sentinel image.
+                                    </p>
+                                </div>
                             </div>
                         </SettingsSection>
                     ) : null}
@@ -344,9 +419,9 @@ export default function ServerSentinel(props: SentinelProps) {
                                 if (confirm === 'token') {
                                     post('/sentinel/token');
                                 } else if (confirm === 'defaults') {
-                                    post('/sentinel/defaults');
+                                    restoreDefaults();
                                 } else {
-                                    post('/sentinel/restart');
+                                    restart();
                                 }
                             }}
                         >

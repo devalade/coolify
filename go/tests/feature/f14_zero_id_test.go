@@ -38,6 +38,7 @@ var f14Tables = []string{
 	"instance_settings",
 	"servers",
 	"server_settings",
+	"private_keys",
 	"personal_access_tokens",
 	"audit_events",
 }

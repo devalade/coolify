@@ -1,0 +1,14 @@
+http:
+  routers:
+    catchall:
+      entryPoints:
+        - http
+        - https
+      service: noop
+      rule: PathPrefix(`/`)
+      tls: {}
+      priority: -1000
+  services:
+    noop:
+      loadBalancer:
+        servers: {}

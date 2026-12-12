@@ -173,7 +173,8 @@ func U13PrivateKeyStore(r *web.Request) *web.Response {
 	if message := u13ValidServerName(name); message != "" {
 		return web.Invalid("name", message)
 	}
-	value := strings.TrimSpace(u13String(form.Value))
+	// A browser form posts a textarea with CRLF line breaks, and ssh refuses a key with a CR.
+	value := strings.ReplaceAll(strings.TrimSpace(u13String(form.Value)), "\r\n", "\n")
 	if message := models.PrivateKeyValidationError(value, true); message != "" {
 		return web.Invalid("value", message)
 	}

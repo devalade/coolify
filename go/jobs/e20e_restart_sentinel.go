@@ -20,6 +20,10 @@ type E20eRestartSentinel struct {
 	Server models.Server `queue:"model"`
 	// Exec is the remote transport. A worker leaves it nil and gets SSH.
 	Exec serveractions.Executor `json:"-"`
+	// CustomImage is the Sentinel image of the development override. The page
+	// sends it only in development: Server::restartSentinel($customImage) gets
+	// `isDev() ? $this->sentinelCustomDockerImage : null`.
+	CustomImage string `json:"custom_image"`
 }
 
 // JobOptions restarts on the default queue, with the time a start including an
@@ -46,6 +50,10 @@ func (j E20eRestartSentinel) Handle(ctx context.Context) error {
 
 	options := e17SentinelOptions(ctx, server, e17LatestSentinelVersion())
 	options.Restart = true
+	if j.CustomImage != "" {
+		options.IsDev = true
+		options.CustomImage = j.CustomImage
+	}
 	if _, err := serveractions.StartSentinel(ctx, exec, server, options); err != nil {
 		return err
 	}
