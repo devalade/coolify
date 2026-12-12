@@ -25,6 +25,8 @@ import (
 
 var u26Tables = append([]string{
 	"stars",
+	"project_settings",
+	"environment_variables",
 	"taggables",
 	"subscriptions",
 	"application_deployment_queues",

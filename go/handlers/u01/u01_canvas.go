@@ -1,15 +1,18 @@
 package u01
 
 import (
-	"encoding/json"
 	"os"
 	"path/filepath"
-	"sort"
+	"strconv"
 	"strings"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/config"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
+
+	"app/handlers/services"
+	"app/policies"
 )
 
 // U01DashboardCanvasProps are the props of the dashboard canvas shell.
@@ -61,7 +64,12 @@ func U01DeployCanvas(r *web.Request) *web.Response {
 		return web.Abort(403)
 	}
 	cfg := config.From(r)
-	canAdd, err := user.IsAdminOfTeam(r.Context(), teamID)
+	// Only shows the "New project / environment" rows; the API checks again.
+	canAdd, err := auth.Allows(r.Context(), user, policies.CreateProject(teamID))
+	if err != nil {
+		return web.Fail(err)
+	}
+	templates, err := services.U08ServiceTemplates(r.Context())
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -69,44 +77,62 @@ func U01DeployCanvas(r *web.Request) *web.Response {
 	return inertia.RenderPage(u01DeployCanvasPage{U01DeployCanvasProps{
 		TeamID:           teamID,
 		CanAddProjects:   canAdd,
-		ServiceTemplates: u01ServiceTemplates(cfg),
-		ResourceLogos:    map[string]string{},
-		ServiceLogos:     map[string][2]string{},
+		ServiceTemplates: u01ServiceTemplates(templates),
+		ResourceLogos:    u01ResourceLogos(cfg),
+		ServiceLogos:     u01ServiceLogos(templates),
 	}})
 }
 
-// u01ServiceTemplates reads the one-click service templates: the keys the
-// services API accepts, with their names.
-func u01ServiceTemplates(cfg *config.Config) [][2]string {
-	paths := []string{
-		filepath.Join(cfg.App.BasePath, "templates", "service-templates-latest.json"),
-		filepath.Join(cfg.App.BasePath, "..", "templates", "service-templates-latest.json"),
+// u01ServiceTemplates lists the keys the services API accepts with the names
+// of the New resource page, sorted by name.
+func u01ServiceTemplates(templates []services.U08ServiceTemplate) [][2]string {
+	result := make([][2]string, 0, len(templates))
+	for _, template := range templates {
+		result = append(result, [2]string{template.Key, template.Name})
 	}
-	for _, path := range paths {
-		body, err := os.ReadFile(path)
-		if err != nil {
+
+	return result
+}
+
+// u01ServiceLogos is serviceLogos() of the PHP page: the logo URL and the CDN
+// fallback of each template that has a logo of its own.
+func u01ServiceLogos(templates []services.U08ServiceTemplate) map[string][2]string {
+	logos := map[string][2]string{}
+	for _, template := range templates {
+		logo := template.Logo
+		if logo == "" || filepath.Base(logo) == "default.webp" {
 			continue
 		}
-		var templates map[string]struct {
-			Name string `json:"name"`
+		if rest, ok := strings.CutPrefix(logo, "svg/"); ok {
+			logo = "svgs/" + rest
 		}
-		if err := json.Unmarshal(body, &templates); err != nil {
+		logo = strings.TrimLeft(logo, "/")
+		logos[template.Key] = [2]string{"/" + logo, "https://raw.githubusercontent.com/coollabsio/coolify/refs/heads/main/public/" + logo}
+	}
+
+	return logos
+}
+
+// u01ResourceLogos is resourceLogos() of the PHP page: the versioned URL of
+// each svg in public/svgs/resources, by name.
+func u01ResourceLogos(cfg *config.Config) map[string]string {
+	logos := map[string]string{}
+	for _, root := range []string{cfg.App.BasePath, filepath.Join(cfg.App.BasePath, "..")} {
+		matches, err := filepath.Glob(filepath.Join(root, "public", "svgs", "resources", "*.svg"))
+		if err != nil || len(matches) == 0 {
 			continue
 		}
-		result := make([][2]string, 0, len(templates))
-		for key, template := range templates {
-			name := template.Name
-			if strings.TrimSpace(name) == "" {
-				name = key
+		for _, path := range matches {
+			name := strings.TrimSuffix(filepath.Base(path), ".svg")
+			url := "/svgs/resources/" + name + ".svg"
+			if info, err := os.Stat(path); err == nil {
+				url += "?v=" + strconv.FormatInt(info.ModTime().Unix(), 10)
 			}
-			result = append(result, [2]string{key, name})
+			logos[name] = url
 		}
-		sort.SliceStable(result, func(i, j int) bool {
-			return strings.ToLower(result[i][1]) < strings.ToLower(result[j][1])
-		})
 
-		return result
+		return logos
 	}
 
-	return [][2]string{}
+	return logos
 }
