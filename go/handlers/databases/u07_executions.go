@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -23,8 +25,8 @@ import (
 	"app/policies"
 )
 
-// u07RemoteFor opens the SSH transport of the backup server.
-var u07RemoteFor = containerfiles.RemoteForServer
+// U07RemoteFor opens the SSH transport of the backup server.
+var U07RemoteFor = containerfiles.RemoteForServer
 
 // u07ExecutionDeleteForm is the delete form of one execution.
 type u07ExecutionDeleteForm struct {
@@ -66,7 +68,11 @@ func U07ExecutionDelete(r *web.Request) *web.Response {
 			return web.Fail(fmt.Errorf("load the S3 copies of execution %s: %w", execution.UUID, err))
 		}
 		execution.S3Replicas = replicas
-		u07DeleteExecutionS3(r, execution)
+		if err := u07DeleteExecutionS3(r, execution); err != nil {
+			u06FlashToast(r, "error", "Failed to delete backup: "+err.Error())
+
+			return u07RedirectToBackups(r)
+		}
 	}
 	if _, err := db.Table("database_backup_s3_replicas").Where("execution_id", "=", execution.ID).Delete(r); err != nil {
 		return web.Fail(fmt.Errorf("delete the S3 copies of execution %s: %w", execution.UUID, err))
@@ -198,8 +204,8 @@ func U07BackupDownload(r *web.Request) *web.Response {
 		}
 	}
 
-	if url, ok := u07S3BackupURL(r, schedule, &execution); ok {
-		return web.Redirect(url)
+	if response, ok := u07StorageBackupCopy(r, schedule, &execution); ok {
+		return response
 	}
 
 	return web.Abort(http.StatusNotFound)
@@ -215,7 +221,7 @@ func u07StreamLocalBackup(r *web.Request, database *u06Database, execution *mode
 	if err != nil || server == nil {
 		return nil, false
 	}
-	remote, err := u07RemoteFor(r.Context(), server)
+	remote, err := U07RemoteFor(r.Context(), server)
 	if err != nil {
 		return nil, false
 	}
@@ -238,10 +244,14 @@ func u07StreamLocalBackup(r *web.Request, database *u06Database, execution *mode
 	return response, true
 }
 
-// u07S3BackupURL returns a presigned link to a live S3 copy of the execution.
-func u07S3BackupURL(r *web.Request, schedule *models.ScheduledDatabaseBackup, execution *models.ScheduledDatabaseBackupExecution) (string, bool) {
+// u07StorageBackupCopy serves the first live copy in a usable storage of the
+// team, the primary storage first, as HasS3Replicas::s3Download() does: a
+// redirect to a short-lived presigned URL for S3, a stream through Coolify for
+// SFTP, FTPS and WebDAV. A storage that is unreachable or has no such file
+// passes to the next copy.
+func u07StorageBackupCopy(r *web.Request, schedule *models.ScheduledDatabaseBackup, execution *models.ScheduledDatabaseBackupExecution) (*web.Response, bool) {
 	if execution.Filename == nil || *execution.Filename == "" {
-		return "", false
+		return nil, false
 	}
 	teamID := u07TeamIDOf(r.Context(), u07DatabaseFromMorph(r.Context(), schedule))
 	replicas, err := model.Query[models.DatabaseBackupS3Replica]().
@@ -252,31 +262,60 @@ func u07S3BackupURL(r *web.Request, schedule *models.ScheduledDatabaseBackup, ex
 		OrderBy("id").
 		Get(r)
 	if err != nil {
-		return "", false
+		return nil, false
 	}
-	var preferred *models.S3Storage
+	primary := derefID(schedule.S3StorageID)
+	slices.SortStableFunc(replicas, func(a, b models.DatabaseBackupS3Replica) int {
+		return u07BoolRank(derefID(b.S3StorageID) == primary) - u07BoolRank(derefID(a.S3StorageID) == primary)
+	})
 	for index := range replicas {
 		storage := replicas[index].S3
 		if storage == nil || storage.TeamID != teamID || !storage.IsUsable {
 			continue
 		}
-		if storage.ID == derefID(schedule.S3StorageID) && storage.IsS3() {
-			preferred = storage
-			break
+		if !storage.IsS3() {
+			if response, ok := u07StreamStorageCopy(r, storage, *execution.Filename); ok {
+				return response, true
+			}
+
+			continue
 		}
-		if preferred == nil && storage.IsS3() {
-			preferred = storage
+		url, err := filedownload.DownloadURL(storage, strings.TrimLeft(*execution.Filename, "/"), time.Now())
+		if err != nil {
+			continue
 		}
-	}
-	if preferred == nil || !preferred.IsS3() {
-		return "", false
-	}
-	url, err := filedownload.DownloadURL(preferred, strings.TrimLeft(*execution.Filename, "/"), time.Now())
-	if err != nil {
-		return "", false
+
+		return web.Redirect(url), true
 	}
 
-	return url, true
+	return nil, false
+}
+
+func u07BoolRank(value bool) int {
+	if value {
+		return 1
+	}
+
+	return 0
+}
+
+// u07StreamStorageCopy streams a copy from an SFTP, FTPS or WebDAV storage.
+// The response announces the size that the storage reported, so a browser sees
+// a cut-off download as failed.
+func u07StreamStorageCopy(r *web.Request, storage *models.S3Storage, filename string) (*web.Response, bool) {
+	file := filedownload.U07bOpenBackup(r.Context(), storage, filename)
+	if file == nil {
+		return nil, false
+	}
+	response := web.StreamDownload(file.Name(), func(w io.Writer) error {
+		defer file.Close()
+
+		return file.WriteTo(r.Context(), w)
+	})
+	response.Header.Set("Content-Type", "application/octet-stream")
+	response.Header.Set("Content-Length", strconv.FormatInt(file.Size, 10))
+
+	return response, true
 }
 
 // u07ResourceOf resolves the database that a schedule points at.

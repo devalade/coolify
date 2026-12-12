@@ -6,6 +6,7 @@ package databases
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -298,6 +299,13 @@ func U07ScheduleDelete(r *web.Request) *web.Response {
 	deleteLocal := u07Bool(form.DeleteLocal)
 	deleteS3 := u07Bool(form.DeleteS3)
 	if err := u07DeleteSchedule(r, database, schedule, deleteLocal, deleteS3); err != nil {
+		var refusal u07CopyDeleteError
+		if errors.As(err, &refusal) {
+			u06FlashToast(r, "error", "Failed to delete backup: "+refusal.Error())
+
+			return web.Redirect(u07BackupsHref(r))
+		}
+
 		return web.Fail(err)
 	}
 	audit.LogRequest(r, "ui.database.backup_schedule_deleted", map[string]any{
@@ -454,7 +462,9 @@ func u07DeleteSchedule(r *web.Request, database *u06Database, schedule *models.S
 	}
 	if deleteS3 {
 		for index := range executions {
-			u07DeleteExecutionS3(r, &executions[index])
+			if err := u07DeleteExecutionS3(r, &executions[index]); err != nil {
+				return err
+			}
 		}
 	}
 	for index := range executions {
@@ -488,7 +498,7 @@ func u07DeleteLocalFiles(r *web.Request, database *u06Database, filenames []stri
 	if server == nil {
 		return fmt.Errorf("the backup server is unavailable")
 	}
-	remote, err := u07RemoteFor(r.Context(), server)
+	remote, err := U07RemoteFor(r.Context(), server)
 	if err != nil {
 		return fmt.Errorf("connect to the backup server: %w", err)
 	}
@@ -503,28 +513,52 @@ func u07DeleteLocalFiles(r *web.Request, database *u06Database, filenames []stri
 	return nil
 }
 
-// u07DeleteExecutionS3 deletes the S3 copies of one execution.
-func u07DeleteExecutionS3(r *web.Request, execution *models.ScheduledDatabaseBackupExecution) {
-	if execution.Filename == nil {
-		return
-	}
-	key := strings.TrimLeft(*execution.Filename, "/")
+// u07CopyDeleteError is a backup copy that a storage did not delete. The
+// schedule or execution stays, so a later delete tries again.
+type u07CopyDeleteError struct{ message string }
+
+func (e u07CopyDeleteError) Error() string { return e.message }
+
+// u07DeleteExecutionS3 deletes the copies of one execution from every
+// destination that still has one: S3 by request, SFTP, FTPS and WebDAV through
+// their protocol, as deleteS3Copies() does. The first failure stops the
+// delete, and the summary is refreshed either way.
+func u07DeleteExecutionS3(r *web.Request, execution *models.ScheduledDatabaseBackupExecution) error {
+	defer func() {
+		if err := execution.RefreshS3Summary(r.Context()); err != nil {
+			slog.WarnContext(r.Context(), "refresh the S3 summary of a backup failed", "execution", execution.UUID, "error", err)
+		}
+	}()
 	for index := range execution.S3Replicas {
 		replica := &execution.S3Replicas[index]
-		if replica.S3 == nil || !replica.S3.IsS3() || replica.S3Uploaded == nil || !*replica.S3Uploaded || replica.S3StorageDeleted {
+		if replica.S3Uploaded == nil || !*replica.S3Uploaded || replica.S3StorageDeleted {
 			continue
 		}
-		if err := filedownload.Delete(r.Context(), http.DefaultClient, replica.S3, key); err != nil {
-			slog.WarnContext(r.Context(), "delete an S3 backup failed", "execution", execution.UUID, "storage", replica.S3.Name, "error", err)
-			continue
+		if replica.S3 == nil {
+			return u07CopyDeleteError{"The S3 storage used by an existing backup is unavailable."}
+		}
+		if execution.Filename != nil && *execution.Filename != "" {
+			if err := u07DeleteCopy(r.Context(), replica.S3, *execution.Filename); err != nil {
+				slog.WarnContext(r.Context(), "delete a stored backup failed", "execution", execution.UUID, "storage", replica.S3.Name, "error", err)
+
+				return u07CopyDeleteError{"One or more backup files could not be deleted from the " + replica.S3.Name + " storage."}
+			}
 		}
 		if err := model.Update(r.Context(), replica, db.Values{"s3_storage_deleted": true}); err != nil {
-			slog.WarnContext(r.Context(), "mark an S3 backup deleted failed", "execution", execution.UUID, "error", err)
+			return fmt.Errorf("mark a backup copy of execution %s deleted: %w", execution.UUID, err)
 		}
 	}
-	if err := execution.RefreshS3Summary(r.Context()); err != nil {
-		slog.WarnContext(r.Context(), "refresh the S3 summary of a backup failed", "execution", execution.UUID, "error", err)
+
+	return nil
+}
+
+// u07DeleteCopy removes one backup file from its storage.
+func u07DeleteCopy(ctx context.Context, storage *models.S3Storage, filename string) error {
+	if storage.IsS3() {
+		return filedownload.Delete(ctx, http.DefaultClient, storage, strings.TrimLeft(filename, "/"))
 	}
+
+	return filedownload.U07bDeleteBackup(ctx, storage, filename)
 }
 
 // u07ChangedFields lists the columns that the save changed.

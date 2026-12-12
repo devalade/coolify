@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net/http"
 	"os"
 	"regexp"
 	"strings"
@@ -50,6 +51,7 @@ type U07ImportOptions struct {
 type u07ImportForm struct {
 	Source            string  `json:"source"`
 	Path              string  `json:"path"`
+	S3StorageUUID     string  `json:"s3_storage_uuid"`
 	Password          string  `json:"password"`
 	DumpAll           *string `json:"dump_all"`
 	ReplaceExisting   *string `json:"replace_existing"`
@@ -100,6 +102,8 @@ func U07Import(r *web.Request) *web.Response {
 		RestoreMySQLUsers: options.RestoreMySQLUsers,
 	}
 	uploadPath := ""
+	var s3Storage *dbimport.E12bS3Storage
+	var s3Objects dbimport.E12bS3Objects
 	switch form.Source {
 	case "server":
 		if source.Path == "" {
@@ -123,7 +127,15 @@ func U07Import(r *web.Request) *web.Response {
 		}
 		uploadPath = staged
 	case "s3":
-		return u07Invalid(map[string]any{"source": []string{"Restoring from a backup storage is not available in this build yet."}})
+		if source.Path == "" {
+			return u07Invalid(map[string]any{"path": []string{"Please provide a file path."}})
+		}
+		storage, objects, err := u07ImportStorage(r.Context(), database, form.S3StorageUUID)
+		if err != nil {
+			return u07ImportFailure(database, err)
+		}
+		source.S3StorageUUID = strings.TrimSpace(form.S3StorageUUID)
+		s3Storage, s3Objects = storage, objects
 	default:
 		return u07Invalid(map[string]any{"source": []string{"Please select a file to import."}})
 	}
@@ -158,7 +170,7 @@ func U07Import(r *web.Request) *web.Response {
 	if server == nil {
 		return u07Invalid(map[string]any{"import": []string{"The database server is invalid."}})
 	}
-	remote, err := u07RemoteFor(r.Context(), server)
+	remote, err := U07RemoteFor(r.Context(), server)
 	if err != nil {
 		return web.Fail(fmt.Errorf("connect to the database server: %w", err))
 	}
@@ -166,7 +178,10 @@ func U07Import(r *web.Request) *web.Response {
 	importOptions := dbimport.ImportOptions{
 		OperationID:        str.Random(40),
 		HelperImage:        containerfiles.HelperImage() + ":" + containerfiles.HelperVersion(r.Context()),
+		RcloneImage:        containerfiles.HelperImage() + ":" + containerfiles.HelperVersion(r.Context()),
 		UploadPath:         uploadPath,
+		S3Storage:          s3Storage,
+		S3Objects:          s3Objects,
 		TeamID:             u07TeamIDOf(r.Context(), database),
 		AllowAnySourcePath: u07TeamWideWrite(r, database),
 		Network:            "coolify",
@@ -205,6 +220,86 @@ func U07Import(r *web.Request) *web.Response {
 	return u07RedirectToBackups(r)
 }
 
+// u07ImportCheckForm is the "Check file" request of the storage source.
+type u07ImportCheckForm struct {
+	S3StorageUUID string `json:"s3_storage_uuid"`
+	Path          string `json:"path"`
+}
+
+// U07ImportCheck answers POST .../backups/import/check: whether the file of a
+// storage source exists and fits the import limit, and the SQLite file that it
+// restores into.
+func U07ImportCheck(r *web.Request) *web.Response {
+	database, failure := u06Find(r)
+	if failure != nil {
+		return failure
+	}
+	if err := auth.Authorize(r.Context(), policies.UpdateDatabase(database.resource())); err != nil {
+		return web.Fail(err)
+	}
+	form, err := r.Bind[u07ImportCheckForm]()
+	if err != nil {
+		return web.Fail(err)
+	}
+	path := strings.TrimSpace(form.Path)
+	if path == "" {
+		return u07CheckRefusal("Please provide a file path.")
+	}
+	_, objects, err := u07ImportStorage(r.Context(), database, form.S3StorageUUID)
+	if err == nil {
+		var size int64
+		size, err = dbimport.U07bCheckImportFile(r.Context(), u07ImportResource(r.Context(), database), path,
+			u07TeamIDOf(r.Context(), database), u07TeamWideWrite(r, database), objects)
+		if err == nil {
+			sqliteFile := ""
+			if sqlite, ok := database.Model.(*models.StandaloneSqlite); ok {
+				if file := sqlite.DefaultRestoreFile(&path); file != nil {
+					sqliteFile = *file
+				}
+			}
+
+			return web.JSON(map[string]any{"size": size, "sqliteDatabase": sqliteFile})
+		}
+	}
+	var refusal dbimport.ImportError
+	if errors.As(err, &refusal) {
+		return u07CheckRefusal(refusal.Message)
+	}
+	slog.WarnContext(r.Context(), "check a database import file failed", "database", database.UUID, "error", err)
+
+	return u07CheckRefusal("The storage could not be read. Check its settings and try again.")
+}
+
+func u07CheckRefusal(message string) *web.Response {
+	return web.JSON(map[string]any{"message": message}).WithStatus(http.StatusUnprocessableEntity)
+}
+
+// u07ImportStorage resolves the storage of an s3 source for this database: it
+// must belong to the team and be usable, and its endpoint must pass the address
+// policy of the instance.
+func u07ImportStorage(ctx context.Context, database *u06Database, reference string) (*dbimport.E12bS3Storage, dbimport.E12bS3Objects, error) {
+	if strings.TrimSpace(reference) == "" {
+		return nil, nil, dbimport.NewImportError("Please select a storage.", 422)
+	}
+	storage, err := dbimport.U07bFindImportStorage(ctx, u07TeamIDOf(ctx, database), reference)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return dbimport.U07bPrepareImportStorage(ctx, storage)
+}
+
+// u07ImportFailure shows a refusal of the import engine and reports any other
+// error.
+func u07ImportFailure(database *u06Database, err error) *web.Response {
+	var refusal dbimport.ImportError
+	if errors.As(err, &refusal) {
+		return u07Invalid(map[string]any{"import": []string{refusal.Message}})
+	}
+
+	return web.Fail(fmt.Errorf("prepare the import of database %s: %w", database.UUID, err))
+}
+
 // u07DiscardsStagedUpload reports whether the staged upload is deleted after an
 // import. It is kept when the request stopped (the route timeout, a shutdown or
 // a client that left), because the backup was not restored and the user can
@@ -233,6 +328,16 @@ type u07ImportTransport struct {
 
 func (t u07ImportTransport) Run(ctx context.Context, lines []string) (string, error) {
 	return t.remote.RunLines(ctx, lines, containerfiles.RemoteOptions{Timeout: 30 * time.Minute})
+}
+
+// RunWithInput passes the storage credentials on the stdin of the SSH process,
+// so they are in the arguments of no process.
+func (t u07ImportTransport) RunWithInput(ctx context.Context, lines []string, input string) (string, error) {
+	if len(lines) != 1 {
+		return "", fmt.Errorf("run a stdin command: %d lines, want one", len(lines))
+	}
+
+	return t.remote.RunCommand(ctx, lines[0], input, containerfiles.RemoteOptions{Timeout: 5 * time.Minute, NoSudo: true})
 }
 
 func (t u07ImportTransport) Copy(ctx context.Context, localPath, remotePath string) error {

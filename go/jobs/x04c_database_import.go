@@ -93,16 +93,24 @@ func (j X04cDatabaseImport) run(ctx context.Context) error {
 		Now:                date.Now(ctx),
 	}
 	if j.Source == "s3" {
-		storage, failure := x04cImportStorage(ctx, j.TeamID, j.S3StorageUUID)
+		storage, objects, failure := x04cImportStorage(ctx, j.TeamID, j.S3StorageUUID)
 		if failure != nil {
 			return failure
 		}
-		options.S3Storage = storage
+		options.S3Storage, options.S3Objects = storage, objects
 	}
 
 	_, err = database.ImportDatabase(ctx, transport, resource, source, options)
 
 	return err
+}
+
+// Resolve describes the database of the import to the import engine, with the
+// files that a SQLite restore may write into.
+func (j X04cDatabaseImport) Resolve(ctx context.Context) (database.ImportResource, error) {
+	resource, _, err := j.x04cResolveResource(ctx)
+
+	return resource, err
 }
 
 // x04cImportTarget is the network of the database.
@@ -149,6 +157,8 @@ func x04cResolveStandaloneDatabase(ctx context.Context, uuid string) (database.I
 		Server:    x04cImportServer(server),
 		Network:   target.network,
 		Container: row.uuid,
+		// The restore writes only into one of the database's own files.
+		SQLiteFiles: row.sqliteFiles,
 	}, target, nil
 }
 
@@ -210,6 +220,7 @@ type x04cStandalone struct {
 	image           string
 	destinationType string
 	destinationID   int64
+	sqliteFiles     []string
 }
 
 func x04cFindStandalone(ctx context.Context, uuid string) (x04cStandalone, bool, error) {
@@ -275,7 +286,7 @@ func x04cFindStandalone(ctx context.Context, uuid string) (x04cStandalone, bool,
 			if db.IsNotFound(err) {
 				return x04cStandalone{}, false, nil
 			}
-			return x04cStandalone{kind: "standalone-sqlite", uuid: row.UUID, name: row.Name, status: row.Status, image: row.Image, destinationType: row.DestinationType, destinationID: row.DestinationID}, err == nil, err
+			return x04cStandalone{kind: "standalone-sqlite", uuid: row.UUID, name: row.Name, status: row.Status, image: row.Image, destinationType: row.DestinationType, destinationID: row.DestinationID, sqliteFiles: row.DatabaseFiles()}, err == nil, err
 		},
 	}
 	for _, query := range candidates {
@@ -368,41 +379,15 @@ func (t x04cImportSSH) RunWithInput(ctx context.Context, lines []string, input s
 	return t.E18SSHTransport.RunWithInput(ctx, lines, input)
 }
 
-// x04cImportStorage loads the S3 storage of an import source.
-func x04cImportStorage(ctx context.Context, teamID int64, uuid string) (*database.E12bS3Storage, error) {
-	storage, err := model.Query[models.S3Storage]().
-		WhereEq("team_id", teamID).
-		WhereEq("uuid", uuid).
-		First(ctx)
-	if db.IsNotFound(err) {
-		return nil, errors.New("S3 storage was not found or has an invalid bucket.")
-	}
+// x04cImportStorage loads the storage of an import source: a usable storage of
+// the team whose endpoint passes the address policy of the instance.
+func x04cImportStorage(ctx context.Context, teamID int64, uuid string) (*database.E12bS3Storage, database.E12bS3Objects, error) {
+	storage, err := database.U07bFindImportStorage(ctx, teamID, uuid)
 	if err != nil {
-		return nil, fmt.Errorf("load S3 storage %s: %w", uuid, err)
+		return nil, nil, err
 	}
-	if !storage.IsS3() {
-		return nil, errors.New("Only S3 storages can be imported over this API route yet.")
-	}
-	bucket := ""
-	if storage.Bucket != nil {
-		bucket = *storage.Bucket
-	}
-	endpoint := ""
-	if storage.Endpoint != nil {
-		endpoint = *storage.Endpoint
-	}
-	usePathStyle := storage.UsePathStyleEndpoint
 
-	return &database.E12bS3Storage{
-		Name:         storage.Name,
-		Type:         string(storage.StorageType()),
-		Bucket:       bucket,
-		Endpoint:     endpoint,
-		Region:       storage.Region,
-		Key:          storage.Key.Value,
-		Secret:       storage.Secret.Value,
-		UsePathStyle: &usePathStyle,
-	}, nil
+	return database.U07bPrepareImportStorage(ctx, storage)
 }
 
 // x04cSetStatus updates the import activity row.

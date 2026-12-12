@@ -11,8 +11,8 @@ import (
 // server, and returns the function that puts the old one back. A test fakes the
 // copy and the restore commands with it.
 func U27UseRemote(open func(context.Context, *models.Server) (containerfiles.Remote, error)) (restore func()) {
-	previous := u07RemoteFor
-	u07RemoteFor = open
+	previous := U07RemoteFor
+	U07RemoteFor = open
 
-	return func() { u07RemoteFor = previous }
+	return func() { U07RemoteFor = previous }
 }
