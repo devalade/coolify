@@ -191,6 +191,7 @@ export type DatabaseSection =
     | 'environment-variables'
     | 'logs'
     | 'terminal'
+    | 'files'
     | 'metrics'
     | 'servers'
     | 'webhooks'
@@ -211,6 +212,7 @@ export function DatabaseNav({ base, type, active }: { base: string; type: string
     items.push({ key: 'environment-variables', label: 'Environment Variables', href: `${base}/environment-variables` });
     items.push({ key: 'logs', label: 'Logs', href: `${base}/logs` });
     items.push({ key: 'terminal', label: 'Terminal', href: `${base}/terminal` });
+    items.push({ key: 'files', label: 'Files', href: `${base}/files` });
     items.push({ key: 'metrics', label: 'Metrics', href: `${base}/metrics` });
     items.push(
         { key: 'servers', label: 'Servers', href: `${base}/servers` },

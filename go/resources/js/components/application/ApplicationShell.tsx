@@ -7,6 +7,7 @@ import {
     Clock,
     CopyPlus,
     Eye,
+    FolderOpen,
     Gauge,
     GitBranch,
     HardDrive,
@@ -50,6 +51,7 @@ export type ApplicationSection =
     | 'rollback'
     | 'logs'
     | 'terminal'
+    | 'files'
     | 'metrics'
     | 'analytics'
     | 'tags'
@@ -115,6 +117,7 @@ export default function ApplicationShell({
         { key: 'rollback', label: 'Rollback', href: `${base}/rollback`, icon: RotateCcw },
         { key: 'logs', label: 'Logs', href: `${base}/logs`, icon: ScrollText },
         { key: 'terminal', label: 'Terminal', href: `${base}/terminal`, icon: TerminalSquare },
+        { key: 'files', label: 'Files', href: `${base}/files`, icon: FolderOpen },
         { key: 'metrics', label: 'Metrics', href: `${base}/metrics`, icon: Activity },
         { key: 'analytics', label: 'Traffic', href: `${base}/analytics`, icon: BarChart3 },
         { key: 'vulnerabilities', label: 'Security', href: `${base}/vulnerabilities`, icon: ShieldAlert },

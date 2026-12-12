@@ -167,6 +167,21 @@ func U11ServiceTerminal(r *web.Request) *web.Response {
 	})
 }
 
+// U10bServiceFiles answers GET of the file browser screen.
+func U10bServiceFiles(r *web.Request) *web.Response {
+	_, page, failure := u11ServiceLoad(r)
+	if failure != nil {
+		return failure
+	}
+
+	return inertia.Render("Service/Files", inertia.Props{
+		"project":     page.project,
+		"environment": page.environment,
+		"service":     page.service,
+		"files":       runtimeui.U10bFilesPage{Base: page.base},
+	})
+}
+
 // U11ServiceAnalytics answers GET of the traffic screen.
 func U11ServiceAnalytics(r *web.Request) *web.Response {
 	subject, page, failure := u11ServiceLoad(r)
