@@ -157,8 +157,7 @@ func U13CreatePage(r *web.Request) *web.Response {
 	switch selectedType {
 	case "", "manual":
 	default:
-		// Vultr and Hostinger are not ported yet (U-13c), so they open the
-		// chooser instead of a dead end.
+		// An unknown method opens the chooser instead of a dead end.
 		selectedType = ""
 	}
 	if r.PathValue("token_uuid") != "" {

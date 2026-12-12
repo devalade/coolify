@@ -6,28 +6,31 @@ import { Label } from '@/components/ui/label';
 
 import type { Choice } from './types';
 
-interface MultiPickerProps {
+interface MultiPickerProps<T extends string | number> {
     id: string;
     label: string;
     helper?: string;
     options: Choice[];
-    selected: number[];
-    onChange: (selected: number[]) => void;
+    selected: T[];
+    onChange: (selected: T[]) => void;
+    /** Turns the string value of a choice into the id the form keeps: Number for numeric ids, String for uuids. */
+    parse: (value: string) => T;
     searchPlaceholder: string;
     emptyText: string;
 }
 
 /** Several choices of the provider account, with a search box. */
-export function MultiPicker({
+export function MultiPicker<T extends string | number>({
     id,
     label,
     helper,
     options,
     selected,
     onChange,
+    parse,
     searchPlaceholder,
     emptyText,
-}: MultiPickerProps) {
+}: MultiPickerProps<T>) {
     const [search, setSearch] = useState('');
     const query = search.trim().toLowerCase();
     const visible = options.filter((option) => option.label.toLowerCase().includes(query));
@@ -57,7 +60,7 @@ export function MultiPicker({
                             <li className="text-muted-foreground px-2 py-1.5 text-[12px]">Nothing matches.</li>
                         ) : null}
                         {visible.map((option) => {
-                            const value = Number(option.value);
+                            const value = parse(option.value);
 
                             return (
                                 <li key={option.value}>
