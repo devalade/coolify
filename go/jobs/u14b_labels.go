@@ -11,7 +11,6 @@ import (
 	"go.laravel.com/model"
 
 	"app/internal/deploy"
-	"app/internal/serveractions"
 	"app/models"
 )
 
@@ -26,7 +25,6 @@ func U14bRegenerateReadonlyLabels(ctx context.Context, server *models.Server) er
 		return fmt.Errorf("server %d has no settings row", server.ID)
 	}
 	serverView := e01bServer(server)
-	serverView.Settings.CaddySupportsLogAppend = serveractions.CaddySupportsLogAppend(server)
 
 	for _, destination := range []struct {
 		table, morph string

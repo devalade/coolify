@@ -7,12 +7,14 @@ import (
 	"strings"
 	"time"
 
+	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/queue"
 	"go.laravel.com/str"
 	"go.laravel.com/web"
 
+	"app/internal/serverops"
 	"app/jobs"
 	"app/models"
 )
@@ -276,9 +278,15 @@ func U13Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	validation, err := u14cValidation(r.Context(), server)
+	if err != nil {
+		return web.Fail(err)
+	}
+
 	return inertia.Render("Server/Show", inertia.Props{
-		"server":    u13Summary(server),
-		"canManage": canManage,
+		"server":     u13Summary(server),
+		"canManage":  canManage,
+		"validation": validation,
 	})
 }
 
@@ -306,6 +314,12 @@ func U13Validate(r *web.Request) *web.Response {
 		u13FlashToast(r, "info", "Validation is already running.")
 
 		return web.Back()
+	}
+	if err := models.F14Update(r.Context(), server, db.Values{"validation_logs": nil}); err != nil {
+		return web.Fail(fmt.Errorf("clear the validation log of server %d: %w", server.ID, err))
+	}
+	if _, err := (serverops.ProgressStore{ServerID: server.ID}).Start(r.Context()); err != nil {
+		return web.Fail(fmt.Errorf("start the validation list of server %d: %w", server.ID, err))
 	}
 	if _, err := queue.Dispatch(r, jobs.ValidateAndInstallServer{Server: *server}); err != nil {
 		return web.Fail(fmt.Errorf("queue the validation of server %d: %w", server.ID, err))

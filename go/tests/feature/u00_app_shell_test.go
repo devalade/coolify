@@ -114,8 +114,8 @@ func TestANewTeamBecomesTheActiveTeam(t *testing.T) {
 
 	client.ActingAs(user).
 		Post("/team", url.Values{"name": {"Beta Team"}}).
-		AssertRedirect("/").
-		AssertInertia("Dashboard").
+		AssertRedirect("/team").
+		AssertInertia("Team/General").
 		AssertProp("shell.team.name", "Beta Team").
 		AssertProp("shell.teams.1.name", "Beta Team")
 

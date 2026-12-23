@@ -20,21 +20,7 @@ import (
 const u15bValidationSessionKey = "u15b_validation_checkpoints"
 
 // U15bCheckpoint is one line of the validation list.
-type U15bCheckpoint struct {
-	Title       string `json:"title"`
-	Description string `json:"description"`
-	Status      string `json:"status"`
-}
-
-// u15bCheckpointTitles are the steps of the list, in order.
-var u15bCheckpointTitles = [][2]string{
-	{"Server is reachable", "Verify SSH connectivity and key-based authentication"},
-	{"Supported OS type", "Confirm a supported Linux distribution"},
-	{"Prerequisites are installed", "Install required system packages when missing"},
-	{"Docker is installed", "Install or detect Docker Engine"},
-	{"Docker Compose is installed", "Install or detect Docker Compose"},
-	{"Minimum Docker version", "Require a supported Docker Engine version"},
-}
+type U15bCheckpoint = serverops.Checkpoint
 
 // U15Validate answers GET /server/{server_uuid}/validate: the validation
 // checkpoints of the server page dialog.
@@ -68,18 +54,14 @@ func U15Validate(r *web.Request) *web.Response {
 // server is all success, a validating one is running, and a server with logs
 // stopped at its error.
 func u15bSavedCheckpoints(server *models.Server) []U15bCheckpoint {
-	checkpoints := make([]U15bCheckpoint, 0, len(u15bCheckpointTitles))
-	for _, entry := range u15bCheckpointTitles {
-		status := "pending"
+	checkpoints := serverops.NewCheckpoints()
+	for index := range checkpoints {
 		switch {
 		case server.IsValidating:
-			status = "running"
+			checkpoints[index].Status = serverops.CheckpointRunning
 		case server.IsFunctional():
-			status = "success"
-		case server.ValidationLogs != nil && *server.ValidationLogs != "":
-			status = "pending"
+			checkpoints[index].Status = serverops.CheckpointSuccess
 		}
-		checkpoints = append(checkpoints, U15bCheckpoint{Title: entry[0], Description: entry[1], Status: status})
 	}
 
 	return checkpoints
@@ -127,19 +109,12 @@ func U15ValidateRun(r *web.Request) *web.Response {
 // u15bRunValidation runs the six checks and returns their checkpoints and the
 // message of the step that failed.
 func u15bRunValidation(ctx context.Context, exec serverops.Executor, server *models.Server) ([]U15bCheckpoint, string) {
-	checkpoints := make([]U15bCheckpoint, 0, len(u15bCheckpointTitles))
+	checkpoints := serverops.NewCheckpoints()
 	add := func(index int, status string) {
-		checkpoints = append(checkpoints, U15bCheckpoint{
-			Title:       u15bCheckpointTitles[index][0],
-			Description: u15bCheckpointTitles[index][1],
-			Status:      status,
-		})
+		checkpoints[index].Status = status
 	}
 	fail := func(index int, message string) ([]U15bCheckpoint, string) {
-		add(index, "error")
-		for rest := index + 1; rest < len(u15bCheckpointTitles); rest++ {
-			add(rest, "pending")
-		}
+		checkpoints[index].Status = serverops.CheckpointError
 
 		return checkpoints, message
 	}

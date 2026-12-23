@@ -152,6 +152,8 @@ type TraefikLabels struct {
 	DomainPortOverrides map[string]int
 	CertificateResolver string
 	PermanentRedirect   bool
+	// BasicAuth turns on the basicauth middleware, hashed with bcrypt.
+	BasicAuth *BasicAuth
 }
 
 // FQDNLabelsForTraefik ports fqdnLabelsForTraefik(): the router, middleware and
@@ -174,6 +176,11 @@ func FQDNLabelsForTraefik(options TraefikLabels) []string {
 	redirectPermanent := "false"
 	if options.PermanentRedirect {
 		redirectPermanent = "true"
+	}
+
+	basicAuthName := "http-basic-auth-" + options.UUID
+	if options.BasicAuth != nil {
+		labels.push(fmt.Sprintf("traefik.http.middlewares.%s.basicauth.users=%s:%s", basicAuthName, options.BasicAuth.Username, options.BasicAuth.passwordHash()))
 	}
 
 	middlewaresFromLabels := collectLabelMiddlewares(options.ServiceLabels)
@@ -256,6 +263,9 @@ func FQDNLabelsForTraefik(options TraefikLabels) []string {
 			if toWww {
 				labels.push(redirectToWww...)
 				list = append(list, toWwwName)
+			}
+			if options.BasicAuth != nil {
+				list = append(list, basicAuthName)
 			}
 			if noindex {
 				list = append(list, noindexName)
@@ -385,6 +395,11 @@ type CaddyLabels struct {
 	DomainPortOverrides map[string]int
 	IsTrafficAnalytics  bool
 	SupportsLogAppend   bool
+	PermanentRedirect   bool
+	// BasicAuth adds the basic_auth directive, or basicauth on a Caddy that
+	// predates the rename (SupportsBasicAuthDirective).
+	BasicAuth                  *BasicAuth
+	SupportsBasicAuthDirective bool
 }
 
 // FQDNLabelsForCaddy ports fqdnLabelsForCaddy(): the caddy-docker-proxy labels of one container.
@@ -397,6 +412,10 @@ func FQDNLabelsForCaddy(options CaddyLabels) []string {
 	}
 
 	trafficAppKey := caddyTrafficAppKey(options.UUID, options.ServiceName)
+	basicAuthHash := ""
+	if options.BasicAuth != nil {
+		basicAuthHash = options.BasicAuth.passwordHash()
+	}
 
 	for loop, domain := range options.Domains {
 		parts := parseURL(domain)
@@ -447,11 +466,24 @@ func FQDNLabelsForCaddy(options CaddyLabels) []string {
 			redirectScheme = scheme
 		}
 		redirectCode := ""
+		if options.PermanentRedirect {
+			redirectCode = " permanent"
+		}
 		if options.RedirectDirection == "www" && !strings.HasPrefix(host, "www.") {
 			labels = append(labels, fmt.Sprintf("caddy_%d.redir=%s://www.%s{uri}%s", loop, redirectScheme, host, redirectCode))
 		}
 		if options.RedirectDirection == "non-www" && strings.HasPrefix(host, "www.") {
 			labels = append(labels, fmt.Sprintf("caddy_%d.redir=%s://%s{uri}%s", loop, redirectScheme, hostWithoutWww, redirectCode))
+		}
+		if options.BasicAuth != nil {
+			directive := "basicauth"
+			if options.SupportsBasicAuthDirective {
+				directive = "basic_auth"
+			}
+			if options.BasicAuth.Argon2id != nil {
+				labels = append(labels, fmt.Sprintf("caddy_%d.%s=argon2id", loop, directive))
+			}
+			labels = append(labels, fmt.Sprintf("caddy_%d.%s.%s=\"%s\"", loop, directive, options.BasicAuth.Username, basicAuthHash))
 		}
 		if options.IsTrafficAnalytics {
 			labels = append(labels,

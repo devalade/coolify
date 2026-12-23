@@ -44,20 +44,45 @@ func hasPendingProxyConfiguration(server *models.Server) bool {
 	return saved != "" && applied != "" && saved != applied
 }
 
-// CaddySupportsLogAppend is Server::caddySupportsLogAppend(): the proxy runs
-// caddy-docker-proxy 2.9 or later (Caddy 2.8+), and no saved change waits for a
-// restart, which could still run the old image.
-func CaddySupportsLogAppend(server *models.Server) bool {
+// caddyImageVersion is Server::caddyDockerProxyImageVersion(): the major and
+// minor version of a caddy-docker-proxy image, or false for any other image.
+func caddyImageVersion(image string) (int, int, bool) {
+	matches := caddyDockerProxyImage.FindStringSubmatch(image)
+	if matches == nil {
+		return 0, 0, false
+	}
+
+	return atoi(matches[1]), atoi(matches[2]), true
+}
+
+// caddyVersionAtLeast reports whether the proxy runs caddy-docker-proxy at
+// least major.minor, and no saved change waits for a restart, which could still
+// run the old image.
+func caddyVersionAtLeast(server *models.Server, major, minor int) bool {
 	if hasPendingProxyConfiguration(server) {
 		return false
 	}
-	matches := caddyDockerProxyImage.FindStringSubmatch(ConfiguredCaddyProxyImage(server))
-	if matches == nil {
-		return false
-	}
-	major, minor := atoi(matches[1]), atoi(matches[2])
+	imageMajor, imageMinor, ok := caddyImageVersion(ConfiguredCaddyProxyImage(server))
 
-	return major > 2 || (major == 2 && minor >= 9)
+	return ok && (imageMajor > major || (imageMajor == major && imageMinor >= minor))
+}
+
+// CaddySupportsLogAppend is Server::caddySupportsLogAppend(): the proxy runs
+// caddy-docker-proxy 2.9 or later (Caddy 2.8+). The 2.8 image runs Caddy 2.7.6,
+// which rejects the whole Caddyfile when it holds newer directives.
+func CaddySupportsLogAppend(server *models.Server) bool {
+	return caddyVersionAtLeast(server, 2, 9)
+}
+
+// CaddySupportsBasicAuthDirective is Server::caddySupportsBasicAuthDirective():
+// Caddy 2.8 renamed basicauth to basic_auth.
+func CaddySupportsBasicAuthDirective(server *models.Server) bool {
+	return caddyVersionAtLeast(server, 2, 9)
+}
+
+// CaddySupportsArgon2idBasicAuth is Server::caddySupportsArgon2idBasicAuth().
+func CaddySupportsArgon2idBasicAuth(server *models.Server) bool {
+	return caddyVersionAtLeast(server, 2, 11)
 }
 
 func atoi(value string) int {

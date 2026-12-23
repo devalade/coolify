@@ -251,6 +251,9 @@ type InstallServer struct {
 	EnsureCACertificate func(ctx context.Context) error
 	// OnSuccess runs when every check passed: proxy, metadata, events.
 	OnSuccess func(ctx context.Context) error
+	// Progress is told when a step of the validation list starts and how it
+	// ends. A nil Progress ignores it.
+	Progress func(step int, status string)
 }
 
 // InstallOutcome is the result of Install.
@@ -289,22 +292,39 @@ func Install(ctx context.Context, exec Executor, server InstallServer) (InstallO
 		server.MaxAttempts = MaximumAttempts
 	}
 
-	if err := ValidateConnection(ctx, exec); err != nil {
-		return InstallOutcome{Message: ReachabilityMessage(err, JobLinkClass)}, nil
+	progress := func(step int, status string) {
+		if server.Progress != nil {
+			server.Progress(step, status)
+		}
 	}
 
+	progress(StepReachable, CheckpointRunning)
+	if err := ValidateConnection(ctx, exec); err != nil {
+		progress(StepReachable, CheckpointError)
+
+		return InstallOutcome{Message: ReachabilityMessage(err, JobLinkClass)}, nil
+	}
+	progress(StepReachable, CheckpointSuccess)
+
+	progress(StepOS, CheckpointRunning)
 	if _, supported, err := ValidateOS(ctx, exec); err != nil {
 		return InstallOutcome{Connected: true}, err
 	} else if !supported {
+		progress(StepOS, CheckpointError)
+
 		return InstallOutcome{Message: UnsupportedOSMessage, Connected: true}, nil
 	}
+	progress(StepOS, CheckpointSuccess)
 
+	progress(StepPrerequisites, CheckpointRunning)
 	prerequisites, err := ValidatePrerequisites(ctx, exec)
 	if err != nil {
 		return InstallOutcome{Connected: true}, err
 	}
 	if !prerequisites.Success {
 		if server.Attempts >= server.MaxAttempts {
+			progress(StepPrerequisites, CheckpointError)
+
 			return InstallOutcome{Message: PrerequisitesInstallFailedMessage(prerequisites.Missing, server.MaxAttempts), Connected: true}, nil
 		}
 		if err := InstallPrerequisites(ctx, exec); err != nil {
@@ -313,7 +333,10 @@ func Install(ctx context.Context, exec Executor, server InstallServer) (InstallO
 
 		return InstallOutcome{Retry: true, Connected: true}, nil
 	}
+	progress(StepPrerequisites, CheckpointSuccess)
 
+	progress(StepDocker, CheckpointRunning)
+	progress(StepCompose, CheckpointRunning)
 	engineInstalled, err := ValidateDockerEngine(ctx, exec)
 	if err != nil {
 		return InstallOutcome{DockerUsable: boolPointer(false), Connected: true}, err
@@ -324,6 +347,13 @@ func Install(ctx context.Context, exec Executor, server InstallServer) (InstallO
 	}
 	if !engineInstalled || !composeInstalled {
 		if server.Attempts >= server.MaxAttempts {
+			if engineInstalled {
+				progress(StepDocker, CheckpointSuccess)
+				progress(StepCompose, CheckpointError)
+			} else {
+				progress(StepDocker, CheckpointError)
+			}
+
 			return InstallOutcome{Message: DockerInstallFailedMessage(server.MaxAttempts), DockerUsable: boolPointer(false), Connected: true}, nil
 		}
 		if err := InstallDocker(ctx, exec, DockerInstallHooks{
@@ -336,7 +366,10 @@ func Install(ctx context.Context, exec Executor, server InstallServer) (InstallO
 
 		return InstallOutcome{Retry: true, DockerUsable: boolPointer(false), Connected: true}, nil
 	}
+	progress(StepDocker, CheckpointSuccess)
+	progress(StepCompose, CheckpointSuccess)
 
+	progress(StepVersion, CheckpointRunning)
 	valid, version, composeVersion, err := ValidateDockerEngineVersion(ctx, exec)
 	if err != nil {
 		return InstallOutcome{DockerUsable: boolPointer(false), Connected: true}, err
@@ -349,10 +382,12 @@ func Install(ctx context.Context, exec Executor, server InstallServer) (InstallO
 		VersionChecked: true,
 	}
 	if !valid {
+		progress(StepVersion, CheckpointError)
 		outcome.Message = DockerEngineVersionError(version, server.User, JobLinkClass)
 
 		return outcome, nil
 	}
+	progress(StepVersion, CheckpointSuccess)
 
 	if server.OnSuccess != nil {
 		if err := server.OnSuccess(ctx); err != nil {

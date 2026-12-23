@@ -393,7 +393,9 @@ func SSHEndpointInUse(ctx context.Context, ip *string, port *int32, exceptServer
 		address = NormalizeServerIP(*ip)
 	}
 
-	query := model.Query[Server]().WhereEq("ip", address).WhereEq("port", endpoint)
+	// PHP's Server soft-deletes, and its queries skip a deleted server, so one
+	// that the API deleted does not block the endpoint.
+	query := ServersNotDeleted(model.Query[Server]().WhereEq("ip", address).WhereEq("port", endpoint))
 	if exceptServerID != nil {
 		query = query.Where("id", "!=", *exceptServerID)
 	}

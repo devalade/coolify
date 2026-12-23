@@ -4,6 +4,7 @@ import { ArrowLeft, Database, Play, Trash2 } from 'lucide-react';
 
 import AppShell from '@/components/app-shell/AppShell';
 import type { Shell } from '@/components/app-shell/types';
+import U24Select from '@/components/imagescan/U24Select';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -1057,21 +1058,21 @@ function Select({
     /** Makes the select controlled by the caller. */
     onChange?: (value: string) => void;
 }) {
+    const [chosen, setChosen] = useState(value);
+
     return (
         <div className="flex flex-col gap-1.5">
             <Label htmlFor={name}>{label}</Label>
-            <select
+            <U24Select
                 id={name}
                 name={name}
-                {...(onChange ? { value, onChange: (event) => onChange(event.target.value) } : { defaultValue: value })}
-                className="border-input bg-control h-8 rounded-lg border px-2.5 text-[13px] outline-none focus-visible:ring-2"
-            >
-                {options.map((option) => (
-                    <option key={option.value} value={option.value} disabled={option.disabled}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
+                value={onChange ? value : chosen}
+                options={options}
+                onChange={(next) => {
+                    setChosen(next);
+                    onChange?.(next);
+                }}
+            />
         </div>
     );
 }

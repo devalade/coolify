@@ -46,8 +46,8 @@ func (e *Engine) proxyLabels() []string {
 	labels := []string{}
 	domains := e01SplitList(e.e07Domains())
 	uuid := e.App.UUID
-	var noindexDomains []string
-	var domainPortOverrides map[string]int
+	noindexDomains := e.App.NoindexDomains
+	domainPortOverrides := e.App.DomainPortOverrides
 	preview := e.e07Preview()
 	if preview != nil {
 		uuid = e01ApplyPreviewSuffix(uuid, preview.PullRequestID)
@@ -68,6 +68,7 @@ func (e *Engine) proxyLabels() []string {
 			DomainPortOverrides: domainPortOverrides,
 			CertificateResolver: e.Server.Settings.TraefikCertificateResolver,
 			PermanentRedirect:   e.App.Settings.PermanentRedirect,
+			BasicAuth:           e.App.HTTPBasicAuth.forTraefik(),
 		}
 		caddy := compose.CaddyLabels{
 			UUID:                uuid,
@@ -82,6 +83,10 @@ func (e *Engine) proxyLabels() []string {
 			DomainPortOverrides: domainPortOverrides,
 			IsTrafficAnalytics:  e.Server.Settings.IsTrafficAnalyticsEnabled,
 			SupportsLogAppend:   e.Server.Settings.CaddySupportsLogAppend,
+			PermanentRedirect:   e.App.Settings.PermanentRedirect,
+
+			BasicAuth:                  e.App.HTTPBasicAuth.forCaddy(e.Server.Settings.CaddySupportsArgon2idBasicAuth),
+			SupportsBasicAuthDirective: e.Server.Settings.CaddySupportsBasicAuth,
 		}
 
 		if e.Server.Settings.GenerateExactLabels {
@@ -189,4 +194,39 @@ func e01HostOf(domain string) string {
 	}
 
 	return value
+}
+
+// active is the condition of fqdnLabelsFor*(): basic auth is on and both the
+// user name and the password exist.
+func (a HTTPBasicAuth) active() bool {
+	return a.Enabled && a.Username != nil && a.Password != nil
+}
+
+// forTraefik is the basic auth of the Traefik labels, always bcrypt.
+func (a HTTPBasicAuth) forTraefik() *compose.BasicAuth {
+	if !a.active() {
+		return nil
+	}
+
+	return &compose.BasicAuth{Username: *a.Username, Password: *a.Password, BcryptCost: a.BcryptCost}
+}
+
+// forCaddy is the basic auth of the Caddy labels: Argon2id when the application
+// asks for it and the proxy knows it (usesArgon2idBasicAuth()), else bcrypt.
+func (a HTTPBasicAuth) forCaddy(proxySupportsArgon2id bool) *compose.BasicAuth {
+	auth := a.forTraefik()
+	if auth == nil {
+		return nil
+	}
+	if a.Argon2id && proxySupportsArgon2id {
+		auth.Argon2id = &compose.Argon2idOptions{MemoryCost: uint32(a.Argon2idMemoryCost), TimeCost: uint32(a.Argon2idTimeCost)}
+	}
+
+	return auth
+}
+
+// ApplicationLabels are the labels that generate_compose_file() writes for the
+// container of the deployment: the proxy labels, then the Coolify labels.
+func (e *Engine) ApplicationLabels() []string {
+	return e.generateLabelsApplication()
 }

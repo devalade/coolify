@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import U24Select from '@/components/imagescan/U24Select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
@@ -151,19 +152,7 @@ export function SelectField({
     return (
         <div className={cn('grid content-start gap-1.5', className)}>
             <Label htmlFor={id}>{label}</Label>
-            <select
-                id={id}
-                value={value}
-                disabled={disabled}
-                onChange={(event) => onChange(event.target.value)}
-                className="border-input h-9 rounded-md border bg-transparent px-3 text-sm disabled:opacity-50"
-            >
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
+            <U24Select id={id} value={value} options={options} disabled={disabled} onChange={onChange} />
             <Hint error={error} helper={helper} />
         </div>
     );

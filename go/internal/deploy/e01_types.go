@@ -177,7 +177,9 @@ type ServerSettings struct {
 	TraefikCertificateResolver string
 	IsTrafficAnalyticsEnabled  bool
 	CaddySupportsLogAppend     bool
-	CaddySupportsBasicAuth     bool
+	// CaddySupportsBasicAuth is Server::caddySupportsBasicAuthDirective().
+	CaddySupportsBasicAuth         bool
+	CaddySupportsArgon2idBasicAuth bool
 }
 
 // Destination is the Docker network of the deployment.
@@ -302,6 +304,11 @@ type Application struct {
 	StartCommand                   string
 	EnvironmentVariables           []EnvironmentVariable
 
+	// HTTPBasicAuth and NoindexDomains become labels of the proxy.
+	HTTPBasicAuth       HTTPBasicAuth
+	NoindexDomains      []string
+	DomainPortOverrides map[string]int
+
 	// E-07: the preview URL template and the custom labels a preview keeps.
 	PreviewURLTemplate  string
 	PreviewCustomLabels []string
@@ -322,6 +329,19 @@ type Application struct {
 
 	Environment Environment
 	Settings    ApplicationSettings
+}
+
+// HTTPBasicAuth is the basic auth of an application. The stored password may
+// be missing, which turns the protection off as in PHP.
+type HTTPBasicAuth struct {
+	Enabled  bool
+	Username *string
+	Password *string
+	// Argon2id is set when the application asks for Argon2id hashes.
+	Argon2id           bool
+	BcryptCost         int
+	Argon2idMemoryCost int
+	Argon2idTimeCost   int
 }
 
 // EnvironmentVariable is one stored variable of the application.

@@ -70,11 +70,7 @@ var (
 	j07SyncGithubDeployment = func(ctx context.Context, deployment models.ApplicationDeploymentQueue) error {
 		return nil
 	}
-	// The dashboard dynamic proxy configuration belongs to E-14; the startup
-	// does not write it yet.
-	j07SetupDynamicProxyConfiguration = func(ctx context.Context, server *models.Server) error {
-		return nil
-	}
+	j07SetupDynamicProxyConfiguration = jobs.SetupDynamicProxyConfiguration
 	// The queued stop of a database import belongs to E-12; the startup marks
 	// the interrupted import failed and leaves the remote cleanup to the job.
 	j07QueueImportStop = func(ctx context.Context, row j07Activity) error {

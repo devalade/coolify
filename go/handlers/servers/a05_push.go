@@ -9,7 +9,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -295,52 +294,13 @@ func a05UpdateSentinelIfOutdated(r *web.Request, server *models.Server) {
 
 	_ = cache.Put(r.Context(), "sentinel:reported-version:"+strconv.FormatInt(server.ID, 10), runningVersion, 2*time.Hour)
 
-	latest := a05LatestSentinelVersion()
+	latest := jobs.LatestSentinelVersion(r.Context())
 	if latest == "" || versions.AtLeast(runningVersion, latest) {
 		return
 	}
 	if added, err := cache.Add(r.Context(), "sentinel:update-dispatched:"+strconv.FormatInt(server.ID, 10), true, time.Hour); err == nil && added {
 		_, _ = queue.Dispatch(r.Context(), jobs.CheckAndStartSentinel{Server: *server})
 	}
-}
-
-// a05LatestSentinelVersion is get_latest_sentinel_version(): the upstream pin
-// and the cached channels.
-func a05LatestSentinelVersion() string {
-	path := a05FindUpstream()
-	if path == "" {
-		return ""
-	}
-	upstream, err := versions.ReadUpstream(path)
-	if err != nil {
-		return ""
-	}
-	snapshot := versions.Config{}.Resolve(nil, versions.Settings{}, upstream)
-	if snapshot.Sentinel == nil {
-		return ""
-	}
-
-	return snapshot.Sentinel.Version
-}
-
-// a05FindUpstream finds upstream.json above the working directory.
-func a05FindUpstream() string {
-	if path := os.Getenv("UPSTREAM_PATH"); path != "" {
-		return path
-	}
-	directory, err := os.Getwd()
-	if err != nil {
-		return ""
-	}
-	for depth := 0; depth < 5; depth++ {
-		path := filepath.Join(directory, "upstream.json")
-		if _, err := os.Stat(path); err == nil {
-			return path
-		}
-		directory = filepath.Dir(directory)
-	}
-
-	return ""
 }
 
 // a05ShouldDispatchUpdate decides whether the push changes the container state

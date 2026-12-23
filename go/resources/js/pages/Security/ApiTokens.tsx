@@ -877,6 +877,22 @@ function MultiPicker({
 }) {
     const [open, setOpen] = useState(false);
     const [search, setSearch] = useState('');
+    const ref = useRef<HTMLDivElement>(null);
+
+    // A click outside closes the picker without a backdrop that would cover the rest of the form.
+    useEffect(() => {
+        if (!open) {
+            return;
+        }
+        const close = (event: MouseEvent) => {
+            if (!ref.current?.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', close);
+
+        return () => document.removeEventListener('mousedown', close);
+    }, [open]);
 
     const filtered = options.filter((option) => option.label.toLowerCase().includes(search.trim().toLowerCase()));
 
@@ -889,7 +905,7 @@ function MultiPicker({
     };
 
     return (
-        <div className="relative">
+        <div className="relative" ref={ref}>
             <button
                 id={id}
                 type="button"
@@ -907,13 +923,6 @@ function MultiPicker({
             </button>
             {open && !disabled ? (
                 <>
-                    <button
-                        type="button"
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        className="fixed inset-0 z-40 cursor-default"
-                        onClick={() => setOpen(false)}
-                    />
                     <div className="bg-popover absolute z-50 mt-1 w-full rounded-md border p-1 shadow-md">
                         <div className="p-1">
                             <Input

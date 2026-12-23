@@ -1,17 +1,11 @@
 import { router } from '@inertiajs/react';
-import { AlertCircle, CheckCircle2, Circle, Loader2 } from 'lucide-react';
 
 import type { Shell } from '@/components/app-shell/types';
 import { SettingsSection } from '@/components/server/ServerShell';
 import type { ServerSummary } from '@/components/server/types';
 import ServerShell from '@/components/server/ServerShell';
+import { type Checkpoint, ValidationCheckpoints } from '@/components/server/ValidationDialog';
 import { Button } from '@/components/ui/button';
-
-interface Checkpoint {
-    title: string;
-    description: string;
-    status: 'pending' | 'running' | 'success' | 'error';
-}
 
 interface ValidateProps {
     shell: Shell;
@@ -20,19 +14,6 @@ interface ValidateProps {
     checkpoints: Checkpoint[];
     logs: string;
     validating: boolean;
-}
-
-function checkpointIcon(status: Checkpoint['status']) {
-    switch (status) {
-        case 'success':
-            return <CheckCircle2 aria-hidden="true" className="text-success size-4 shrink-0" />;
-        case 'running':
-            return <Loader2 aria-hidden="true" className="text-info size-4 shrink-0 animate-spin" />;
-        case 'error':
-            return <AlertCircle aria-hidden="true" className="text-error size-4 shrink-0" />;
-        default:
-            return <Circle aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />;
-    }
 }
 
 export default function ServerValidate({ shell, server, canManage, checkpoints, logs, validating }: ValidateProps) {
@@ -60,17 +41,7 @@ export default function ServerValidate({ shell, server, canManage, checkpoints, 
                 {validating ? (
                     <p className="text-muted-foreground mb-3 text-[12px]">Validation is running in the background.</p>
                 ) : null}
-                <ul className="flex flex-col divide-y" aria-label="Validation checkpoints">
-                    {checkpoints.map((checkpoint) => (
-                        <li key={checkpoint.title} className="flex items-start gap-3 py-3">
-                            {checkpointIcon(checkpoint.status)}
-                            <div className="min-w-0">
-                                <p className="text-[13px] font-medium">{checkpoint.title}</p>
-                                <p className="text-muted-foreground text-[11px]">{checkpoint.description}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
+                <ValidationCheckpoints checkpoints={checkpoints} />
                 {complete ? (
                     <p className="border-success/30 bg-success/5 mt-4 rounded-lg border px-3 py-2 text-[12px]">
                         Validation complete.

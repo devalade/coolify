@@ -24,6 +24,7 @@ import (
 	"app/events"
 	"app/internal/containerfiles"
 	"app/internal/deploy"
+	"app/internal/serveractions"
 	"app/internal/ssh"
 	"app/models"
 )
@@ -535,6 +536,11 @@ func e01bApplication(application *models.Application, row *models.ApplicationDep
 		},
 		Settings: e01bApplicationSettings(application),
 	}
+	view.HTTPBasicAuth = e01bHTTPBasicAuth(application)
+	view.NoindexDomains = application.NoindexDomainsList()
+	if application.DomainPortOverrides != nil {
+		view.DomainPortOverrides = application.DomainPortOverrides.V
+	}
 	if application.PreDeploymentCommandContainer != nil {
 		view.PreDeploymentCommandContainer = *application.PreDeploymentCommandContainer
 	}
@@ -546,6 +552,24 @@ func e01bApplication(application *models.Application, row *models.ApplicationDep
 	}
 
 	return view
+}
+
+// e01bHTTPBasicAuth maps the basic auth columns of the application.
+func e01bHTTPBasicAuth(application *models.Application) deploy.HTTPBasicAuth {
+	auth := deploy.HTTPBasicAuth{
+		Enabled:            application.IsHTTPBasicAuthEnabled,
+		Username:           application.HTTPBasicAuthUsername,
+		Argon2id:           application.HTTPBasicAuthHashAlgorithm == models.HTTPBasicAuthArgon2id,
+		BcryptCost:         int(application.HTTPBasicAuthBcryptCost),
+		Argon2idMemoryCost: int(application.HTTPBasicAuthArgon2idMemoryCost),
+		Argon2idTimeCost:   int(application.HTTPBasicAuthArgon2idTimeCost),
+	}
+	if application.HTTPBasicAuthPassword != nil {
+		password := application.HTTPBasicAuthPassword.Value
+		auth.Password = &password
+	}
+
+	return auth
 }
 
 // e01bApplicationSettings maps the application settings row onto the engine,
@@ -612,6 +636,9 @@ func e01bServer(server *models.Server) deploy.Server {
 		view.Settings.GenerateExactLabels = server.Settings.GenerateExactLabels
 		view.Settings.IsTrafficAnalyticsEnabled = server.Settings.IsTrafficAnalyticsEnabled
 		view.Settings.TraefikCertificateResolver = e01bStringValue(server.Settings.TraefikCertificateResolver)
+		view.Settings.CaddySupportsLogAppend = serveractions.CaddySupportsLogAppend(server)
+		view.Settings.CaddySupportsBasicAuth = serveractions.CaddySupportsBasicAuthDirective(server)
+		view.Settings.CaddySupportsArgon2idBasicAuth = serveractions.CaddySupportsArgon2idBasicAuth(server)
 	}
 
 	return view

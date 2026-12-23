@@ -118,6 +118,41 @@ func u14AfterProxyStart(ctx context.Context, exec serveractions.Executor, server
 	return nil
 }
 
+// ProxyFilesExecutorOverride replaces the SSH transport of
+// SetupDynamicProxyConfiguration. A test sets it to record the commands.
+var ProxyFilesExecutorOverride func(ctx context.Context, server *models.Server) (serveractions.Executor, error)
+
+// SetupDynamicProxyConfiguration is Server::setupDynamicProxyConfiguration() on
+// its own: the dashboard routes on the proxy of the Coolify host, or their
+// removal. app:init calls it at every boot.
+func SetupDynamicProxyConfiguration(ctx context.Context, server *models.Server) error {
+	if err := model.LoadMissing(ctx, server, "settings", "private_key"); err != nil {
+		return fmt.Errorf("load server %d: %w", server.ID, err)
+	}
+
+	var exec serveractions.Executor
+	if ProxyFilesExecutorOverride != nil {
+		override, err := ProxyFilesExecutorOverride(ctx, server)
+		if err != nil {
+			return err
+		}
+		exec = override
+	} else {
+		runner, err := e17ExecutorFor(server)
+		if err != nil {
+			return err
+		}
+		exec = runner
+	}
+
+	options := serveractions.NewProxyPagesOptions(ctx, server, u14JobBaseConfigPath(), services.From(ctx).Billing.IsCloud())
+	if err := serveractions.SetupDynamicProxyConfiguration(ctx, exec, server, options); err != nil {
+		return fmt.Errorf("write the dashboard routes of server %d: %w", server.ID, err)
+	}
+
+	return nil
+}
+
 // u14JobBaseConfigPath is constants.coolify.base_config_path.
 func u14JobBaseConfigPath() string {
 	if basePath := os.Getenv("BASE_CONFIG_PATH"); basePath != "" {

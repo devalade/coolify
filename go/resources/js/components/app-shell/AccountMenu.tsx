@@ -1,6 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import { BookOpen, Heart, LogOut, MessageSquare, Palette, Sparkles, UserRound } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { HelpDialog } from './HelpDialog';
 import { WhatsNewDialog } from './WhatsNewDialog';
@@ -15,6 +15,7 @@ interface AccountMenuProps {
 /** The account menu of components/top-user-menu.blade.php. */
 export function AccountMenu({ user, changelogUnread, sponsor }: AccountMenuProps) {
     const [open, setOpen] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
     const [helpOpen, setHelpOpen] = useState(false);
     const [whatsNewOpen, setWhatsNewOpen] = useState(false);
 
@@ -27,13 +28,23 @@ export function AccountMenu({ user, changelogUnread, sponsor }: AccountMenuProps
                 setOpen(false);
             }
         };
+        // A click outside closes the menu without a backdrop that would cover its own button.
+        const onMouseDown = (event: MouseEvent) => {
+            if (!ref.current?.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
         window.addEventListener('keydown', onKeyDown);
+        document.addEventListener('mousedown', onMouseDown);
 
-        return () => window.removeEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('mousedown', onMouseDown);
+        };
     }, [open]);
 
     return (
-        <div className="relative">
+        <div className="relative" ref={ref}>
             <button
                 type="button"
                 title={user.name}
@@ -56,13 +67,6 @@ export function AccountMenu({ user, changelogUnread, sponsor }: AccountMenuProps
 
             {open ? (
                 <>
-                    <button
-                        type="button"
-                        aria-label="Close the account menu"
-                        tabIndex={-1}
-                        className="fixed inset-0 z-40 cursor-default"
-                        onClick={() => setOpen(false)}
-                    />
                     <div className="bg-popover text-popover-foreground absolute right-0 z-50 mt-1 w-56 rounded-lg border p-1 shadow-dropdown">
                         <div className="px-2 py-1.5">
                             <p className="truncate text-[13px] font-semibold">{user.name}</p>

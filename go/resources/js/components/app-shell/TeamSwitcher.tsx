@@ -1,6 +1,6 @@
 import { router, usePage } from '@inertiajs/react';
 import { ChevronsUpDown, Plus } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -25,6 +25,7 @@ interface TeamSwitcherProps {
 /** The navbar switcher of App\Livewire\SwitchTeam. */
 export function TeamSwitcher({ team, teams }: TeamSwitcherProps) {
     const [open, setOpen] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
     const [creating, setCreating] = useState(false);
     const [name, setName] = useState('');
     const [processing, setProcessing] = useState(false);
@@ -39,9 +40,19 @@ export function TeamSwitcher({ team, teams }: TeamSwitcherProps) {
                 setOpen(false);
             }
         };
+        // A click outside closes the menu without a backdrop that would cover its own button.
+        const onMouseDown = (event: MouseEvent) => {
+            if (!ref.current?.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
         window.addEventListener('keydown', onKeyDown);
+        document.addEventListener('mousedown', onMouseDown);
 
-        return () => window.removeEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('mousedown', onMouseDown);
+        };
     }, [open]);
 
     const switchTo = (id: number) => {
@@ -67,7 +78,7 @@ export function TeamSwitcher({ team, teams }: TeamSwitcherProps) {
     };
 
     return (
-        <div className="relative">
+        <div className="relative" ref={ref}>
             <button
                 type="button"
                 title="Switch team"
@@ -87,13 +98,6 @@ export function TeamSwitcher({ team, teams }: TeamSwitcherProps) {
 
             {open ? (
                 <>
-                    <button
-                        type="button"
-                        aria-label="Close the team menu"
-                        tabIndex={-1}
-                        className="fixed inset-0 z-40 cursor-default"
-                        onClick={() => setOpen(false)}
-                    />
                     <div className="bg-popover text-popover-foreground absolute right-0 z-50 mt-1 w-56 rounded-lg border p-1 shadow-dropdown">
                         <div className="px-2 py-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
                             Teams

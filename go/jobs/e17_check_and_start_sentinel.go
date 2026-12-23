@@ -4,8 +4,6 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
-	"os"
-	"path/filepath"
 	"strconv"
 	"time"
 
@@ -15,7 +13,6 @@ import (
 
 	"app/events"
 	"app/internal/serveractions"
-	"app/internal/versions"
 	"app/models"
 )
 
@@ -57,7 +54,7 @@ func (j CheckAndStartSentinel) Handle(ctx context.Context) error {
 
 	latest := j.LatestVersion
 	if latest == "" {
-		latest = e17LatestSentinelVersion()
+		latest = e17LatestSentinelVersion(ctx)
 	}
 
 	var pushInterval *int32
@@ -164,45 +161,12 @@ func e17RememberSentinelPushProblem(ctx context.Context, server *models.Server, 
 	}
 }
 
-// e17LatestSentinelVersion is get_latest_sentinel_version(): the upstream pin,
-// because the fetched channel data is not part of this job.
-func e17LatestSentinelVersion() string {
-	path := e17FindUpstream()
-	if path == "" {
-		return "0.0.0"
-	}
-	upstream, err := versions.ReadUpstream(path)
-	if err != nil {
-		return "0.0.0"
-	}
-	snapshot := versions.Config{}.Resolve(nil, versions.Settings{}, upstream)
-	if snapshot.Sentinel == nil || snapshot.Sentinel.Version == "" {
-		return "0.0.0"
+// e17LatestSentinelVersion is get_latest_sentinel_version(): the version of the
+// local versions data, or 0.0.0 as PHP when it names none.
+func e17LatestSentinelVersion(ctx context.Context) string {
+	if version := LatestSentinelVersion(ctx); version != "" {
+		return version
 	}
 
-	return snapshot.Sentinel.Version
-}
-
-// e17FindUpstream finds upstream.json above the working directory.
-func e17FindUpstream() string {
-	if path := os.Getenv("UPSTREAM_PATH"); path != "" {
-		return path
-	}
-	directory, err := os.Getwd()
-	if err != nil {
-		return ""
-	}
-	for depth := 0; depth < 5; depth++ {
-		candidate := filepath.Join(directory, "upstream.json")
-		if _, err := os.Stat(candidate); err == nil {
-			return candidate
-		}
-		parent := filepath.Dir(directory)
-		if parent == directory {
-			break
-		}
-		directory = parent
-	}
-
-	return ""
+	return noSentinelVersion
 }

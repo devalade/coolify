@@ -48,7 +48,7 @@ func (j E20eRestartSentinel) Handle(ctx context.Context) error {
 		exec = runner
 	}
 
-	options := e17SentinelOptions(ctx, server, e17LatestSentinelVersion())
+	options := e17SentinelOptions(ctx, server, e17LatestSentinelVersion(ctx))
 	options.Restart = true
 	if j.CustomImage != "" {
 		options.IsDev = true

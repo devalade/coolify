@@ -1,19 +1,56 @@
-import { Form, Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { FileLock2, KeyRound } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import type { Shell } from '@/components/app-shell/types';
 import { SettingsSection, StatusBadge } from '@/components/server/ServerShell';
 import ServerShell from '@/components/server/ServerShell';
 import type { ServerSummary } from '@/components/server/types';
+import { ValidationDialog, type ValidationState } from '@/components/server/ValidationDialog';
 import { Button, buttonVariants } from '@/components/ui/button';
 
 interface ShowProps {
     shell: Shell;
     server: ServerSummary;
     canManage: boolean;
+    validation: ValidationState;
 }
 
-export default function ServerShow({ shell, server, canManage }: ShowProps) {
+const pollInterval = 2000;
+
+export default function ServerShow({ shell, server, canManage, validation }: ShowProps) {
+    const [open, setOpen] = useState(validation.running);
+    const [asking, setAsking] = useState(false);
+
+    useEffect(() => {
+        if (!validation.running) {
+            return undefined;
+        }
+        const timer = setInterval(() => {
+            router.reload({ only: ['server', 'validation'] });
+        }, pollInterval);
+
+        return () => {
+            clearInterval(timer);
+        };
+    }, [validation.running]);
+
+    const start = () => {
+        setAsking(false);
+        setOpen(true);
+        router.post(`/server/${server.uuid}/validate`, {}, { preserveScroll: true, preserveState: true });
+    };
+
+    const openDialog = () => {
+        if (server.isFunctional && !validation.running) {
+            setAsking(true);
+            setOpen(true);
+
+            return;
+        }
+        start();
+    };
+
     return (
         <ServerShell
             shell={shell}
@@ -21,13 +58,9 @@ export default function ServerShow({ shell, server, canManage }: ShowProps) {
             active="general"
             actions={
                 canManage && server.canValidate ? (
-                    <Form action={`/server/${server.uuid}/validate`} method="post">
-                        {({ processing }) => (
-                            <Button type="submit" disabled={processing}>
-                                {server.status === 'Ready' ? 'Revalidate connection' : 'Validate connection'}
-                            </Button>
-                        )}
-                    </Form>
+                    <Button onClick={openDialog}>
+                        {server.status === 'Ready' ? 'Revalidate connection' : 'Validate connection'}
+                    </Button>
                 ) : null
             }
         >
@@ -99,6 +132,14 @@ export default function ServerShow({ shell, server, canManage }: ShowProps) {
                     </Link>
                 </p>
             </SettingsSection>
+
+            <ValidationDialog
+                open={open}
+                onOpenChange={setOpen}
+                validation={validation}
+                asking={asking}
+                onStart={start}
+            />
         </ServerShell>
     );
 }

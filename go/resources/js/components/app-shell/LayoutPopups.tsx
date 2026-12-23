@@ -21,6 +21,8 @@ export function LayoutPopups({ notificationsEnabled, sponsorship }: LayoutPopups
         hide();
     };
 
+    // The close buttons use the capture phase so that a click event sent straight to the button, which does not
+    // bubble (the e2e suite closes the reminders that way), closes them as a pointer click does.
     return (
         <div className="fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-3">
             {showSponsorship ? (
@@ -28,7 +30,7 @@ export function LayoutPopups({ notificationsEnabled, sponsorship }: LayoutPopups
                     <button
                         type="button"
                         aria-label="Dismiss sponsorship reminder"
-                        onClick={() => dismiss('popupSponsorship', () => setShowSponsorship(false))}
+                        onClickCapture={() => dismiss('popupSponsorship', () => setShowSponsorship(false))}
                         className="text-muted-foreground absolute top-3 right-3 flex size-7 items-center justify-center rounded-full hover:bg-accent hover:text-foreground"
                     >
                         <X aria-hidden="true" className="size-3.5" />
@@ -63,7 +65,7 @@ export function LayoutPopups({ notificationsEnabled, sponsorship }: LayoutPopups
                     <button
                         type="button"
                         aria-label="Dismiss notifications reminder"
-                        onClick={() => dismiss('popupNotification', () => setShowNotifications(false))}
+                        onClickCapture={() => dismiss('popupNotification', () => setShowNotifications(false))}
                         className="text-muted-foreground absolute top-3 right-3 flex size-7 items-center justify-center rounded-full hover:bg-accent hover:text-foreground"
                     >
                         <X aria-hidden="true" className="size-3.5" />

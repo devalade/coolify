@@ -381,7 +381,8 @@ type U00TeamRequest struct {
 }
 
 // U00TeamStore answers POST /team: a new team with the user as its owner,
-// which then becomes the active team.
+// which then becomes the active team, and the team page opens as PHP's
+// Team\Create does.
 func U00TeamStore(r *web.Request) *web.Response {
 	user := models.CurrentUser(r.Context())
 	if user == nil {
@@ -415,5 +416,5 @@ func U00TeamStore(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.Redirect("/")
+	return web.RedirectRoute("team.index")
 }

@@ -56,6 +56,12 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 	if err := models.F14Update(ctx, server, db.Values{"is_validating": true}); err != nil {
 		return fmt.Errorf("mark server %d as validating: %w", server.ID, err)
 	}
+	progress := serverops.ProgressStore{ServerID: server.ID}
+	if j.Attempts == 0 {
+		if _, err := progress.Start(ctx); err != nil {
+			slog.WarnContext(ctx, "could not start the validation list", "server_id", server.ID, "error", err)
+		}
+	}
 
 	exec := j.Exec
 	activity := j.openActivity(ctx)
@@ -83,16 +89,34 @@ func (j ValidateAndInstallServer) Handle(ctx context.Context) error {
 		OnSuccess: func(ctx context.Context) error {
 			return e15ServerValidated(ctx, server, exec)
 		},
+		Progress: func(step int, status string) {
+			// The last step ends after the flags of the server are written, so a page that sees the list
+			// done reads the validated server and not the one before the job stored its result.
+			if step == serverops.StepVersion && status == serverops.CheckpointSuccess {
+				return
+			}
+			if err := progress.Set(ctx, step, status); err != nil {
+				slog.WarnContext(ctx, "could not store the validation step", "server_id", server.ID, "step", step, "error", err)
+			}
+		},
 	})
 
 	if err != nil {
 		slog.ErrorContext(ctx, "server validation failed", "server_id", server.ID, "error", err)
+		if failure := progress.Fail(ctx); failure != nil {
+			slog.WarnContext(ctx, "could not store the failed validation step", "server_id", server.ID, "error", failure)
+		}
 
 		return j.e15Fail(ctx, server, serverops.UnexpectedMessage(err))
 	}
 
 	if err := e15ApplyProgress(ctx, server, outcome); err != nil {
 		return err
+	}
+	if outcome.Succeeded {
+		if err := progress.Set(ctx, serverops.StepVersion, serverops.CheckpointSuccess); err != nil {
+			slog.WarnContext(ctx, "could not store the last validation step", "server_id", server.ID, "error", err)
+		}
 	}
 
 	switch {

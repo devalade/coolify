@@ -48,6 +48,25 @@ export default function Advanced({ shell, settings, storageOptions, cloud, mcpUr
         form.patch('/settings/advanced', { preserveScroll: true });
     };
 
+    // The PHP page saves each switch of this section as it changes, and the e2e setup relies on it.
+    const saveSwitch = (
+        name:
+            | 'isRegistrationEnabled'
+            | 'disableRegistrationWhenOauthEnabled'
+            | 'disableTwoStepConfirmation'
+            | 'isPasskeyEnabled'
+            | 'isApiEnabled'
+            | 'isMcpServerEnabled',
+        value: boolean,
+    ) => {
+        form.setData(name, value);
+        form.transform((current) => ({ ...current, [name]: value }));
+        form.patch('/settings/advanced', {
+            preserveScroll: true,
+            onFinish: () => form.transform((current) => current),
+        });
+    };
+
     const apiOpen =
         data.isApiEnabled &&
         (data.allowedIps.trim() === '' || data.allowedIps.split(',').some((entry) => entry.trim() === '0.0.0.0'));
@@ -66,7 +85,7 @@ export default function Advanced({ shell, settings, storageOptions, cloud, mcpUr
                                 value={data.isRegistrationEnabled}
                                 labels={['Anyone can register', 'Registration disabled']}
                                 helper="Allow users to create their own account. When disabled, only administrators can create accounts."
-                                onChange={(value) => form.setData('isRegistrationEnabled', value)}
+                                onChange={(value) => saveSwitch('isRegistrationEnabled', value)}
                             />
                             <BoolField
                                 id="adv-oauth-registration"
@@ -74,7 +93,7 @@ export default function Advanced({ shell, settings, storageOptions, cloud, mcpUr
                                 value={data.disableRegistrationWhenOauthEnabled}
                                 labels={['Disable when OAuth is enabled', 'Allow password registration']}
                                 helper="Hide password registration whenever at least one OAuth provider is enabled."
-                                onChange={(value) => form.setData('disableRegistrationWhenOauthEnabled', value)}
+                                onChange={(value) => saveSwitch('disableRegistrationWhenOauthEnabled', value)}
                             />
                             <BoolField
                                 id="adv-two-step"
@@ -82,28 +101,28 @@ export default function Advanced({ shell, settings, storageOptions, cloud, mcpUr
                                 value={data.disableTwoStepConfirmation}
                                 labels={['Skip two-step confirmation', 'Require two-step confirmation']}
                                 helper="Choose whether destructive actions require password and text confirmation."
-                                onChange={(value) => form.setData('disableTwoStepConfirmation', value)}
+                                onChange={(value) => saveSwitch('disableTwoStepConfirmation', value)}
                             />
                             <BoolField
                                 id="adv-passkeys"
                                 label="Passkeys"
                                 value={data.isPasskeyEnabled}
                                 helper="Let users sign in with a passkey. Passkeys need an HTTPS instance URL."
-                                onChange={(value) => form.setData('isPasskeyEnabled', value)}
+                                onChange={(value) => saveSwitch('isPasskeyEnabled', value)}
                             />
                             <BoolField
                                 id="adv-api"
                                 label="API access"
                                 value={data.isApiEnabled}
                                 helper="Allow authenticated requests to the Coolify REST API. This does not control the MCP server."
-                                onChange={(value) => form.setData('isApiEnabled', value)}
+                                onChange={(value) => saveSwitch('isApiEnabled', value)}
                             />
                             <BoolField
                                 id="adv-mcp"
                                 label="MCP server"
                                 value={data.isMcpServerEnabled}
                                 helper="Expose the authenticated Streamable HTTP endpoint at /mcp."
-                                onChange={(value) => form.setData('isMcpServerEnabled', value)}
+                                onChange={(value) => saveSwitch('isMcpServerEnabled', value)}
                             />
                             <TextField
                                 id="adv-allowed-ips"

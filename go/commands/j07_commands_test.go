@@ -23,6 +23,7 @@ import (
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/laraveltest"
 
+	"app/internal/serveractions"
 	"app/jobs"
 	"app/models"
 	"app/resources"
@@ -235,6 +236,8 @@ type j07Offline struct {
 	helperImage  int
 	publicIPs    int
 	aliveSignals int
+	// dynamicProxy is the setup that app:init runs outside of a test.
+	dynamicProxy func(context.Context, *models.Server) error
 }
 
 func j07UseOfflineSeams(t *testing.T) *j07Offline {
@@ -245,6 +248,7 @@ func j07UseOfflineSeams(t *testing.T) *j07Offline {
 	originalTemplates, originalChangelog, originalHelper := j07DispatchPullTemplates, j07DispatchPullChangelog, j07DispatchPullHelperImage
 	originalAlive, originalDetect := j07SendAliveSignal, j07DetectPublicIPs
 	originalSync, originalDynamic, originalImport := j07SyncGithubDeployment, j07SetupDynamicProxyConfiguration, j07QueueImportStop
+	offline.dynamicProxy = j07SetupDynamicProxyConfiguration
 	originalRedis, originalNames, originalStucked := j07CleanupRedis, j07CleanupNames, j07CleanupStuckedResources
 
 	j07DispatchPullTemplates = func(context.Context) error { offline.templates++; return nil }
@@ -698,5 +702,52 @@ func TestJ07UpdateChannelRefusesUnknownChannel(t *testing.T) {
 
 	if channel := j07Value[string](t, ctx, "select update_channel from instance_settings where id = 0"); channel != "stable" {
 		t.Fatalf("channel = %q, want stable", channel)
+	}
+}
+
+type j07ProxyRecorder struct {
+	commands [][]string
+}
+
+func (r *j07ProxyRecorder) Execute(_ context.Context, commands []string, _ serveractions.ExecOptions) (string, error) {
+	r.commands = append(r.commands, commands)
+
+	return "", nil
+}
+
+func TestJ07InitWritesTheDashboardRoutesOfTheCoolifyHost(t *testing.T) {
+	client := j07Client(t)
+	offline := j07UseOfflineSeams(t)
+	ctx := client.Context()
+
+	j07SetupDynamicProxyConfiguration = offline.dynamicProxy
+	recorder := &j07ProxyRecorder{}
+	jobs.ProxyFilesExecutorOverride = func(context.Context, *models.Server) (serveractions.Executor, error) { return recorder, nil }
+	t.Cleanup(func() { jobs.ProxyFilesExecutorOverride = nil })
+
+	j07Insert(t, ctx, "instance_settings", db.Values{
+		"id": 0, "update_channel": "stable", "fqdn": "https://coolify.example.com",
+	})
+	j07Insert(t, ctx, "teams", db.Values{"id": 0, "name": "Root"})
+	j07Insert(t, ctx, "servers", db.Values{
+		"id": 0, "uuid": "localhost", "name": "localhost", "ip": "host.docker.internal", "team_id": 0, "private_key_id": 1,
+	})
+	if _, err := db.Exec(ctx, `update servers set proxy = '{"type":"TRAEFIK"}'::json`); err != nil {
+		t.Fatalf("set the proxy type: %v", err)
+	}
+	j07Insert(t, ctx, "servers", db.Values{
+		"id": 7, "uuid": "remote", "name": "remote", "ip": "203.0.113.7", "team_id": 0, "private_key_id": 1,
+	})
+
+	client.Command("app:init").AssertSuccessful()
+
+	if len(recorder.commands) != 1 {
+		t.Fatalf("batches = %v, want one for the Coolify host only", recorder.commands)
+	}
+	joined := strings.Join(recorder.commands[0], "\n")
+	for _, want := range []string{"mkdir -p /data/coolify/proxy//dynamic", "tee /data/coolify/proxy//dynamic/coolify.yaml"} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("commands = %q, want %q", joined, want)
+		}
 	}
 }

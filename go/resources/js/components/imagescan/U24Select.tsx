@@ -1,6 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-export type U24Option = { value: string; label: string };
+export type U24Option = { value: string; label: string; disabled?: boolean };
 
 /** The select primitive keeps '' for "nothing chosen", so an option whose value is '' travels as this. */
 const BLANK = '__blank__';
@@ -17,21 +17,29 @@ export default function U24Select({
     options,
     onChange,
     disabled,
+    name,
     placeholder = 'Select an option',
 }: {
     id: string;
+    /** The name the value submits under in a form. */
+    name?: string;
     value: string;
     options: U24Option[];
     onChange: (value: string) => void;
     disabled?: boolean;
     placeholder?: string;
 }) {
-    const items = options.map((option) => ({ value: toItem(option.value), label: option.label }));
+    const items = options.map((option) => ({
+        value: toItem(option.value),
+        label: option.label,
+        disabled: option.disabled,
+    }));
     const chosen = options.some((option) => option.value === value) ? toItem(value) : null;
 
     return (
         <Select
             items={items}
+            name={name}
             value={chosen}
             disabled={disabled}
             onValueChange={(next) => {
@@ -40,12 +48,13 @@ export default function U24Select({
                 }
             }}
         >
-            <SelectTrigger id={id} className="w-full">
+            {/* PHP's listbox is a button with a popup, and the e2e helpers find it as a button named by its label. */}
+            <SelectTrigger id={id} render={<button type="button" role="button" aria-haspopup="listbox" />} className="w-full">
                 <SelectValue placeholder={placeholder} />
             </SelectTrigger>
             <SelectContent>
                 {items.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
+                    <SelectItem key={item.value} value={item.value} disabled={item.disabled}>
                         {item.label}
                     </SelectItem>
                 ))}

@@ -365,52 +365,6 @@ func u14SaveProxyConfiguration(ctx context.Context, server *models.Server, confi
 	return nil
 }
 
-// u14StartProxy writes the stored configuration again and starts or restarts
-// the proxy, as StartProxy::run() does.
-func u14StartProxy(ctx context.Context, server *models.Server) error {
-	configuration, err := u14CurrentProxyConfiguration(ctx, server)
-	if err != nil {
-		return err
-	}
-	e14Server, err := u14E14Server(ctx, server)
-	if err != nil {
-		return err
-	}
-	if _, err := proxy.PortsFromConfiguration(configuration); err != nil {
-		return err
-	}
-	if err := u14SaveProxyConfiguration(ctx, server, configuration, time.Now()); err != nil {
-		return err
-	}
-
-	values := u14ProxyJSON(server)
-	values["status"] = "starting"
-	if err := u14SaveProxyJSON(ctx, server, values); err != nil {
-		return err
-	}
-	if _, err := u14RunSSH(ctx, server, proxy.E14StartCommands(e14Server), false); err != nil {
-		values["status"] = "exited"
-		_ = u14SaveProxyJSON(ctx, server, values)
-
-		return fmt.Errorf("start the proxy of server %d: %w", server.ID, err)
-	}
-
-	values["status"] = "running"
-	values["type"] = string(server.ProxyType())
-	values["force_stop"] = false
-	values["certificates_restart_required"] = false
-	if saved, ok := values["last_saved_settings"].(string); ok {
-		values["last_applied_settings"] = saved
-	}
-
-	return u14SaveProxyJSON(ctx, server, values)
-}
-
-// u14RestartProxy restarts a running proxy with the stored configuration.
-func u14RestartProxy(ctx context.Context, server *models.Server) error {
-	return u14StartProxy(ctx, server)
-}
-
 // u14ProxyPagesOptions are the instance values of the catch-all and dashboard
 // proxy configuration.
 func u14ProxyPagesOptions(ctx context.Context, server *models.Server) serveractions.ProxyPagesOptions {
